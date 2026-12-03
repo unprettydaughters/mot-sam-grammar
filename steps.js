@@ -81,6 +81,11 @@ function renderSteps(root, D) {
       if (l.indexOf('## ') === 0) html += '<h3 class="sec">' + mark(l.slice(3)) + '</h3>';
       else if (l.indexOf('@train') === 0) html += train(l.slice(6));
       else if (l.indexOf('@compare') === 0) html += compare(l.slice(8));
+      // 「@say 만화 대사 :: 누구에게 무엇이 :: 뜻」
+      else if (l.indexOf('@say ') === 0) {
+        var s = l.slice(5).split('::').map(function (x) { return x.trim(); });
+        html += '<div class="say"><p class="en" lang="en">' + mark(s[0]) + '</p><p class="how">' + mark(s[1] || '') + '</p><p class="ko">' + esc(s[2] || '') + '</p></div>';
+      }
       else if (l.indexOf('= ') === 0) html += '<div class="formula"><span class="fl">핵심 공식</span>' + mark(l.slice(2)) + '</div>';
       else if (l.indexOf('! ') === 0) html += '<div class="note warn"><p>' + mark(l.slice(2)) + '</p></div>';
       else if (l.indexOf('~ ') === 0) html += '<div class="note aha"><p>' + mark(l.slice(2)) + '</p></div>';
@@ -187,7 +192,7 @@ function renderSteps(root, D) {
       if (n === Q.length) {
         fin.innerHTML = '<div class="done-card"><h3>' + D.id + '과 끝! ' + Q.length + '문제 중 ' + r + '개 맞았어요.</h3><p>틀린 건 위에서 「다시 풀기」로 한 번 더 놓아 봐요.</p>' +
           (D.next ? '<a class="btn" href="card.html?id=' + D.next.id + '" style="display:inline-flex;align-items:center">다음 과로 →</a>' : '') + '</div>';
-        markDone(3);
+        markDone(LAST);
       } else fin.innerHTML = '';
     }
     if (box._h) box.removeEventListener('click', box._h);
@@ -206,16 +211,23 @@ function renderSteps(root, D) {
     Q.forEach(function (_, i) { paint(i); }); score();
   }
 
+  /* ── 새 만화 과(D.fresh): 만화 → 설명 → 연습문제 ── */
+  function freshBody() {
+    var f = D.fresh;
+    return '<img class="fcover" src="' + esc(f.cover) + '" width="900" height="1613" alt="' + esc('「' + f.name + '」 ' + f.eps[0].ep + '화 첫 장면') + '">' +
+      '<div class="eps">' + f.eps.map(function (e) { return '<a class="next seen" href="' + esc(e.href) + '">' + e.ep + '화 보기 →</a>'; }).join('') + '</div>';
+  }
+
   /* ── 스텝 ── */
-  var NEXT = ['다 읽었어요 · 추가 설명으로', '이해했어요 · 웹툰으로', '다 봤어요 · 연습문제로'];
-  var STEPS = [
-    { title: D.steps[0][0], sub: D.steps[0][1], body: function () { return render(D.old); } },
-    { title: D.steps[1][0], sub: D.steps[1][1], body: function () { return render(D.neu); } },
-    { title: D.steps[2][0], sub: D.steps[2][1], body: toonBody },
-    { title: D.steps[3][0], sub: D.steps[3][1], body: quizShell }
-  ];
-  var state = { done: [false, false, false, false], open: 0 };
-  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done && sv.done.length === 4) state.done = sv.done; } catch (e) {}
+  var NEXT = D.fresh ? ['봤어요 · 설명으로', '이해했어요 · 연습문제로'] : ['다 읽었어요 · 추가 설명으로', '이해했어요 · 웹툰으로', '다 봤어요 · 연습문제로'];
+  var BODY = D.fresh ? [freshBody, function () { return render(D.old); }, quizShell]
+    : [function () { return render(D.old); }, function () { return render(D.neu); }, toonBody, quizShell];
+  var STEPS = BODY.map(function (b, i) { return { title: D.steps[i][0], sub: D.steps[i][1], body: b }; });
+  var N = STEPS.length, LAST = N - 1;
+  var none = function () { return STEPS.map(function () { return false; }); };
+  var state = { done: none(), open: 0 };
+  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done && sv.done.length === N) state.done = sv.done; } catch (e) {}
+  if (N === 3) $('.lede').textContent = '세 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ done: state.done })); } catch (e) {} }
 
   var stepsEl = $('#steps');
@@ -223,18 +235,18 @@ function renderSteps(root, D) {
     return '<li class="step" id="step' + (i + 1) + '" data-i="' + i + '"><h2><button class="sbtn" type="button" aria-expanded="false" aria-controls="pn' + i + '">' +
       '<span class="dot"><span class="num">' + (i + 1) + '</span></span><span class="stxt"><b>' + esc(s.title) + '</b><small>' + esc(s.sub) + '</small></span><span class="chev" aria-hidden="true"></span></button></h2>' +
       '<div class="panel" id="pn' + i + '" role="region" aria-label="' + esc(s.title) + '"><div class="pin"><div class="body">' + s.body() +
-      (i < 3 ? '<button class="next" type="button" data-next="' + i + '">' + NEXT[i] + '</button>' : '') +
+      (i < LAST ? '<button class="next" type="button" data-next="' + i + '">' + NEXT[i] + '</button>' : '') +
       '</div></div></div></li>';
   }).join('');
   $('#ttl').textContent = D.title;
   $('#badges').innerHTML = D.kicker.map(function (k) { return '<span class="kicker">' + esc(k) + '</span>'; }).join('');
   $('#bars').innerHTML = STEPS.map(function () { return '<i></i>'; }).join('');
-  quizInit($('#pn3 .body'));
+  quizInit($('#pn' + LAST + ' .body'));
 
   // 왼쪽 진행 레일(1000px↑에서만 보임, card.html이 #v4rail 칸을 만들어 둔다)
   var rail = document.getElementById('v4rail');
   if (rail) {
-    rail.innerHTML = '<h2>이 과의 네 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
+    rail.innerHTML = '<h2>이 과의 ' + (N === 3 ? '세' : '네') + ' 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
       return '<button type="button" data-go="' + i + '"><span class="dot"><span class="num">' + (i + 1) + '</span></span>' + esc(s.title) + '</button>';
     }).join('') + '</div><div class="cnt"><span id="railCnt"></span><br><button class="again" id="resetBtn" type="button">처음부터 다시</button></div>';
   }
@@ -255,10 +267,10 @@ function renderSteps(root, D) {
         dot.style.color = state.done[i] ? 'var(--ink-900)' : (state.open === i ? '#fff' : '');
         dot.innerHTML = state.done[i] ? CHECK : '<span class="num">' + (i + 1) + '</span>';
       });
-      rail.querySelector('#railCnt').textContent = n + ' / 4 걸음 끝냈어요';
+      rail.querySelector('#railCnt').textContent = n + ' / ' + N + ' 걸음 끝냈어요';
     }
-    $('#progTxt').textContent = n + ' / 4 걸음';
-    var face = n >= 4 ? D.mascot.win : n >= 2 ? D.mascot.mid : D.mascot.start;
+    $('#progTxt').textContent = n + ' / ' + N + ' 걸음';
+    var face = n >= N ? D.mascot.win : n >= 2 ? D.mascot.mid : D.mascot.start;
     var m = $('#mascot'); if (m.getAttribute('src') !== face) m.setAttribute('src', face);
   }
   function markDone(i) { if (!state.done[i]) { state.done[i] = true; save(); refresh(); } }
@@ -273,6 +285,7 @@ function renderSteps(root, D) {
   stepsEl.addEventListener('click', function (e) {
     var nx = e.target.closest('[data-next]');
     if (nx) { var i = +nx.getAttribute('data-next'); markDone(i); openStep(i + 1, true); return; }
+    if (e.target.closest('.seen')) { markDone(0); return; }
     var sb = e.target.closest('.sbtn');
     if (sb) { var j = +sb.closest('.step').getAttribute('data-i'); openStep(j, false); if (state.open === j) goStep(j); }
     var t = e.target.closest('.seg button');
@@ -286,8 +299,8 @@ function renderSteps(root, D) {
     rail.addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]'); if (b) { openStep(+b.getAttribute('data-go'), true); return; }
       if (e.target.closest('#resetBtn')) {
-        state.done = [false, false, false, false]; state.open = 0; save();
-        $('#pn3 .body').innerHTML = quizShell(); quizInit($('#pn3 .body')); refresh();
+        state.done = none(); state.open = 0; save();
+        $('#pn' + LAST + ' .body').innerHTML = quizShell(); quizInit($('#pn' + LAST + ' .body')); refresh();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     });
