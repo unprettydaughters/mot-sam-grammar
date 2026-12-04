@@ -1,6 +1,6 @@
-// 카드 「네 걸음」 화면 (1~32과): 설명 → 추가 설명 → 웹툰 → 연습문제, 눌러서 열고 접는다.
-// 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js·extra.js·quiz.js·scenes.js·webtoon-data.js에서 모아 만든다.
-// D = { id, title, kicker[], drama, old[], neu[], quiz{core,qs[]}, toon|null, script[], next|null, steps[4][2], mascot{start,mid,win} }
+// 과 화면 세 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → 설명 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
+// 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js·extra.js·quiz.js에서 모아 만든다.
+// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, next|null, steps[3][2], mascot{start,mid,win} }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
@@ -12,7 +12,7 @@ function renderSteps(root, D) {
   root.classList.add('v4');
   root.innerHTML =
     '<div class="head"><div class="headtxt"><div class="badges" id="badges"></div><h1 id="ttl"></h1>' +
-    '<p class="lede">네 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.</p></div>' +
+    '<p class="lede">세 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.</p></div>' +
     '<img class="mascot" id="mascot" width="640" height="391" alt="" src=""></div>' +
     '<div class="prog" id="prog" aria-hidden="true"><div class="bars" id="bars"></div><span id="progTxt"></span></div>' +
     '<ol class="steps" id="steps"></ol>';
@@ -103,49 +103,6 @@ function renderSteps(root, D) {
     return html;
   }
 
-  /* ── 웹툰 ── */
-  function scriptBlock(open) {
-    if (!D.script || !D.script.length) return '';
-    return '<details class="scr"' + (open ? ' open' : '') + '><summary>글로 읽기 · 대본</summary><div class="in">' + D.script.map(function (s) {
-      return s.lines.map(function (l) {
-        if (l.charAt(0) === '[') return '<p class="place">' + esc(l.replace(/^\[|\]$/g, '')) + '</p>';
-        if (l.charAt(0) === '(') return '<p class="dir">' + esc(l) + '</p>';
-        var k = l.indexOf(': ');
-        if (k > 0 && k < 12) return '<p class="ln"><b>' + esc(l.slice(0, k)) + '</b>' + esc(l.slice(k + 2)) + '</p>';
-        return '<p class="dir">' + esc(l) + '</p>';
-      }).join('');
-    }).join('') + '</div></details>';
-  }
-  function toonBody() {
-    var t = D.toon, h = '';
-    // 웹툰이 아직 없는 과(33~56과): 대본을 펼쳐서 먼저 읽게 한다
-    if (!t) return '<p class="sit">웹툰은 아직 준비 중이에요. 그동안 대본으로 먼저 읽어요.</p><p class="cap2">' + esc(D.drama) + ' · EP.' + esc(D.id) + '</p>' + scriptBlock(true);
-    var tabs = [];
-    if (t.easy) tabs.push(['easy', '쉬운 버전']);
-    if (t.orig && t.orig.length) tabs.push(['orig', '원래 버전']);
-    // 버전이 하나뿐이면(33~56화) 고를 게 없으니 탭을 그리지 않는다
-    if (tabs.length > 1) h += '<div class="seg" role="tablist" aria-label="웹툰 버전">' + tabs.map(function (x, i) {
-      return '<button type="button" role="tab" data-tab="' + x[0] + '" aria-selected="' + (i === 0) + '">' + x[1] + '</button>';
-    }).join('') + '</div>';
-    if (t.easy) h += '<div class="toon" data-pane="easy"><img loading="lazy" width="1080" height="1935" src="' + esc(t.easy) + '" alt="' + esc(t.ep + '화 ' + t.title + ' · 쉬운 버전, 컷 3개') + '"></div>';
-    if (t.orig && t.orig.length) h += '<div class="toon" data-pane="orig"' + (t.easy ? ' hidden' : '') + '>' + t.orig.map(function (s, i) {
-      return '<img loading="lazy" width="1080" height="' + (t.h || 1935) + '" src="' + esc(s) + '" alt="' + esc(t.alt || (t.ep + '화 ' + t.title + ' · 그림 ' + (i + 1))) + '">';
-    }).join('') + '</div>';
-    h += '<p class="cap2">' + esc(D.drama) + ' ' + esc(t.ep) + '화 「' + esc(t.title) + '」</p>';
-    if (D.script && D.script.length) {
-      h += '<details class="scr"><summary>글로 읽기 · 대본</summary><div class="in">' + D.script.map(function (s) {
-        return s.lines.map(function (l) {
-          if (l.charAt(0) === '[') return '<p class="place">' + esc(l.replace(/^\[|\]$/g, '')) + '</p>';
-          if (l.charAt(0) === '(') return '<p class="dir">' + esc(l) + '</p>';
-          var k = l.indexOf(': ');
-          if (k > 0 && k < 12) return '<p class="ln"><b>' + esc(l.slice(0, k)) + '</b>' + esc(l.slice(k + 2)) + '</p>';
-          return '<p class="dir">' + esc(l) + '</p>';
-        }).join('');
-      }).join('') + '</div></details>';
-    }
-    return h;
-  }
-
   /* ── 연습문제: 순서 맞추기 7문제. 칩을 눌러 놓고 확인 ── */
   var norm = function (s) { return String(s).toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim(); };
   var qstate = [];
@@ -217,15 +174,14 @@ function renderSteps(root, D) {
   }
 
   /* ── 스텝 ── */
-  var NEXT = D.fresh ? ['봤어요 · 설명으로', '이해했어요 · 연습문제로'] : ['다 읽었어요 · 추가 설명으로', '이해했어요 · 웹툰으로', '다 봤어요 · 연습문제로'];
+  var NEXT = D.fresh ? ['봤어요 · 설명으로', '이해했어요 · 연습문제로'] : ['다 읽었어요 · 추가 설명으로', '이해했어요 · 연습문제로'];
   var BODY = D.fresh ? [freshBody, function () { return render(D.old); }, quizShell]
-    : [function () { return render(D.old); }, function () { return render(D.neu); }, toonBody, quizShell];
+    : [function () { return render(D.old); }, function () { return render(D.neu); }, quizShell];
   var STEPS = BODY.map(function (b, i) { return { title: D.steps[i][0], sub: D.steps[i][1], body: b }; });
   var N = STEPS.length, LAST = N - 1;
   var none = function () { return STEPS.map(function () { return false; }); };
   var state = { done: none(), open: 0 };
   try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done && sv.done.length === N) state.done = sv.done; } catch (e) {}
-  if (N === 3) $('.lede').textContent = '세 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.';
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ done: state.done })); } catch (e) {} }
 
   var stepsEl = $('#steps');
@@ -244,7 +200,7 @@ function renderSteps(root, D) {
   // 왼쪽 진행 레일(1000px↑에서만 보임, card.html이 #v4rail 칸을 만들어 둔다)
   var rail = document.getElementById('v4rail');
   if (rail) {
-    rail.innerHTML = '<h2>이 과의 ' + (N === 3 ? '세' : '네') + ' 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
+    rail.innerHTML = '<h2>이 과의 세 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
       return '<button type="button" data-go="' + i + '"><span class="dot"><span class="num">' + (i + 1) + '</span></span>' + esc(s.title) + '</button>';
     }).join('') + '</div><div class="cnt"><span id="railCnt"></span><br><button class="again" id="resetBtn" type="button">처음부터 다시</button></div>';
   }
@@ -286,12 +242,6 @@ function renderSteps(root, D) {
     if (e.target.closest('.seen')) { markDone(0); return; }
     var sb = e.target.closest('.sbtn');
     if (sb) { var j = +sb.closest('.step').getAttribute('data-i'); openStep(j, false); if (state.open === j) goStep(j); }
-    var t = e.target.closest('.seg button');
-    if (t) {
-      var seg = t.parentNode, tab = t.getAttribute('data-tab');
-      $$('button', seg).forEach(function (b) { b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
-      $$('.toon', seg.parentNode).forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== tab; });
-    }
   });
   if (rail) {
     rail.addEventListener('click', function (e) {
@@ -303,7 +253,7 @@ function renderSteps(root, D) {
       }
     });
   }
-  var hm = /^step([1-4])$/.exec((location.hash || '').replace('#', ''));
+  var hm = /^step([1-3])$/.exec((location.hash || '').replace('#', ''));
   if (hm) state.open = +hm[1] - 1;
   refresh();
 }
