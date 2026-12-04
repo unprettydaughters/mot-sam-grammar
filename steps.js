@@ -118,9 +118,6 @@ function renderSteps(root, D) {
   }
   function toonBody() {
     var t = D.toon, h = '';
-    // 한 바퀴가 있는 과(1~3과): 새로 그린 만화는 바퀴(lap/)에서 본다. 옛 만화 · 대본은 안 띄운다
-    if (D.lap) return '<p class="sit">이 과의 만화는 ' + (D.lapToon ? '새로 그린 「' + esc(D.lapToon) + '」에 있어요. ' : '') + '만화 → 낱말 → 게임 → 문제 순서로 이어져요.</p>' +
-      '<a class="btn" href="' + esc(D.lap) + '" style="display:inline-flex;align-items:center">만화부터 보기 →</a>';
     // 웹툰이 아직 없는 과(33~56과): 대본을 펼쳐서 먼저 읽게 한다
     if (!t) return '<p class="sit">웹툰은 아직 준비 중이에요. 그동안 대본으로 먼저 읽어요.</p><p class="cap2">' + esc(D.drama) + ' · EP.' + esc(D.id) + '</p>' + scriptBlock(true);
     var tabs = [];
@@ -215,7 +212,8 @@ function renderSteps(root, D) {
   function freshBody() {
     var f = D.fresh;
     return '<img class="fcover" src="' + esc(f.cover) + '" width="900" height="1613" alt="' + esc('「' + f.name + '」 ' + f.eps[0].ep + '화 첫 장면') + '">' +
-      '<div class="eps">' + f.eps.map(function (e) { return '<a class="next seen" href="' + esc(e.href) + '">' + e.ep + '화 보기 →</a>'; }).join('') + '</div>';
+      '<div class="eps">' + f.eps.map(function (e) { return '<a class="next seen" href="' + esc(e.href) + '">' + e.ep + '화 보기 →</a>'; }).join('') + '</div>' +
+      (D.lap ? '<p class="cap2">만화를 보고 나면 낱말 → 게임 → 문제가 이어져요.</p>' : '');
   }
 
   /* ── 스텝 ── */

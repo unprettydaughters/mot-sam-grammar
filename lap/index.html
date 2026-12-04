@@ -454,7 +454,7 @@ function show(h){
   if(n){
     const L=BY[n],st=LS(n);
     $("b-home").textContent=SITE?"← 목록":"홈 · "+n+"과";
-    if(SITE)$("b-side").innerHTML='<a href="../card.html?id='+n+'">설명 보기</a>';
+    if(SITE)$("b-side").innerHTML='<a href="../card.html?id='+n+'#step2">설명 보기</a>';
     document.querySelectorAll(".step").forEach(b=>{const s=b.dataset.step;b.classList.toggle("now",s===v);b.classList.toggle("done",s!==v&&!!(st.did||{})[s])});
     if(STEPS.includes(v)){st.step=v;touch()}
     document.querySelectorAll(".wt[data-l]").forEach(w=>w.hidden=+w.dataset.l!==n);
