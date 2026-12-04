@@ -1,6 +1,6 @@
-// 과 화면 세 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → 설명 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
+// 과 화면 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → 설명 → (D.game이 있으면 게임) → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
 // 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js·extra.js·quiz.js에서 모아 만든다.
-// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, next|null, steps[3][2], mascot{start,mid,win} }
+// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, game|null, next|null, steps[3~4][2], mascot{start,mid,win} }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
@@ -9,10 +9,12 @@ function renderSteps(root, D) {
   var KEY = 'motsam-steps-' + D.id;
   var CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 
+  var HOW = D.game ? '네' : '세';
+
   root.classList.add('v4');
   root.innerHTML =
     '<div class="head"><div class="headtxt"><div class="badges" id="badges"></div><h1 id="ttl"></h1>' +
-    '<p class="lede">세 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.</p></div>' +
+    '<p class="lede">' + HOW + ' 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.</p></div>' +
     '<img class="mascot" id="mascot" width="640" height="391" alt="" src=""></div>' +
     '<div class="prog" id="prog" aria-hidden="true"><div class="bars" id="bars"></div><span id="progTxt"></span></div>' +
     '<ol class="steps" id="steps"></ol>';
@@ -173,15 +175,20 @@ function renderSteps(root, D) {
       (D.lap ? '<p class="cap2">만화를 보고 나면 낱말 → 게임 → 문제가 이어져요.</p>' : '');
   }
 
+  /* 기차 게임(lap/gameN.html). 무거워서 걸음을 열 때 불러온다 */
+  function gameBody() { return '<iframe class="gframe" data-src="' + esc(D.game) + '" title="' + D.id + '과 기차 게임"></iframe>'; }
+
   /* ── 스텝 ── */
-  var NEXT = D.fresh ? ['봤어요 · 설명으로', '이해했어요 · 연습문제로'] : ['다 읽었어요 · 추가 설명으로', '이해했어요 · 연습문제로'];
-  var BODY = D.fresh ? [freshBody, function () { return render(D.old); }, quizShell]
+  var NEXT = !D.fresh ? ['다 읽었어요 · 추가 설명으로', '이해했어요 · 연습문제로']
+    : D.game ? ['봤어요 · 설명으로', '이해했어요 · 게임으로', '놀았어요 · 연습문제로'] : ['봤어요 · 설명으로', '이해했어요 · 연습문제로'];
+  var BODY = D.fresh ? [freshBody, function () { return render(D.old); }].concat(D.game ? [gameBody] : [], [quizShell])
     : [function () { return render(D.old); }, function () { return render(D.neu); }, quizShell];
   var STEPS = BODY.map(function (b, i) { return { title: D.steps[i][0], sub: D.steps[i][1], body: b }; });
   var N = STEPS.length, LAST = N - 1;
   var none = function () { return STEPS.map(function () { return false; }); };
   var state = { done: none(), open: 0 };
-  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done && sv.done.length === N) state.done = sv.done; } catch (e) {}
+  // 게임 걸음이 생기기 전에 저장한 세 칸은 게임 자리만 비워 넣어 살린다
+  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done) { if (D.game && sv.done.length === 3) sv.done.splice(2, 0, false); if (sv.done.length === N) state.done = sv.done; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ done: state.done })); } catch (e) {} }
 
   var stepsEl = $('#steps');
@@ -200,7 +207,7 @@ function renderSteps(root, D) {
   // 왼쪽 진행 레일(1000px↑에서만 보임, card.html이 #v4rail 칸을 만들어 둔다)
   var rail = document.getElementById('v4rail');
   if (rail) {
-    rail.innerHTML = '<h2>이 과의 세 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
+    rail.innerHTML = '<h2>이 과의 ' + HOW + ' 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
       return '<button type="button" data-go="' + i + '"><span class="dot"><span class="num">' + (i + 1) + '</span></span>' + esc(s.title) + '</button>';
     }).join('') + '</div><div class="cnt"><span id="railCnt"></span><br><button class="again" id="resetBtn" type="button">처음부터 다시</button></div>';
   }
@@ -212,6 +219,8 @@ function renderSteps(root, D) {
       $('.sbtn', el).setAttribute('aria-expanded', state.open === i ? 'true' : 'false');
       $('.dot', el).innerHTML = state.done[i] ? CHECK : '<span class="num">' + (i + 1) + '</span>';
     });
+    var gf = $('.step.open iframe[data-src]');
+    if (gf) { gf.src = gf.getAttribute('data-src'); gf.removeAttribute('data-src'); }
     $$('#bars i').forEach(function (b, i) { b.className = state.done[i] ? 'done' : (state.open === i ? 'cur' : ''); });
     if (rail) {
       [].forEach.call(rail.querySelectorAll('#railBtns button'), function (b, i) {
@@ -253,7 +262,7 @@ function renderSteps(root, D) {
       }
     });
   }
-  var hm = /^step([1-3])$/.exec((location.hash || '').replace('#', ''));
-  if (hm) state.open = +hm[1] - 1;
+  var hm = /^step([1-4])$/.exec((location.hash || '').replace('#', ''));
+  if (hm && +hm[1] <= N) state.open = +hm[1] - 1;
   refresh();
 }

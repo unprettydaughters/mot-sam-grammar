@@ -242,6 +242,9 @@
   .v4 .say .en{font-size:20px;font-weight:700;line-height:1.5;color:var(--ink-900)}
   .v4 .say .how{margin-top:8px;font-size:16px;font-weight:600;line-height:1.7;color:var(--lav-600)}
   .v4 .say .ko{font-size:14px;line-height:1.7}
+  /* 4~8과 「게임」 걸음: 좁은 화면에선 칸 안쪽 여백까지 넓게 쓴다 */
+  .v4 .gframe{display:block;width:calc(100% + 40px);margin-inline:-20px;height:740px;border:0}
+  @media(min-width:700px){.v4 .gframe{width:100%;margin-inline:0}}
 </style>
 </head>
 <body>
@@ -268,8 +271,8 @@
 <script src="data.js?v=20261204060000"></script>
 <script src="extra.js?v=20261108210000"></script>
 <script src="quiz.js?v=20261204030000"></script>
-<script src="steps.js?v=20261204090000"></script>
-<script src="lap/lessons.js?v=20261121120000"></script>
+<script src="steps.js?v=20261204180000"></script>
+<script src="lap/lessons.js?v=20261204180000"></script>
 <script>
 (function(){
   var KEY='samdol-grammar-done';
@@ -343,7 +346,8 @@
     + (prev?'<a href="card.html?id='+prev.id+'"><span class="lbl">← 이전</span><span class="ttl">'+esc(prev.title)+'</span></a>':'<span></span>')
     + (next?'<a class="next" href="card.html?id='+next.id+'"><span class="lbl">다음 →</span><span class="ttl">'+esc(next.title)+'</span></a>':'<span></span>');
 
-  // 세 걸음(steps.js). d.toon(새 만화 과): 만화 → 설명 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제
+  // 걸음(steps.js). d.toon(새 만화 과): 만화 → 설명 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제
+  // 기차 게임만 있는 과(lap/lessons.js의 lapGames, 4~8과)는 설명과 연습문제 사이에 「게임」이 낀다
   // 한 바퀴가 있는 과(lap/lessons.js)는 만화 단추가 바퀴(만화 → 낱말 → 게임 → 문제)를 연다
   var lapHref = (typeof lapLessons!=='undefined' && lapLessons.indexOf(d.id)>=0) ? 'lap/#l'+d.id+'-webtoon' : null;
   var useSteps = typeof renderSteps==='function' && typeof extraData!=='undefined' && (extraData[d.id] || d.toon) &&
@@ -351,6 +355,7 @@
   // 두 화가 걸리는 과는 ep가 [2, 4]. 첫 그림은 앞 화의 1장
   var fresh = d.toon ? (function(t){ var eps=[].concat(t.ep); return { eps:eps.map(function(e){ return { ep:e, href:lapHref || 'toon/'+t.slug+'/#ep'+e }; }),
     cover:'toon/'+t.slug+'/img/'+('0'+eps[0]).slice(-2)+'-1.'+(t.slug==='rhythm'?'webp':'jpg'), label:eps.join('화 · ')+'화', name:t.name }; })(d.toon) : null;
+  var game = (fresh && typeof lapGames!=='undefined' && lapGames.indexOf(d.id)>=0) ? 'lap/game'+d.id+'.html' : null;
   var top = useSteps ? '<div id="v4root"></div>' :
     '<div class="badges"><span class="kicker">'+esc(meta.label+' · '+meta.theme)+'</span>'+d.tags.map(function(t){return '<span class="tag">#'+esc(t)+'</span>';}).join('')+'</div>'+
     '<h1>'+esc(d.title)+'</h1>'+
@@ -368,7 +373,7 @@
     '<a class="askbtn" id="askbtn" href="#">이 과에 대해 질문 보내기</a>'+
     '<nav class="pager">'+pager+'</nav>'+
     '<a class="tolist" href="grammar.html#month-'+d.month+'">전체 목록 보기</a>';
-  // 걸음 화면은 넓은 화면(1000px↑)에서 왼쪽에 「이 과의 세 걸음」 레일이 붙는다. 뒤따르는 단추·이동도 오른쪽 칸 안에 둔다
+  // 걸음 화면은 넓은 화면(1000px↑)에서 왼쪽에 걸음 레일이 붙는다. 뒤따르는 단추·이동도 오른쪽 칸 안에 둔다
   if(useSteps){ app.classList.add('wide'); app.innerHTML = '<div class="v4 v4wrap"><aside class="v4rail" id="v4rail" aria-label="진행 상황"></aside><div class="v4col">'+top+tail+'</div></div>'; }
   else app.innerHTML = top + tail;
 
@@ -378,9 +383,11 @@
       id:d.id, title:d.title, kicker:[meta.label+' · '+meta.theme],
       old:d.content, neu:extraData[d.id], quiz:quizData[d.id],
       lap:!!lapHref,
+      game:game,
       next: next ? {id:next.id, title:next.title} : null,
       fresh:fresh,
-      steps:fresh ? [['만화','「'+fresh.name+'」 '+fresh.label],['설명','만화 대사로 이 과의 핵심을 읽어요'],['연습문제','순서 맞추기 7문제']] :
+      steps:fresh ? [['만화','「'+fresh.name+'」 '+fresh.label],['설명','만화 대사로 이 과의 핵심을 읽어요']]
+              .concat(game ? [['게임','낱말을 태운 순서대로 움직여요']] : [], [['연습문제','순서 맞추기 7문제']]) :
             [['설명','먼저 이 과의 핵심을 읽어요'],['추가 설명','같은 그림을 대화로 다시 확인'],
              ['연습문제','순서 맞추기 7문제']],
       mascot:{start:'images/ch/'+((typeof faceData!=='undefined' && faceData[d.id]) || 'default_active')+'.webp', mid:'images/ch/happy_active.webp', win:'images/ch/victory_active.webp'}

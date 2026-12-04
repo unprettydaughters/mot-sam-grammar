@@ -1,8 +1,10 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><style>html,body{overflow-x:hidden}</style><meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* 기차 엔진(11/14) — 과마다 같은 부분: 소리 · 움직임 도구 · 기차 · 낱말 태우기 · 출발 판정 흐름.
    과마다 다른 것은 카드(기차/N과.js)가 맡는다: 낱말 · 그림 · 몇 칸 차면 떠나나 · 맞는 꼴 · 틀린 까닭 · 장면.
    카드가 정하는 이름: WORDS · POSE · ORDER · NOUNS · TOTAL · SEEN_KEY · CARD. 만들기.py가 아래 두 번째 script 자리에 끼운다.
+   한 칸에 여러 낱말(설명 · a · -s): CARD.attach(낱말, 칸들)이 붙일 칸 번호를 주면 이어 붙고(-1 새 칸, -2 못 태움), 칸 값은 "girl+ball" 꼴이다.
+   낱말의 suf는 앞 낱말에 붙는 꼬리(-s)이고 앞 낱말의 s(likes · boxes · has)로 바꿔 보여 준다.
    1과 게임(못삼영-기차게임)은 아직 따로 돈다. 움직임은 전부 코드(WAAPI) */
 :root{
   --bg:#FAFAF8; --card:#FFFFFF; --block:#F5F3EF; --line:#E8E4DC; --line2:#D8D2C6;
@@ -264,6 +266,10 @@ const CARD={
 </script>
 <script>
 /* ── 카드 읽기 ── */
+const keys=v=>v?v.split("+"):[];
+function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS[k];
+  if(w.suf&&prev)out[out.length-1]=WORDS[prev].s||out[out.length-1]+"s";else out.push(w.en);prev=k;}return out.join(" ");}
+const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
 const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
@@ -293,16 +299,19 @@ async function goHome(my){
 ORDER.forEach(k=>{
   const b=document.createElement("button");b.className="tile";b.id="t-"+k;b.dataset.k=k;
   b.innerHTML=`<span class="en">${WORDS[k].en}</span><span class="ko">${WORDS[k].ko}</span>`;
-  b.onclick=()=>{ if(busy)return; touched=true; const at=slots.indexOf(k);
-    if(at>=0){unload(at);return;}
-    const i=slots.indexOf(null); if(i<0){kf(b,[0,-5,5,-3,0].map(x=>({transform:`translateX(${x}px)`})),260);SFX.off();return;}
-    load(k,i,b); };
+  b.onclick=()=>{ if(busy)return; touched=true; const at=slots.findIndex(v=>keys(v).includes(k));
+    /* 칸에 이어 붙인 낱말을 다시 누르면 그 낱말(과 꼬리 -s)만 빠진다. 맨 앞 낱말을 누르면 칸이 빈다 */
+    if(at>=0){const ks=keys(slots[at]),j=ks.indexOf(k);if(j>0){const n=ks[j+1];ks.splice(j,n&&WORDS[n].suf?2:1);}unload(at,j>0?ks.join("+"):null);return;}
+    let i=CARD.attach?CARD.attach(k,slots):-1; const join=i>=0;
+    if(i===-1)i=slots.indexOf(null);
+    if(i<0){kf(b,[0,-5,5,-3,0].map(x=>({transform:`translateX(${x}px)`})),260);SFX.off();if(i===-2)$("ko").textContent=CARD.reject;return;}
+    load(k,i,b,join); };
   tilesEl.appendChild(b);
 });
 cars.forEach(c=>c.onclick=()=>{ if(busy)return; const i=+c.dataset.i; if(slots[i])unload(i); });
 
-function load(k,i,tile){
-  slots[i]=k; before(); SFX.pick();
+function load(k,i,tile,join){
+  slots[i]=join?slots[i]+"+"+k:k; before(); SFX.pick();
   kf(tile,[{transform:"scale(.9)"},{transform:"scale(1)"}],200,{easing:SPRING});
   if(NOUNS.includes(k)){SFX.boing();jump(k,20,300);}
   const tag=cars[i].querySelector(".tag"),r0=tile.getBoundingClientRect(),r1=tag.getBoundingClientRect();
@@ -314,26 +323,26 @@ function load(k,i,tile){
      kf(cars[i],[{transform:"scale(1.1,.86)"},{transform:"scale(.96,1.07)",offset:.5},{transform:"none"}],260);
      const tg=cars[i].querySelector(".tag");kf(tg,[{transform:"translate(-50%,-50%) scale(1.35)"},{transform:"translate(-50%,-50%) scale(1)"}],240,{easing:SPRING});});
 }
-function unload(i){slots[i]=null;before();SFX.off();draw();
+function unload(i,keep){slots[i]=keep||null;before();SFX.off();draw();
   kf(cars[i],[{transform:"scale(.95,1.06)"},{transform:"none"}],200);}
 function before(){resetStage();lamp(false);$("en").innerHTML="&nbsp;";
   const n=slots.filter(Boolean).length;
-  $("ko").textContent=n===3?H.full:ready()?(H.ready||H.full):n?H.some:H.none;}
-function drawTiles(){document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",slots.includes(t.dataset.k)));}
-function drawTags(){cars.forEach((c,i)=>{const tag=c.querySelector(".tag"),k=slots[i];tag.textContent=k?WORDS[k].en:"·";tag.classList.toggle("empty",!k);});}
+  $("ko").textContent=(CARD.hint&&CARD.hint(slots))||(n===3?H.full:ready()?(H.ready||H.full):n?H.some:H.none);}
+function drawTiles(){document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",slots.some(v=>keys(v).includes(t.dataset.k))));}
+function drawTags(){cars.forEach((c,i)=>{const tag=c.querySelector(".tag"),v=slots[i];tag.textContent=v?lab(v):"·";tag.classList.toggle("empty",!v);c.classList.toggle("long",!!v&&v.includes("+"));});}
 let pulse=null;
 function clearSlots(){slots=[null,null,null];goBtn.disabled=true;if(pulse){pulse.cancel();pulse=null;}}
 function freeTiles(){[...tilesEl.querySelectorAll(".tile.used")].forEach((t,i)=>{t.classList.remove("used");
   kf(t,[{transform:"scale(.8)"},{transform:"scale(1.06)",offset:.6},{transform:"scale(1)"}],300,{delay:i*80,fill:"backwards"});});
   SFX.pick();}
-async function flyBack(i,k){
-  const tag=cars[i].querySelector(".tag"),tile=$("t-"+k),r0=tag.getBoundingClientRect(),r1=tile.getBoundingClientRect();
-  const f=document.createElement("div");f.className="fly";f.textContent=WORDS[k].en;document.body.appendChild(f);
+async function flyBack(i,v){
+  const tag=cars[i].querySelector(".tag"),tiles=keys(v).map(k=>$("t-"+k)),tile=tiles[0],r0=tag.getBoundingClientRect(),r1=tile.getBoundingClientRect();
+  const f=document.createElement("div");f.className="fly";f.textContent=lab(v);document.body.appendChild(f);
   const w=f.offsetWidth,h=f.offsetHeight,x0=r0.left+r0.width/2-w/2,y0=r0.top+r0.height/2-h/2,x1=r1.left+r1.width/2-w/2,y1=r1.top+r1.height/2-h/2;
   tag.textContent="·";tag.classList.add("empty");SFX.off();
   kf(cars[i],[{transform:"scale(.95,1.06)"},{transform:"none"}],200);
   await kf(f,[{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-50}px) scale(1.2) rotate(${(x1-x0)/14}deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.9)`}],360,{easing:"ease-in-out"}).done;
-  f.remove();tile.classList.remove("used");SFX.pick();
+  f.remove();tiles.forEach(t=>t.classList.remove("used"));SFX.pick();
   kf(tile,[{transform:"scale(.85)"},{transform:"scale(1)"}],240,{easing:SPRING});
 }
 function draw(){
@@ -353,11 +362,12 @@ async function trainGo(){SFX.whistle();SFX.chug();puff(true);
 goBtn.onclick=async()=>{
   if(busy||!ready())return;
   busy=true;resetStage();lamp(false);const my=token;
-  const rode=[...slots], ty=rode.map(k=>k?WORDS[k].t:"").join(""), key=rode.map(k=>k||"").join("-");
+  stage.scrollIntoView({block:"nearest",behavior:"smooth"});
+  const rode=[...slots], ty=rode.map(typ).join(""), key=rode.map(v=>keys(v).map(k=>WORDS[k].same||k).join("+")).join("-");
   clearSlots();
-  $("en").textContent=cap(WORDS[rode[0]].en)+" "+rode.slice(1).filter(Boolean).map(k=>WORDS[k].en).join(" ")+".";
+  $("en").textContent=cap(rode.filter(Boolean).map(lab).join(" "))+".";
   kf($("en"),[{transform:"scale(.8)",opacity:0},{transform:"scale(1)",opacity:1}],260,{easing:SPRING});
-  if(CARD.ok(ty)){
+  if(CARD.ok(ty,rode)){
     lamp(true);$("ko").textContent="칙칙폭폭";
     trainGo();await sleep(380);
     await CARD.act(rode,my);if(my!==token){busy=false;return}
@@ -388,7 +398,7 @@ function ambient(){
   setInterval(()=>{if(busy||document.hidden)return;const k=NOUNS[Math.floor(Math.random()*NOUNS.length)];jump(k,10,260);},1900);
   setInterval(()=>{if(touched||busy)return;[...tilesEl.children].forEach((t,i)=>kf(t,[{transform:"translateY(0)"},{transform:"translateY(-7px)"},{transform:"translateY(0)"}],320,{delay:i*70,easing:"ease-in-out"}));},3200);
 }
-function boot(){drawSnd();resetStage();draw();ambient();}
+function boot(){drawSnd();resetStage();draw();$("ko").textContent=H.none;ambient();}
 window.addEventListener("resize",()=>{if(!busy)resetStage()});
 if(document.readyState==="complete")boot();else window.addEventListener("load",boot);
 </script>
