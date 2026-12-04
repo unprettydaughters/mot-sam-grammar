@@ -5,7 +5,7 @@ function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var mark = function (t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, '<mark>$1</mark>'); };
+  var mark = function (t) { return esc(t).replace(/([A-Za-z])?\*\*([^*]+)\*\*/g, function (_, p, x) { return p ? p + '<mark style="padding:1px 0">' + x + '</mark>' : '<mark>' + x + '</mark>'; }); }; // 낱말 속 칠은 옆 여백 없이
   var KEY = 'motsam-steps-' + D.id;
   var CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 

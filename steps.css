@@ -43,8 +43,8 @@
 @media(min-width:700px){.v4 .body{padding:8px 32px 32px}
 .v4 .sbtn{padding-inline:28px}
 }
-.v4 .next{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:28px;border:0;border-radius:14px;background:var(--lav-400);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;box-shadow:var(--shadow-up)}
-.v4 .next:hover{background:var(--lav-600)}
+.v4 button.next,.v4 .eps a.next{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:28px;border:0;border-radius:14px;background:var(--lav-400);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;box-shadow:var(--shadow-up)}
+.v4 button.next:hover,.v4 .eps a.next:hover{background:var(--lav-600)}
 .v4 .body p{font-size:16px;line-height:1.95;color:var(--ink-700);margin:0 0 14px}
 .v4 .sec{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink-900);margin:30px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .v4 .sec:first-child{margin-top:8px}

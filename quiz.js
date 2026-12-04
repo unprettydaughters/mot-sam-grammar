@@ -30,49 +30,49 @@ const quizData = {
     {"t":"order","q":"'미나는 자기 새 노래를 써.'를 평서문으로 순서대로 놓으세요","words":["song","her","writes","new","Mina"],"a":"Mina writes her new song.","tr":"누가: Mina | 한다: writes | 무엇을: her new song","why":"우리말처럼 동사를 맨 끝에 두지 않는다. 동사는 두 번째 칸."}
   ] },
   4: { core: "긴 주어는 **한 덩어리**. He·She·It·They로 바꿔 보면 진짜 동사가 남는다.", qs: [
-    {"t":"order","q":"'이 종이에 적힌 말은 나쁘지 않아.'를 평서문으로 순서대로 놓으세요","words":["bad","are","The words on this page","not"],"a":"The words on this page are not bad.","tr":"누가: The words on this page | 한다: are | 짐: not bad","why":"긴 첫 칸 The words on this page를 다 채운 뒤에 동사 are."},
-    {"t":"order","q":"'빨간 모자를 쓴 남자는 행복해.'를 평서문으로 순서대로 놓으세요","words":["happy","is","The man with a red hat"],"a":"The man with a red hat is happy.","tr":"누가: The man with a red hat | 한다: is | 짐: happy","why":"긴 첫 칸 전체가 주어. 그 뒤에 나오는 is가 동사다."},
-    {"t":"order","q":"'밤에 짖는 개는 내 침대에서 자.'를 평서문으로 순서대로 놓으세요","words":["my bed","sleeps on","The dog that barks at night"],"a":"The dog that barks at night sleeps on my bed.","tr":"누가: The dog that barks at night | 한다: sleeps | 짐: on my bed","why":"barks는 설명 속 동사. 덩어리를 It으로 바꾸면 sleeps가 남는다."},
-    {"t":"order","q":"'홀에서 노래하는 여자아이가 내 여동생이야.'를 「여자아이」가 주어인 평서문으로 순서대로 놓으세요","words":["my sister","The girl who sings in the hall","is"],"a":"The girl who sings in the hall is my sister.","tr":"누가: The girl who sings in the hall | 한다: is | 짐: my sister","why":"The girl who sings in the hall → She. 남는 동사 is."},
-    {"t":"order","q":"'미나가 쓴 노래는 길지 않아.'를 평서문으로 순서대로 놓으세요","words":["long","is","The song that Mina wrote","not"],"a":"The song that Mina wrote is not long.","tr":"누가: The song that Mina wrote | 한다: is | 짐: not long","why":"wrote는 설명 속 동사. 덩어리 뒤의 is가 진짜 동사, not은 그 뒤."},
-    {"t":"order","q":"'우리 차를 고치는 남자는 아주 친절해.'를 「남자」가 주어인 평서문으로 순서대로 놓으세요","words":["kind","is","The man who fixes our car","very"],"a":"The man who fixes our car is very kind.","tr":"누가: The man who fixes our car | 한다: is | 짐: very kind","why":"fixes는 덩어리 안 동사. 덩어리 다음 is가 진짜 동사다."},
-    {"t":"order","q":"'옆집에 사는 사람들은 아주 친절해.'를 평서문으로 순서대로 놓으세요","words":["very","who live next door","friendly","are","The people"],"a":"The people who live next door are very friendly.","tr":"누가: The people who live next door | 한다: are | 짐: very friendly","why":"live는 who 설명 속 동사. 우리말처럼 꾸밈을 앞에 두지 않고 The people 뒤에."}
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 민준이","q":"'우리 셋은 한 팀이야.'를 The로 시작해 순서대로 놓으세요","words":["are","The three of us","a team"],"a":"The three of us are a team.","tr":"누가: The three of us | 한다: are | 짐: a team","why":"긴 첫 칸 The three of us는 We 하나야. 그 뒤가 동사."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 삼돌이가 게시판 사진을 보며","q":"'오른쪽 여자애, 표정 심각하네.'를 The로 시작해 순서대로 놓으세요","words":["serious","looks","The girl on the right"],"a":"The girl on the right looks serious.","tr":"누가: The girl on the right | 한다: looks | 짐: serious","why":"덩어리를 She로 바꾸면 She looks serious."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 삼돌이가","q":"'서류판 든 저 남자, 뭐든 혼자 정해.'를 The로 시작해 순서대로 놓으세요","words":["everything","The guy with the clipboard","decides"],"a":"The guy with the clipboard decides everything.","why":"덩어리는 He. 그 뒤의 decides가 동사."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 삼돌이가","q":"'이 종이에 적힌 글, 네 거야?'를 The로 시작해 순서대로 놓으세요","words":["yours","are","The words on this page"],"a":"The words on this page are yours?","why":"긴 첫 칸을 다 채운 뒤에 are. 끝을 올려 묻는 말이야."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 못난이가","q":"'그걸 쓴 사람이 나야.'를 The로 시작해 순서대로 놓으세요","words":["is","me","who wrote them","The one"],"a":"The one who wrote them is me.","tr":"누가: The one who wrote them | 한다: is | 짐: me","why":"wrote는 덩어리 속 설명. 진짜 동사는 is."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 민준이","q":"'네가 한 동작이 우리 엔딩이야.'를 That으로 시작해 순서대로 놓으세요","words":["our ending","That move you made","is"],"a":"That move you made is our ending.","tr":"누가: That move you made | 한다: is | 짐: our ending","why":"made는 덩어리 속 설명. 진짜 동사는 is."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 못난이가","q":"'한 번도 안 웃던 애가 웃고 있어.'를 The로 시작해 순서대로 놓으세요","words":["is smiling","who never smiles","The girl"],"a":"The girl who never smiles is smiling.","why":"who never smiles는 The girl을 설명해. 동사는 is smiling."}
   ] },
   5: { core: "셀 수 있는 것엔 **딱지**. 하나면 a(an) 같은 앞말, 여럿이면 -s.", qs: [
-    {"t":"order","q":"'나는 팀이 필요 없어.'를 평서문으로 순서대로 놓으세요","words":["a team","don't","need","I"],"a":"I don't need a team.","why":"team은 하나라서 앞에 a. 하나인 명사는 혼자 서지 못한다."},
-    {"t":"order","q":"'나는 개가 한 마리 있어.'를 평서문으로 순서대로 놓으세요","words":["a dog","have","I"],"a":"I have a dog.","why":"한 마리라서 a 딱지. 딱지가 하나 붙은 명사."},
-    {"t":"order","q":"'나는 개가 두 마리 있어.'를 평서문으로 순서대로 놓으세요","words":["two dogs","have","I"],"a":"I have two dogs.","why":"두 마리 이상이라 dogs. two가 있어도 s 딱지는 필요하다."},
-    {"t":"order","q":"'나는 생각이 하나 있어.'를 평서문으로 순서대로 놓으세요","words":["an idea","have","I"],"a":"I have an idea.","why":"idea는 모음 소리로 시작해서 a가 아니라 an."},
-    {"t":"order","q":"'우리는 의자가 두 개 필요해.'를 평서문으로 순서대로 놓으세요","words":["chairs","need","two","We"],"a":"We need two chairs.","why":"여럿이니까 chairs에 s 딱지. 순서는 주어 → 동사 → 목적어."},
-    {"t":"order","q":"'엠마는 오렌지를 하나 먹어.'를 평서문으로 순서대로 놓으세요","words":["orange","an","eats","Emma"],"a":"Emma eats an orange.","why":"orange는 모음 소리라서 an 딱지. 딱지는 명사 바로 앞."},
-    {"t":"order","q":"'준은 큰 우산을 하나 갖고 있어.'를 평서문으로 순서대로 놓으세요","words":["umbrella","a","big","has","Jun"],"a":"Jun has a big umbrella.","why":"a는 바로 뒤 낱말 big의 소리를 따른다. 동사는 우리말처럼 끝에 안 둔다."}
+    {"t":"order","ctx":"「우리들의 리듬」 5화, 엄마가 전화로","q":"'새 일자리 구했어.'를 I로 시작해 순서대로 놓으세요","words":["new job","I","a","got"],"a":"I got a new job.","why":"일자리 하나라 a. 꾸미는 new 앞에 붙어."},
+    {"t":"order","ctx":"「우리들의 리듬」 5화, 삼돌이가 떠나며","q":"'새 춤꾼 구해.'를 Find로 시작해 순서대로 놓으세요","words":["new dancer","Find","a"],"a":"Find a new dancer.","why":"누구든 한 명이라 a."},
+    {"t":"order","ctx":"「우리들의 리듬」 5화, 민준이","q":"'하지만 우린 한 팀이잖아!'를 But으로 시작해 순서대로 놓으세요","words":["a team","But","we're"],"a":"But we're a team!","why":"팀 하나 → a team."},
+    {"t":"order","ctx":"「우리들의 리듬」 5화, 삼돌이가 가방을 잡으며","q":"'2년에 학교가 세 곳이야.'를 Three로 시작해 순서대로 놓으세요","words":["two years","Three schools","in"],"a":"Three schools in two years.","why":"학교도 year도 여럿이라 -s."},
+    {"t":"order","ctx":"「우리들의 리듬」 1화, 민준이","q":"'우린 세 명이 필요해.'를 We로 시작해 순서대로 놓으세요","words":["three people","We","need"],"a":"We need three people.","why":"person의 여럿은 people. 모양이 바뀌어서 -s가 없어."},
+    {"t":"order","ctx":"「우리들의 리듬」 3화, 삼돌이가","q":"'난 단체는 안 해.'를 I로 시작해 순서대로 놓으세요","words":["groups","I","don't do"],"a":"I don't do groups.","why":"단체를 통틀어 말해서 groups."},
+    {"t":"order","ctx":"「우리들의 리듬」 9화, 삼돌이가 웃으며","q":"'우리 엉망이다.'를 We로 시작해 순서대로 놓으세요","words":["a mess","We","are"],"a":"We are a mess.","why":"엉망인 상태 하나 → a mess."}
   ] },
   6: { core: "숫자 **스위치**: 하나면 is + a, 여럿이면 are + s.", qs: [
-    {"t":"order","q":"'이 동아리에는 회원이 세 명 있어.'를 평서문으로 순서대로 놓으세요","words":["three members","This club","has"],"a":"This club has three members.","why":"세 명이라 members에 s. 숫자가 셋이면 여럿 스위치."},
-    {"t":"order","q":"'책이 한 권 있어.'를 평서문으로 순서대로 놓으세요","words":["book","a","There is"],"a":"There is a book.","why":"하나라서 is + a book. 스위치가 단수 쪽."},
-    {"t":"order","q":"'달걀이 두 개 있어.'를 평서문으로 순서대로 놓으세요","words":["eggs","two","There are"],"a":"There are two eggs.","why":"two가 붙으면 여럿. be 동사는 are, 명사는 eggs."},
-    {"t":"order","q":"'아이가 세 명 있어.'를 평서문으로 순서대로 놓으세요","words":["children","three","There are"],"a":"There are three children.","why":"child의 복수는 children. 여럿이니까 are."},
-    {"t":"order","q":"'열쇠가 두 개 있어.'를 평서문으로 순서대로 놓으세요","words":["keys","two","There are"],"a":"There are two keys.","why":"여럿 스위치니까 be 동사도 are, 명사도 keys."},
-    {"t":"order","q":"'큰 개가 두 마리 있어.'를 평서문으로 순서대로 놓으세요","words":["dogs","big","two","There are"],"a":"There are two big dogs.","why":"숫자 → 꾸밈말 → 명사 순서. 여럿이라 are + dogs."},
-    {"t":"order","q":"'남은 사람이 많지 않아.'를 평서문으로 순서대로 놓으세요","words":["left","people","There are","many","not"],"a":"There are not many people left.","why":"people은 여럿이라 are. 「남은 사람」 순서로 left를 앞에 두기 쉽다."}
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가 2층을 보며","q":"'2층에 창문이 하나 있어. 걔 방인가?'를 There로 시작해 순서대로 놓으세요","words":["upstairs","a window","Hers","There is"],"a":"There is a window upstairs. Hers?","why":"창문 하나라서 is + a."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 할머니가","q":"'화분이 많이 있단다.'를 There로 시작해 순서대로 놓으세요","words":["many pots","are","There"],"a":"There are many pots.","why":"여럿이라 are + pots."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가","q":"'내 이야기에는 여자애가 한 명 있어.'를 There로 시작해 순서대로 놓으세요","words":["in my story","There is","a girl"],"a":"There is a girl in my story.","why":"한 명이라 is + a girl."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 삼돌이가 방에서","q":"'이제 상자만 있네.'를 There로 시작해 순서대로 놓으세요","words":["now","only boxes","There are"],"a":"There are only boxes now.","why":"상자가 여럿이라 are + boxes."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가","q":"'그 애를 위한 자리가 있어.'를 There로 시작해 순서대로 놓으세요","words":["for her","There is","a place"],"a":"There is a place for her.","why":"자리 하나 → is + a place."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 민준이","q":"'사진이 다시 세 장 있어!'를 There로 시작해 순서대로 놓으세요","words":["again","There are","three photos"],"a":"There are three photos again!","why":"셋이라 are + photos."},
+    {"t":"order","ctx":"「우리들의 리듬」 1화, 민준이","q":"'우린 세 명이 필요해.'를 We로 시작해 순서대로 놓으세요","words":["three people","We","need"],"a":"We need three people.","why":"person의 여럿은 people."}
   ] },
   7: { core: "세는 건 **알갱이**, 못 세는 물은 **그릇**에 담아 센다.", qs: [
-    {"t":"order","q":"'너 커피를 세 캔이나 마셨어.'를 「너」로 시작하는 평서문으로 순서대로 놓으세요","words":["of coffee","three cans","You","drank"],"a":"You drank three cans of coffee.","why":"세는 건 커피가 아니라 그릇(cans). 그래서 three cans of coffee."},
-    {"t":"order","q":"'나는 물이 있어.'를 평서문으로 순서대로 놓으세요","words":["water","have","I"],"a":"I have water.","why":"water는 못 세니 a도 s도 없이 그대로 온다."},
-    {"t":"order","q":"'나는 사과가 두 개 있어.'를 평서문으로 순서대로 놓으세요","words":["two apples","have","I"],"a":"I have two apples.","why":"apple은 알갱이라 셀 수 있다. 두 개니까 apples."},
-    {"t":"order","q":"'우리는 돈이 필요해.'를 평서문으로 순서대로 놓으세요","words":["money","We","need"],"a":"We need money.","why":"money는 못 세는 것. a도 s도 안 붙는다."},
-    {"t":"order","q":"'나는 달걀이 두 개 필요해.'를 평서문으로 순서대로 놓으세요","words":["eggs","two","need","I"],"a":"I need two eggs.","why":"달걀은 세는 알갱이. 두 개라서 eggs."},
-    {"t":"order","q":"'엠마는 우유 한 잔을 원해.'를 평서문으로 순서대로 놓으세요","words":["a glass","of milk","wants","Emma"],"a":"Emma wants a glass of milk.","why":"milk는 못 세니 그릇을 센다. 그릇이 하나라서 a glass."},
-    {"t":"order","q":"'나는 물 두 잔이 필요해.'를 평서문으로 순서대로 놓으세요","words":["of","water","two glasses","need","I"],"a":"I need two glasses of water.","why":"우리말은 「물 두 잔」이라 물이 먼저. 영어는 그릇이 먼저: two glasses of water."}
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 삼돌이가","q":"'우리 시간 별로 없어.'를 We로 시작해 순서대로 놓으세요","words":["much time","We","don't have"],"a":"We don't have much time.","why":"time은 못 세. a도 s도 없이 much."},
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 민준이","q":"'음악 좀 꺼 줘.'를 Stop으로 시작해 순서대로 놓으세요","words":["Please","Stop","the music"],"a":"Stop the music. Please.","why":"music은 못 세서 -s가 없어."},
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 못난이가 바닥을 닦으며","q":"'온통 물이야.'를 There's로 시작해 순서대로 놓으세요","words":["everywhere","There's","water"],"a":"There's water everywhere.","why":"못 세는 water는 하나처럼 is."},
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 못난이가","q":"'난 용기가 좀 필요해.'를 I로 시작해 순서대로 놓으세요","words":["some courage","I","need"],"a":"I need some courage.","why":"courage는 못 세. some이 양을 말해."},
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 민준이 칠판 앞에서","q":"'공간이 더 필요해.'를 It으로 시작해 순서대로 놓으세요","words":["more space","It","needs"],"a":"It needs more space.","why":"space는 못 세. a도 s도 없어."},
+    {"t":"order","ctx":"「우리들의 리듬」 8화, 민준이","q":"'난 도움이 필요해.'를 I로 시작해 순서대로 놓으세요","words":["help","I","need"],"a":"I need help.","why":"help도 못 세는 말."},
+    {"t":"order","ctx":"「우리들의 리듬」 1화, 민준이","q":"'우린 세 명이 필요해.'를 We로 시작해 순서대로 놓으세요","words":["need","We","three people"],"a":"We need three people.","why":"사람은 셀 수 있어. person의 여럿이 people이라 -s는 없어."}
   ] },
   8: { core: "**자리**를 지키고, **숫자**를 밝히고, he·she·it 뒤 동사에 **s**.", qs: [
-    {"t":"order","q":"'그 애는 그걸 생각해 봐.'를 평서문으로 순서대로 놓으세요","words":["about it","She","thinks"],"a":"She thinks about it.","tr":"누가: She | 한다: thinks | 짐: about it","why":"She는 나·너가 아닌 하나(3인칭 단수). 그래서 동사에 s: thinks."},
-    {"t":"order","q":"'그는 피자를 좋아해.'를 평서문으로 순서대로 놓으세요","words":["pizza","likes","He"],"a":"He likes pizza.","tr":"누가: He | 한다: likes | 무엇을: pizza","why":"He는 3인칭 단수라서 동사에 s: likes."},
-    {"t":"order","q":"'그들은 피자를 좋아해.'를 평서문으로 순서대로 놓으세요","words":["like","pizza","They"],"a":"They like pizza.","tr":"누가: They | 한다: like | 무엇을: pizza","why":"They는 여럿이라 동사에 s가 없다. like 그대로."},
-    {"t":"order","q":"'너는 물이 필요해.'를 평서문으로 순서대로 놓으세요","words":["water","need","You"],"a":"You need water.","tr":"누가: You | 한다: need | 무엇을: water","why":"You는 한 명이어도 s가 없다. water도 a·s가 없다."},
-    {"t":"order","q":"'개가 공원에서 달려.'를 평서문으로 순서대로 놓으세요","words":["the park","runs in","dog","The"],"a":"The dog runs in the park.","tr":"누가: The dog | 한다: runs | 짐: in the park","why":"The dog는 it으로 바뀐다. 그래서 runs. in the park는 뒤 짐칸."},
-    {"t":"order","q":"'내 여동생은 개가 두 마리 있어.'를 평서문으로 순서대로 놓으세요","words":["two dogs","has","sister","My"],"a":"My sister has two dogs.","tr":"누가: My sister | 한다: has | 무엇을: two dogs","why":"My sister는 she로 바뀐다. 그래서 have가 haves 아닌 has로 바뀐다."},
-    {"t":"order","q":"'그녀는 우유 한 잔을 마셔.'를 평서문으로 순서대로 놓으세요","words":["of","milk","a glass","She","drinks"],"a":"She drinks a glass of milk.","tr":"누가: She | 한다: drinks | 무엇을: a glass of milk","why":"우리말처럼 동사를 끝에 두지 않는다. She 뒤 동사엔 s: drinks."}
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가 읽으며","q":"'그 애는 달아나. 숨어. 사라져.'를 She로 시작해 순서대로 놓으세요","words":["She disappears","She runs","She hides"],"a":"She runs. She hides. She disappears.","tr":"누가: She | 한다: disappears","why":"She 뒤 동사마다 s."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가","q":"'그 애는 돌아와.'를 She로 시작해 순서대로 놓으세요","words":["back","She","comes"],"a":"She comes back.","tr":"누가: She | 한다: comes | 짐: back","why":"She라서 comes."},
+    {"t":"order","ctx":"「우리들의 리듬」 4화, 민준이","q":"'넌 춤, 얘는 글, 난 계획.'를 You로 시작해 순서대로 놓으세요","words":["I plan","You dance","She writes"],"a":"You dance. She writes. I plan.","why":"She 뒤에만 s. You와 I는 그대로."},
+    {"t":"order","ctx":"「우리들의 리듬」 12화, 삼돌이가","q":"'얘는 글, 쟤는 계획, 난 춤.'를 She로 시작해 순서대로 놓으세요","words":["He plans","I dance","She writes"],"a":"She writes. He plans. I dance.","why":"She와 He는 s, I는 없음."},
+    {"t":"order","ctx":"「우리들의 리듬」 1화, 민준이 세 명이 필요하다며","q":"'안 그러면 동아리가 닫혀.'를 Or로 시작해 순서대로 놓으세요","words":["closes","Or","the club"],"a":"Or the club closes.","tr":"누가: the club | 한다: closes","why":"the club은 it이라 closes."},
+    {"t":"order","ctx":"「우리들의 리듬」 6화, 못난이가","q":"'그게 내가 원하는 끝이야.'를 That's로 시작해 순서대로 놓으세요","words":["I want","That's","the ending"],"a":"That's the ending I want.","why":"That's는 That is. I 뒤의 want엔 s가 없어."},
+    {"t":"order","ctx":"「우리들의 리듬」 7화, 못난이가","q":"'난 할 말이 많아.'를 I로 시작해 순서대로 놓으세요","words":["to say","I have","a lot"],"a":"I have a lot to say.","why":"I라서 has가 아니라 have."}
   ] },
   9: { core: "be 동사는 뜻이 없는 **빈 컵**. 주어와 상태를 등호처럼 잇는다.", qs: [
     {"t":"order","ctx":"「상태창이 보인다」 1화, 하루가 속으로","q":"'나는 물 당번.'을 I로 시작해 순서대로 놓으세요","words":["water","am","boy","I","the"],"a":"I am the water boy.","why":"나 = 물 당번. am이 등호처럼 잇는다."},
