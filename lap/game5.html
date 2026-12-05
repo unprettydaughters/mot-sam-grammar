@@ -5,7 +5,8 @@
    카드가 정하는 이름: WORDS · POSE · ORDER · NOUNS · TOTAL · SEEN_KEY · CARD. 만들기.py가 아래 두 번째 script 자리에 끼운다.
    한 칸에 여러 낱말(설명 · a · -s): CARD.attach(낱말, 칸들)이 붙일 칸 번호를 주면 이어 붙고(-1 새 칸, -2 못 태움), 칸 값은 "girl+ball" 꼴이다.
    낱말의 suf는 앞 낱말에 붙는 꼬리(-s)이고 앞 낱말의 s(likes · boxes · has)로 바꿔 보여 준다.
-   1과 게임(못삼영-기차게임)은 아직 따로 돈다. 움직임은 전부 코드(WAAPI) */
+   1과 게임(못삼영-기차게임)은 아직 따로 돈다. 움직임은 전부 코드(WAAPI)
+   CARD.other(꼴, 탄 것)이 {msg, en?, act?}를 주면 흔들고 튕기는 대신 그 장면을 돌린다(12/5, 2과 주인 없는 기차 · 짐이 맨 앞인 맞는 영어) */
 :root{
   --bg:#FAFAF8; --card:#FFFFFF; --block:#F5F3EF; --line:#E8E4DC; --line2:#D8D2C6;
   --text:#4A4039; --title:#2C2420; --sub:#6E645A; --dim:#9C9288;
@@ -444,6 +445,13 @@ goBtn.onclick=async()=>{
       kf(s,[{transform:"scale(1)"},{transform:"scale(1.5)"},{transform:"scale(1)"}],420,{easing:SPRING});burst(W()/2,stage.clientHeight*.7,10);
       if(seen.size===TOTAL)$("ko").append(" · "+CARD.allSeen);}
     freeTiles();draw();busy=false;goHome(my);
+  }else if(CARD.other&&CARD.other(ty,rode)){
+    /* 틀렸지만 터뜨리지 않는 것: 카드가 장면(act)과 한 줄(msg)을 준다. 맞힌 장면 수엔 안 센다 */
+    const o=CARD.other(ty,rode);if(o.en)$("en").textContent=o.en;
+    if(o.act)await o.act(my);else{SFX.pick();await sleep(500)}
+    lamp(false);$("ko").textContent=o.msg;await sleep(1300);
+    await Promise.all(rode.map((k,i)=>k?sleep(i*110).then(()=>flyBack(i,k)):null));
+    draw();busy=false;
   }else{
     SFX.fail();kf(train,[0,-7,7,-6,6,-3,0].map(x=>({transform:`translateX(${x}px)`})),460,{easing:"linear"});
     kf(cars[1],[{transform:"rotate(0)"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0)"}],420);
