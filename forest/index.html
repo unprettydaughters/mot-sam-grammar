@@ -113,6 +113,10 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 .slots.free .chip.suf{margin-left:-7px}
 .tile.be{background:#e4f0fb;border-color:#8db8e0;color:#2c5a86}
 .chip.be{background:#e4f0fb;color:#2c5a86}
+.tile.liq{background:#dcf4f2;border-color:#7fcfc6;color:#1d6e66}
+.chip.liq{background:#dcf4f2;color:#1d6e66}
+.tile.bowl{background:#f6e9d8;border-color:#d1a876;color:#7a4e22}
+.chip.bowl{background:#f6e9d8;color:#7a4e22}
 .fb{border-radius:16px;padding:12px 14px;background:var(--red-bg);border:1px solid var(--red-line);color:var(--red);font-size:14px;line-height:1.55}
 .fb b{font-weight:600;color:var(--title)}
 .fb .hint{margin-top:6px;color:var(--text)}
@@ -1463,7 +1467,7 @@ LESSONS.push({
   no:5,title:"영어에서는 숫자로 의미를 구분한다",legend:"Dori has two eggs.",core:"지금 이게 하나인가? 여러 개인가?",arrow:"셀 수 있는 것은 딱지로 숫자를 밝힌다",
   endLine:"셀 수 있는 것이 하나면 a, 여럿이면 -s를 붙인다. 둘 다 빠지면 틀린 문장이 된다.",
   hint:"하나인 셀 수 있는 것은 <b>혼자 서지 못한다</b>. 하나면 a(an) 같은 앞말, 여럿이면 -s",
-  slots:[],next:"단수와 복수",free:1,max:5,parse:parse5,carrotAt:[11,6],setup:()=>{dori.acorn=S.done.dori5?1:0},
+  slots:[],next:"단수와 복수",free:1,max:5,parse:parse5,say:ws=>say5(ws),carrotAt:[11,6],setup:()=>{dori.acorn=S.done.dori5?1:0},
   homes:{tori:{x:9,y:5},dori:{x:13,y:4},pipi:{x:23,y:6}},
   start:[["narr","다음 날 아침. 사촌 토끼들은 집으로 돌아갔다."],["narr","표지판에 노란 딱지 한 장이 붙어 있다. 「a」 「an」 「two」 「-s」."],["sam","「셀 수 있는 것은 딱지로 숫자를 밝힌다」래. 하나면 앞에 a, 여럿이면 뒤에 -s."],["mot","딱지를 안 붙이면? 숲이 하나인지 여럿인지 몰라서 아무 일도 안 일어나겠다!"]],
   allDone:"아기 새 둘이 처음으로 「짹」 했다. 표지판이 반짝인다.",
@@ -1666,7 +1670,7 @@ LESSONS.push({
   no:6,title:"단수와 복수",legend:"There are two bears.",core:"한 개는 단수, 여러 개는 복수",arrow:"숫자 스위치 하나로 be 동사와 명사가 함께 바뀐다",
   endLine:"영어는 하나냐 여럿이냐를 밝힌다. 숫자 스위치가 넘어가면 명사와 be 동사가 함께 바뀐다.",
   hint:"숫자 <b>스위치</b> 하나로 be 동사와 명사가 함께 바뀐다. 하나면 is + a, 여럿이면 are + s",
-  slots:[],next:"셀 수 있는 명사와 셀 수 없는 명사",free:1,max:4,parse:parse6,groups:groups6,tick:tick6,tap:tap6,setup:setup6,
+  slots:[],next:"셀 수 있는 명사와 셀 수 없는 명사",free:1,max:4,parse:parse6,say:say5,groups:groups6,tick:tick6,tap:tap6,setup:setup6,
   homes:{tori:{x:9,y:5},dori:{x:13,y:4},pipi:{x:23,y:6}},
   start:[["narr","다음 날 아침. 표지판 옆에 못 보던 레버가 생겼다."],["narr","레버 왼쪽엔 점 하나, 오른쪽엔 점 셋."],["sam","숫자 스위치래. 「숫자 스위치 하나로 be 동사와 명사가 함께 바뀐다」."],["mot","There is면 하나 쪽, There are면 여럿 쪽! 말한 만큼 진짜로 튀어나온대."],["sam","그런데 한 번 나온 건… 안 없어진대. 숲에 계속 남는다고."]],
   allDone:"풀밭이 북적북적해졌다. 표지판이 반짝인다.",
@@ -1761,6 +1765,8 @@ function leverBase(){const o=mk(24,22),x=o.x;
   return outline(o,"#3d2616").c}
 function leverArm(){const o=mk(7,17),x=o.x;R(x,"#9aa3ad",3,5,1,12);R(x,"#c9d1d8",3,5,1,2);blob(x,3.5,3,2.6,2.6,RED6);return outline(o,"#3d2616").c}
 const APPLE=apple6(),LV_BASE=leverBase(),LV_ARM=leverArm();
+/* 걷지 않는 생긴 것(그림 한 장)과 떨어질 때 쿵 하는 것. 7과가 컵 · 단지 · 굳은 덩어리를 더한다 */
+const STILL={apple:APPLE},HEAVY={bear:1};
 dotReady.then(()=>{Dot.grn=recolor(Dot.tori,{"104,170,224":[124,196,96],"62,118,178":[70,140,62]})});
 STRIP.grn=STRIP.tori;
 ANIMAL.mbear=p=>recolor(bear(p),{"217,83,79":[110,180,90],"178,62,59":[66,132,58]});
@@ -1790,9 +1796,9 @@ function leverTo(side){const a0=LEVER.ang;return tween(220,t=>{LEVER.ang=lerp(a0
 /* ── 생긴 것(토끼 · 곰 · 사과): 숲에 남고, 풀밭을 돌아다니고, 누르면 반응한다. 저장은 S.made({k,x,y}), 너무 많으면 오래된 것부터 퐁 ── */
 const MADE=[],MADE_MAX=36,FLOOD={rabbit:12,bear:6,apple:14},MEADOW={x0:7,x1:28,y0:2,y1:7};
 function madeAdd(k,x,y,keep,d){
-  const a=k==="apple"?{tx:x,ty:y,px:x*TS+8,py:y*TS+14,z:0,rot:0}:new Actor(k==="rabbit"?{id:"made",kind:"animal",strip:"grn",tx:x,ty:y,speed:5}:{id:"made",kind:"animal",sp:"mbear",tx:x,ty:y,speed:2.4});
+  const a=STILL[k]?{tx:x,ty:y,px:x*TS+8,py:y*TS+14,z:0,rot:0}:new Actor(k==="rabbit"?{id:"made",kind:"animal",strip:"grn",tx:x,ty:y,speed:5}:{id:"made",kind:"animal",sp:"mbear",tx:x,ty:y,speed:2.4});
   const m={k,a,keep,busy:0,stay:0,ghost:0};
-  m.w={get y(){return a.py},get x(){return a.px},draw:g=>{if(m.ghost)g.globalAlpha=.6;if(k==="apple")drawApple(g,a);else drawActor(g,a);g.globalAlpha=1}};
+  m.w={get y(){return a.py},get x(){return a.px},draw:g=>{if(m.ghost)g.globalAlpha=.6;if(STILL[m.k])drawStill(g,a,STILL[m.k]);else drawActor(g,a);g.globalAlpha=1}};
   FOREST.dyn.push(m.w);MADE.push(m);
   if(keep){m.d=d||{k,x,y};if(!d){S.made.push(m.d);while(S.made.length>MADE_MAX)madeDrop(MADE.find(o=>o.keep))}}
   return m;
@@ -1802,7 +1808,7 @@ function madeDrop(m,poof=1){
   FOREST.dyn.splice(FOREST.dyn.indexOf(m.w),1);MADE.splice(MADE.indexOf(m),1);
   if(m.keep)S.made.splice(S.made.indexOf(m.d),1);
 }
-function drawApple(g,a){const X=Math.round(a.px),Y=Math.round(a.py);R(g,"rgba(30,60,30,.2)",X-4,Y-1,8,2);g.save();g.translate(X,Math.round(Y-a.z));if(a.rot)g.rotate(a.rot);g.drawImage(APPLE,-6,-12);g.restore()}
+function drawStill(g,a,im){const X=Math.round(a.px),Y=Math.round(a.py),w=im.width>>1;R(g,"rgba(30,60,30,.2)",X-w+1,Y-1,w*2-2,2);g.save();g.translate(X,Math.round(Y-a.z));if(a.rot)g.rotate(a.rot);g.drawImage(im,-w-1,-im.height);g.restore()}
 /* 내려앉을 칸: 하나 · 둘 · 셋은 레버 앞 가까이, 여럿은 풀밭에 넓게(칸이 모자라면 겹쳐 앉는다) */
 function landSpots(cnt,many){
   const r=many?6:3,L=[];
@@ -1815,23 +1821,24 @@ function landSpots(cnt,many){
   return Array.from({length:cnt},(_,i)=>Object.assign({},L[i%L.length],{j:i<L.length?0:rnd(-5,5)}));
 }
 function launch(k,s){
-  const m=madeAdd(k,s.x,s.y,1),a=m.a,x1=s.x*TS+8+s.j,y1=s.y*TS+(k==="apple"?14:16);
+  const m=madeAdd(k,s.x,s.y,1),a=m.a,x1=s.x*TS+8+s.j,y1=s.y*TS+(STILL[k]?14:16);
   m.busy=1;a.px=LEVER.px;a.py=LEVER.py;a.z=18;SFX.pop();
   tween(420,t=>{a.px=lerp(LEVER.px,x1,t);a.py=lerp(LEVER.py,y1,t);a.z=18*(1-t)+Math.sin(t*Math.PI)*34}).then(()=>{
     a.z=0;a.px=x1;a.py=y1;m.busy=0;
-    if(k==="bear"){SFX.thud();shake(2,160)}else SFX.plop();
+    if(HEAVY[k]){SFX.thud();shake(2,160)}else SFX.plop();
     burst(x1,y1-2,4,{type:"puff",col:"#efe3c4",sp:16,l0:.25,l1:.5});
   });
   return m;
 }
-/* 스위치와 딱지가 같은 쪽: 레버가 넘어가고, 말한 수만큼 튀어나와 남는다 */
-async function sceneMake(k,n){
+/* 스위치와 딱지가 같은 쪽: 레버가 넘어가고, 말한 수만큼 튀어나와 남는다. after(ms) = 그 뒤 장면(7과 정답 · 전설) */
+async function sceneMake(k,n,after){
   await withScene(LEVER,async()=>{
     await sleep(150);await leverTo(n===1?-1:1);
     const many=n==="many",ms=[];
     for(const s of landSpots(many?FLOOD[k]:n,many)){ms.push(launch(k,s));await sleep(many?110:360)}
     await sleep(500);
-    if(many){shake(k==="bear"?4:2,320);if(k!=="apple")for(const m of ms)jump(m.a,4,260);say1(SPK,"…",1400);await sleep(1300)}
+    if(after)await after(ms);
+    else if(many){shake(HEAVY[k]?4:2,320);if(!STILL[k])for(const m of ms)jump(m.a,4,260);say1(SPK,"…",1400);await sleep(1300)}
     else if(k==="bear"&&n===2&&SPK===bami)await bearFamily(ms);
     else{face(SPK,ms[0].a);say1(SPK,"!",900);await sleep(900)}
     save();
@@ -1865,7 +1872,7 @@ async function bearFamily(ms){
 /* 매 프레임: 토끼 · 곰은 풀밭 안에서 몇 칸씩 돌아다닌다 */
 function tick6(dt){
   for(const m of MADE){
-    const a=m.a;if(m.k==="apple"||m.busy)continue;
+    const a=m.a;if(STILL[m.k]||m.busy)continue;
     a.update(dt);if(m.d){m.d.x=a.tx;m.d.y=a.ty}
     if(m.stay||a.path.length||Math.random()>dt*(m.k==="bear"?.3:.6))continue;
     const x=clamp(a.tx+Math.round(rnd(-3,3)),MEADOW.x0,MEADOW.x1),y=clamp(a.ty+Math.round(rnd(-2,2)),MEADOW.y0,MEADOW.y1),p=pathTo(FOREST,a.tx,a.ty,x,y,null,false);
@@ -1880,7 +1887,7 @@ function tap6(wx,wy){
     toast("숫자 스위치 · 점 하나 쪽 There is · 점 여럿 쪽 There are",3000);return;
   }
   for(const m of MADE){
-    const a=m.a,hw=m.k==="bear"?12:m.k==="rabbit"?9:6,hh=m.k==="bear"?34:m.k==="rabbit"?28:13;
+    const a=m.a,im=STILL[m.k],hw=im?(im.width>>1)+1:m.k==="bear"?12:9,hh=im?im.height+1:m.k==="bear"?34:28;
     if(!m.busy&&Math.abs(wx-a.px)<=hw&&wy>=a.py-hh&&wy<=a.py+3){poke6(m);return}
   }
 }
@@ -1896,6 +1903,237 @@ function setup6(){
   dori.acorn=1;if(LEVER.on)return;LEVER.on=1;
   FOREST.setSolid(LEVER.tx,LEVER.ty);FOREST.dyn.push({get y(){return LEVER.py},get x(){return LEVER.px},draw:g=>LEVER.draw(g)});
   for(const d of S.made)madeAdd(d.k,d.x,d.y,1,d);
+}
+
+/* ── 7과: 셀 수 있는 명사와 셀 수 없는 명사 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 6과 숫자 스위치 + 딱지에 물 카드(water · milk · honey)와 그릇 카드(cup · jar)가 더해진다.
+   비틀기(기획안 「7 그릇」): 물에 딱지를 바로 붙이면 물이 네모 덩어리로 굳어 툭 떨어진다. 그릇에 딱지를 붙이고 담으면 컵 · 단지로 나온다.
+   그릇 없는 물은 웅덩이로 쏟아졌다가 땅으로 스며든다(남지 않는다). 그릇 · 굳은 덩어리는 6과처럼 숲에 남는다(S.made).
+   그릇 다음에 물을 놓으면 사이에 of가 저절로 들어간다(카드는 없다). 무대: 북쪽 풀밭, 숫자 스위치(19,4) */
+Object.assign(WORD,{
+  "water":{ko:"물",t:"noun",n:"water",liq:1},"milk":{ko:"우유",t:"noun",n:"milk",liq:1},"honey":{ko:"꿀",t:"noun",n:"honey",liq:1},
+  "cup":{ko:"컵",t:"noun",n:"cup",box:1},"jar":{ko:"단지",t:"noun",n:"jar",box:1},
+});
+LESSONS.push({
+  no:7,title:"셀 수 있는 명사와 셀 수 없는 명사",legend:"There are two honeys.",core:"알갱이와 물",arrow:"세는 것은 알갱이, 못 세는 것은 물이다. 물은 그릇에 담아야 센다",
+  endLine:"알갱이는 바로 세고, 못 세는 물은 그릇에 담아야 센다. 그릇에 a나 s 딱지가 붙는다.",
+  hint:"세는 것은 <b>알갱이</b>, 못 세는 것은 <b>물</b>이다. 물은 <b>그릇</b>에 담아야 센다",
+  slots:[],next:"이번 달 총정리",free:1,max:5,parse:parse7,say:say7,groups:groups7,tick:tick6,tap:tap6,setup:setup6,
+  homes:{tori:{x:9,y:5},dori:{x:13,y:4},pipi:{x:23,y:6}},
+  start:[["narr","다음 날 아침. 숫자 스위치 옆에 빈 컵과 단지가 쌓여 있다."],["sam","「세는 것은 알갱이, 못 세는 것은 물이다. 물은 그릇에 담아야 센다」래."],["mot","사과는 한 개, 두 개 세지만… 물은 한 개, 두 개 못 세잖아."],["sam","그래서 그릇에 담아서 그릇을 세는 거야. 한 컵, 두 컵."],["mot","그럼 물에 딱지를 바로 붙이면? …어떻게 될까?"]],
+  allDone:"풀밭에 컵과 단지가 반짝인다. 표지판이 반짝인다.",
+  quests:[
+    {id:"pipi7",npc:"pipi",who:"pipi",ask:"삐삐의 부탁",ko:"물이 있다.",answer:["There is","water"],tiles:["water","There is","a","-s","There are"],
+      tutorial:"물은 한 개, 두 개 셀 수 없어. 그래서 water엔 a도 -s도 안 붙어. 못 세는 건 하나처럼 There is.",
+      intro:[["pipi","짹! 오늘 엄청 덥다. 물놀이 하고 싶어."],["pipi","컵 말고, 단지 말고, 그냥 물! 첨벙 뛰어들 수 있게."],["pipi","「물이 있다」. 숫자 스위치한테 말해 줄래?"]],
+      again:[["pipi","짹! 그냥 물! 딱지는 하나도 안 붙여."]],
+      thanks:[["pipi","첨벙첨벙! 시원해!"],["pipi","물은 금방 땅으로 스며들었어. 그래도 이 새 목욕통이 있으면 또 할 수 있어."]],
+      chat:["물엔 a도 -s도 안 붙어. 그냥 water!","못 세는 건 하나처럼 There is.","물웅덩이는 금방 없어졌어. 그릇이 없으니까."],
+      reward:["birdbath"],why:"물은 셀 수 없어. a도 -s도 없이 그냥 water, 스위치는 하나처럼 There is: There is water.",
+      miss:{"There is a water.":"물에 a 딱지를 붙였더니 물이 네모나게 굳어서 툭! 이건 물놀이가 아니라 벽돌이야.",
+        "There are waters.":"네모난 물 덩어리가 우르르 쏟아져! 쿵쿵쿵. 물에 -s를 붙이니까 이렇게 됐어.",
+        "There are water.":"물은 못 세니까 하나처럼 There is야."+JAM+" 물이 나올락 말락 하다 사라졌어.",
+        "There is waters.":"There is는 하나 쪽인데 waters는 여럿 쪽!"+JAM+" 물 덩어리가 깜빡깜빡… 퐁.",
+        "There are a water.":"There are는 여럿, a는 하나."+JAM+" 게다가 물엔 딱지가 안 붙어!"},
+      missDefault:"말한 대로 됐어. 그런데 내가 바란 건 그냥 물이야."},
+    {id:"tori7",npc:"tori",who:"tori",ask:"토리의 부탁",ko:"물이 한 컵 있다.",answer:["There is","a","cup","water"],tiles:["water","There is","a","cup","milk"],
+      tutorial:"물은 못 세니까 컵에 담아서 컵을 세. 딱지는 물이 아니라 컵에 붙여. cup 다음에 water를 놓으면 사이에 of가 저절로 들어가.",
+      intro:[["tori","못난이! 삼돌이! 당근을 잔뜩 먹었더니 목이 말라."],["tori","물 딱 한 컵만 마시고 싶어. 물은 못 세니까… 그릇이 있어야 한대."],["tori","「물이 한 컵 있다」. 말해 줄래?"]],
+      again:[["tori","물 한 컵! 딱지는 어디에 붙더라?"]],
+      thanks:[["tori","(꿀꺽꿀꺽) 아, 시원해!"],["tori","물은 못 세도 컵은 셀 수 있지. 이 컵 쟁반 가져가."]],
+      chat:["물 한 컵 = a cup of water. 딱지는 컵에!","다 마신 컵은 풀밭에 뒀어.","물에 바로 a를 붙이면… 네모나게 굳는대!"],
+      reward:["cuptray"],why:"물은 못 세니까 컵에 담아서 컵을 센다. 컵이 하나면 a: There is a cup of water.",
+      miss:{"There is water.":"물이 쏟아졌는데… 땅으로 쏙 스며들었어. 그릇이 없으니까 한 컵인지 셀 수가 없어.",
+        "There is a water.":"물이 네모나게 굳어서 툭! 컵에 안 담고 물에 a를 붙이면 이렇게 돼. 마실 수가 없잖아.",
+        "There is a cup.":"컵만 왔어! 텅 비었네. 컵 다음에 무엇을 담을지도 말해 줘.",
+        "There is milk.":"우유가 쏟아져서 하얀 웅덩이가… 쏙 스며들었어. 그릇이 없으면 남지를 않아.",
+        "There is a milk.":"우유가 네모나게 굳어서 툭! 하얀 벽돌이 됐어.",
+        "There is a cup of milk.":"우유 한 컵! 고소하겠다. 그런데 나는 지금 물이 마시고 싶어."},
+      missDefault:"말한 대로 됐어. 그런데 내가 바란 건 물 한 컵이야."},
+    {id:"bami7",npc:"bami",who:"bami",ask:"밤이의 부탁",ko:"꿀이 두 단지 있다.",answer:["There are","two","jar","-s","honey"],tiles:["honey","There are","two","jar","-s"],
+      tutorial:"꿀도 물처럼 못 세. 단지(jar)에 담아서 단지를 세. 둘이면 two, 그리고 -s는 honey가 아니라 jar에 붙어.",
+      intro:[["bami","(쿵 쿵) 못난이… 곧 겨울이야. 겨울잠 자기 전에 꿀을 모아 둬야 해."],["bami","꿀 두 단지면 겨울 내내 든든해."],["bami","「꿀이 두 단지 있다」. 말해 줄래?"]],
+      again:[["bami","(쿵) 꿀 두 단지… -s는 어디에 붙더라?"]],
+      thanks:[["bami","꿀 두 단지…! 겨울 준비 끝!"],["bami","이건 꿀단지야. 오두막에 하나 둬."]],
+      chat:["꿀 단지 두 개, 잘 지키고 있어.","-s는 꿀이 아니라 단지에 붙어. two jars of honey!","겨울잠 자면 봄에 깨워 줘."],
+      reward:["honeypot"],why:"꿀은 못 세니까 단지로 센다. 단지가 둘이면 two, 여럿이니까 -s: There are two jars of honey.",
+      miss:{"There are honey.":"꿀은 못 세니까 하나처럼 There is야."+JAM+" 꿀이 나올락 말락 했어.",
+        "There are honeys.":"꿀이 네모나게 굳어서 끝도 없이 쿵쿵쿵! 꿀 벽돌로 집을 짓겠어.",
+        "There are two honeys.":"꿀이 굳어서 네모 두 덩어리…! 핥아 보니 꿀사탕이야. 틀렸는데… 더 맛있어.",
+        "There are jars.":"빈 단지가 우르르! 꿀은 한 방울도 없어. 몇 개인지도, 무엇을 담을지도 말해 줘.",
+        "There are two jars.":"단지가 두 개! 그런데 텅 비었어. 단지 다음에 honey를 담아 줘.",
+        "There are jars of honey.":"꿀 단지가 끝도 없이! 몇 단지인지 말을 안 하니까 멈추질 않아. 겨울을 열 번 나도 남겠다."},
+      missDefault:"말한 대로 됐어. 그런데 내가 바란 건 꿀 두 단지야."},
+  ],
+});
+
+/* ── 7과 풀이: 스위치 → (딱지 붙은 그릇 + 담긴 것) 또는 (딱지 붙은 이름 하나) ──
+   물에 딱지가 붙으면 굳은 덩어리(ok, 엉뚱 장면). 그릇 · 알갱이는 5 · 6과처럼 딱지가 있어야 선다 */
+function say7(ws){
+  const out=[];
+  ws.forEach((w,i)=>{
+    if(w==="-s"&&out.length){out[out.length-1]+="s";return}
+    const pv=WORD[ws[i-1]==="-s"?ws[i-2]:ws[i-1]];
+    if(WORD[w].liq&&pv&&pv.box)out.push("of");
+    out.push(w);
+  });
+  return out.join(" ");
+}
+function parse7(ws){
+  const en=cap(say7(ws))+".",no=msg=>({ok:false,msg,en}),bs=ws.filter(w=>WORD[w].t==="be");
+  if(!bs.length)return no("「있다」는 숫자 스위치로 시작해. 하나면 There is, 여럿이면 There are.");
+  if(bs.length>1)return no("스위치는 하나만! There is랑 There are 중에 하나만 골라.");
+  if(WORD[ws[0]].t!=="be")return no("우리말은 「있다」가 맨 끝이지만, 영어는 There is · There are가 맨 앞이야.");
+  const be=WORD[ws[0]],rest=ws.slice(1),ns=[];
+  if(!rest.length)return no("무엇이 있는지 스위치 뒤에 놓아 봐.");
+  for(let i=0;i<rest.length;i++){
+    const w=rest[i],d=WORD[w],pv=WORD[rest[i-1]],nx=WORD[rest[i+1]];
+    if(d.t==="det"){if(!nx||nx.t!=="noun")return no("「"+w+"」 딱지는 이름 바로 앞에 붙여.");continue}
+    if(d.t==="suf"){if(!pv||pv.t!=="noun")return no("-s 딱지는 이름 바로 뒤에 붙여.");continue}
+    ns.push({w,d,det:pv&&pv.t==="det"?pv:null,pl:!!(nx&&nx.t==="suf")});
+  }
+  if(ns.length>2)return no("스위치 뒤엔 그릇 하나, 담긴 것 하나까지만.");
+  /* 딱지 검사: 하나 · 여럿이 부딪히거나 빠졌나 */
+  const tags=x=>{
+    if(x.det&&x.det.cnt===1&&x.pl)return"딱지 둘이 서로 싸워! 앞 딱지는 하나, -s는 여럿이야. 하나만 붙여.";
+    if(x.det&&x.det.cnt>1&&!x.pl)return"two가 있어도 -s 딱지는 필요해. 하나가 아니니까!";
+    if(!x.d.liq&&!x.det&&!x.pl)return x.w+" 혼자는 못 서. 하나면 앞에 a, 여럿이면 뒤에 -s 딱지를 붙여 봐.";
+  };
+  const cnt=x=>x.det?x.det.cnt:x.pl?"many":0,side=n=>!!be.one===(n===1);
+  if(ns.length===2){
+    const[A,B]=ns;
+    if(!A.d.box)return no(A.w+" 다음엔 다른 이름이 못 와. 무엇을 담으려면 앞에 그릇(cup · jar)이 있어야 해.");
+    if(!B.d.liq)return no("그릇엔 물처럼 못 세는 것을 담아.");
+    if(B.det||B.pl)return no("딱지는 그릇에 붙여. "+B.w+"에는 a도 -s도 안 붙어.");
+    const m=tags(A);if(m)return no(m);
+    const n=cnt(A),k=A.d.n+"_"+B.d.n;
+    if(!side(n))return jam7(en,k,n);
+    const ko=josa(B.d.ko,"이/가")+" "+(n==="many"?"여러":["","한","두","세"][n])+" "+A.d.ko+" 있다.";
+    const after=n==="many"?null:k==="cup_water"&&SPK===tori?ms=>drinkCup(ms[0]):k==="jar_honey"&&SPK===bami?keepJars:null;
+    return{ok:true,en,ko,run:win=>sceneMake(k,n,win?after:null)};
+  }
+  const X=ns[0],m=tags(X);if(m)return no(m);
+  const n=cnt(X);
+  if(X.d.liq&&!n){
+    if(!be.one)return{ok:true,en,ko:"스위치는 여럿 쪽, "+X.w+"는 못 세서 하나처럼 is",run:()=>sceneJam(X.d.n+"_blk",1)};
+    return{ok:true,en,ko:josa(X.d.ko,"이/가")+" 있다.",run:win=>sceneWet(X.d.n,win)};
+  }
+  const k=X.d.liq?X.d.n+"_blk":X.d.n;
+  if(!side(n))return jam7(en,k,n);
+  if(X.d.liq){
+    const ko=X.d.ko+"을 "+(n==="many"?"여러":["","한","두","세"][n])+" 개로 셌다 → 네모나게 굳음";
+    const after=n==="many"?null:X.d.n==="honey"&&n===2&&SPK===bami?honeyCandy:puzzled;
+    return{ok:true,en,ko,run:()=>sceneMake(k,n,after)};
+  }
+  const ko=josa(X.d.ko,"이/가")+" "+(n==="many"?"여러":["","한","두","세"][n])+" 개 있다.";
+  return{ok:true,en,ko,run:()=>sceneMake(k,n)};
+}
+function jam7(en,k,n){return{ok:true,en,ko:"스위치는 "+(n===1?"여럿":"하나")+" 쪽, 딱지는 "+(n===1?"하나":"여럿")+" 쪽",run:()=>sceneJam(k,n)}}
+/* 문장칸 칸 이름: 스위치 · (그릇이 몇 · of 담긴 것) 또는 무엇이 몇 */
+function groups7(ws){
+  const bi=ws.findIndex(w=>WORD[w].t==="be"),all=ws.map((_,i)=>i),G=[];
+  if(bi<0)return ws.length?[{lab:"무엇이",i:all}]:[];
+  if(bi>0)G.push({lab:"무엇이",i:all.slice(0,bi)});
+  G.push({lab:"숫자 스위치",i:[bi]});
+  const rest=all.slice(bi+1),ci=rest.findIndex(i=>WORD[ws[i]].box),li=rest.findIndex((i,k)=>k>ci&&WORD[ws[i]].liq);
+  if(ci>=0&&li>ci){G.push({lab:"그릇이 몇",i:rest.slice(0,li)});G.push({lab:"of · 담긴 것",i:rest.slice(li)})}
+  else if(rest.length)G.push({lab:"무엇이 몇",i:rest});
+  return G;
+}
+
+/* ── 7과 그림: 컵 · 단지(비었거나 담겼거나) · 굳은 덩어리 셋, 가구 셋(새 목욕통 · 컵 쟁반 · 꿀단지) ── */
+const LIQ={water:["#7cc8ec","#b4e4f8","#4a9cc8"],milk:["#f4f1ea","#ffffff","#d2ccbe"],honey:["#f0b43a","#ffd77a","#c48418"]};
+function cup7(fill){const o=mk(11,11),x=o.x;
+  R(x,"#efe2c8",1,2,7,8);R(x,"#fbf3e2",1,1,7,1);R(x,fill||"#6b5440",2,2,5,1);
+  R(x,"#fbf3e2",2,4,1,4);R(x,"#cdb894",7,3,1,7);R(x,"#d96b5a",1,6,7,1);
+  R(x,"#cdb894",8,4,2,1);R(x,"#cdb894",9,5,1,2);R(x,"#cdb894",8,7,2,1);
+  if(fill)R(x,"#ffffff",3,2,1,1);
+  return outline(o,"#5a4632").c}
+function jar7(fill){const o=mk(14,15),x=o.x,C=["#c98f57","#e2ab72","#9b6a3a"];
+  blob(x,7,9,5.6,4.3,C);R(x,C[0],4,3,6,3);R(x,C[1],4,3,1,3);R(x,C[2],9,3,1,3);
+  R(x,"#e2ab72",3,2,8,1);R(x,fill||"#4e3020",4,3,6,1);R(x,"#f2e2c0",5,8,4,3);
+  if(fill){R(x,fill,8,4,1,3);R(x,fill,8,7,1,1);R(x,"#fff",5,3,1,1)}
+  return outline(o,"#4e2f18").c}
+/* 굳은 덩어리: 윗면 · 앞면 · 옆면만 있는 네모 */
+function blk7(c,ol){const o=mk(12,12),x=o.x;
+  for(let j=0;j<3;j++)R(x,c[1],3-j,1+j,8,1);
+  R(x,c[0],1,4,8,7);R(x,c[2],9,3,1,7);R(x,c[2],10,2,1,7);
+  R(x,"#ffffff",2,5,1,2);R(x,c[1],5,8,1,1);R(x,c[1],6,6,1,1);
+  return outline(o,ol).c}
+Object.assign(STILL,{cup:cup7(),cup_water:cup7(LIQ.water[0]),cup_milk:cup7(LIQ.milk[1]),jar:jar7(),jar_honey:jar7(LIQ.honey[0]),
+  water_blk:blk7(LIQ.water,"#2f4a5a"),milk_blk:blk7(LIQ.milk,"#8a8478"),honey_blk:blk7(LIQ.honey,"#7a4e12")});
+Object.assign(HEAVY,{water_blk:1,milk_blk:1,honey_blk:1});
+Object.assign(FLOOD,{cup:10,cup_water:10,cup_milk:10,jar:8,jar_honey:8,water_blk:8,milk_blk:8,honey_blk:8});
+Object.assign(FURN,{
+  birdbath:{name:"새 목욕통",foot:[1,1],draw:fw=>{const o=mk(fw,22),x=o.x,St=["#b8b2a8","#dcd7ce","#8e887e"];
+    R(x,St[0],7,11,4,8);R(x,St[1],7,11,1,8);R(x,St[2],10,11,1,8);
+    R(x,St[0],4,18,10,3);R(x,St[1],4,18,10,1);R(x,St[2],4,20,10,1);
+    blob(x,9,8,8,3.6,St);blob(x,9,7.4,6,2,LIQ.water);R(x,"#fff",6,7,2,1);
+    return outline(o,"#5a5148")}},
+  cuptray:{name:"컵 쟁반",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;
+    R(x,"#b9803f",1,11,16,3);R(x,"#d29a58",1,11,16,1);R(x,"#8a5a2a",1,13,16,1);
+    for(const[a,c]of[[2,LIQ.water[0]],[7,LIQ.milk[1]],[12,null]]){R(x,"#efe2c8",a,5,4,6);R(x,"#fbf3e2",a,4,4,1);R(x,c||"#6b5440",a+1,5,2,1);R(x,"#d96b5a",a,8,4,1)}
+    return outline(o,"#4e2f18")}},
+  honeypot:{name:"꿀단지",foot:[1,1],draw:fw=>{const o=mk(fw,22),x=o.x,C=["#c98f57","#e2ab72","#9b6a3a"];
+    blob(x,9,14,7,6,C);R(x,C[0],5,6,8,3);R(x,"#e2ab72",4,5,10,1);R(x,LIQ.honey[0],5,6,8,1);
+    R(x,LIQ.honey[0],7,7,2,4);R(x,LIQ.honey[1],7,7,1,2);R(x,"#f2e2c0",6,13,6,4);R(x,LIQ.honey[2],8,14,2,2);
+    R(x,"#8a5a2a",11,1,1,6);R(x,"#a8703f",10,0,3,2);
+    return outline(o,"#4e2f18")}},
+});
+
+/* ── 7과 장면 ── */
+/* 그릇 없는 물: 레버에서 한 방울이 날아가 웅덩이로 쏟아졌다가 땅으로 스며든다. 삐삐 부탁(win)이면 그 안에서 첨벙첨벙 */
+function drawPuddle(g,p,c){
+  const rx=Math.round(20*p.r),ry=Math.max(1,Math.round(7*p.r));if(rx<1)return;g.globalAlpha=p.a;
+  for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-(j/ry)*(j/ry)));R(g,j<-ry/3?c[1]:c[0],Math.round(p.x)-w,Math.round(p.y)+j,w*2,1)}
+  R(g,"#ffffff",Math.round(p.x-rx/2),Math.round(p.y-ry/2),3,1);g.globalAlpha=1;
+}
+async function sceneWet(liq,win){
+  await withScene(LEVER,async()=>{
+    await sleep(150);await leverTo(-1);
+    const s=landSpots(1,0)[0],x1=s.x*TS+8,y1=s.y*TS+13,c=LIQ[liq];
+    const d={px:LEVER.px,py:LEVER.py,z:18},dw={get y(){return d.py},get x(){return d.px},draw:g=>{const X=Math.round(d.px),Y=Math.round(d.py-d.z);R(g,c[2],X-3,Y-6,6,6);R(g,c[0],X-2,Y-5,4,4);R(g,"#fff",X-1,Y-4,1,1)}};
+    FOREST.dyn.push(dw);SFX.pop();
+    await tween(420,t=>{d.px=lerp(LEVER.px,x1,t);d.py=lerp(LEVER.py,y1,t);d.z=18*(1-t)+Math.sin(t*Math.PI)*34});
+    FOREST.dyn.splice(FOREST.dyn.indexOf(dw),1);
+    const p={x:x1,y:y1,r:0,a:1},pw={draw:g=>drawPuddle(g,p,c)};FOREST.decals.push(pw);
+    SFX.splash();burst(x1,y1-2,12,{type:"splash",sp:34,up:30,g:140,l0:.3,l1:.6});
+    await tween(320,t=>{p.r=t});
+    if(win&&SPK===pipi){
+      cam.follow=pipi;await pipi.go(pathTo(FOREST,pipi.tx,pipi.ty,s.x,s.y,pipi,false)||[]);
+      pipi.swim=1;SFX.plop();
+      for(let i=0;i<6;i++){pipi.dir=i%2?"l":"r";burst(pipi.px,pipi.py-6,6,{type:"splash",sp:30,up:34,g:140,l0:.25,l1:.5});tone(900+i*80,.08,{to:1300,type:"sine",vol:.06});await sleep(260)}
+      pipi.eye="^";SFX.heart(0);burst(pipi.px,pipi.py-22,5,{type:"heart",small:1,sp:20,g:-18,l0:.6,l1:.9});say1(pipi,"h",1000);await sleep(1000);
+      pipi.swim=0;await jump(pipi,6,280);
+    }else{face(SPK,{px:p.x,py:p.y});say1(SPK,"!",900);await sleep(1000)}
+    await tween(1100,t=>{p.r=1-t*.5;p.a=1-t});noise(.4,{f:500,vol:.05});
+    FOREST.decals.splice(FOREST.decals.indexOf(pw),1);
+    if(!win){say1(SPK,"…",1000);await sleep(1000)}
+  });
+}
+/* 물에 딱지(엉뚱): 굳은 덩어리 하나 · 둘 — 말한 친구가 갸우뚱 */
+async function puzzled(ms){face(SPK,ms[0].a);say1(SPK,"?",1000);await sleep(1000)}
+/* 전설: 꿀이 굳은 네모 두 덩어리. 밤이가 깨물어 보니 딱! 핥아 보니 꿀사탕 */
+async function honeyCandy(ms){
+  const b=ms[0].a;cam.follow=bami;await sleep(300);say1(bami,"!",800);await goAdj(bami,b);
+  for(let i=0;i<2;i++){bami.hd=2;SFX.bonk();burst(b.px,b.py-10,3,{type:"star",sp:20,g:0,l0:.3,l1:.5});await sleep(260);bami.hd=0;await sleep(160)}
+  say1(bami,"?",700);await sleep(700);
+  for(let i=0;i<3;i++){bami.hd=2;SFX.munch();burst(b.px,b.py-8,3,{col:LIQ.honey[1],sp:16,up:14,g:80});await sleep(220);bami.hd=0;await sleep(140)}
+  bami.eye="^";for(let r=0;r<3;r++){SFX.heart(r);burst(bami.px,bami.py-34,4,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9});await jump(bami,6,300)}
+  say1(bami,"h",1000);await sleep(1100);
+}
+/* 토리 정답: 컵으로 가서 꿀꺽꿀꺽. 다 마신 빈 컵은 풀밭에 남는다 */
+async function drinkCup(m){
+  const a=tori;cam.follow=a;await goAdj(a,m.a,1);
+  for(let i=0;i<3;i++){a.hd=2;tone(320+i*50,.12,{to:200,type:"sine",vol:.12});burst(m.a.px,m.a.py-10,2,{type:"splash",sp:14,up:16,g:120,l0:.2,l1:.4});await sleep(280);a.hd=0;await sleep(150)}
+  m.k="cup";if(m.d)m.d.k="cup";
+  a.eye="^";SFX.heart(0);burst(a.px,a.py-26,4,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9});await jump(a,7,320);say1(a,"h",900);await sleep(1000);
+}
+/* 밤이 정답: 꿀 단지 둘을 꼭 안고 겨울 준비 끝 */
+async function keepJars(ms){
+  cam.follow=bami;await sleep(200);await goAdj(bami,ms[0].a);
+  bami.eye="^";for(let r=0;r<2;r++){SFX.heart(r);burst(bami.px,bami.py-34,4,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9});await jump(bami,5,280)}
+  say1(bami,"h",1000);await sleep(1100);
 }
 
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
@@ -2748,7 +2986,8 @@ const filled=()=>LESSON.free?B.slots.length>=2:!B.slots.includes(null);
 const freeMax=()=>LESSON.max||4;
 /* 5과 딱지(a · an · two · -s)는 노란 스티커 모양 */
 /* 6과 숫자 스위치(There is · There are)는 파란 카드 */
-const tagCls=w=>{const t=WORD[w]&&WORD[w].t;return t==="det"?" tag":t==="suf"?" tag suf":t==="be"?" be":""};
+/* 7과 물(water · milk · honey)은 청록 카드, 그릇(cup · jar)은 나무색 카드 */
+const tagCls=w=>{const d=WORD[w]||{},t=d.t;return t==="det"?" tag":t==="suf"?" tag suf":t==="be"?" be":d.liq?" liq":d.box?" bowl":""};
 function carGroups(ws){
   const vi=ws.findIndex(w=>WORD[w].v),G=[];
   if(vi<0){if(ws.length)G.push({lab:ws.length>1?"주어 · 한 덩어리":"주어",i:ws.map((_,i)=>i)});return G}
@@ -2770,7 +3009,7 @@ function fbHtml(){
   if(B.replay){}
   else if(B.fails===1)h+='<div class="hint">'+(B.q.hint1||LESSON.hint)+'</div>';
   else if(B.fails===2)h+='<div class="hint">'+B.q.why+"</div>";
-  else h+='<div class="hint">정답: <b>'+cap(B.q.answer.join(" "))+'.</b> <button class="ghost" id="bAns" style="min-height:32px;padding:0 8px;color:var(--lav-deep);font-weight:600">정답 넣기</button></div>';
+  else h+='<div class="hint">정답: <b>'+cap((LESSON.say||(a=>a.join(" ")))(B.q.answer))+'.</b> <button class="ghost" id="bAns" style="min-height:32px;padding:0 8px;color:var(--lav-deep);font-weight:600">정답 넣기</button></div>';
   return h+"</div>";
 }
 function renderSheet(){
@@ -3046,6 +3285,9 @@ function devStart(){
   if(/^(l6|b6t|b6d|b6b|end6)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1,tori3:1,pipi3:1,dori3:1,bami3:1,tori4:1,dori4:1,pipi4:1,tori5:1,dori5:1,pipi5:1};S.ended=5;S.lesson=6;S.owned=[...all,"fishbowl","vase","piano","basket","musicbox","cushion","scarfrack","mirror","gramophone","crate","acornjar","nest"];if(DEV==="end6"){S.done.tori6=1;S.done.dori6=1;S.done.bami6=1}applySaved();switchWorld(FOREST);setMode("play");
     const t={l6:[18,6,17,6],end6:[18,6,17,6],b6t:[10,5,10,4],b6d:[14,4,14,5],b6b:[15,6,15,7]}[DEV];mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
     const b={b6t:"tori6",b6d:"dori6",b6b:"bami6"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end6"){S.ended=6;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l7|b7p|b7t|b7b|end7)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1,tori3:1,pipi3:1,dori3:1,bami3:1,tori4:1,dori4:1,pipi4:1,tori5:1,dori5:1,pipi5:1,tori6:1,dori6:1,bami6:1};S.ended=6;S.lesson=7;S.owned=[...all,"fishbowl","vase","piano","basket","musicbox","cushion","scarfrack","mirror","gramophone","crate","acornjar","nest","bunnydoll","applebowl","bearlamp"];if(DEV==="end7"){S.done.pipi7=1;S.done.tori7=1;S.done.bami7=1}applySaved();switchWorld(FOREST);setMode("play");
+    const t={l7:[18,6,17,6],end7:[18,6,17,6],b7p:[22,6,21,6],b7t:[10,5,10,4],b7b:[15,6,15,7]}[DEV];mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
+    const b={b7p:"pipi7",b7t:"tori7",b7b:"bami7"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end7"){S.ended=7;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l3|b3t|b3p|b3d|end3|l3b|b3b)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1};S.ended=2;S.lesson=3;S.owned=[...all,"fishbowl","vase","piano"];if(DEV==="end3"||DEV==="l3b"||DEV==="b3b"){S.done.tori3=1;S.done.pipi3=1;S.done.dori3=1}if(DEV==="end3")S.done.bami3=1;applySaved();switchWorld(FOREST);setMode("play");
     const t={l3:[18,6],end3:[18,6],b3t:[11,5],b3p:[22,6],b3d:[27,4],l3b:[16,5],b3b:[13,5]}[DEV];mot.place(t[0],t[1]);sam.place(t[0],t[1]+1);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
     const b={b3t:"tori3",b3p:"pipi3",b3d:"dori3",b3b:"bami3"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end3"){S.ended=3;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
