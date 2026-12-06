@@ -347,7 +347,7 @@ const BGM={el:null,gain:null,on:false,vol:.2,scene:"",name:"",busy:false,hold:fa
 const bgmHas=n=>!!(BGM_DATA&&BGM_DATA[n]);
 function bgmWant(){
   BGM.night=BGM.night?Au.mood>.35:Au.mood>.5;
-  const s=mode==="end"?"end":W===CABIN?"cabin":W===BEACH?"beach":BGM.night?"night":"day";
+  const s=mode==="end"?"end":W===CABIN?"cabin":W===BEACH||W===ISLAND?"beach":BGM.night?"night":"day";
   return TRACKS[s].some(bgmHas)?s:"day";
 }
 function bgmNext(s){const l=TRACKS[s].filter(bgmHas),i=BGM.idx[s]||0;BGM.idx[s]=i+1;return l[i%l.length]}
@@ -2136,6 +2136,269 @@ async function keepJars(ms){
   say1(bami,"h",1000);await sleep(1100);
 }
 
+/* ── 8과: 이번 달 총정리 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 1~7과에서 쓴 자리 · 딱지(a · three · -s)를 다 쓰고, -s 딱지가 동사에도 붙는다.
+   비틀기(기획안 「8 첫 달 끝」): s가 안 맞는 문장엔 배가 뜨려다 꼬르륵 가라앉는다. -s는 한 장뿐이라 이름에 붙이면 여럿(동사엔 s 없음),
+   동사에 붙이면 하나(he · she · it) 뒤 동사가 된다. 무대: 바닷가(배 · 집게 · 꼬물이). 부탁을 다 들어주면 배를 타고 섬으로 간다(5-탐험.js sail) */
+Object.assign(WORD,{
+  "Kkomul":{ko:"꼬물이",t:"char",id:"kkomul"},
+  "the boat":{ko:"배",t:"prop",id:"boat"},"crab":{ko:"게",t:"noun",n:"crab"},
+  "push":{v:"push",ko:"민다",tr:1},"sleep":{v:"sleep",ko:"잔다"},
+  "on the boat":{ko:"배에서",t:"place",place:"boat"},
+});
+const JAM8=" 배가 뜨려다 꼬르륵…";
+LESSONS.push({
+  no:8,title:"이번 달 총정리",legend:"The boats push Samdol.",core:"자리 · 숫자 · s",region:"beach",island:1,dusk:1,
+  arrow:"1월은 자리로 뜻을 만들고, 명사에 숫자를 밝히고, 지금 하는 말에서 he·she·it으로 바뀌는 주어의 동사에 s를 붙인다",
+  endLine:"1월의 뼈대는 자리(기차)와 숫자, 그리고 지금 말할 때 he·she·it 뒤 동사의 s다. I와 You에는 s가 없다.",
+  hint:"1월은 <b>자리</b>로 뜻을 만들고, 명사에 <b>숫자</b>를 밝히고, 지금 하는 말에서 he·she·it으로 바뀌는 주어의 동사에 <b>s</b>를 붙인다",
+  slots:[],next:"be 동사는 뜻이 없다",free:1,max:5,parse:parse8,say:say8,groups:groups8,tick:tick6,tap:tap6,setup:setup6,begin:begin8,
+  start:[["narr","다음 날 아침. 바닷가에서 「집게! 집게!」 소리가 난다."],["jipge","왔구나! 오늘 바다가 잔잔해. 배 띄우기 딱 좋은 날이야."],
+    ["sam","「자리를 지키고, 숫자를 밝히고, he·she·it 뒤 동사에 s」래. 이번 달 마지막 과야."],["mot","이 배는 말을 알아듣는대. s가 안 맞으면… 안 뜬대!"],
+    ["kkomul","…헉… 헉… 바다다…"],["kkomul","…삼 년… 걸렸어…"]],
+  allDone:"해가 진다. 배가 둥실 떠 있다. 배를 눌러 섬으로 가 보자.",
+  quests:[
+    {id:"jipge8a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이가 배를 민다.",answer:["Samdol","push","-s","the boat"],tiles:["the boat","push","Samdol","-s"],
+      tutorial:"삼돌이처럼 하나인 주어는 he · she · it으로 바뀌어. 그 뒤 동사엔 s를 붙여. -s 딱지는 바로 앞 낱말에 붙어.",
+      intro:[["jipge","집게! 저 배 보이지? 모래에 콱 박혀서 꼼짝을 안 해."],["jipge","힘센 삼돌이가 바다 쪽으로 밀어 주면 둥실 뜰 거야."],["jipge","「삼돌이가 배를 민다」. 말해 줄래? s를 잊지 마!"]],
+      again:[["jipge","집게! 삼돌이는 하나야. 동사에 뭐가 붙더라?"]],
+      thanks:[["jipge","떴다! 배가 떴어! 집게! 집게!"],["jipge","이건 바다에서 건진 거야. 오두막에 걸어 둬."]],
+      chat:["배가 둥실둥실! 보기만 해도 좋아.","삼돌이는 하나니까 pushes!","나는 옆으로만 걸어. 배는 앞으로 가지."],
+      reward:["lifering"],why:"미는 쪽 삼돌이가 맨 앞. 삼돌이는 하나(he · she · it 쪽)라서 push에 s: Samdol pushes the boat.",
+      miss:{"Samdol push the boat.":"삼돌이는 하나야. 하나 뒤 동사엔 s!"+JAM8+" s가 빠지니까 배가 안 떠.",
+        "Samdol push the boats.":"-s가 배에 붙었네. 그래도 삼돌이는 하나라서 push에 s가 있어야 해."+JAM8,
+        "The boat pushes Samdol.":"배가 스르륵 올라와서 삼돌이를 쿵! 먼저 나온 배가 미는 쪽이 돼 버렸어.",
+        "The boat push Samdol.":"배가 미는 쪽이 됐는데, 배도 하나(it)야. push에 s가 빠졌어."+JAM8,
+        "The boats push Samdol.":"-s가 배에 붙으니까 배가 여럿! 배가 우르르 몰려와서 삼돌이를 밀었어. 여럿 뒤엔 s가 없으니 문장은 맞는데… 이건 아니야!"},
+      missDefault:"말한 대로 됐어. 그런데 내가 바란 건 삼돌이가 배를 미는 거야."},
+    {id:"kkomul8",npc:"kkomul",me:"mot",ask:"꼬물이의 부탁",ko:"꼬물이가 배에서 잔다.",answer:["Kkomul","sleep","-s","on the boat"],tiles:["on the boat","sleep","Kkomul","-s","I"],
+      tutorial:"꼬물이도 하나야. 그래서 sleep에 s. 「어디서」는 맨 뒤 짐칸. I는 말하는 못난이야. I 뒤 동사엔 s가 없어.",
+      intro:[["kkomul","…안녕… 나… 꼬물이…"],["kkomul","삼 년 걸어서… 바닷가에 왔는데… 섬까진… 또 삼 년…"],["kkomul","배에서… 자면서 가면… 금방이겠지…"],["kkomul","「꼬물이가 배에서 잔다」… 말해 줄래…?"]],
+      again:[["kkomul","…꼬물이는… 하나야… 쿨…"]],
+      thanks:[["kkomul","…쿨… 쿨…"],["jipge","집게! 꼬물이 벌써 잠들었어. 이건 꼬물이가 삼 년 들고 다닌 모래시계래. 너희 주래."]],
+      chat:["…쿨… 쿨…","…섬… 꿈… 꾸는 중…","…sleeps… 쿨…"],
+      reward:["hourglass"],why:"자는 쪽 꼬물이가 맨 앞, 어디서는 맨 뒤 짐칸. 꼬물이는 하나라서 sleep에 s: Kkomul sleeps on the boat.",
+      miss:{"Kkomul sleep on the boat.":"꼬물이는… 하나… sleep에… s…"+JAM8,
+        "Kkomul sleeps.":"…쿨… 앗… 모래에서… 자 버렸어… 배에서 자야… 섬에 가는데…",
+        "Kkomul sleep.":"꼬물이는… 하나… s가… 빠졌어…"+JAM8,
+        "I sleep on the boat.":"못난이가… 배에서 잤어… I는 못난이니까… 그건… 내 자리…",
+        "I sleeps on the boat.":"I 뒤엔… s가… 없어…"+JAM8,
+        "I sleep.":"못난이가… 모래에서… 쿨… 나도… 자고 싶다…",
+        "I sleeps.":"I 뒤엔… s가 없는데…"+JAM8},
+      missDefault:"말한 대로… 됐어… 그런데 나는… 배에서… 자고 싶어…"},
+    {id:"jipge8b",npc:"jipge",ask:"집게의 부탁",ko:"게 세 마리가 배를 민다.",answer:["three","crab","-s","push","the boat"],tiles:["the boat","push","crab","three","-s","a"],
+      tutorial:"게가 셋이면 three, 그리고 crab에 -s. 여럿 뒤 동사엔 s가 없어. -s 딱지는 한 장뿐이야. 어디에 붙일까?",
+      intro:[["jipge","집게! 배는 떴는데 노가 없네."],["jipge","걱정 마. 우리 식구가 밀어 줄게. 세 마리면 섬까지 갈 수 있어!"],["jipge","「게 세 마리가 배를 민다」. 이번엔 -s가 어디에 붙을까?"]],
+      again:[["jipge","집게! 세 마리는 여럿이야. -s는 어디에?"]],
+      thanks:[["jipge","영차! 영차! 준비 끝!"],["jipge","섬에 다녀오면 얘기해 줘. 이건 우리 집 보물이야."]],
+      chat:["영차! 우리 식구 힘세지?","여럿 뒤엔 s가 없어. crabs push!","배를 누르면 섬으로 출발!"],
+      reward:["shipbottle"],why:"게가 셋이면 three, 여럿이니까 -s는 crab에. 여럿 뒤 동사엔 s가 없어: Three crabs push the boat.",
+      miss:{"Crabs push the boat.":"게가 끝도 없이 몰려와! 몇 마리인지 말을 안 하니까 멈추질 않아. 집게! 집게!",
+        "A crab pushes the boat.":"나 혼자 밀었어… 끙! 배가 꿈쩍도 안 해. 세 마리는 있어야 해.",
+        "A crab push the boat.":"게 한 마리는 하나(it)야. push에 s!"+JAM8,
+        "The boat pushes a crab.":"배가 밀고 올라와서 내가 뒤집어졌어! 미는 쪽은 우리야.",
+        "The boat push a crab.":"배는 하나(it)야. push에 s가 빠졌어."+JAM8,
+        "The boat push crabs.":"-s가 게에 붙었는데, 맨 앞 배는 하나야. push에도 s가 있어야 해."+JAM8,
+        "The boat push three crabs.":"배가 미는 쪽이 됐네. 배는 하나니까 push에 s!"+JAM8,
+        "The boats push a crab.":"배가 여럿! 배가 우르르 몰려와서 나를 밀었어. 여럿 뒤엔 s가 없으니 문장은 맞아. 그런데 아파!",
+        "A crab push the boats.":"게 한 마리는 하나야. -s는 배가 아니라 push에 붙어야 해."+JAM8},
+      missDefault:"말한 대로 됐어. 그런데 내가 바란 건 게 세 마리가 배를 미는 거야."},
+  ],
+});
+
+/* ── 8과 풀이: [딱지] 이름 [-s] → 동사 [-s] → 목적어 · 짐칸 ──
+   -s는 바로 앞 낱말에 붙는다(push → pushes). 하나(he · she · it) 주어인데 동사에 s가 없거나, I · 여럿 주어인데 s가 있으면 배가 꼬르륵(sceneSink) */
+function say8(ws){
+  const out=[];
+  for(const w of ws){if(w==="-s"&&out.length){const p=out[out.length-1];out[out.length-1]=p+(/(sh|ch|ss|x)$/.test(p)?"es":"s");continue}out.push(w)}
+  return out.join(" ");
+}
+function np8(x){
+  if(x.w==="I")return"나";
+  if(x.d.t==="noun")return x.d.ko+" "+(x.det?["","한","두","세"][x.det.cnt]:"여러")+" 마리";
+  return x.pl?x.d.ko+" 여러 척":x.d.ko;
+}
+function parse8(ws){
+  const en=cap(say8(ws))+".",no=msg=>({ok:false,msg,en}),P=[];
+  for(let i=0;i<ws.length;i++){
+    const w=ws[i],d=WORD[w],pv=WORD[ws[i-1]],nx=WORD[ws[i+1]];
+    if(d.t==="det"){if(!nx||nx.t!=="noun")return no("「"+w+"」 딱지는 crab처럼 셀 수 있는 이름 바로 앞에 붙여.");continue}
+    if(d.t==="suf"){
+      if(!pv)return no("-s 딱지는 맨 앞에 못 와. 이름이나 동사 바로 뒤에 붙여.");
+      if(ws[i-1]==="I")return no("I에는 -s를 안 붙여. 나는 하나뿐이야.");
+      if(pv.t==="char")return no("이름 뒤엔 -s를 안 붙여. "+josa(pv.ko,"은/는")+" 하나뿐이야.");
+      if(pv.t==="place")return no("-s는 짐칸에 안 붙여. 이름이나 동사 바로 뒤에 붙여.");
+      continue;
+    }
+    P.push({w,d,det:pv&&pv.t==="det"?pv:null,pl:ws[i+1]==="-s"});
+  }
+  const vi=P.findIndex(p=>p.d.v);
+  if(vi<0)return no("「한다」 자리 동사가 빠졌어. 누가 → 한다 순서로 놓아 봐.");
+  if(vi===0)return no("맨 앞은 「누가」 자리야. 동사는 그다음.");
+  if(vi>1)return no("동사 앞 「누가」 자리엔 하나만 와.");
+  const[S,V,O]=P;
+  if(S.d.t==="place")return no("맨 앞은 「누가」 자리야. 「배에서」는 맨 뒤 짐칸.");
+  if(P.length>3)return no("문장이 끝났는데 낱말이 더 있어. 하나를 빼 봐.");
+  for(const x of[S,O]){
+    if(!x||x.d.t!=="noun")continue;
+    if(x.det&&x.det.cnt===1&&x.pl)return no("딱지 둘이 서로 싸워! a는 하나, -s는 여럿이야. 하나만 붙여.");
+    if(x.det&&x.det.cnt>1&&!x.pl)return no(x.det===WORD.three?"three가 있어도 -s 딱지는 필요해. 하나가 아니니까!":"-s 딱지가 필요해.");
+    if(!x.det&&!x.pl)return no(x.w+" 혼자는 못 서. 한 마리면 앞에 a, 여럿이면 뒤에 -s.");
+  }
+  if(V.d.tr&&!O)return no("누구를 · 무엇을 미는지 맨 뒤에 놓아 봐.");
+  if(!V.d.tr&&O&&O.d.t!=="place")return no(V.w+" 뒤엔 「누구를」이 못 와. 「어디서」를 짐칸에 실어 봐.");
+  const isI=S.w==="I",many=S.pl||!!(S.det&&S.det.cnt>1),one=!isI&&!many;
+  if(one!==V.pl)return{ok:true,en,ko:one?josa(np8(S),"은/는")+" 하나 → "+V.w+"에 s가 빠졌다":(isI?"I":"여럿")+" 뒤 "+V.w+"엔 s가 없다",run:()=>sceneSink()};
+  const ko=(isI?"내가":josa(np8(S),"이/가"))+" "+(O?(O.d.t==="place"?O.d.ko:josa(np8(O),"을/를"))+" ":"")+V.d.ko+".";
+  const id=x=>x.d.id||x.d.n,n=x=>x.det?x.det.cnt:x.pl?"many":1;
+  if(V.d.v==="sleep"){const a=isI?mot:kkomul;return{ok:true,en,ko,run:win=>sleep8(a,!!O,win)}}
+  const s=id(S),t=O&&id(O)==="sam"?sam:jipge;
+  if(s==="sam")return{ok:true,en,ko,run:()=>samPush()};
+  if(s==="boat")return{ok:true,en,ko,run:()=>n(S)===1?boatBump(t):boatsSwarm(t)};
+  return{ok:true,en,ko,run:()=>crabPush(n(S))};
+}
+/* 문장칸 칸 이름: 주어 · 동사(+s) · 목적어 또는 짐칸 */
+function groups8(ws){
+  const vi=ws.findIndex(w=>WORD[w].v),all=ws.map((_,i)=>i),G=[];
+  if(vi<0)return ws.length?[{lab:"주어",i:all}]:[];
+  if(vi>0)G.push({lab:"주어",i:all.slice(0,vi)});
+  const ve=ws[vi+1]==="-s"?vi+2:vi+1;G.push({lab:"동사",i:all.slice(vi,ve)});
+  if(ve<ws.length){const tr=WORD[ws[vi]].tr;G.push({lab:tr?"목적어":"짐칸",cargo:!tr,i:all.slice(ve)})}
+  return G;
+}
+/* 과 시작: 바닷가에서 */
+function begin8(){S.beach=1;switchWorld(BEACH);mot.place(19,9);mot.dir="d";sam.place(18,9);sam.dir="d";TRAIL.push({x:18,y:9},{x:19,y:9},{x:19,y:9})}
+
+/* ── 8과 그림: 가구 셋(구명 튜브 · 모래시계 · 병 속 배) ── */
+Object.assign(FURN,{
+  lifering:{name:"구명 튜브",foot:[1,1],draw:fw=>{const o=mk(fw,18),x=o.x;
+    blob(x,9,9,8,7.5,["#e0473c","#f5786a","#b2322a"]);for(const[a,b,c,d]of[[7,1,4,3],[7,14,4,3],[1,7,3,4],[14,7,3,4]])R(x,"#fff6ea",a,b,c,d);
+    blob(x,9,9,3.6,3.2,["#86c06c","#86c06c","#86c06c"]);x.clearRect(6,6,7,6);R(x,"#c99560",8,0,2,2);
+    return outline(o,"#5a1e18")}},
+  hourglass:{name:"모래시계",foot:[1,1],draw:fw=>{const o=mk(fw,22),x=o.x;
+    R(x,"#8a5a2a",3,1,12,3);R(x,"#8a5a2a",3,18,12,3);R(x,"#a8703f",3,1,12,1);R(x,"#a8703f",3,18,12,1);R(x,"#6b4429",4,4,1,14);R(x,"#6b4429",13,4,1,14);
+    for(let j=0;j<6;j++){R(x,"#dff2f8",6+Math.floor(j/2),4+j,6-Math.floor(j/2)*2,1);R(x,"#dff2f8",6+Math.floor((5-j)/2),12+j,6-Math.floor((5-j)/2)*2,1)}
+    R(x,"#f0c870",7,7,4,2);R(x,"#f0c870",8,9,2,4);R(x,"#f0c870",7,15,4,3);R(x,"#e2b45a",6,17,6,1);
+    return outline(o,"#3d2616")}},
+  shipbottle:{name:"병 속 배",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;
+    R(x,"#8a5a2a",3,13,12,2);blob(x,8,8,7,5,["#bfe6dc","#e6f7f2","#8ec8b8"]);R(x,"#bfe6dc",14,6,3,4);R(x,"#a8703f",16,6,2,4);
+    R(x,"#7fc8e8",3,9,10,2);R(x,"#a8703f",5,8,6,2);R(x,"#6b4429",7,3,1,5);R(x,"#fff6ea",8,3,3,4);R(x,"#fff",4,5,1,2);
+    return outline(o,"#2f4a5a")}},
+});
+
+/* ── 8과 장면: 바닷가 배 주변. 배 칸 = BT(), 배 바로 위(북쪽) 모래 칸에서 민다 ── */
+const BT=()=>({x:BOAT.tx,y:BOAT.ty});
+const asker8=()=>B&&B.q?ent(B.q.npc):SPK;
+async function walkW(a,x,y){await a.go(pathTo(W,a.tx,a.ty,x,y,a,false)||[])}
+function tempCrab(px,py){const a=new Actor({id:"crab8",kind:"animal",sp:"crab",tx:0,ty:0,nohop:1});a.px=px;a.py=py;a.w={get y(){return a.py},get x(){return a.px},draw:g=>{g.globalAlpha=a.a===undefined?1:a.a;drawActor(g,a);g.globalAlpha=1}};W.dyn.push(a.w);return a}
+function tempBoat(px,py){const b={px,py,a:1};b.w={get y(){return b.py},get x(){return b.px},draw:g=>{g.globalAlpha=b.a;g.drawImage(BOAT_IMG,Math.round(b.px-22),Math.round(b.py-20));g.globalAlpha=1}};W.dyn.push(b.w);return b}
+const dropTemp=o=>{const i=W.dyn.indexOf(o.w);if(i>=0)W.dyn.splice(i,1)};
+async function crabTo(a,x,y,ms){const x0=a.px,y0=a.py;a.moving=true;if(x!==x0)a.dir=x<x0?"l":"r";await tween(ms,t=>{a.px=lerp(x0,x,t);a.py=lerp(y0,y,t)});a.moving=false}
+const zzz=a=>{SFX.snore();spawn({type:"z",x:a.px+4,y:a.py-a.z-22,vx:8,vy:-14,g:0,life:1.4})};
+
+/* s가 안 맞을 때: 배가 뜨려다 꼬르륵 가라앉았다가 다시 올라온다 */
+async function sceneSink(){
+  await withScene(BOAT,async()=>{
+    await sleep(200);
+    for(let i=0;i<3;i++){SFX.pop();await tween(230,t=>{BOAT.z=Math.sin(t*Math.PI)*(4+i*2)})}
+    SFX.thud();shake(1,120);const wet=!BOAT.sand;
+    for(let i=0;i<7;i++){
+      burst(BOAT.px+rnd(-16,16),BOAT.py-6,2,wet?{type:"splash",sp:8,up:26,g:-24,l0:.5,l1:.9}:{type:"puff",col:"#f3dfa8",sp:16,l0:.3,l1:.6});
+      tone(300-i*22,.12,{to:170-i*10,type:"sine",vol:.08});BOAT.sink=Math.min(9,BOAT.sink+1.4);await sleep(150);
+    }
+    await sleep(700);await tween(700,t=>{BOAT.sink=9*(1-t)});BOAT.sink=0;
+    const a=asker8();face(a,BOAT);say1(a,"?",1100);await sleep(1100);
+  });
+}
+/* 정답 · 삼돌이가 배를 민다: 모래에 박힌 배가 바다로 미끄러져 둥실 */
+async function samPush(){
+  await withScene(BOAT,async()=>{
+    const{x,y}=BT();await walkW(sam,x,y-1);sam.dir="d";await sleep(150);
+    for(let i=0;i<3;i++){sam.lean=.22;SFX.thud();burst(BOAT.px,BOAT.py-16,4,{type:"puff",col:"#f0dcc0",sp:18});await sleep(170);sam.lean=0;await sleep(130)}
+    const y0=BOAT.py;
+    if(BOAT.sand){SFX.roll();await tween(700,t=>{BOAT.py=lerp(y0,SEA_Y*TS+16,ease(t))});boatAt(BEACH,0);SFX.splash();burst(BOAT.px,BOAT.py-6,14,{type:"splash",sp:40,up:40,g:140,l0:.3,l1:.7})}
+    else{await tween(360,t=>{BOAT.py=y0+Math.sin(t*Math.PI)*6});SFX.splash()}
+    await sleep(400);say1(sam,"h",900);await sleep(900);
+  });
+}
+/* 배가 하나: 배가 올라와서 t(삼돌이 · 집게)를 쿵 */
+async function boatBump(t){
+  await withScene(BOAT,async()=>{
+    const{x,y}=BT();await walkW(t,x,y-1);t.dir="d";await sleep(250);
+    const y0=BOAT.py;SFX.roll();await tween(340,k=>{BOAT.py=y0-9*ease(k)});
+    SFX.bonk();shake(2,160);burst(t.px,t.py-20,5,{type:"star",sp:30,g:0,l0:.4,l1:.6});
+    if(t.kind==="dot"){t.rot=-Math.PI/2;await slide(t,t.px,t.py-10,260,6)}
+    else{await tween(420,k=>{t.rot=Math.PI*k;t.z=Math.sin(k*Math.PI)*12});t.z=0;for(let i=0;i<6;i++){t.dir=i%2?"l":"r";await sleep(130)}}
+    await tween(420,k=>{BOAT.py=y0-9*(1-k)});await sleep(500);
+    t.rot=0;SFX.pop();await jump(t,5,260);say1(t,"…",900);await sleep(900);
+  });
+}
+/* 배가 여럿(전설 · Q3): 배가 사방에서 우르르 몰려와 t를 밀고, 바다로 돌아가 사라진다 */
+async function boatsSwarm(t){
+  await withScene(t,async()=>{
+    const{x,y}=BT();await walkW(t,x,y-1);t.dir="d";await sleep(200);
+    const tx=t.px,ty=t.py,bs=[[-150,-10],[150,-10],[-130,70],[130,70]].map(([dx,dy])=>tempBoat(tx+dx,ty+dy));
+    SFX.roll();say1(t,"!",900);
+    await Promise.all(bs.map((b,i)=>{const fx=b.px,fy=b.py,gx=tx+(i%2?1:-1)*(i<2?24:16),gy=ty+(i<2?-2:16);return tween(700+i*120,k=>{const e=ease(k);b.px=lerp(fx,gx,e);b.py=lerp(fy,gy,e)})}));
+    for(let r=0;r<4;r++){SFX.bonk();shake(2,140);burst(tx,ty-22,4,{type:"star",sp:30,g:0,l0:.3,l1:.5});await tween(240,k=>{t.rot=(r%2?-1:1)*Math.sin(k*Math.PI)*.7;t.z=Math.sin(k*Math.PI)*9})}
+    t.rot=t.kind==="dot"?-Math.PI/2:Math.PI;t.z=0;SFX.thud();await sleep(700);
+    await Promise.all(bs.map(b=>{const fy=b.py;return tween(900,k=>{b.py=fy+k*80;b.a=1-k})}));bs.forEach(dropTemp);
+    t.rot=0;SFX.pop();await jump(t,5,260);say1(t,"?",900);await sleep(900);
+  });
+}
+/* 게가 민다: 1 = 집게 혼자(꿈쩍도 안 함) · 3 = 정답(식구 셋이 밀고 배 옆에서 헤엄) · many = 끝도 없이 */
+async function crabPush(n){
+  await withScene(BOAT,async()=>{
+    const{x,y}=BT(),row=(y-1)*TS+16;
+    if(n===1){
+      await walkW(jipge,x,y-1);jipge.dir="d";await sleep(200);
+      for(let i=0;i<5;i++){jipge.rot=i%2?.2:-.2;SFX.thud();await tween(140,k=>{BOAT.px=x*TS+8+Math.sin(k*Math.PI)})}
+      jipge.rot=0;burst(jipge.px,jipge.py-22,4,{col:"#c8ecf8",sp:18,up:14,g:90});say1(jipge,"…",1200);await sleep(1200);return;
+    }
+    const many=n==="many",cnt=many?14:3,cs=[];
+    const spot=i=>many?{x:(x-3+i%7)*TS+8,y:row-(i<7?0:TS)}:{x:(x-1+i)*TS+8,y:row};
+    for(let i=0;i<cnt;i++){
+      const s=spot(i),side=s.x<x*TS+8||(!many&&i===1)?-1:1,c=tempCrab(x*TS+8+side*170,s.y);cs.push(c);
+      crabTo(c,s.x,s.y,900+(many?0:i*150));if(many&&i%2)tone(700+i*30,.06,{type:"square",vol:.03});await sleep(many?160:240);
+    }
+    await sleep(1000);for(const c of cs)c.dir="r";
+    for(let r=0;r<3;r++){for(const c of cs)c.rot=r%2?.18:-.18;SFX.thud();await sleep(220)}
+    for(const c of cs)c.rot=0;
+    const y0=BOAT.py;
+    if(many){
+      shake(3,400);SFX.splash();await tween(700,k=>{BOAT.py=y0+Math.sin(k*Math.PI)*60});
+      for(let i=0;i<4;i++){const c=tempCrab(x*TS+8+(i%2?1:-1)*170,row-TS*2);cs.push(c);crabTo(c,(x-1+i)*TS+8,row-TS*2,600);await sleep(150)}
+      await sleep(500);
+      await Promise.all(cs.map((c,i)=>{const y0=c.py,y1=y0+70+rnd(30);c.moving=true;return tween(700+i*20,k=>{c.py=lerp(y0,y1,k);c.a=1-k})}));
+      cs.forEach(dropTemp);say1(jipge,"…",1200);await sleep(1200);
+    }else{
+      await tween(400,k=>{BOAT.py=y0+Math.sin(k*Math.PI)*8});SFX.splash();
+      await Promise.all(cs.map((c,i)=>{const sx=c.px,sy=c.py,gx=BOAT.px+[-30,30,0][i],gy=BOAT.py+[2,2,12][i];return tween(500,k=>{c.px=lerp(sx,gx,k);c.py=lerp(sy,gy,k);c.z=Math.sin(k*Math.PI)*10})}));
+      cs.forEach(dropTemp);BOAT.crabs=1;burst(BOAT.px,BOAT.py,12,{type:"splash",sp:36,up:30,g:140,l0:.3,l1:.6});
+      jipge.eye="^";SFX.heart(0);burst(jipge.px,jipge.py-24,4,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9});await jump(jipge,6,300);say1(jipge,"h",900);await sleep(1000);
+    }
+  });
+}
+/* 잔다: a = 꼬물이 · 못난이(I). onBoat면 배에 올라가 잔다. 꼬물이 정답은 그대로 배에 남아 계속 잔다 */
+async function sleep8(a,onBoat,win){
+  await withScene(onBoat||a.ride?BOAT:a,async()=>{
+    await sleep(150);
+    if(a.ride){for(let i=0;i<3;i++){zzz(a);await sleep(640)}return}
+    if(!onBoat){
+      if(a===mot){await actSleep(mot);return}
+      for(let i=0;i<3;i++){zzz(a);await sleep(640)}
+      SFX.pop();say1(a,"!",700);await sleep(800);say1(a,"…",900);await sleep(900);return;
+    }
+    const{x,y}=BT(),side=a===kkomul?1:-1,sp=a.speed;
+    a.speed=4;await walkW(a,x+side,y-1);a.speed=sp;a.dir="d";await sleep(150);
+    await hopOn(a,a===kkomul?12:-4);
+    if(a===mot)a.rot=-Math.PI/2;
+    for(let i=0;i<3;i++){zzz(a);await sleep(640)}
+    if(a===kkomul&&win){a.wander=0;a.lines=WANDER_LINES.kkomul3;return}
+    a.rot=0;SFX.pop();await hopOff(a,x+side,y-1);
+  });
+}
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -2195,26 +2458,29 @@ function parse(ws){
 /* I = 지금 말하는 친구(부탁한 친구), you = 듣는 못난이. 부탁에 me · you가 있으면 그쪽(3과 밤이: I = 못난이, you = 밤이) */
 let SPK=null,YOU=null,MEQ=0;
 function speakAs(q){MEQ=q.me?1:0;YOU=q.you?ent(q.you):mot;SPK=ent(q.me||q.npc)}
-const ent=id=>id==="I"?SPK:id==="you"?(YOU||mot):({mot,sam,tori,dori,bami,pipi,red,yel})[id]||props[id];
-const npcs=()=>[tori,dori,bami,pipi,red,yel];
+const ent=id=>id==="I"?SPK:id==="you"?(YOU||mot):({mot,sam,tori,dori,bami,pipi,red,yel,jipge,kkomul})[id]||props[id];
+const npcs=()=>[tori,dori,bami,pipi,red,yel,jipge,kkomul];
 
 /* ── 장면에 쓰는 도구 ── */
 function face(a,t){const dx=t.px-a.px,dy=t.py-a.py;a.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"r":"l"):(dy>0?"d":"u")}
 function occupied(x,y,except){return ACTORS.some(a=>a!==except&&a.vis&&a.tx===x&&a.ty===y)}
 function adjFree(tx,ty,from,side){
-  const d=distMap(FOREST,from.tx,from.ty,from,false);let best=null,bd=1e9;
-  for(const pass of[0,1])for(const[a,b]of DIRS){if(side&&b)continue;const x=tx+a,y=ty+b;if(x<0||y<0||x>=FOREST.w||y>=FOREST.h)continue;
-    const v=d[y*FOREST.w+x];if(v>=0&&v<bd&&(pass||!occupied(x,y,from))){bd=v;best={x,y}}}
+  const d=distMap(W,from.tx,from.ty,from,false);let best=null,bd=1e9;
+  for(const pass of[0,1])for(const[a,b]of DIRS){if(side&&b)continue;const x=tx+a,y=ty+b;if(x<0||y<0||x>=W.w||y>=W.h)continue;
+    const v=d[y*W.w+x];if(v>=0&&v<bd&&(pass||!occupied(x,y,from))){bd=v;best={x,y}}}
   return best;
 }
 /* side: 옆 칸으로만 다가간다 (띠 그림은 옆모습에서 입이 보인다) */
-async function goAdj(a,t,side){const s=(side&&adjFree(t.tx,t.ty,a,1))||adjFree(t.tx,t.ty,a);if(!s)return;await a.go(pathTo(FOREST,a.tx,a.ty,s.x,s.y,a,false)||[]);face(a,t);await sleep(80)}
+async function goAdj(a,t,side){const s=(side&&adjFree(t.tx,t.ty,a,1))||adjFree(t.tx,t.ty,a);if(!s)return;await a.go(pathTo(W,a.tx,a.ty,s.x,s.y,a,false)||[]);face(a,t);await sleep(80)}
 function say1(a,glyph,ms=1200){a.bub=glyph;a.bubT=0;return sleep(ms).then(()=>{if(a.bub===glyph)a.bub=null})}
 function shake(n=3,ms=260){cam.shake=n;setTimeout(()=>{cam.shake=0},ms)}
 const HOME={tori:{x:8,y:16},dori:{x:28,y:15},bami:{x:19,y:11},pipi:{x:23,y:6},red:{x:17,y:8},yel:{x:20,y:5}};
 async function homeAll(){
   const jobs=[];
-  for(const a of npcs()){const h=a.home||HOME[a.id];if(a.vis&&(a.tx!==h.x||a.ty!==h.y)&&FOREST===W)jobs.push(a.go(pathTo(FOREST,a.tx,a.ty,h.x,h.y,a,false)||[]))}
+  for(const a of npcs()){if(!a.vis||a.ride||!ACTORS.includes(a))continue;const h=a.home||HOME[a.id];
+    if(h){if(a.tx!==h.x||a.ty!==h.y)jobs.push(a.go(pathTo(W,a.tx,a.ty,h.x,h.y,a,false)||[]))}
+    /* 돌아다니는 친구(집게 · 꼬물이)는 장면 때문에 멀리 갔을 때만, 기다리지 않고 돌려보낸다 */
+    else if(a.wh&&Math.abs(a.tx-a.wh.x)+Math.abs(a.ty-a.wh.y)>a.wander)a.go(pathTo(W,a.tx,a.ty,a.wh.x,a.wh.y,a,false)||[])}
   await Promise.all(jobs);
   for(const a of npcs()){a.eye="o";a.hd=0;a.rot=0;a.z=0;a.lean=0}
   for(const a of[mot,sam]){a.rot=0;a.lean=0;a.z=0;a.eye="o"}
@@ -2440,7 +2706,7 @@ async function giveItems(q){
 }
 function doneCount(){return LESSON.quests.filter(q=>S.done[q.id]).length}
 /* 해가 지는 정도: 부탁을 다 들어주면 밤 */
-const todAt=n=>.14+.76*n/LESSON.quests.length;
+const todAt=n=>.14+(LESSON.dusk?.62:.76)*n/LESSON.quests.length;
 function setProgress(){TOD_TARGET=todAt(doneCount())}
 let TOD_TARGET=.14;
 
@@ -2462,11 +2728,17 @@ const TREASURE=[
   {id:"bottle",en:"a bottle",ko:"유리병",reg:"beach",at:"sand"},
   {id:"starfish",en:"a starfish",ko:"불가사리",reg:"beach",at:"rock"},
   {id:"coconut",en:"a coconut",ko:"코코넛",reg:"beach",at:"palm"},
+  {id:"conch",en:"a conch",ko:"소라",reg:"island",at:"sand"},
+  {id:"key",en:"a key",ko:"열쇠",reg:"island",at:"rock"},
+  {id:"map",en:"a map",ko:"지도",reg:"island",at:"palm"},
 ];
 const TBY=Object.fromEntries(TREASURE.map(t=>[t.id,t]));
 const WANDER_LINES={
   kkomul:["안녕… 나는… 꼬물이야…","덤불을… 톡 건드려 봐… 가끔… 뭐가 나와…","나무를 흔들면… 도토리가… 떨어지기도 해…","나는… 바닷가에… 가는 중이야… 삼 년째…"],
   jipge:["집게! 집게! 나는 옆으로만 걸어.","모래가 반짝이는 데를 파 봐. 뭐가 묻혀 있어!","야자나무를 흔들어 봐. 머리 조심!","저 배? 아직 묶여 있어. 언젠가 섬에 갈 수 있을 거야."],
+  /* 8과부터 꼬물이는 바닷가에 있다(삼 년 만에 도착). 배에서 잠든 뒤엔 kkomul3 */
+  kkomul2:["…도착했어… 삼 년 만에…","바다는… 생각보다… 넓어…","섬까지는… 또… 삼 년…?"],
+  kkomul3:["…쿨… 쿨…","…섬… 꿈… 꾸는 중…","(꼬물이는 배에서 쿨쿨 자고 있다)"],
 };
 let DRY=0;const SHAKE=new Set();
 SFX.find=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.16,{at:i*.09,type:"triangle",vol:.07}))};
@@ -2488,6 +2760,11 @@ function makeItem(id){
   else if(id==="bottle"){blob(x,8,10.5,3.8,4.5,["#9fd8c8","#d6f5ec","#6ab0a0"]);R(x,"#9fd8c8",7,3,3,4);R(x,"#d6f5ec",7,3,1,4);R(x,"#a8703f",7,1,3,2);R(x,"#fff6e0",7,8,3,5);R(x,"#e0d0b0",7,10,3,1)}
   else if(id==="starfish"){for(let k=0;k<5;k++){const a=-Math.PI/2+k*Math.PI*2/5;for(let t=0;t<=5;t++){const r=1.9-t*.28;blob(x,8+Math.cos(a)*t*1.1,8.5+Math.sin(a)*t*1.1,r,r,["#f2933a","#ffb866","#d46f1f"])}}R(x,"#ffd9a0",7,8,1,1);R(x,"#ffd9a0",9,8,1,1)}
   else if(id==="coconut"){blob(x,8,9,5.6,5.4,["#8a5a2a","#a8703f","#5f3b26"]);for(const[a,b]of[[6,6],[9,6],[7,9]])R(x,"#3e2616",a,b,2,2);R(x,"#c99560",4,11,1,1);R(x,"#c99560",11,12,1,1)}
+  else if(id==="conch"){blob(x,7,9,5.4,4.6,["#f2a07a","#ffc8a8","#c8704a"]);blob(x,11.5,6,2.6,2.4,["#f2a07a","#ffc8a8","#c8704a"]);blob(x,13.5,4,1.4,1.4,["#f2a07a","#ffc8a8","#c8704a"]);
+    for(let t=0;t<8;t++)R(x,"#c8704a",Math.round(5+t*1.1),Math.round(11-t*.9),1,1);blob(x,4,12,2.4,1.6,["#ffe4da","#ffffff","#f2a07a"])}
+  else if(id==="key"){blob(x,5,6,3.6,3.6,["#f6c544","#ffe27a","#c8941c"]);x.clearRect(4,5,2,2);R(x,"#f6c544",7,7,7,2);R(x,"#ffe27a",7,7,7,1);R(x,"#f6c544",11,9,1,3);R(x,"#f6c544",13,9,1,2)}
+  else if(id==="map"){R(x,"#efdcae",2,3,12,10);R(x,"#fbf0d0",2,3,12,1);R(x,"#d8bf86",2,12,12,1);R(x,"#d8bf86",6,3,1,10);R(x,"#d8bf86",10,3,1,10);
+    for(const[a,b]of[[3,10],[4,9],[5,8],[7,7],[8,7],[9,6]])R(x,"#8a6a3a",a,b,1,1);R(x,"#e0473c",10,5,1,1);R(x,"#e0473c",12,5,1,1);R(x,"#e0473c",11,6,1,1);R(x,"#e0473c",10,7,1,1);R(x,"#e0473c",12,7,1,1)}
   return outline(o,"#3d2c22").c;
 }
 const _it={},_itu={};
@@ -2542,7 +2819,7 @@ function makePost(kind){
 /* ── 바닷가 ── */
 function buildBeach(){
   const w=new World("beach",BEACH_W,BEACH_H),rng=seeded(77);
-  const trees=[makeTree("green",41),makeTree("deep",42),makeTree("green",43)],PALM=makePalm(),ROCK=makeRock(),BOAT=makeBoat(),POST=makePost("forest");
+  const trees=[makeTree("green",41),makeTree("deep",42),makeTree("green",43)],PALM=makePalm(),ROCK=makeRock(),POST=makePost("forest");
   for(let y=0;y<BEACH_H;y++)for(let x=0;x<BEACH_W;x++){
     if(y>=SEA_Y){w.setK(x,y,K.WATER);w.setSolid(x,y);w.water.push({x,y})}else w.setK(x,y,y<2?K.GRASS:K.SAND);
   }
@@ -2560,9 +2837,8 @@ function buildBeach(){
   /* 반짝이는 모래: 바닷가 보물이 남아 있을 때만 반짝인다 */
   for(const[x,y]of[[3,10],[8,13],[11,6],[14,11],[18,5],[22,9],[25,6],[16,14]]){const sp=addPoke(w,x,y,"sand"),ph=rng()*3;
     w.draws.push({y:y*TS+6,x:x*TS,draw(g,t){if(sp.used||!treasureLeft("beach"))return;R(g,"#e2c886",x*TS+4,y*TS+11,8,2);R(g,"#ecd59a",x*TS+5,y*TS+10,6,1);if((t*1.2+ph)%2.4<.4)g.drawImage(PIX.star,x*TS+5,y*TS+4)}})}
-  /* 묶인 배 */
-  const boat=addPoke(w,21,SEA_Y,"boat");w.pokes.set("20,"+SEA_Y,boat);w.pokes.set("22,"+SEA_Y,boat);
-  w.draws.push({y:SEA_Y*TS+10,x:21*TS,draw(g,t){g.drawImage(BOAT,21*TS+8-22,SEA_Y*TS-4+Math.round(Math.sin(t*1.4)*1.2))}});
+  /* 배: 그림 · 자리는 BOAT(바닷가와 섬을 오간다). 누르는 칸만 여기 */
+  BEACH_BOAT=addPoke(w,21,SEA_Y,"boat");w.pokes.set("20,"+SEA_Y,BEACH_BOAT);w.pokes.set("22,"+SEA_Y,BEACH_BOAT);
   /* 팻말 */
   w.setSolid(16,2);addPoke(w,16,2,"post").msg="팻말: 「↑ 숲 · 오두막」";
   w.draws.push({y:2*TS+16,x:16*TS,draw(g){g.drawImage(POST,16*TS-1,2*TS-8)}});
@@ -2611,16 +2887,18 @@ function pokeAt(tx,ty){
 const treasureLeft=reg=>TREASURE.some(t=>t.reg===reg&&!S.found[t.id]);
 /* 처음 하나는 꼭, 빈손이 두 번 이어지면 그다음은 꼭 나온다. 반짝이는 모래는 늘 나온다 */
 function luck(sp){
-  const reg=W===BEACH?"beach":"forest",all=TREASURE.filter(t=>t.reg===reg),left=all.filter(t=>!S.found[t.id]);
+  const reg=W===BEACH?"beach":W===ISLAND?"island":"forest",all=TREASURE.filter(t=>t.reg===reg),left=all.filter(t=>!S.found[t.id]);
   if(!left.length)return null;
   if(!(sp.type==="sand"||left.length===all.length||DRY>=2||Math.random()<.34)){DRY++;return null}
   DRY=0;const pref=left.filter(t=>t.at===sp.type);return pick(pref.length?pref:left).id;
 }
 async function pokeSpot(sp){
   if(mode!=="play")return;
-  setMode("cut");mot.path=[];face(mot,{px:sp.x*TS+8,py:sp.y*TS+16});
+  if(sp.type==="boat"){boatPoke();return}
+  face(mot,{px:sp.x*TS+8,py:sp.y*TS+16});
+  if(sp.type==="sign"){readSign();return}
+  setMode("cut");mot.path=[];
   if(sp.type==="post"){await say([["narr",sp.msg]]);setMode("play");return}
-  if(sp.type==="boat"){await say([["mot","작은 배가 묶여 있다."],["sam","언젠가 이걸 타고 섬에 갈 수 있을 것 같아."]]);setMode("play");return}
   const fx=sp.x*TS+8,fy=sp.y*TS+(sp.type==="tree"||sp.type==="palm"?-10:8);
   sp.sh=2;SHAKE.add(sp);
   if(sp.type==="sand"){for(let i=0;i<3;i++){noise(.12,{f:900,vol:.06});burst(fx,fy,5,{type:"puff",col:"#f3dfa8",sp:24,up:24,g:80});mot.z=2;await sleep(160);mot.z=0;await sleep(90)}}
@@ -2653,6 +2931,7 @@ function treasureHtml(){
 /* ── 부탁 없는 친구: 집 둘레를 천천히 돌아다닌다 ── */
 function exploreTick(dt){
   for(const sp of SHAKE){sp.sh=Math.max(0,sp.sh-dt*6);if(!sp.sh)SHAKE.delete(sp)}
+  seaTick();
   if(mode!=="play")return;
   for(const a of ACTORS)if(a.wander&&!a.path.length){
     a.wt=(a.wt===undefined?rnd(1,3):a.wt)-dt;if(a.wt>0)continue;a.wt=rnd(2.5,6);
@@ -2660,7 +2939,7 @@ function exploreTick(dt){
     if(walkable(W,x,y,a,true)){const p=pathTo(W,a.tx,a.ty,x,y,a,true);if(p&&p.length&&p.length<=a.wander*3)a.go(p)}
   }
   if(W===FOREST&&kkomul.moving&&Math.random()<dt*5)spawn({x:kkomul.px+rnd(-3,3),y:kkomul.py-1,life:2.4,col:"#f2f7ff",s:1});
-  if(W===BEACH&&Math.random()<dt*.2)noise(1.4,{f:420,vol:.025});
+  if((W===BEACH||W===ISLAND)&&Math.random()<dt*.2)noise(1.4,{f:420,vol:.025});
 }
 async function chatWander(a){
   setMode("cut");face(mot,a);a.path=a.path.slice(0,1);await sleep(a.path.length?300:0);face(a,mot);mot.path=[];
@@ -2668,8 +2947,148 @@ async function chatWander(a){
   await say([[a.id,a.lines[a.li]]]);setMode("play");
 }
 
+/* ── 배: 바닷가와 섬을 오간다. 탄 쪽(타고 내린 곳)에만 있다 ──
+   sand = 모래에 박혀 있음(8과 첫 부탁 전) · sink = 가라앉은 정도 · crabs = 옆에서 헤엄치는 게 식구(8과 셋째 부탁 뒤) · riders = 탄 것(꼬물이 · 오갈 때 둘) */
+let BEACH_BOAT=null,ISLE_BOAT=null;
+const BOAT_IMG=makeBoat();
+const BOAT={world:null,tx:21,ty:SEA_Y,px:21*TS+8,py:SEA_Y*TS+16,sink:0,z:0,sand:0,crabs:0,riders:[]};
+const RZ=a=>a.kind==="dot"?12:13;
+function drawBoat(g){
+  if(BOAT.world!==W)return;
+  const b=BOAT,X=Math.round(b.px),bob=b.sand?0:Math.round(Math.sin(T*1.4)*1.2),Y=Math.round(b.py-20-b.z+b.sink)+bob,cf=()=>animalFrame("crab",{step:Math.floor(T*4)%2});
+  const crab=(dx,dy)=>{const f=cf(),cx=X+dx,cy=Math.round(b.py-4+dy+Math.sin(T*2+dx)*1.5);g.drawImage(f,0,0,f.width,12,cx-14,cy-12,f.width,12);R(g,"#e6f7ff",cx-12,cy,24,1)};
+  if(b.crabs){crab(-31,-1);crab(31,-1)}
+  if(b.sink>0){g.save();g.beginPath();g.rect(X-40,Y-40,80,Math.round(b.py-6)-(Y-40));g.clip()}
+  g.drawImage(BOAT_IMG,X-22,Y);
+  if(b.sink>0)g.restore();
+  if(b.crabs)crab(0,11);
+}
+/* 배 자리: 바닷가(21, SEA_Y) · 섬(ISLE_DOCK). 모래에 박혀 있으면 한 칸 위, 그 세 칸은 막히고 누르면 배 */
+function boatAt(w,sand){
+  const d=w===ISLAND?ISLE_DOCK:{x:21,y:SEA_Y};
+  Object.assign(BOAT,{world:w,sand:sand?1:0,tx:d.x,ty:sand?d.y-1:d.y,px:d.x*TS+8,py:(sand?d.y-1:d.y)*TS+16,sink:0,z:0});
+  if(w===BEACH)for(const bx of[20,21,22]){BEACH.setSolid(bx,SEA_Y-1,sand?1:0);if(sand)BEACH.pokes.set(bx+","+(SEA_Y-1),BEACH_BOAT);else BEACH.pokes.delete(bx+","+(SEA_Y-1))}
+}
+function ride(a,seat){a.ride=1;a.seat=seat;a.path=[];a.moving=false;if(!BOAT.riders.includes(a))BOAT.riders.push(a);seaTick()}
+function unride(a){a.ride=0;const i=BOAT.riders.indexOf(a);if(i>=0)BOAT.riders.splice(i,1)}
+async function hopOn(a,seat){
+  const x0=a.px,y0=a.py;SFX.pop();
+  await tween(420,t=>{a.px=lerp(x0,BOAT.px+seat,t);a.py=lerp(y0,BOAT.py+1,t);a.z=(RZ(a)-BOAT.sink)*t+Math.sin(t*Math.PI)*10});
+  ride(a,seat);SFX.plop();
+}
+async function hopOff(a,x,y){
+  const x0=a.px,y0=a.py,z0=a.z;unride(a);SFX.pop();
+  await tween(380,t=>{a.px=lerp(x0,x*TS+8,t);a.py=lerp(y0,y*TS+16,t);a.z=z0*(1-t)+Math.sin(t*Math.PI)*8});
+  a.z=0;a.place(x,y);
+}
+/* 매 프레임: 탄 것은 배와 같이 흔들린다. 배에서 잠든 꼬물이는 가끔 z */
+function seaTick(){
+  if(!BOAT.riders.length)return;
+  const bob=BOAT.sand?0:Math.round(Math.sin(T*1.4)*1.2);
+  for(const a of BOAT.riders){a.px=BOAT.px+a.seat;a.py=BOAT.py+1;a.z=RZ(a)-BOAT.sink+BOAT.z-bob;a.tx=BOAT.tx;a.ty=BOAT.ty}
+  if(kkomul.ride&&BOAT.world===W&&Math.random()<.012)spawn({type:"z",x:kkomul.px+4,y:kkomul.py-kkomul.z-22,vx:8,vy:-14,g:0,life:1.4});
+}
+/* 과가 바뀔 때(applySaved): 배 · 게 식구 · 꼬물이 자리. 8과부터 꼬물이는 바닷가에 있다 */
+function seaSync(){
+  const L8=LESSON.no>=8;
+  for(const a of BOAT.riders.slice())unride(a);
+  boatAt(BEACH,LESSON.no===8&&!S.done.jipge8a);
+  BOAT.crabs=L8&&S.done.jipge8b?1:0;kkomul.rot=0;kkomul.z=0;
+  if(L8&&S.done.kkomul8){kkomul.world=BEACH;ride(kkomul,12);kkomul.wander=0;kkomul.lines=WANDER_LINES.kkomul3}
+  else{const h=L8?{x:17,y:11}:{x:21,y:28};kkomul.world=L8?BEACH:FOREST;kkomul.wander=2;kkomul.wh=h;kkomul.place(h.x,h.y);kkomul.lines=L8?WANDER_LINES.kkomul2:WANDER_LINES.kkomul}
+}
+function makeSea(){
+  jipge.world=BEACH;
+  const bw={get y(){return BOAT.py},get x(){return BOAT.px},draw:g=>drawBoat(g)};
+  BEACH.dyn.push(wrapA(kkomul),bw);ISLAND.dyn=[mot,sam,kkomul].map(wrapA);ISLAND.dyn.push(bw);
+}
+const seaReady=()=>LESSON.no>8||LESSON.no===8&&LESSON.quests.every(q=>S.done[q.id]);
+const boatTip=()=>({px:BOAT.px-10,py:BOAT.py-14});
+function seaArrow(g){
+  if(!LESSON.island||signDone()||doneCount()<LESSON.quests.length)return;
+  if(W===ISLAND)drawArrow(g,ISLE_SIGN.x*TS+10,ISLE_SIGN.y*TS-18);
+  else if(W===BEACH&&BOAT.world===W)drawArrow(g,BOAT.px-10,BOAT.py-26);
+}
+async function boatPoke(){
+  if(W===ISLAND)return sail(BEACH);
+  if(seaReady())return sail(ISLAND);
+  setMode("cut");mot.path=[];face(mot,BOAT);
+  if(LESSON.no===8)await say([["mot",BOAT.sand?"배가 모래에 콱 박혀 있다.":"배가 둥실 떠 있다."],["sam","집게랑 꼬물이 부탁을 들어주면 섬에 갈 수 있을 것 같아."]]);
+  else await say([["mot","작은 배가 묶여 있다."],["sam","언젠가 이걸 타고 섬에 갈 수 있을 것 같아."]]);
+  setMode("play");
+}
+/* 배 타고 가기: 둘이 타고(꼬물이 · 게 식구도 같이) 아래로 나가서, 건너편 선착장으로 들어온다. home = 집으로 버튼(바닷가에 닿으면 오두막까지 걷는다) */
+async function sail(to,home){
+  if(mode!=="play")return;
+  setMode("cut");mot.path=[];mot.script=true;sam.follow=false;sam.path=[];
+  const{x,y}=BT();
+  await Promise.all([walkW(mot,x,y-1),walkW(sam,x-1,y-1)]);mot.dir=sam.dir="d";await sleep(150);
+  cam.follow=BOAT;await hopOn(sam,-13);await hopOn(mot,-1);await sleep(300);
+  if(to===ISLAND&&!S.isle)await say([["mot","출발!"],["jipge","집게! 집게! 영차! 영차!"]]);
+  SFX.splash();const y0=BOAT.py;
+  await tween(2200,t=>{BOAT.py=y0+t*t*150;if(Math.random()<.3)burst(BOAT.px+rnd(-20,20),BOAT.py-4,2,{type:"splash",sp:20,up:18,g:120,l0:.2,l1:.4})});
+  await fade(1);
+  boatAt(to,0);if(kkomul.ride)kkomul.world=to;
+  switchWorld(to);mot.script=true;
+  const yd=BOAT.py;BOAT.py=yd+150;cam.follow=BOAT;cam.snap=1;seaTick();
+  await fade(0);
+  await tween(1800,t=>{BOAT.py=yd+150*(1-ease(t))});BOAT.py=yd;SFX.thud();
+  const d=BT();await hopOff(mot,d.x,d.y-1);await hopOff(sam,d.x-1,d.y-1);
+  mot.dir=sam.dir="u";TRAIL.length=0;TRAIL.push({x:d.x-1,y:d.y-1},{x:d.x,y:d.y-1},{x:d.x,y:d.y-1});
+  mot.script=false;sam.follow=true;cam.follow=mot;
+  if(to===ISLAND&&!S.isle){S.isle=1;save();await say([["narr","처음 와 보는 섬."],["mot","우와… 섬 한가운데에 표지판이 있어!"],["sam","숫자가 「"+(LESSON.no+1)+"」야. 다음 길은 여기서 열리나 봐."]])}
+  setMode("play");
+  if(home){mot.homeAfter=true;const p=pathTo(W,mot.tx,mot.ty,BEACH_IN.x,BEACH_IN.y,mot,true);if(p&&p.length)mot.path=p}
+}
+
+/* ── 섬(8과 끝에 열린다): 가운데 표지판 · 보물 셋 · 아래쪽 선착장 ── */
+const ISLE_W=24,ISLE_H=22,ISLE_SEA=15,ISLE_DOCK={x:12,y:ISLE_SEA},ISLE_SIGN={x:12,y:7};
+const isleD=(x,y)=>{const dx=(x-11.5)/8.6,dy=(y-7.5)/6.2;return dx*dx+dy*dy};
+const isleLand=(x,y)=>isleD(x,y)<=1||(y>=12&&y<ISLE_SEA&&x>=11&&x<=13);
+function buildIsland(){
+  const w=new World("island",ISLE_W,ISLE_H),rng=seeded(88),PALM=makePalm(),ROCK=makeRock(),TR=[makeTree("green",45),makeTree("pink",46)];
+  for(let y=0;y<ISLE_H;y++)for(let x=0;x<ISLE_W;x++){
+    if(!isleLand(x,y)){w.setK(x,y,K.WATER);w.setSolid(x,y);w.water.push({x,y})}else w.setK(x,y,isleD(x,y)<=.4?K.GRASS:K.SAND);
+  }
+  for(const[x,y]of[[3,7],[20,7]]){w.setSolid(x,y);const sp=addPoke(w,x,y,"rock");w.draws.push({y:y*TS+15,x:x*TS,draw(g){g.drawImage(ROCK,x*TS-3+shk(sp),y*TS)}})}
+  for(const[x,y]of[[5,5],[18,4],[4,10],[18,11],[8,12]]){w.setSolid(x,y);const sp=addPoke(w,x,y,"palm");
+    w.draws.push({y:y*TS+16,x:x*TS,draw(g,t){g.drawImage(PALM,x*TS+8-23+shk(sp)+Math.round(Math.sin(t*.8+x)*.6),y*TS+16-59)}})}
+  for(const[x,y,i]of[[9,5,0],[15,9,1]]){w.setSolid(x,y);const T0=TR[i],sp=addPoke(w,x,y,"tree"),ph=rng()*6;
+    w.draws.push({y:y*TS+16,x:x*TS,draw(g,t){T0.draw(g,x*TS+8+shk(sp),y*TS+16,Math.round(Math.sin(t*1.1+ph)*.8))}})}
+  for(const[x,y]of[[7,3],[16,12],[14,3]]){const sp=addPoke(w,x,y,"sand"),ph=rng()*3;
+    w.draws.push({y:y*TS+6,x:x*TS,draw(g,t){if(sp.used||!treasureLeft("island"))return;R(g,"#e2c886",x*TS+4,y*TS+11,8,2);R(g,"#ecd59a",x*TS+5,y*TS+10,6,1);if((t*1.2+ph)%2.4<.4)g.drawImage(PIX.star,x*TS+5,y*TS+4)}})}
+  {const{x,y}=ISLE_SIGN;w.setSolid(x,y);addPoke(w,x,y,"sign");w.draws.push({y:y*TS+16,x:x*TS,draw(g){g.drawImage(makeSign(LESSON.no+1),x*TS-2,y*TS-8)}})}
+  ISLE_BOAT=addPoke(w,ISLE_DOCK.x,ISLE_SEA,"boat");w.pokes.set((ISLE_DOCK.x-1)+","+ISLE_SEA,ISLE_BOAT);w.pokes.set((ISLE_DOCK.x+1)+","+ISLE_SEA,ISLE_BOAT);
+  /* 물가 거품 */
+  const land=(x,y)=>w.k(x,y)===K.SAND||w.k(x,y)===K.GRASS,shore=w.water.filter(t=>DIRS.some(([a,b])=>land(t.x+a,t.y+b)));
+  w.decals.push({draw(g){for(const s of shore){const X=s.x*TS,Y=s.y*TS;if(X<cam.x-16||X>cam.x+view.w||Y<cam.y-16||Y>cam.y+view.h)continue;
+    const o=Math.round(Math.sin(T*1.6+s.x*.7+s.y)*1.5)+1;
+    if(land(s.x,s.y-1))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+i+(o&1),Y+o,2,1);
+    if(land(s.x,s.y+1))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+i+(o&1),Y+TS-1-o,2,1);
+    if(land(s.x-1,s.y))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+o,Y+i+(o&1),1,2);
+    if(land(s.x+1,s.y))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+TS-1-o,Y+i+(o&1),1,2)}}});
+  w.ground=paintIsland(w,rng);
+  return w;
+}
+function paintIsland(w,rng){
+  const o=mk(w.w*TS,w.h*TS),g=o.x,land=(x,y)=>w.k(x,y)===K.SAND||w.k(x,y)===K.GRASS;
+  const near=(x,y)=>{for(let r=1;r<=3;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(land(x+dx,y+dy))return r;return 4};
+  for(let ty=0;ty<w.h;ty++)for(let tx=0;tx<w.w;tx++){
+    const k=w.k(tx,ty),X=tx*TS,Y=ty*TS;
+    if(k===K.WATER){const r=Math.sqrt(isleD(tx,ty)),d=near(tx,ty)===1?1:r<1.3?2:r<1.55?3:4;R(g,["","#8fd6ee","#7fc8e8","#6dbae0","#5eacd6"][d],X,Y,TS,TS);
+      for(let i=0;i<3;i++)R(g,d<3?"#6db9de":"#4f9ccb",X+((rng()*12)|0),Y+((rng()*15)|0),3+((rng()*3)|0),1);continue}
+    if(k===K.GRASS){R(g,"#86c06c",X,Y,TS,TS);for(let i=0;i<7;i++)R(g,["#79b362","#94cc7a","#6ba556"][(rng()*3)|0],X+((rng()*14)|0),Y+((rng()*14)|0),1+((rng()*2)|0),1);
+      if(rng()<.3){const fx=X+2+((rng()*11)|0),fy=Y+2+((rng()*11)|0),c=pick(["#f4acc8","#fff6a8","#ffffff"]);R(g,c,fx,fy,1,1);R(g,c,fx+2,fy,1,1);R(g,c,fx+1,fy-1,1,1);R(g,c,fx+1,fy+1,1,1);R(g,"#e8a317",fx+1,fy,1,1)}
+      continue}
+    const wet=DIRS.some(([a,b])=>w.k(tx+a,ty+b)===K.WATER);R(g,wet?"#e8d09a":"#f3dfa8",X,Y,TS,TS);
+    for(let i=0;i<6;i++)R(g,rng()<.5?(wet?"#dcc088":"#e8cf8f"):"#fbecc6",X+((rng()*15)|0),Y+((rng()*15)|0),1,1);
+    for(const[a,b]of DIRS)if(w.k(tx+a,ty+b)===K.GRASS)for(let i=0;i<TS;i++)if(rng()<.5){const px=a?X+(a>0?TS-1:0):X+i,py=b?Y+(b>0?TS-1-((rng()*2)|0):0):Y+i;R(g,"#86c06c",px,py,1,1)}
+  }
+  return o.c;
+}
+
 /* ── 화면: 시작 · 그리기 · 입력 · 말 · 문장칸 · 일기장 · 꾸미기 ── */
-let FOREST,CABIN,BEACH,W=null,mot,sam,tori,dori,bami,pipi,red,yel,kkomul,jipge,cv,g,T=0,last=0,FIRE=[],mode="title",B=null,advance=null,DECOR=null;
+let FOREST,CABIN,BEACH,ISLAND,W=null,mot,sam,tori,dori,bami,pipi,red,yel,kkomul,jipge,cv,g,T=0,last=0,FIRE=[],mode="title",B=null,advance=null,DECOR=null;
 const props={},TRAIL=[],WR={},PORT={},FURL={};
 const cam={x:0,y:0,shake:0,fy:.5,follow:null,snap:1};
 const view={w:200,h:400,S:2};
@@ -2714,10 +3133,11 @@ function makeProps(){
 
 /* ── 세상 바꾸기 · 카메라 ── */
 function switchWorld(w){
-  W=w;ACTORS=w===FOREST?[mot,sam,tori,dori,bami,pipi,red,yel,kkomul]:w===BEACH?[mot,sam,jipge]:[mot,sam];
+  /* 친구는 저마다 사는 곳(world, 없으면 숲)에만 있다. 꼬물이는 8과부터 바닷가 · 배 */
+  W=w;ACTORS=w===CABIN?[mot,sam]:[mot,sam,...[tori,dori,bami,pipi,red,yel,kkomul,jipge].filter(a=>(a.world||FOREST)===w)];
   cam.snap=1;TRAIL.length=0;PART.length=0;cam.follow=mot;cam.fy=.5;
   if(w===CABIN)rebuildInterior();
-  $("#chip").textContent=w===FOREST?LESSON.no+"과 · "+LESSON.core.replace("영어는 ","").replace("이다",""):w===BEACH?"바닷가":"우리 오두막";
+  $("#chip").textContent=w===FOREST?LESSON.no+"과 · "+LESSON.core.replace("영어는 ","").replace("이다",""):w===BEACH?"바닷가":w===ISLAND?"섬":"우리 오두막";
   syncHud();
 }
 function resize(){
@@ -2735,10 +3155,10 @@ function updateCam(dt){
 
 /* ── 그리기 ── */
 function drawActor(g,a){
-  if(!a.vis)return;
+  if(!a.vis||(a.world&&a.world!==W))return;
   const x=Math.round(a.px),y=Math.round(a.py),hop=a.kind==="animal"&&a.moving&&!a.nohop?Math.abs(Math.sin(a.walkT*11))*3.5:0,z=a.z+hop;
   const sw=Math.max(3,Math.round((a.kind==="animal"?(a.sp==="bird"?6:a.strip?9:10):7)*(1-Math.min(.5,Math.max(0,z)/16))));
-  if(!a.swim){R(g,"rgba(30,50,30,.26)",x-sw,y-2,sw*2,2);R(g,"rgba(30,50,30,.26)",x-sw+2,y-3,sw*2-4,1)}
+  if(!a.swim&&!a.ride){R(g,"rgba(30,50,30,.26)",x-sw,y-2,sw*2,2);R(g,"rgba(30,50,30,.26)",x-sw+2,y-3,sw*2-4,1)}
   const sink=a.swim?8+Math.round(Math.sin(T*5)):0;
   if(a.swim){g.save();g.beginPath();g.rect(x-40,y-120,80,117);g.clip();g.translate(0,sink)}
   let headY;
@@ -2808,14 +3228,16 @@ function drawGuide(g){
 function guideTarget(){
   if(mode!=="play")return null;
   if(W===CABIN)return S.exited?null:{px:5*TS+8,py:(CABIN_H-1)*TS};
-  if(W===BEACH)return null;
   if(!S.exited)return null;
-  const q=LESSON.quests.find(q=>!S.done[q.id]);
-  if(q){const a=ent(q.npc);return{px:a.px,py:a.py-14}}
-  return signDone()?null:{px:17*TS+8,py:4*TS};
+  const toSea={px:FOREST_OUT.x*TS+8,py:FOREST_OUT.y*TS},q=LESSON.quests.find(q=>!S.done[q.id]);
+  if(q){const a=ent(q.npc);if(ACTORS.includes(a))return{px:a.px,py:a.py-14};return W===FOREST&&LESSON.region==="beach"?toSea:W===ISLAND?boatTip():null}
+  if(signDone())return null;
+  /* 8과: 끝 표지판은 섬에 있다 */
+  if(LESSON.island)return W===FOREST?toSea:W===BEACH?boatTip():W===ISLAND?{px:ISLE_SIGN.x*TS+8,py:ISLE_SIGN.y*TS}:null;
+  return W===FOREST?{px:17*TS+8,py:4*TS}:null;
 }
 function render(){
-  g.setTransform(1,0,0,1,0,0);R(g,W===FOREST?"#2f4a35":W===BEACH?"#5eacd6":"#3a2a22",0,0,view.w,view.h);
+  g.setTransform(1,0,0,1,0,0);R(g,W===FOREST?"#2f4a35":W===BEACH||W===ISLAND?"#5eacd6":"#3a2a22",0,0,view.w,view.h);
   const cx=Math.round(cam.x+(cam.shake?rnd(-cam.shake,cam.shake):0)),cy=Math.round(cam.y+(cam.shake?rnd(-cam.shake,cam.shake):0));
   g.save();g.translate(-cx,-cy);
   g.drawImage(W.ground,0,0);
@@ -2828,8 +3250,9 @@ function render(){
   if(W===FOREST){
     drawFog(g);drawClouds(g);
     if(S.owned.some(id=>!S.placed.find(p=>p.id===id)))drawArrow(g,DOOR_OUT.x*TS+8,DOOR_OUT.y*TS-8);
-    if(doneCount()===LESSON.quests.length&&!signDone())drawArrow(g,17*TS+10,4*TS-18);
+    if(doneCount()===LESSON.quests.length&&!signDone()&&!LESSON.island)drawArrow(g,17*TS+10,4*TS-18);
   }else if(W===CABIN&&!S.exited)drawArrow(g,5*TS+8,(CABIN_H-1)*TS-6);
+  else seaArrow(g);
   g.restore();
   lighting(g);
   if(W===FOREST&&TODN>.2){
@@ -3077,7 +3500,8 @@ async function castSentence(q,ws){
 /* ── 이야기 흐름 ── */
 async function talk(a){
   if(mode!=="play")return;
-  if(a.lines){chatWander(a);return}
+  /* 돌아다니는 친구(집게 · 꼬물이)도 이번 과 부탁이 있으면 부탁부터. 부탁 무대(region) 밖에선 말만 */
+  if(a.lines&&!(LESSON.quests.some(q=>q.npc===a.id)&&(!LESSON.region||W.id===LESSON.region))){chatWander(a);return}
   const q=LESSON.quests.find(q=>q.npc===a.id&&!S.done[q.id]);
   setMode("cut");face(mot,a);face(a,mot);mot.path=[];
   if(q){
@@ -3094,6 +3518,7 @@ async function readSign(){
   if(mode!=="play")return;
   setMode("cut");mot.path=[];
   if(doneCount()<LESSON.quests.length){await say([["narr","표지판에 큼직한 숫자 「"+(LESSON.no+1)+"」가 새겨져 있다."],["narr","친구들의 부탁을 다 들어주면 다음 길이 열릴 것 같아."]]);setMode("play");return}
+  if(LESSON.island&&W!==ISLAND){await say([["narr","표지판에 큼직한 숫자 「"+(LESSON.no+1)+"」가 새겨져 있다."],["narr","그런데 화살표가 바다 쪽을 가리킨다. 배를 타고 섬에 가 봐야 할 것 같아."]]);setMode("play");return}
   S.ended=Math.max(S.ended||0,LESSON.no);save();showEnd();
 }
 function showEnd(){
@@ -3111,7 +3536,8 @@ function signDone(){return(S.ended||0)>=LESSON.no&&!LESSONS[LESSON.no]}
 async function startLesson(no){
   setMode("cut");await fade(1);
   S.lesson=no;S.bag=0;save();applySaved();
-  switchWorld(FOREST);mot.place(18,6);mot.dir="u";sam.place(17,6);sam.dir="u";TRAIL.push({x:18,y:6},{x:18,y:6},{x:18,y:6});
+  if(LESSON.begin)LESSON.begin();
+  else{switchWorld(FOREST);mot.place(18,6);mot.dir="u";sam.place(17,6);sam.dir="u";TRAIL.push({x:18,y:6},{x:18,y:6},{x:18,y:6})}
   await fade(0);
   if(LESSON.start)await say(LESSON.start);
   toast("「!」가 뜬 친구에게 가 볼까요?",3400);setMode("play");
@@ -3120,6 +3546,7 @@ async function startLesson(no){
 function goHome(){
   if(mode!=="play"||W===CABIN)return;
   SFX.tap();mot.tok++;
+  if(W===ISLAND){sail(BEACH,1);return}
   const to=W===BEACH?BEACH_IN:DOOR_OUT,p=pathTo(W,mot.tx,mot.ty,to.x,to.y,mot,true);
   if(!p){toast("길이 막혔어요. 조금 옮긴 뒤 다시 눌러 보세요",2400);return}
   mot.homeAfter=W===BEACH;
@@ -3232,7 +3659,7 @@ function applySaved(){
   LESSON=LESSONS[clamp(S.lesson||1,1,LESSONS.length)-1];pipi.vis=LESSON.no>=2;red.vis=yel.vis=LESSON.no===4;
   TOD=todAt(doneCount());TOD_TARGET=TOD;
   if(S.done.bami){props.log.vis=false;buildBridge();FOG.a=0;bami.place(14,6);bami.home={x:14,y:6};FOREST.setSolid(LOG_AT.x,LOG_AT.y,0)}
-  lessonProps();
+  lessonProps();seaSync();
   refreshMarkers();
 }
 function showTitle(){
@@ -3266,7 +3693,7 @@ function setupDom(){
 async function boot(){
   load();await dotReady;dexLoad();
   cv=$("#cv");resize();
-  FOREST=buildForest();CABIN=buildCabin();BEACH=buildBeach();makeActors();makeProps();
+  FOREST=buildForest();CABIN=buildCabin();BEACH=buildBeach();ISLAND=buildIsland();makeActors();makeProps();makeSea();
   const r=seeded(9);for(let i=0;i<44;i++)FIRE.push({x:20+r()*(FOREST_W*TS-40),y:20+r()*(FOREST_H*TS-60),ph:r()*6.3,sp:.5+r()});
   applySaved();setupDom();setupInput();showTitle();requestAnimationFrame(loop);
   if(DEV)devStart();
@@ -3288,6 +3715,16 @@ function devStart(){
   if(/^(l7|b7p|b7t|b7b|end7)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1,tori3:1,pipi3:1,dori3:1,bami3:1,tori4:1,dori4:1,pipi4:1,tori5:1,dori5:1,pipi5:1,tori6:1,dori6:1,bami6:1};S.ended=6;S.lesson=7;S.owned=[...all,"fishbowl","vase","piano","basket","musicbox","cushion","scarfrack","mirror","gramophone","crate","acornjar","nest","bunnydoll","applebowl","bearlamp"];if(DEV==="end7"){S.done.pipi7=1;S.done.tori7=1;S.done.bami7=1}applySaved();switchWorld(FOREST);setMode("play");
     const t={l7:[18,6,17,6],end7:[18,6,17,6],b7p:[22,6,21,6],b7t:[10,5,10,4],b7b:[15,6,15,7]}[DEV];mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
     const b={b7p:"pipi7",b7t:"tori7",b7b:"bami7"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end7"){S.ended=7;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l8|b8j|b8k|b8c|sail8|end8|isle)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1,tori3:1,pipi3:1,dori3:1,bami3:1,tori4:1,dori4:1,pipi4:1,tori5:1,dori5:1,pipi5:1,tori6:1,dori6:1,bami6:1,pipi7:1,tori7:1,bami7:1};S.ended=7;S.lesson=8;S.beach=1;S.owned=[...all,"fishbowl","vase","piano","basket","musicbox","cushion","scarfrack","mirror","gramophone","crate","acornjar","nest","bunnydoll","applebowl","bearlamp","birdbath","cuptray","honeypot"];
+    if(DEV==="b8c")S.done.jipge8a=S.done.kkomul8=1;
+    if(/^(sail8|end8|isle)$/.test(DEV)){S.done.jipge8a=S.done.kkomul8=S.done.jipge8b=1;S.owned.push("lifering","hourglass","shipbottle")}
+    if(DEV==="end8"||DEV==="isle")S.isle=1;
+    applySaved();
+    if(DEV==="end8"||DEV==="isle"){boatAt(ISLAND,0);kkomul.world=ISLAND;switchWorld(ISLAND);mot.place(12,9);sam.place(11,9);TRAIL.push({x:12,y:9},{x:12,y:9},{x:12,y:9})}
+    else{switchWorld(BEACH);const t={l8:[19,9,18,9],b8j:[17,9,17,10],b8k:[18,11,19,11],b8c:[17,9,17,10],sail8:[21,12,20,12]}[DEV];mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
+      if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
+    setMode("play");
+    const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l3|b3t|b3p|b3d|end3|l3b|b3b)$/.test(DEV)){S.done={tori:1,dori:1,bami:1,bami2:1,pipi1:1,pipi2:1};S.ended=2;S.lesson=3;S.owned=[...all,"fishbowl","vase","piano"];if(DEV==="end3"||DEV==="l3b"||DEV==="b3b"){S.done.tori3=1;S.done.pipi3=1;S.done.dori3=1}if(DEV==="end3")S.done.bami3=1;applySaved();switchWorld(FOREST);setMode("play");
     const t={l3:[18,6],end3:[18,6],b3t:[11,5],b3p:[22,6],b3d:[27,4],l3b:[16,5],b3b:[13,5]}[DEV];mot.place(t[0],t[1]);sam.place(t[0],t[1]+1);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]});
     const b={b3t:"tori3",b3p:"pipi3",b3d:"dori3",b3b:"bami3"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end3"){S.ended=3;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
