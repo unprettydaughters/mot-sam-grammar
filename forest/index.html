@@ -3741,7 +3741,8 @@ function prints14(x0,x1,cloud){
 async function stamp14(P,ms){for(let i=1;i<=P.n;i++){P.shown=i;tone(P.cloud?660:440+i*30,.05,{type:"square",vol:.035});await sleep(ms)}}
 const SPR14=(()=>{
   let o=mk(18,7),x=o.x;blob(x,9,4,8,2.6,["#5fa04a","#8fc46a","#3f7a32"]);R(x,"#3f7a32",2,4,14,1);const bed=outline(o,"#2f5a24").c;
-  o=mk(28,14);x=o.x;blob(x,9,8,7,5,["#6c7488","#8a93a8","#4c5468"]);blob(x,17,6,8,6,["#6c7488","#8a93a8","#4c5468"]);blob(x,22,9,5,4,["#6c7488","#8a93a8","#4c5468"]);const cloud=outline(o,"#3d3a4a").c;
+  o=mk(28,18);x=o.x;const CC=["#4a5a7a","#8a9ac0","#34405a"];blob(x,9,8,7,5,CC);blob(x,17,6,8,6,CC);blob(x,22,9,5,4,CC);R(x,"#c8d4ee",11,1,7,1);R(x,"#c8d4ee",6,4,3,1);
+  for(const[a,b]of[[8,14],[14,15],[20,14]]){R(x,"#6fa8dc",a,b,1,2);R(x,"#6fa8dc",a+1,b+2,1,1)}const cloud=outline(o,"#26304a").c;
   o=mk(9,8);x=o.x;blob(x,4.5,4.5,4,3.2,["#c03a52","#e0506a","#8a2a3a"]);for(const[a,b]of[[3,2],[4,2],[5,2],[3,3],[3,4],[4,4],[5,4],[5,5],[3,6],[4,6],[5,6]])R(x,"#ffffff",a,b,1,1);const sstone=outline(o,"#3d2616").c;
   return{bed,cloud,sstone};
 })();
@@ -3752,17 +3753,17 @@ function dest14(A){
     if(d.gone)return;g.save();g.globalAlpha=d.a;const x=Math.round(d.x),y=BY14;
     if(A==="eat")g.drawImage(COCO9,x-4,y-9);
     else if(A==="sleep")g.drawImage(SPR14.bed,x-9,y-6);
-    else{const k=d.up,c=k>.5?"#5fa04a":"#a8a04a";R(g,"#8a5a2a",x-4,y-2,9,2);R(g,c,x,y-2-Math.round(4+4*k),1,Math.round(4+4*k));
-      const hy=y-2-Math.round(4+4*k);R(g,c,x-3+Math.round(2*k),hy+Math.round(3*(1-k)),3,2);R(g,c,x+1,hy+Math.round(3*(1-k)),3,2)}
+    else{const k=d.up,c=k>.5?"#5fa04a":"#a8a04a";R(g,"#3d2616",x-7,y-4,15,4);R(g,"#8a5a2a",x-6,y-3,13,3);const sh=Math.round(6+5*k),hy=y-3-sh;R(g,c,x,hy,2,sh);
+      R(g,c,x-5+Math.round(2*k),hy+Math.round(4*(1-k)),5,3);R(g,c,x+2,hy+Math.round(4*(1-k)),5,3)}
     g.restore()}};
   W.dyn.push(d.w);return d;
 }
 function sstone14(){const s={x:DEST14-14};s.w={get y(){return BY14-2},get x(){return s.x},draw:g=>g.drawImage(SPR14.sstone,Math.round(s.x-4),BY14-8)};W.dyn.push(s.w);return s}
 /* 먹구름: it의 몸. 땅엔 그림자 */
 function cloud14(){
-  const c={px:START14,py:BY14,z:34,a:0,rot:0,dx:0};
+  const c={px:START14,py:BY14,z:20,a:0,rot:0,dx:0};
   c.w={get y(){return c.py},get x(){return c.px},draw:g=>{g.save();g.globalAlpha=c.a*.25;R(g,"#3d3a4a",Math.round(c.px)-9,c.py-1,18,2);g.globalAlpha=c.a;
-    g.translate(Math.round(c.px+c.dx),Math.round(c.py-c.z));g.rotate(c.rot);g.drawImage(SPR14.cloud,-14,-10);g.restore()}};
+    g.translate(Math.round(c.px+c.dx),Math.round(c.py-c.z));g.rotate(c.rot);g.drawImage(SPR14.cloud,-14,-16);g.restore()}};
   W.dyn.push(c.w);return c;
 }
 const hop14=(a,h,ms)=>tween(ms,t=>{a.z=(a.base||0)+Math.sin(t*Math.PI)*h});
@@ -3781,7 +3782,7 @@ async function scene14(S,kind,A,right,win,html,ko,be){
   await withScene(FOCUS14,async()=>{
     castHtml(html,ko);
     const d=dest14(A),extra=[d];let a;
-    if(S.it){a=cloud14();extra.push(a);await tween(500,t=>{a.a=t;a.z=34+10*(1-t)});tone(110,.5,{to:80,type:"sine",vol:.05})}
+    if(S.it){a=cloud14();extra.push(a);await tween(500,t=>{a.a=t;a.z=20+10*(1-t)});tone(110,.5,{to:80,type:"sine",vol:.05})}
     else{a=S.a;await goTo11(a,START14,11);a.dir="r"}
     a.base=a.id?0:a.z;await sleep(250);
     if(kind==="video")await video14(a,A,d);
