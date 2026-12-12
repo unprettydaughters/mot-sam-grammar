@@ -71,6 +71,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .ing12{display:inline-block;padding:0 6px;border-radius:8px;background:#e6f4e4;color:#2f6b3a;box-shadow:inset 0 0 0 1.5px #9fd0a2}
 #castEn .vid12{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;background:#3d3a4a;color:#fff;font-size:.7em;vertical-align:middle}
 #castEn .pp13{display:inline-block;padding:0 6px;border-radius:3px 8px 8px 3px;background:#fff6d8;color:#7a5a1a;box-shadow:inset 0 0 0 1.5px #e0c27a}
+#castEn .go14{display:inline-block;padding:0 6px;border-radius:8px;background:#f4ead4;color:#7a5a2a;border:1.5px dashed #c9a46a;line-height:1.15}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -3605,6 +3606,250 @@ Object.assign(FURN,{
   shellchime:{name:"조개 풍경",foot:[1,1],draw:fw=>{const o=mk(fw,18),x=o.x;R(x,"#8a5a2a",2,1,12,2);for(const[a,h]of[[3,6],[7,9],[11,7]]){R(x,"#c9b8a0",a+1,3,1,h-3);blob(x,a+1.5,h+2,2.2,2,["#f6c8b8","#ffe4da","#d89a88"])}return outline(o,"#3d2616")}},
 });
 
+/* ── 14과: be 동사로 만드는 미래 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 무대: 섬, 13과 다음 날.
+   비틀기(발걸음): 모래 위에 발자국이 먼저 찍혀 있다. be는 서 있는 발판(am 작은 발판 · is 보통 발판),
+   going to는 이미 출발한 발걸음(발자국), 그 뒤 동사가 도착할 곳. 그래서 아직 안 했지만 가는 중인 일.
+   틀린 자리: be 없이 going to = 발자국만 혼자 걸어가고 주인은 남는다 · be 없이 eats = 매일 하는 일(낮밤이 바뀐다) ·
+   발판이 안 맞으면 작은 발판은 발이 삐져나와 미끄러지고 큰 발판은 시소처럼 기운다 ·
+   be 뒤에 바로 동사(is eat) = 발판엔 섰는데 발걸음이 없어 제자리 콩콩 · going to 뒤 eats = 길에 놓인 s 돌에 걸려 넘어진다 */
+Object.assign(WORD,{
+  "it":{ko:"날씨",t:"it"},"going to":{ko:"~할 거다",t:"go"},
+  "rain":{v:"rain",ko:"비가 온다"},"rains":{v:"rain",ko:"비가 온다"},
+});
+LESSONS.push({
+  no:14,title:"be 동사로 만드는 미래",legend:"Samdol going to eat.",core:"발걸음",region:"island",island:1,
+  arrow:"be going to는 이미 출발한 발걸음. 앞으로 일어날 일을 말한다",
+  endLine:"be going to는 이미 출발한 발걸음이에요. be 발판에 서서 going to 발자국을 따라가면, 동사가 도착할 곳이에요. 아직 안 했지만 벌써 가는 중인 일이에요.",
+  hint:"be going to는 <b>이미 출발한 발걸음</b>. 앞으로 일어날 일을 말한다",
+  slots:[],next:"be 동사의 과거형",free:1,max:4,parse:parse14,say:say9,groups:groups14,tick:tick6,tap:tap11,setup:setup14,begin:begin9,
+  start:[["narr","다음 날 아침. 모래 위에 발자국이 줄지어 찍혀 있어요."],["jipge","집게! 이 발자국 봐. 아직 아무도 안 걸었는데 벌써 찍혀 있어."],
+    ["mot","발판에 서서, 발자국을 따라가면, 도착할 곳이 있네."],["sam","응. be는 서 있는 발판, going to는 벌써 출발한 발걸음, 그 뒤 동사가 도착할 곳이야."],
+    ["sam","「be going to는 이미 출발한 발걸음. 앞으로 일어날 일을 말한다」. 오늘 배울 거야."]],
+  allDone:"발걸음 세 줄이 다 도착했어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge14a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 먹을 거다.",answer:["Samdol","is","going to","eat"],tiles:["eat","going to","is","Samdol","eats"],
+      tutorial:"삼돌이는 지금 먹는 게 아니라 먹으러 가는 중이에요. is 발판 → going to 발걸음 → eat 도착.",
+      intro:[["jipge","집게! 저기 코코넛 하나 놔뒀어. 삼돌이 거야."],["jipge","삼돌이 배가 꼬르륵해. 벌써 그쪽으로 발이 가고 있어."],["jipge","「삼돌이는 먹을 거다」. 발걸음 말해 줘!"]],
+      again:[["jipge","is 발판에 서서! going to 발걸음! 도착은 eat! 집게!"]],
+      thanks:[["jipge","발자국 따라 쭉 가서 냠냠! 집게!"],["jipge","발자국 매트 줄게. 오두막 문 앞에 깔아."]],
+      chat:["be는 발판, going to는 발걸음!","going to 뒤엔 s 없는 eat.","벌써 출발했으면 going to야. 집게!"],
+      reward:["footmat"],why:"먹으러 벌써 가는 중이에요. 한 명이라 is 발판, going to 발걸음, 도착할 곳 eat: Samdol is going to eat.",
+      miss:{"Samdol going to eat.":"발자국만 혼자 코코넛까지 걸어갔어! 삼돌이는 그 자리에 남았고요. 발을 디딜 be 발판이 없어서요. is going to.",
+        "Samdol going to eats.":"발자국만 혼자 걸어가고 삼돌이는 남았어! 발판 is가 없어요. 그리고 going to 뒤엔 s 없는 eat.",
+        "Samdol eats.":"삼돌이가 먹고, 해가 지고, 다음 날 또 먹고… 매일 하는 일이 됐어. 앞으로 먹으러 가는 중이면 is going to eat.",
+        "Samdol is eat.":"is 발판엔 섰는데 발걸음이 없어서 제자리에서 콩콩 뛰기만 해. be 뒤엔 going to 발걸음.",
+        "Samdol is eats.":"is 발판 위에서 제자리 콩콩! 발걸음 going to가 없어요. 도착할 곳은 s 없는 eat.",
+        "Samdol is going to eats.":"발자국 따라 잘 가다가 eats의 s 돌멩이에 걸려 꽈당! going to 뒤엔 원래 모양 eat."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 코코넛 먹으러 가는 삼돌이예요."},
+    {id:"kkomul14",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 잘 거다.",answer:["I","am","going to","sleep"],tiles:["sleep","going to","am","I","is","are"],
+      tutorial:"꼬물이가 하는 말이라 I예요. I는 작은 am 발판 → going to 발걸음 → sleep 도착.",
+      intro:[["kkomul","…하암… 저기… 나뭇잎 침대…"],["kkomul","…아직 안 잤는데… 벌써… 그쪽으로… 가고 있어…"],["kkomul","…「나는 잘 거다」… 말해 줘…"]],
+      again:[["kkomul","…I는… 작은 am 발판… 그다음… going to…"]],
+      thanks:[["kkomul","…도착… 폭신해… zzz…"],["kkomul","…나뭇잎 침대… 하나 더 있어… 너 줄게…"]],
+      chat:["…I는… am 발판…","…자러 가는 중이면… going to sleep…","…zzz…"],
+      reward:["leafbed"],why:"말하는 꼬물이가 I. 작은 am 발판에 서서 going to 발걸음, 도착할 곳 sleep: I am going to sleep.",
+      miss:{"I going to sleep.":"…발자국만… 혼자… 침대까지 갔어… 나는… 그대로… 발판 am이… 없어서…",
+        "I sleep.":"…자고… 해가 뜨고… 또 자고… 매일 하는 일이 됐어… 자러 가는 중이면… am going to sleep…",
+        "I am sleep.":"…am 발판엔… 섰는데… 발걸음이 없어서… 제자리… 콩… 콩… am 뒤엔… going to…",
+        "I is going to sleep.":"…is 발판은… 나한텐 커서… 시소처럼 기울어… 미끄러졌어… I는… 작은 am…",
+        "I is sleep.":"…is 발판이… 기울어서… 미끄러졌어… I는 am… 그리고… going to…",
+        "I are going to sleep.":"…are 발판은… 너무 넓어서… 시소처럼 기울어… 데굴… I는… am…",
+        "I are sleep.":"…are 발판이… 기울어서… 데굴… I는 am… 그다음… going to…"},
+      missDefault:"…말한 대로… 됐어요… 그런데… 내가 원하는 건… 자러 가는 나예요…"},
+    {id:"jipge14b",npc:"jipge",ask:"집게의 부탁",ko:"비가 올 거다.",answer:["it","is","going to","rain"],tiles:["rain","going to","it","is","rains"],
+      tutorial:"날씨는 it으로 말해요. 먹구름이 벌써 이쪽으로 오고 있으니까 it is going to rain.",
+      intro:[["jipge","집게! 꽃밭 새싹이 말라서 축 처졌어."],["jipge","그런데 저기 봐. 먹구름이 벌써 이쪽으로 오고 있어!"],["jipge","「비가 올 거다」. 날씨는 it으로 말해!"]],
+      again:[["jipge","날씨는 it! is 발판, going to 발걸음, 도착은 rain! 집게!"]],
+      thanks:[["jipge","톡톡톡! 새싹이 고개를 들었어! 집게!"],["jipge","우산 줄게. 다음 먹구름 올 때 써."]],
+      chat:["날씨는 it으로 말해.","먹구름이 보이면 It is going to rain.","새싹이 쑥쑥! 집게!"],
+      reward:["umbrella"],why:"먹구름이 벌써 오는 중이에요. 날씨는 it, is 발판, going to 발걸음, 도착할 곳 rain: It is going to rain.",
+      miss:{"It going to rain.":"구름 발자국만 혼자 새싹까지 갔어! 먹구름은 그 자리에 남았고요. be 발판이 없어서요. is going to.",
+        "It going to rains.":"구름 발자국만 혼자 가고 먹구름은 남았어! is 발판이 없어요. 그리고 going to 뒤엔 s 없는 rain.",
+        "It rains.":"비가 오고, 해가 뜨고, 다음 날 또 오고… 매일 오는 비가 됐어. 벌써 오는 중인 먹구름이면 is going to rain.",
+        "It is rain.":"먹구름이 is 발판엔 앉았는데 발걸음이 없어서 제자리에서 둥둥. is 뒤엔 going to.",
+        "It is rains.":"is 발판 위에서 제자리 둥둥! going to 발걸음이 없어요. 도착할 곳은 s 없는 rain.",
+        "It is going to rains.":"구름 발자국 따라 잘 가다가 rains의 s 돌멩이에 걸려 휘청! going to 뒤엔 원래 모양 rain."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 벌써 오고 있는 비예요."},
+  ],
+});
+
+/* ── 14과 풀이: 누가 → (am/is 발판) → going to 발걸음 → 도착할 곳(동사 원래 모양) ── */
+function parse14(ws){
+  const en=cap(ws.join(" "))+".",no=msg=>({ok:false,msg,en}),d0=WORD[ws[0]];let S;
+  if(d0.t==="it")S={it:1,w:ws[0],sk:"",who:"날씨"};
+  else if(d0.t==="char"){const a=ent(d0.id),I=ws[0]==="I";S={a,I,w:ws[0],sk:I?"나는":josa(d0.ko,"은/는"),who:I?"나("+NAME[a.id]+")":NAME[a.id]}}
+  else return no(d0.t==="be"?"맨 앞은 「누가」 자리예요. am · is · are는 그다음.":d0.t==="go"?"맨 앞은 「누가」 자리예요. going to는 발판 다음.":"맨 앞은 「누가」 자리예요.");
+  let rest=ws.slice(1);
+  if(!rest.length)return no("뒤에 이어서 놓아 봐요.");
+  if(rest.filter(w=>WORD[w].t==="be").length>1)return no("am · is · are는 한 장만 써요. 발판은 하나예요.");
+  let be=null,go=0;
+  if(WORD[rest[0]].t==="be"){be=WORD[rest[0]].be;rest=rest.slice(1)}
+  if(rest.length&&WORD[rest[0]].t==="go"){go=1;rest=rest.slice(1)}
+  if(!rest.length)return no(go?"발걸음만 있고 도착할 곳이 없어요. 뒤에 eat처럼 동사를 놓아요.":be+" 발판만 있어요. 뒤에 이어서 놓아 봐요.");
+  if(rest.some(w=>WORD[w].t==="be"))return no(go?"am · is · are는 going to 앞에 놓아요.":"am · is · are는 「누가」 바로 뒤에 놓아요.");
+  if(rest.some(w=>WORD[w].t==="go"))return no("going to는 발판 바로 뒤, 동사 앞에 놓아요.");
+  if(rest.length>1)return no("도착할 곳은 동사 하나예요.");
+  const w=rest[0],C=WORD[w];
+  if(!C.v)return no("마지막엔 eat 같은 동사를 놓아요.");
+  const A=C.v;if(!!S.it!==(A==="rain"))return no(S.it?"it 뒤엔 날씨 말 rain이 어울려요.":"비는 날씨라 it으로 말해요.");
+  const bare=w===C.v,right=S.I?"am":"is",S0=cap(S.w),who=S.who;
+  const B9=b=>'<span class="eq9'+(b===right?"":" bad")+'">'+b+"</span>",G14='<span class="go14">going to</span>',V=bad=>'<span class="act10'+(bad?" bad":"")+'">'+w+"</span>";
+  const ko0=S.it?"비가 ":S.sk+" ";
+  if(!be&&go)return{ok:true,en,ko:ko0+"? 발판 없이 발걸음만 → 발자국 혼자 간다",run:()=>scene14(S,"alone",A,right,0,S0+' <span class="eq9 gap">?</span> '+G14+" "+V(!bare),"발걸음 · "+who+" → 발판 없음")};
+  if(!be){
+    if(S.I&&!bare)return no("I 뒤에선 "+A+"에 s를 안 붙여요. 앞으로 할 일이면 am going to.");
+    if(!S.I&&bare)return no((S.it?"it":who+"(은)는")+" 하나라 "+A+"에 s를 붙여요(8과). 앞으로 일어날 일이면 is going to.");
+    return{ok:true,en,ko:ko0+C.ko.replace(/^비가 /,"")+" → 매일 하는 일",run:()=>scene14(S,"video",A,right,0,S0+" "+V(0)+' <span class="vid12">▶ 매일</span>',"매일 · "+who+" → "+A)};
+  }
+  if(be!==right)return{ok:true,en,ko:ko0+be+" 발판 → "+right+" 발판이 맞다",run:()=>scene14(S,"wrong",A,right,0,S0+" "+B9(be)+(go?" "+G14:"")+" "+V(!bare),"발판 · "+who+" → "+be+"?",be)};
+  if(!go)return{ok:true,en,ko:ko0+be+" 발판 → 발걸음이 없다",run:()=>scene14(S,"stay",A,right,0,S0+" "+B9(be)+' <span class="eq9 gap">?</span> '+V(!bare),"발판 · "+who+" → 발걸음 없음",be)};
+  if(!bare)return{ok:true,en,ko:ko0+"going to 뒤에 "+w+" → s에 걸린다",run:()=>scene14(S,"trip",A,right,0,S0+" "+B9(be)+" "+G14+" "+V(1),"발걸음 · "+who+" → "+w+"?",be)};
+  return{ok:true,en,ko:{eat:S.sk+" 먹을 거다.",sleep:S.sk+" 잘 거다.",rain:"비가 올 거다."}[A],run:win=>scene14(S,"go",A,right,win,S0+" "+B9(be)+" "+G14+" "+V(0),"발걸음 · "+who+" → "+A,be)};
+}
+/* 문장칸 칸 이름: 누가 · 발판 · 발걸음 · 도착할 곳(또는 하는 일) */
+function groups14(ws){
+  const G=[];if(!ws.length)return G;G.push({lab:"누가",i:[0]});let k=1,go=0;
+  if(k<ws.length&&WORD[ws[k]].t==="be"){G.push({lab:"발판",i:[k]});k++}
+  if(k<ws.length&&WORD[ws[k]].t==="go"){G.push({lab:"발걸음",i:[k]});k++;go=1}
+  if(k<ws.length)G.push({lab:go?"도착할 곳":"하는 일",cargo:1,i:ws.map((_,j)=>j).slice(k)});
+  return G;
+}
+function setup14(){setup11()}
+
+/* ── 14과 무대: 출발 (10,11) → 도착 (16,11). 발판 · 발자국 · 도착할 곳 · 먹구름 ── */
+const START14=10*TS+8,DEST14=16*TS+8,BY14=11*TS+16,FOCUS14={px:13*TS+8,py:11*TS+8};
+const PW14={am:12,is:18,are:30},ORDER14={am:0,is:1,are:2};
+function plate14(be,cx,bad){
+  const p={be,cx,by:BY14,z:50,rot:0,dx:0,a:1,bad:bad?1:0,pw:PW14[be]};
+  p.w={get y(){return p.by-1},get x(){return p.cx},draw:g=>{
+    const W2=p.pw>>1,lab=PLATE12[p.be][p.bad];g.save();g.globalAlpha=p.a;g.translate(Math.round(p.cx+p.dx),Math.round(p.by-p.z));g.rotate(p.rot);
+    R(g,"#3d2616",-W2-1,-4,p.pw+2,8);R(g,p.bad?"#e8b0a0":"#d9a866",-W2,-3,p.pw,3);R(g,p.bad?"#c07a6a":"#a8703f",-W2,0,p.pw,3);
+    g.drawImage(lab,-(lab.width>>1),4);g.restore()}};
+  W.dyn.push(p.w);return p;
+}
+/* 발자국: 출발에서 도착까지 하나씩 찍힌다. 먹구름은 그림자 자국 */
+function prints14(x0,x1,cloud){
+  const n=6,P={n,shown:0,a:1,cloud};
+  P.w={get y(){return BY14-6},get x(){return (x0+x1)/2},draw:g=>{
+    g.save();g.globalAlpha=P.a;
+    for(let i=0;i<P.shown;i++){const x=Math.round(lerp(x0+10,x1-8,i/(n-1))),y=BY14-3+(i%2?2:-2);
+      if(cloud){R(g,"#8a93a8",x-2,y-1,4,2);R(g,"#a8b0c0",x-1,y-2,2,1)}else{R(g,"#b8925a",x-2,y-1,3,3);R(g,"#b8925a",x+1,y-2,1,1);R(g,"#b8925a",x+1,y+1,1,1)}}
+    g.restore()}};
+  W.dyn.push(P.w);return P;
+}
+async function stamp14(P,ms){for(let i=1;i<=P.n;i++){P.shown=i;tone(P.cloud?660:440+i*30,.05,{type:"square",vol:.035});await sleep(ms)}}
+const SPR14=(()=>{
+  let o=mk(18,7),x=o.x;blob(x,9,4,8,2.6,["#5fa04a","#8fc46a","#3f7a32"]);R(x,"#3f7a32",2,4,14,1);const bed=outline(o,"#2f5a24").c;
+  o=mk(28,14);x=o.x;blob(x,9,8,7,5,["#6c7488","#8a93a8","#4c5468"]);blob(x,17,6,8,6,["#6c7488","#8a93a8","#4c5468"]);blob(x,22,9,5,4,["#6c7488","#8a93a8","#4c5468"]);const cloud=outline(o,"#3d3a4a").c;
+  o=mk(9,8);x=o.x;blob(x,4.5,4.5,4,3.2,["#c03a52","#e0506a","#8a2a3a"]);for(const[a,b]of[[3,2],[4,2],[5,2],[3,3],[3,4],[4,4],[5,4],[5,5],[3,6],[4,6],[5,6]])R(x,"#ffffff",a,b,1,1);const sstone=outline(o,"#3d2616").c;
+  return{bed,cloud,sstone};
+})();
+/* 도착할 곳: eat 코코넛 · sleep 나뭇잎 침대 · rain 마른 새싹 */
+function dest14(A){
+  const d={A,x:DEST14,up:0,gone:0,a:1};
+  d.w={get y(){return BY14-(A==="sleep"?4:1)},get x(){return d.x},draw:g=>{
+    if(d.gone)return;g.save();g.globalAlpha=d.a;const x=Math.round(d.x),y=BY14;
+    if(A==="eat")g.drawImage(COCO9,x-4,y-9);
+    else if(A==="sleep")g.drawImage(SPR14.bed,x-9,y-6);
+    else{const k=d.up,c=k>.5?"#5fa04a":"#a8a04a";R(g,"#8a5a2a",x-4,y-2,9,2);R(g,c,x,y-2-Math.round(4+4*k),1,Math.round(4+4*k));
+      const hy=y-2-Math.round(4+4*k);R(g,c,x-3+Math.round(2*k),hy+Math.round(3*(1-k)),3,2);R(g,c,x+1,hy+Math.round(3*(1-k)),3,2)}
+    g.restore()}};
+  W.dyn.push(d.w);return d;
+}
+function sstone14(){const s={x:DEST14-14};s.w={get y(){return BY14-2},get x(){return s.x},draw:g=>g.drawImage(SPR14.sstone,Math.round(s.x-4),BY14-8)};W.dyn.push(s.w);return s}
+/* 먹구름: it의 몸. 땅엔 그림자 */
+function cloud14(){
+  const c={px:START14,py:BY14,z:34,a:0,rot:0,dx:0};
+  c.w={get y(){return c.py},get x(){return c.px},draw:g=>{g.save();g.globalAlpha=c.a*.25;R(g,"#3d3a4a",Math.round(c.px)-9,c.py-1,18,2);g.globalAlpha=c.a;
+    g.translate(Math.round(c.px+c.dx),Math.round(c.py-c.z));g.rotate(c.rot);g.drawImage(SPR14.cloud,-14,-10);g.restore()}};
+  W.dyn.push(c.w);return c;
+}
+const hop14=(a,h,ms)=>tween(ms,t=>{a.z=(a.base||0)+Math.sin(t*Math.PI)*h});
+const huh14=(a,g)=>{if(a.id)say1(a,g||"?",900)};
+async function rain14(c,d,ms){
+  const n=Math.round(ms/60);for(let i=0;i<n;i++){spawn({type:"dot",col:"#6fa8dc",x:c.px+rnd(-11,11),y:c.py-c.z+2,vx:0,vy:70,g:160,life:.35});if(i%4===0)tone(1400+rnd(0,400),.03,{type:"sine",vol:.03});
+    if(d)d.up=Math.min(1,d.up+1/n*1.2);await sleep(60)}
+}
+async function arrive14(a,A,d){
+  if(A==="eat"){a.dir="r";d.gone=1;await coconut11(a);await sleep(250)}
+  else if(A==="sleep"){a.z=2;a.eye="-";for(let i=0;i<2;i++){zzz(a);await sleep(600)}}
+  else{await rain14(a,d,1400);SFX.spark();burst(d.x,BY14-10,5,{type:"star",sp:22,g:0,l0:.3,l1:.6})}
+}
+async function go14(a,x,ms){if(a.id)await goTo11(a,x,11);else{const x0=a.px;await tween(ms||900,t=>{a.px=lerp(x0,x,t)})}}
+async function scene14(S,kind,A,right,win,html,ko,be){
+  await withScene(FOCUS14,async()=>{
+    castHtml(html,ko);
+    const d=dest14(A),extra=[d];let a;
+    if(S.it){a=cloud14();extra.push(a);await tween(500,t=>{a.a=t;a.z=34+10*(1-t)});tone(110,.5,{to:80,type:"sine",vol:.05})}
+    else{a=S.a;await goTo11(a,START14,11);a.dir="r"}
+    a.base=a.id?0:a.z;await sleep(250);
+    if(kind==="video")await video14(a,A,d);
+    else if(kind==="alone"){const P=prints14(a.px,DEST14,!!S.it);extra.push(P);await alone14(a,P,d)}
+    else{
+      const bad=be!==right,p=plate14(be,a.px,bad);extra.push(p);await tween(350,t=>{p.z=50*(1-t)*(1-t)});p.z=0;SFX.put();
+      if(a.id){await hop14(a,8,260);a.z=a.base=3}else a.base=a.z;await sleep(250);
+      if(kind==="wrong")await wrong14(a,p,be,right);
+      else if(kind==="stay")await stay14(a);
+      else{
+        const P=prints14(a.px,DEST14,!!S.it);extra.push(P);await stamp14(P,170);await sleep(250);
+        if(kind==="trip"){extra.push(sstone14());SFX.pop();await sleep(300);await trip14(a)}
+        else{if(a.id)a.z=a.base=0;await go14(a,DEST14-(A==="sleep"?0:6),1100);await arrive14(a,A,d);
+          if(win){SFX.win();burst(DEST14,BY14-26,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1})}await sleep(900)}
+      }
+    }
+    await tween(400,t=>{extra.forEach(o=>{if("a" in o)o.a=1-t})});extra.forEach(dropTemp);
+    if(a.id){a.z=0;a.rot=0;a.eye="o";a.base=0}
+  });
+}
+/* be 없이 going to: 발자국만 혼자 도착하고 주인은 남는다 */
+async function alone14(a,P,d){
+  await stamp14(P,150);await sleep(200);SFX.step();burst(d.x,BY14-4,5,{type:"puff",col:"#efe3c4",sp:22});await sleep(400);
+  for(let i=0;i<3;i++){tone(300-i*40,.08,{type:"square",vol:.04});await hop14(a,6,220)}
+  huh14(a);if(!a.id)for(let i=0;i<4;i++){a.dx=i%2?2:-2;await sleep(120)}a.dx=0;await sleep(900);
+}
+/* be 없이 동사: 매일 하는 일. 낮밤이 바뀌며 세 번 */
+async function video14(a,A,d){
+  const t0=TOD;
+  for(let i=0;i<3;i++){
+    if(A==="eat"){await coconut11(a);await sleep(150);a.eye="o"}
+    else if(A==="sleep"){a.eye="-";zzz(a);await sleep(500);a.eye="o"}
+    else await rain14(a,null,500);
+    TOD=.82;tone(330,.25,{to:220,type:"sine",vol:.04});await sleep(450);TOD=t0;SFX.spark();await sleep(250);
+  }
+  TOD=t0;
+}
+/* be 뒤에 바로 동사: 발판엔 섰는데 발걸음이 없다. 제자리 콩콩 */
+async function stay14(a){
+  for(let i=0;i<4;i++){tone(520-i*30,.07,{type:"square",vol:.04});await hop14(a,a.id?10:6,260);a.z=a.base}
+  huh14(a,"…");await sleep(900);
+}
+/* 발판이 안 맞다: 작은 발판은 발이 삐져나와 미끄러지고, 큰 발판은 시소처럼 기운다 */
+async function wrong14(a,p,be,right){
+  if(ORDER14[be]<ORDER14[right]){
+    for(let i=0;i<5;i++){a.rot=i%2?-.2:.2;p.rot=i%2?.1:-.1;tone(260,.06,{type:"square",vol:.04});await sleep(130)}
+    const x0=a.px;await tween(400,t=>{a.px=x0+12*t;a.z=a.base*(1-t);a.rot=1.3*t});p.rot=0;
+  }else{
+    const x0=a.px,lean=be==="are"?.35:.22;await tween(500,t=>{p.rot=lean*t;a.rot=lean*t});
+    for(let i=0;i<3;i++){tone(220-i*30,.08,{type:"triangle",vol:.05});await sleep(150)}
+    await tween(450,t=>{a.px=x0+(p.pw/2+6)*t;a.z=a.base*(1-t);a.rot=lean+(1.1-lean)*t});await tween(200,t=>{p.rot=lean*(1-t)});
+  }
+  SFX.thud();shake(1,150);burst(a.px,BY14-4,6,{type:"puff",col:"#efe3c4",sp:30});huh14(a);await sleep(1000);a.rot=0;a.z=0;
+}
+/* going to 뒤 s 붙은 동사: s 돌멩이에 걸려 넘어진다 */
+async function trip14(a){
+  if(a.id)a.z=a.base=0;await go14(a,DEST14-22,900);
+  SFX.bonk();await tween(350,t=>{a.px+=.6;a.rot=1.4*t;a.z=a.base+Math.sin(t*Math.PI)*6});a.z=a.base;
+  SFX.thud();shake(1,150);burst(a.px+6,BY14-4,6,{type:"puff",col:"#efe3c4",sp:30});if(a.id)a.eye="w";huh14(a,"!");await sleep(1100);a.rot=0;
+}
+
+/* ── 14과 가구 셋(발자국 매트 · 나뭇잎 침대 · 우산) ── */
+Object.assign(FURN,{
+  footmat:{name:"발자국 매트",foot:[1,1],draw:fw=>{const o=mk(fw,8),x=o.x;R(x,"#e8d6a8",1,1,14,6);for(const[a,b]of[[3,4],[7,2],[11,4]]){R(x,"#a8703f",a,b,2,2);R(x,"#a8703f",a+2,b-1,1,1)}return outline(o,"#8a5a2a")}},
+  leafbed:{name:"나뭇잎 침대",foot:[1,1],draw:fw=>{const o=mk(fw,9),x=o.x;blob(x,8,5,7.5,3,["#5fa04a","#8fc46a","#3f7a32"]);R(x,"#3f7a32",2,5,12,1);R(x,"#fff4c8",3,3,3,2);return outline(o,"#2f5a24")}},
+  umbrella:{name:"우산",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;blob(x,8,5,7,4,["#e0506a","#f08098","#c03a52"]);R(x,"#e0506a",1,5,14,2);R(x,"#3d2616",8,6,1,8);R(x,"#3d2616",6,13,2,1);return outline(o,"#3d2616")}},
+});
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -4940,6 +5185,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l14|b14a|b14k|b14b|end14)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<14);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=13;S.lesson=14;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b14k"||DEV==="b14b"||DEV==="end14")S.done.jipge14a=1;if(DEV==="b14b"||DEV==="end14")S.done.kkomul14=1;if(DEV==="end14"){S.done.jipge14b=1;S.owned.push("footmat","leafbed","umbrella")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b14a:[7,8,6,8],b14k:[15,7,14,7],b14b:[7,8,6,8],end14:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b14a:"jipge14a",b14k:"kkomul14",b14b:"jipge14b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end14"){S.ended=14;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l13|b13a|b13k|b13b|end13)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<13);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=12;S.lesson=13;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(DEV==="b13k"||DEV==="b13b"||DEV==="end13")S.done.jipge13a=1;if(DEV==="b13b"||DEV==="end13")S.done.kkomul13=1;if(DEV==="end13"){S.done.jipge13b=1;S.owned.push("cocobowl","blanket","shellchime")}
     applySaved();LESSON.begin();setMode("play");
