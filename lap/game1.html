@@ -110,7 +110,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -151,7 +151,7 @@ const stage=$("stage"), train=$("train"), tilesEl=$("tiles"), goBtn=$("go");
 const cars=[...document.querySelectorAll(".car")];
 let slots=[null,null,null], busy=false, token=0, touched=false;
 /* 연습문제: 사이트 quiz.js 1과 일곱 문제(낱말 셋 순서 맞추기). 만들기.py가 원본에서 뽑아 넣는다 */
-const QUIZ=[{"k": "나는 네가 필요해.", "ctx": "EP.1, 민준이 못난이에게 다가가 말하며", "words": ["you", "I", "need"], "a": "I need you.", "tr": "누가: I | 한다: need | 누구를: you", "why": "주어 I 바로 뒤에 동사. 세 칸이 순서대로 찬다."}, {"k": "미나가 준을 사랑해.", "ctx": "", "words": ["Jun", "Mina", "loves"], "a": "Mina loves Jun.", "tr": "누가: Mina | 한다: loves | 누구를: Jun", "why": "사랑하는 쪽(주어)이 맨 앞. Mina가 앞이라 미나가 사랑한다."}, {"k": "준이 미나를 사랑해.", "ctx": "", "words": ["loves", "Mina", "Jun"], "a": "Jun loves Mina.", "tr": "누가: Jun | 한다: loves | 누구를: Mina", "why": "같은 단어인데 Jun이 앞이라 사랑하는 쪽이 바뀐다."}, {"k": "준이 미나를 좋아해.", "ctx": "", "words": ["Mina", "Jun", "likes"], "a": "Jun likes Mina.", "tr": "누가: Jun | 한다: likes | 누구를: Mina", "why": "좋아하는 사람이 맨 앞, 대상이 맨 뒤."}, {"k": "나는 피자를 먹어.", "ctx": "", "words": ["pizza", "I", "eat"], "a": "I eat pizza.", "tr": "누가: I | 한다: eat | 무엇을: pizza", "why": "주어 → 동사 → 목적어. 먹는 사람이 먼저."}, {"k": "우리는 영어를 공부해.", "ctx": "", "words": ["English", "We", "study"], "a": "We study English.", "tr": "누가: We | 한다: study | 무엇을: English", "why": "공부하는 사람(We)이 맨 앞. 영어가 맨 뒤."}, {"k": "내 여동생은 그림을 그려.", "ctx": "", "words": ["draws", "pictures", "My sister"], "a": "My sister draws pictures.", "tr": "누가: My sister | 한다: draws | 무엇을: pictures", "why": "우리말처럼 동사를 맨 뒤에 두지 않는다. 동사는 주어 바로 뒤."}];
+const QUIZ=[{"k": "나는 네가 필요해.", "ctx": "EP.1, 민준이 못난이에게 다가가 말하며", "words": ["you", "I", "need"], "a": "I need you.", "tr": "누가: I | 한다: need | 누구를: you", "why": "주어 I 바로 뒤에 동사. 세 칸이 순서대로 차요."}, {"k": "미나가 준을 사랑해.", "ctx": "", "words": ["Jun", "Mina", "loves"], "a": "Mina loves Jun.", "tr": "누가: Mina | 한다: loves | 누구를: Jun", "why": "사랑하는 쪽(주어)이 맨 앞. Mina가 앞이라 미나가 사랑해요."}, {"k": "준이 미나를 사랑해.", "ctx": "", "words": ["loves", "Mina", "Jun"], "a": "Jun loves Mina.", "tr": "누가: Jun | 한다: loves | 누구를: Mina", "why": "같은 단어인데 Jun이 앞이라 사랑하는 쪽이 바뀌어요."}, {"k": "준이 미나를 좋아해.", "ctx": "", "words": ["Mina", "Jun", "likes"], "a": "Jun likes Mina.", "tr": "누가: Jun | 한다: likes | 누구를: Mina", "why": "좋아하는 사람이 맨 앞, 대상이 맨 뒤."}, {"k": "나는 피자를 먹어.", "ctx": "", "words": ["pizza", "I", "eat"], "a": "I eat pizza.", "tr": "누가: I | 한다: eat | 무엇을: pizza", "why": "주어 → 동사 → 목적어. 먹는 사람이 먼저."}, {"k": "우리는 영어를 공부해.", "ctx": "", "words": ["English", "We", "study"], "a": "We study English.", "tr": "누가: We | 한다: study | 무엇을: English", "why": "공부하는 사람(We)이 맨 앞. 영어가 맨 뒤."}, {"k": "내 여동생은 그림을 그려.", "ctx": "", "words": ["draws", "pictures", "My sister"], "a": "My sister draws pictures.", "tr": "누가: My sister | 한다: draws | 무엇을: pictures", "why": "우리말처럼 동사를 맨 뒤에 두지 않아요. 동사는 주어 바로 뒤."}];
 let mode="play";
 const quiz={qs:QUIZ,i:0,miss:0,stars:0,first:0,solved:false,done:false};
 const locked=()=>busy||(mode==="quiz"&&(quiz.solved||quiz.done));
@@ -319,7 +319,7 @@ function unload(i){slots[i]=null;before();SFX.off();draw();
 function before(){resetStage();lamp(false);if(mode==="quiz")return;   /* 연습문제: 우리말 문제 · 힌트 줄은 그대로 둔다 */
   $("en").innerHTML="&nbsp;";
   const n=slots.filter(Boolean).length;
-  $("ko").textContent=n===3?"다 탔다. 출발을 눌러 봐":n?"빈칸에 더 태워 봐":"아래 낱말을 눌러 기차에 태워 봐";}
+  $("ko").textContent=n===3?"다 탔어요. 출발을 눌러 봐요":n?"빈칸에 더 태워 봐요":"아래 낱말을 눌러 기차에 태워 봐요";}
 function drawTiles(){document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",slots.includes(t.dataset.k)));}
 function drawTags(){cars.forEach((c,i)=>{const tag=c.querySelector(".tag"),k=slots[i];tag.textContent=k?WORDS[k].en:"·";tag.classList.toggle("empty",!k);});}
 let pulse=null;
@@ -369,7 +369,7 @@ function showQ(){
   buildTiles(q.words.map((_,j)=>"q"+j));
   goBtn.textContent="출발";
   $("en").textContent=q.k;
-  $("ko").textContent=q.ctx?"🎬 "+q.ctx:"영어로 순서대로 기차에 태워 봐";
+  $("ko").textContent=q.ctx?"🎬 "+q.ctx:"영어로 순서대로 기차에 태워 봐요";
   kf($("en"),[{transform:"scale(.8)",opacity:0},{transform:"scale(1)",opacity:1}],260,{easing:SPRING});
   draw();
 }
@@ -381,7 +381,7 @@ function cheer(n=8){
 function finishQuiz(){
   const n=quiz.qs.length;quiz.done=true;slots=[null,null,null];resetStage();lamp(false);tilesEl.textContent="";
   $("en").textContent=`별 ${quiz.stars}개 / ${n*3}`;
-  $("ko").textContent=quiz.first===n?"전부 한 번에! 영어는 먼저 나온 쪽이 주인공":`한 번에 맞춘 문제 ${quiz.first} / ${n}. 한 판 더 하면 더 잘할 거야`;
+  $("ko").textContent=quiz.first===n?"전부 한 번에! 영어는 먼저 나온 쪽이 주인공":`한 번에 맞춘 문제 ${quiz.first} / ${n}. 한 판 더 하면 더 잘할 거예요`;
   goBtn.textContent="다시 하기";cheer(12);draw();
 }
 async function quizGo(){
@@ -405,7 +405,7 @@ async function quizGo(){
     quiz.miss++;clearSlots();
     SFX.fail();kf(train,[0,-7,7,-6,6,-3,0].map(x=>({transform:`translateX(${x}px)`})),460,{easing:"linear"});
     kf(cars[1],[{transform:"rotate(0)"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0)"}],420);
-    $("ko").textContent=quiz.miss===1?"순서가 달라. 영어는 먼저 나온 쪽이 주인공이야"
+    $("ko").textContent=quiz.miss===1?"순서가 달라요. 영어는 먼저 나온 쪽이 주인공이에요"
       :quiz.miss===2?plain(q.why):`이 순서로 태워 봐: ${q.a}`;
     await sleep(760);
     await Promise.all(rode.map((k,i)=>sleep(i*110).then(()=>flyBack(i,k))));
@@ -440,14 +440,14 @@ goBtn.onclick=async()=>{
     if(!seen.has(key)){seen.add(key);try{localStorage.setItem("gicha-seen",JSON.stringify([...seen]))}catch(e){}
       SFX.jingle();const s=$("seen");s.classList.add("new");setTimeout(()=>s.classList.remove("new"),1600);
       kf(s,[{transform:"scale(1)"},{transform:"scale(1.5)"},{transform:"scale(1)"}],420,{easing:SPRING});burst(W()/2,stage.clientHeight*.7,10);
-      if(seen.size===TOTAL)$("ko").textContent=koLine(a,v,b)+" · 열네 장면을 다 봤다";}
+      if(seen.size===TOTAL)$("ko").textContent=koLine(a,v,b)+" · 열네 장면을 다 봤어요";}
     freeTiles();draw();busy=false;if(my===token)goHome(my);
   }else{
     SFX.fail();kf(train,[0,-7,7,-6,6,-3,0].map(x=>({transform:`translateX(${x}px)`})),460,{easing:"linear"});
     kf(cars[1],[{transform:"rotate(0)"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"rotate(0)"}],420);
-    $("ko").textContent= noEat ? "사람은 먹을 수 없어. 먹을 것을 태워 봐"
-      : ty==="nnv" ? "우리말 순서야. 동작은 가운데 칸에 타야 불이 켜져"
-      : ty[1]!=="v" ? "가운데 칸에 동작이 없어서 불이 안 켜졌어" : "앞 칸과 뒤 칸에는 사람이나 물건이 타야 해";
+    $("ko").textContent= noEat ? "사람은 먹을 수 없어요. 먹을 것을 태워 봐요"
+      : ty==="nnv" ? "우리말 순서예요. 동작은 가운데 칸에 타야 불이 켜져요"
+      : ty[1]!=="v" ? "가운데 칸에 동작이 없어서 불이 안 켜졌어요" : "앞 칸과 뒤 칸에는 사람이나 물건이 타야 해요";
     await sleep(760);
     await Promise.all(rode.map((k,i)=>sleep(i*110).then(()=>flyBack(i,k))));
     draw();busy=false;

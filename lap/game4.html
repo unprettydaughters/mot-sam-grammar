@@ -102,7 +102,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -285,10 +285,10 @@ const CARD={
   title:"못삼영 4과 기차 놀이",
   h1:"긴 주어는 <b>한 덩어리</b>",
   need:2, optional3:true, cols:4, size:{sam:100,mot:116},
-  carLabels:["첫째 칸, 누가","둘째 칸, 한다","셋째 칸, 비워 둬도 된다"],
-  hints:{none:"여자애가 둘이야. The girl을 태우고 설명을 붙여 봐",ready:"출발을 눌러 봐"},
-  hint:s=>s[0]==="girl"&&!s[1]?"설명을 누르면 같은 칸에 붙어. 바로 동사를 태울 수도 있어":"",
-  allSeen:"스물네 장면을 다 봤다",
+  carLabels:["첫째 칸, 누가","둘째 칸, 한다","셋째 칸, 비워 둬도 돼요"],
+  hints:{none:"여자애가 둘이에요. The girl을 태우고 설명을 붙여 봐요",ready:"출발을 눌러 봐요"},
+  hint:s=>s[0]==="girl"&&!s[1]?"설명을 누르면 같은 칸에 붙어요. 바로 동사를 태울 수도 있어요":"",
+  allSeen:"스물네 장면을 다 봤어요",
   css:BASE_CSS+`.actor .idle{position:relative}
 .actor .idle img.hold{position:absolute;height:28%;width:auto;bottom:24%;right:-16%}
 .actor .idle img.hold.bag{height:36%;right:-20%}
@@ -297,16 +297,16 @@ const CARD={
   ok:(ty,r)=>/^hm+$/.test(typ(r[0]))&&typ(r[1])==="v"&&!r[2]&&!clash(r[0]),
   why(ty,r){
     const a=typ(r[0]),rest=typ(r[1])+typ(r[2]),back=keys(r[1]).concat(keys(r[2]));
-    if(a[0]==="v")return "맨 앞 칸엔 누가가 타야 해. The girl부터";
-    if(a[0]==="m")return "설명만으론 누군지 없어. The girl을 먼저 태우고 이어 붙여";
-    if(clash(r[0]))return "설명 둘이 서로 다른 애를 가리켜. 공 든 애는 왼쪽에 있어";
-    if(!rest.includes("v"))return "아직 동사가 없어. 첫 칸 뒤에 runs · dances · sings";
-    if(back.includes("bag"))return "who ~는 바로 앞사람 설명이야. The girl에 이어 첫 칸에 태워";
+    if(a[0]==="v")return "맨 앞 칸엔 누가가 타야 해요. The girl부터요";
+    if(a[0]==="m")return "설명만으론 누군지 없어요. The girl을 먼저 태우고 이어 붙여요";
+    if(clash(r[0]))return "설명 둘이 서로 다른 애를 가리켜요. 공 든 애는 왼쪽에 있어요";
+    if(!rest.includes("v"))return "아직 동사가 없어요. 첫 칸 뒤에 runs · dances · sings";
+    if(back.includes("bag"))return "who ~는 바로 앞사람 설명이에요. The girl에 이어 첫 칸에 태워요";
     if(a==="h"&&!rest.includes("m")){
       NOUNS.forEach(k=>pill(pos[k],hOf(k)+8,"나?",1500));
-      return "여자애가 둘이야. 누구? 설명을 붙여서 콕 집어 줘";}
-    if(rest.includes("m"))return "동사 뒤에 실으면 동작에 붙는 말이 돼. 누군지 고르려면 첫 칸에";
-    return "동사는 하나야. 긴 첫 칸 뒤에 진짜 동사 하나만";
+      return "여자애가 둘이에요. 누구? 설명을 붙여서 콕 집어 줘요";}
+    if(rest.includes("m"))return "동사 뒤에 실으면 동작에 붙는 말이 돼요. 누군지 고르려면 첫 칸에";
+    return "동사는 하나예요. 긴 첫 칸 뒤에 진짜 동사 하나만";
   },
   async act(r,my){
     const who=WORDS[mods(r[0])[0]].who,other=who==="sam"?"mot":"sam",d=who==="sam"?1:-1;
@@ -336,7 +336,7 @@ function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS
 const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
-const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
+const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐요",some:"빈칸에 더 태워 봐요",full:"다 탔어요. 출발을 눌러 봐요"},CARD.hints);
 document.title=CARD.title;$("h1").innerHTML=CARD.h1;
 if(CARD.css)document.head.insertAdjacentHTML("beforeend","<style>"+CARD.css+"</style>");
 if(CARD.stage)stage.insertAdjacentHTML("beforeend",CARD.stage);

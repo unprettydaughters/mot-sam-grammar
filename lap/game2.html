@@ -102,7 +102,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -232,7 +232,7 @@ async function doSing(a,sp){setPose(a,"stand");for(let i=0;i<5;i++){note(a);SFX.
 
 /* 주인 없는 기차: 엔진 불은 켜지는데 탄 누가가 없다. 둘은 「?」 하고 기차만 혼자 달린다 · 춤춘다 · 노래한다 */
 async function ghost(v,my){
-  lamp(true);$("ko").textContent="칙칙폭폭… 그런데 누가 탔지?";
+  lamp(true);$("ko").textContent="칙칙폭폭… 그런데 누가 탔죠?";
   NOUNS.forEach(k=>{face(k,-1);const d=fxAt(pos[k]-11,A(k).offsetHeight+12,"",'<b style="font:800 36px/1 var(--font);color:var(--lav)">?</b>'),b=d.style.transform;
     kf(d,[{opacity:0,transform:b+" scale(.4)"},{opacity:1,transform:b,offset:.15},{opacity:1,transform:b,offset:.85},{opacity:0,transform:b}],2600).then_(()=>d.remove());});
   if(v==="run"){SFX.whistle();
@@ -253,22 +253,22 @@ async function ghost(v,my){
 
 const CARD={
   title:"못삼영 2과 기차 놀이",
-  h1:"문장은 <b>기관차 두 칸</b>이 끌고, 뒤에 짐칸이 따라온다",
+  h1:"문장은 <b>기관차 두 칸</b>이 끌고, 뒤에 짐칸이 따라와요",
   need:2, optional3:true, cols:4, size:{sam:100,mot:114},
-  carLabels:["첫째 칸","둘째 칸","짐칸, 비워도 된다"],
-  hints:{ready:"출발해도 돼. 맨 뒤 짐칸에 더 실어도 돼"},
-  allSeen:"스물네 장면을 다 봤다",
+  carLabels:["첫째 칸","둘째 칸","짐칸, 비워도 돼요"],
+  hints:{ready:"출발해도 돼요. 맨 뒤 짐칸에 더 실어도 돼요"},
+  allSeen:"스물네 장면을 다 봤어요",
   css:`.night{position:absolute;inset:-40px -200px 0;background:rgba(36,30,52,.62);opacity:0;pointer-events:none;z-index:1}
 .night svg{position:absolute;right:calc(200px + 12%);top:20%}`,
   stage:`<div class="night" id="night" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><path d="M27 4a16 16 0 1 0 9 26A13 13 0 0 1 27 4z" fill="#F4E6A6"/></svg></div>`,
   ok:ty=>ty==="nv"||ty==="nvc",
   /* 틀린 자리: 어느 칸이 왜 틀렸는지 한 줄 */
   why(ty){
-    if(ty==="ncv")return "우리말 순서야. 동작은 둘째 칸, 짐은 맨 뒤 짐칸에 실어";
-    if(ty[0]==="c"||ty[1]==="c")return "앞 두 칸은 기관차야. 짐은 맨 뒤 짐칸에만 실어";
-    if(ty[0]==="v")return "맨 앞 칸엔 누가가 타야 해. 동작은 그 바로 뒤";
-    if(ty[1]!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어";
-    return "짐칸엔 at night · every day · fast 같은 짐만 실어";
+    if(ty==="ncv")return "우리말 순서예요. 동작은 둘째 칸, 짐은 맨 뒤 짐칸에 실어요";
+    if(ty[0]==="c"||ty[1]==="c")return "앞 두 칸은 기관차예요. 짐은 맨 뒤 짐칸에만 실어요";
+    if(ty[0]==="v")return "맨 앞 칸엔 누가가 타야 해요. 동작은 그 바로 뒤";
+    if(ty[1]!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어요";
+    return "짐칸엔 at night · every day · fast 같은 짐만 실어요";
   },
   async act([a,v,c],my){
     const sp=c==="fast"?2.1:1, times=c==="every"?3:1; A(a).style.zIndex=3;
@@ -283,9 +283,9 @@ const CARD={
   /* 터뜨리지 않는 둘(12/5): 누가가 없으면 기차 혼자 출발한다 · 밤에 · 매일을 맨 앞에 실은 건 맞는 영어라 「나중에 배워요」 */
   other(ty,rode){
     if(ty==="cnv"&&(rode[0]==="night"||rode[0]==="every"))
-      return{en:cap(lab(rode[0]))+", "+lab(rode[1])+" "+lab(rode[2])+".",msg:"이것도 맞는 영어야! 짐을 맨 앞에 싣는 건 나중에 배워요. 지금은 기관차 두 칸을 앞에"};
+      return{en:cap(lab(rode[0]))+", "+lab(rode[1])+" "+lab(rode[2])+".",msg:"이것도 맞는 영어예요! 짐을 맨 앞에 싣는 건 나중에 배워요. 지금은 기관차 두 칸을 앞에"};
     if(ty.includes("v")&&!ty.includes("n")){const v=rode.find(k=>k&&WORDS[k].t==="v");
-      return{msg:"누가가 없어서 기차 혼자 "+{run:"달려 버렸어",dance:"춤췄어",sing:"노래했어"}[v]+". 맨 앞엔 누가를 태워",act:my=>ghost(v,my)};}
+      return{msg:"누가가 없어서 기차 혼자 "+{run:"달려 버렸어요",dance:"춤췄어요",sing:"노래했어요"}[v]+". 맨 앞엔 누가를 태워요",act:my=>ghost(v,my)};}
     return null;
   },
   ko:([a,v,c])=>WORDS[a].ga+" "+(c?WORDS[c].ko+" ":"")+WORDS[v].ko,
@@ -302,7 +302,7 @@ function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS
 const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
-const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
+const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐요",some:"빈칸에 더 태워 봐요",full:"다 탔어요. 출발을 눌러 봐요"},CARD.hints);
 document.title=CARD.title;$("h1").innerHTML=CARD.h1;
 if(CARD.css)document.head.insertAdjacentHTML("beforeend","<style>"+CARD.css+"</style>");
 if(CARD.stage)stage.insertAdjacentHTML("beforeend",CARD.stage);

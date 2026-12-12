@@ -102,7 +102,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -332,10 +332,10 @@ async function doHave(a,o,my){
 
 const CARD={
   title:"못삼영 3과 기차 놀이",
-  h1:"<b>세 칸 틀</b>에 낱말만 갈아 끼운다",
+  h1:"<b>세 칸 틀</b>에 낱말만 갈아 끼워요",
   need:3, optional3:false, cols:4, size:{sam:100,mot:120},
   carLabels:["첫째 칸, 누가","둘째 칸, 한다","셋째 칸, 무엇을"],
-  allSeen:"스물네 장면을 다 봤다",
+  allSeen:"스물네 장면을 다 봤어요",
   css:`.prop{position:absolute;left:0;bottom:18px;z-index:3;opacity:0;will-change:transform}
 .pi{transform-origin:50% 100%}.prop img{display:block;width:auto;max-width:none}
 .fx.pill{padding:4px 10px;border-radius:999px;background:var(--card);box-shadow:var(--sh2);font-size:14px;font-weight:600;color:var(--title);white-space:nowrap}
@@ -348,11 +348,11 @@ const CARD={
   why(ty,r){
     if(ty[2]==="v"&&ty[0]!=="v"&&ty[1]!=="v"&&ty.slice(0,2).includes("n")){
       const s=WORDS[r[0]].t==="n"?r[0]:r[1],o=s===r[0]?r[1]:r[0];
-      return `우리말 순서야. 동작을 둘째 칸으로: ${WORDS[s].ga} ${WORDS[r[2]].ko} ${WORDS[o].eul}`;}
-    if(ty[0]==="v")return "맨 앞 칸엔 누가가 타야 해. 동작은 그 바로 뒤";
-    if(ty[0]==="o")return `${WORDS[r[0]].eun} 아무것도 못 해. 맨 앞 칸엔 삼돌이나 못난이를 태워`;
-    if(ty[1]!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어";
-    return "셋째 칸엔 김밥 · 공 · 가방 같은 무엇을이 타야 해";
+      return `우리말 순서예요. 동작을 둘째 칸으로: ${WORDS[s].ga} ${WORDS[r[2]].ko} ${WORDS[o].eul}`;}
+    if(ty[0]==="v")return "맨 앞 칸엔 누가가 타야 해요. 동작은 그 바로 뒤";
+    if(ty[0]==="o")return `${WORDS[r[0]].eun} 아무것도 못 해요. 맨 앞 칸엔 삼돌이나 못난이를 태워요`;
+    if(ty[1]!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어요";
+    return "셋째 칸엔 김밥 · 공 · 가방 같은 무엇을이 타야 해요";
   },
   async act([a,v,o],my){
     A(a).style.zIndex=3;
@@ -386,7 +386,7 @@ function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS
 const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
-const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
+const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐요",some:"빈칸에 더 태워 봐요",full:"다 탔어요. 출발을 눌러 봐요"},CARD.hints);
 document.title=CARD.title;$("h1").innerHTML=CARD.h1;
 if(CARD.css)document.head.insertAdjacentHTML("beforeend","<style>"+CARD.css+"</style>");
 if(CARD.stage)stage.insertAdjacentHTML("beforeend",CARD.stage);

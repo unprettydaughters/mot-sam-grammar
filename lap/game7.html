@@ -102,7 +102,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -283,37 +283,37 @@ const nounOf=v=>keys(v).find(k=>/^[ou]$/.test(WORDS[k].t));
 
 const CARD={
   title:"못삼영 7과 기차 놀이",
-  h1:"세는 건 <b>알갱이</b>,<br>못 세는 물은 <b>그릇</b>에 담아 센다",
+  h1:"세는 건 <b>알갱이</b>,<br>못 세는 물은 <b>그릇</b>에 담아 세요",
   need:3, optional3:false, cols:4, size:{sam:96,mot:112},
   carLabels:["첫째 칸, 누가","둘째 칸, 한다","셋째 칸, 무엇을"],
-  hints:{none:"낱말을 눌러 태워 봐. -s는 낱말 바로 뒤에 눌러"},
-  hint(s){const j=lastAt(s);return j>=0&&/^[aqgc]$/.test(typ(s[j]))?"이어서 낱말을 눌러. 같은 칸에 붙어":"";},
-  reject:"-s는 낱말 바로 뒤에 눌러. 그 낱말 꼬리에 붙어",
-  allSeen:"마흔네 장면을 다 봤다",
+  hints:{none:"낱말을 눌러 태워 봐요. -s는 낱말 바로 뒤에 눌러요"},
+  hint(s){const j=lastAt(s);return j>=0&&/^[aqgc]$/.test(typ(s[j]))?"이어서 낱말을 눌러요. 같은 칸에 붙어요":"";},
+  reject:"-s는 낱말 바로 뒤에 눌러요. 그 낱말 꼬리에 붙어요",
+  allSeen:"마흔네 장면을 다 봤어요",
   css:BASE_CSS+`.head h1{font-size:17px}.tile .en{font-size:14px}.car.o.long .tag{white-space:normal;width:104%;line-height:1.15;border-radius:14px;padding:3px 4px}`,
   attach(k,s){const j=lastAt(s),t=WORDS[k].t,cur=j>=0?typ(s[j]):"";
     if(t==="s")return /[ou]$/.test(cur)?j:-2;
     return (t==="o"||t==="u")&&/^[aqgc]$/.test(cur)?j:-1;},
   ok:(ty,r)=>typ(r[0])==="n"&&typ(r[1])==="v"&&["ao","os","qos","u","qu","gu","cu"].includes(typ(r[2])),
   why(ty,r){
-    if(typ(r[0])!=="n")return "맨 앞 칸엔 누가가 타야 해. 삼돌이나 못난이";
-    if(typ(r[1])!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어";
+    if(typ(r[0])!=="n")return "맨 앞 칸엔 누가가 타야 해요. 삼돌이나 못난이";
+    if(typ(r[1])!=="v")return "둘째 칸에 동작이 없어서 불이 안 켜졌어요";
     const o=typ(r[2]),n=nounOf(r[2]);
-    if(/^[aqgc]$/.test(o))return `「${lab(r[2])}」 뒤에 낱말을 이어 태워`;
-    if(!n)return "셋째 칸엔 apple · water · milk 같은 무엇을 태워";
+    if(/^[aqgc]$/.test(o))return `「${lab(r[2])}」 뒤에 낱말을 이어 태워요`;
+    if(!n)return "셋째 칸엔 apple · water · milk 같은 무엇을 태워요";
     const w=WORDS[n];
     if(w.t==="u"){
-      if(o[0]==="c"&&o.endsWith("s"))return `-s는 cups에 이미 붙어 있어. ${w.en}엔 안 붙여`;
-      if(o[0]==="g"&&o.endsWith("s"))return `세는 건 잔(glass)이야. ${w.en}엔 -s를 안 붙여`;
-      if(o.endsWith("s"))return `${neun(w.ko)} 못 세. -s가 안 붙어`;
-      if(o[0]==="a")return `${neun(w.ko)} 못 세. an이 안 붙어. 그릇에 담아: a glass of ${w.en}`;
+      if(o[0]==="c"&&o.endsWith("s"))return `-s는 cups에 이미 붙어 있어요. ${w.en}엔 안 붙여요`;
+      if(o[0]==="g"&&o.endsWith("s"))return `세는 건 잔(glass)이에요. ${w.en}엔 -s를 안 붙여요`;
+      if(o.endsWith("s"))return `${neun(w.ko)} 못 세어요. -s가 안 붙어요`;
+      if(o[0]==="a")return `${neun(w.ko)} 못 세어요. an이 안 붙어요. 그릇에 담아요: a glass of ${w.en}`;
     }else{
-      if(o==="o")return "사과는 알갱이야. 하나면 an apple, 여럿이면 -s";
+      if(o==="o")return "사과는 알갱이에요. 하나면 an apple, 여럿이면 -s";
       if(o==="qo")return "사과가 여럿이면 some apples";
-      if(o==="aos")return "an은 하나, -s는 여럿이야. 둘 다 붙일 순 없어";
-      if(o[0]==="g"||o[0]==="c")return "그릇엔 물이나 우유를 담아. 사과는 하나씩 세";
+      if(o==="aos")return "an은 하나, -s는 여럿이에요. 둘 다 붙일 순 없어요";
+      if(o[0]==="g"||o[0]==="c")return "그릇엔 물이나 우유를 담아요. 사과는 하나씩 세어요";
     }
-    return "셋째 칸의 딱지를 다시 봐";
+    return "셋째 칸의 딱지를 다시 봐요";
   },
   async act([a,v,o],my){
     const ks=keys(o),n=nounOf(o),d=WORDS[a].home<.5?1:-1,h=hOf(a);face(a,d);
@@ -358,7 +358,7 @@ function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS
 const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
-const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
+const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐요",some:"빈칸에 더 태워 봐요",full:"다 탔어요. 출발을 눌러 봐요"},CARD.hints);
 document.title=CARD.title;$("h1").innerHTML=CARD.h1;
 if(CARD.css)document.head.insertAdjacentHTML("beforeend","<style>"+CARD.css+"</style>");
 if(CARD.stage)stage.insertAdjacentHTML("beforeend",CARD.stage);
