@@ -4584,16 +4584,16 @@ SPR17.box=SPR13.box;
 SPR17.shell=(()=>{const o=mk(16,16);o.x.drawImage(SPR13.shell,0,2);for(const[a,b]of[[-4,-9],[1,-11],[3,-6],[-2,-5],[5,-10],[-5,-12],[0,-8]])R(o.x,"#a8875a",8+a,16+b,1,1);return o.c})();
 /* 무대: 어제 칸(15과) 왼쪽 → 지금 자리 (8,8). 다리는 어제 칸에서 둥글게 올라와 지금 자리에 닿는다 */
 const FOCUS18={px:11*TS+8,py:9*TS+8};
-const B18={p0:{x:12*TS+12,y:11*TS+6},c:{x:10*TS+12,y:8*TS-2},p1:{x:10*TS+2,y:8*TS+15},N:12};
+const B18={p0:{x:12*TS+12,y:11*TS+6},c:{x:10*TS+14,y:7*TS+6},p1:{x:10*TS+2,y:8*TS+15},N:12};
 const Q18=t=>{const{p0,c,p1}=B18,u=1-t;return{x:u*u*p0.x+2*u*t*c.x+t*t*p1.x,y:u*u*p0.y+2*u*t*c.y+t*t*p1.y}};
 const PAST18={thing:13*TS+4,by:11*TS+16,who:14*TS+12},NOW18={thing:9*TS+6,by:8*TS+16,who:8*TS+2};
 function bridge18(){
   const b={n:0,a:1,crumble:0,plate:null,pz:0,prot:0,bad:-1,txt:"",snap:0};
   const pt=i=>{const p=Q18((i+.5)/B18.N),fall=b.crumble*(4+(i*7%5)*4)+(b.bad>=0&&i>=b.bad?b.snap*(12+(i-b.bad)*6):0);return{x:Math.round(p.x),y:Math.round(p.y+fall)}};
-  b.w={y:B18.p1.y-8,x:B18.p1.x,draw:g=>{if(b.n<=0&&!b.plate)return;g.save();g.globalAlpha=b.a;
+  b.w={y:11*TS+10,x:B18.p1.x,draw:g=>{if(b.n<=0&&!b.plate)return;g.save();g.globalAlpha=b.a;
     const n=Math.min(B18.N,Math.ceil(b.n));g.strokeStyle="#6b4429";g.lineWidth=1;
-    for(let i=0;i+1<n;i++){if(b.bad>=0&&b.snap>0&&(i===b.bad-1||i===b.bad))continue;const p=pt(i),q=pt(i+1);g.beginPath();g.moveTo(p.x+.5,p.y-5.5);g.lineTo(q.x+.5,q.y-5.5);g.stroke()}
-    for(let i=0;i<n;i++){const p=pt(i),bad=i===b.bad;R(g,"#3d2616",p.x-4,p.y-2,8,4);R(g,bad?"#e07070":"#c98a4a",p.x-3,p.y-1,6,2);R(g,bad?"#f8b0b0":"#e8c890",p.x-3,p.y-1,6,1);R(g,"#6b4429",p.x,p.y-6,1,4)}
+    for(let i=0;i+1<n;i++){if(b.bad>=0&&b.snap>0&&(i===b.bad-1||i===b.bad))continue;const p=pt(i),q=pt(i+1);for(const d of[-4.5,4.5]){g.beginPath();g.moveTo(p.x+d,p.y-6.5);g.lineTo(q.x+d,q.y-6.5);g.stroke()}}
+    for(let i=0;i<n;i++){const p=pt(i),bad=i===b.bad;R(g,"#3d2616",p.x-6,p.y-2,12,5);R(g,bad?"#e07070":"#c98a4a",p.x-5,p.y-1,10,3);R(g,bad?"#f8b0b0":"#e8c890",p.x-5,p.y-1,10,1);R(g,"#6b4429",p.x-5,p.y-7,1,6);R(g,"#6b4429",p.x+4,p.y-7,1,6)}
     if(b.bad>=0&&b.bad<n&&b.txt){const p=pt(b.bad);g.font="bold 8px sans-serif";const w=Math.ceil(g.measureText(b.txt).width)+6,X=p.x-(w>>1),Y=p.y-21;
       R(g,"#7a1a1a",X-1,Y-1,w+2,13);R(g,"#fbe4e4",X,Y,w,11);g.fillStyle="#a02828";g.fillText(b.txt,X+3,Y+9)}
     if(b.plate){const p=b.plate,X=B18.p1.x+7,Y=B18.p1.y-b.pz+b.crumble*6;R(g,"#8a5a2a",X,Y-12,2,12);g.save();g.translate(X+1,Y-11);g.rotate(b.prot);g.drawImage(p,-(p.width>>1),-p.height);g.restore()}
@@ -4617,9 +4617,11 @@ async function act18(o,A){
 }
 /* 결과가 다리를 타고 지금으로: 어제 칸 → 다리 위 → 지금 자리. upto에서 멈출 수 있다 */
 async function cross18(o,upto){
+  Object.defineProperty(o.w,"y",{get:()=>o.lift?11*TS+11:o.by,configurable:true});o.lift=1;
   const x0=o.cx,y0=o.by,s=Q18(0);await tween(300,t=>{o.cx=lerp(x0,s.x,t);o.by=lerp(y0,s.y+2,t);o.z=Math.sin(t*Math.PI)*8});o.z=0;
   const end=upto==null?1:upto;await tween(1300*end,t=>{const p=Q18(t*end);o.cx=p.x;o.by=p.y+2;tone(300+t*400,.02,{type:"sine",vol:.02})});
   if(upto==null){const x1=o.cx,y1=o.by;await tween(300,t=>{o.cx=lerp(x1,NOW18.thing,t);o.by=lerp(y1,NOW18.by,t);o.z=Math.sin(t*Math.PI)*8});o.z=0;SFX.put()}
+  if(upto==null)o.lift=0;
 }
 async function scene18(S,kind,A,id,hv,right,T,win,html,ko,ppw){
   await withScene(FOCUS18,async()=>{
