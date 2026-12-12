@@ -4708,7 +4708,7 @@ Object.assign(WORD,{
 });
 WORD["the shells"].k19="shells";WORD.it.k19="it";Object.defineProperty(WORD.it,"ko",{get(){return LESSON&&LESSON.no>=19?"그것":"날씨"}});WORD["the box"].k19="box";
 WORD.tired.get19=["피곤해진다","피곤해졌다"];WORD.hungry.get19=["배가 고파진다","배가 고파졌다"];
-const KO19={letter:"편지",it:"그 말",boat:"배",shell:"조개",shells:"조개들",box:"상자",coconut:"코코넛",dream:"꿈",time:"시간"};
+const KO19={letter:"편지",it:"그것",boat:"배",shell:"조개",shells:"조개들",box:"상자",coconut:"코코넛",dream:"꿈",time:"시간"};
 const thK19=w=>{const d=WORD[w];return d&&(d.k19||(d.t==="obj17"?d.k:null))};
 /* 하는 말: 기본 · 했다 · 해야 한다 · 안 해도 된다 · 안 한다 · 하지 마 */
 const VB19={
@@ -4722,7 +4722,7 @@ function koV19(lem,O,f,mode){/* mode: do · must · not · noneed · stop · q *
   const p=f==="past"?1:0;
   if(lem==="get"&&WORD[O].get19){const g=WORD[O].get19;return mode==="must"?g[0].replace(/진다$/,"져야 한다"):mode==="not"?g[0].replace(/진다$/,"지지 않는다"):g[p]}
   const k=thK19(O),n=KO19[k];
-  if(lem==="get"&&k==="it")return mode==="not"?"그 말이 안 들어온다 → 못 알아듣겠다":mode==="q"?"그 말을 알아들었어?":p?"알아들었다":"그 말이 들어온다 → 알겠다";
+  if(lem==="get"&&k==="it")return mode==="not"?"못 알아듣겠다":mode==="q"?"그 말을 알아들었어?":mode==="must"?"알아들어야 한다":p?"알아들었다":"알겠다";
   if(lem==="take"&&k==="boat")return mode==="must"?"배를 타야 한다":mode==="not"?"배를 안 탄다":mode==="q"?"배를 탔어?":p?"배를 탔다":"배를 탄다";
   if(lem==="take"&&k==="time")return null;
   const v=OBJV19[lem];
@@ -4790,7 +4790,8 @@ function parse19(ws){
       const r3=r2.slice(1);if(!r3.length)return no(r2[0]+" 뒤에 이어서 놓아요.");
       if(WORD[r3[0]].t==="to19"){const vp=vpart19(r3.slice(1));if(vp.err)return no(vp.err);if(vp.f!=="base")return no("to 뒤엔 기본 모양을 놓아요.");
         return R(S.sk+" "+(d2.hv==="has"?"? don't 뒤에 has → 짐이 안 내려간다":koV19(vp.lem,vp.O,"base","noneed")),{kind:"lift",S,vp,bad:d2.hv==="has"})}
-      if(WORD[r3[0]].t==="vb"){const vp=vpart19(r3);if(vp.err)return no(vp.err);return R(S.sk+" don't have ? "+r3.join(" ")+" → 짐 끈(to)이 없다",{kind:"noto",S,vp,neg:1})}
+      if(WORD[r3[0]].lem==="get"&&WORD[r3[0]].f==="past")return no("don't have 뒤엔 got을 놓지 않아요.");
+      if(WORD[r3[0]].t==="vb"){if(LESSON.no!==19&&LESSON.no!==24)return no("don't have 뒤에 하는 말을 바로 붙이지 않아요.");const vp=vpart19(r3);if(vp.err)return no(vp.err);return R(S.sk+" don't have ? "+r3.join(" ")+" → 짐 끈(to)이 없다",{kind:"noto",S,vp,neg:1})}
       const k=thK19(r3[0]);if(k&&r3.length===1)return R(S.sk+" "+josa(KO19[k],"이/가")+" 없다.",{kind:"havenot",S,O:r3[0]});
       return no(r2[0]+" 뒤엔 to나 가진 것을 놓아요.");
     }
@@ -4804,7 +4805,9 @@ function parse19(ws){
     if(!X)return no(hv+" 뒤에 이어서 놓아요.");
     if(X.t==="to19"){if(r2.length<2)return no("to 뒤에 할 일을 놓아요.");const vp=vpart19(r2.slice(1));if(vp.err)return no(vp.err);if(vp.f!=="base")return no("to 뒤엔 기본 모양을 놓아요.");
       return R(S.sk+" "+(bad?hv+" 짐 → "+right+" 짐이 맞다":koV19(vp.lem,vp.O,"base","must")+"."),{kind:"burden",S,vp,hv,bad})}
-    if(X.t==="vb"){const vp=vpart19(r2);if(vp.err)return no(vp.err);return R(S.sk+" "+hv+" ? "+r2.join(" ")+" → 짐 끈(to)이 없다",{kind:"noto",S,vp,hv,bad})}
+    if(X.t==="vb"&&X.lem==="get"&&X.f==="past"){const vp=vpart19(r2);if(vp.err)return no(vp.err);
+      return R(S.sk+" "+(bad?hv+" got → "+right+" got이 맞다":vp.adj?WORD[vp.O].get19[1].replace(/졌다$/,"져서 지금 그렇다."):josa(KO19[thK19(vp.O)],"을/를")+" 받아서 지금 갖고 있다."),{kind:"havegot",S,vp,hv,bad})}
+    if(X.t==="vb"){if(LESSON.no!==19&&LESSON.no!==24)return no(hv+" 뒤에 하는 말을 바로 붙이지 않아요.");const vp=vpart19(r2);if(vp.err)return no(vp.err);return R(S.sk+" "+hv+" ? "+r2.join(" ")+" → 짐 끈(to)이 없다",{kind:"noto",S,vp,hv,bad})}
     if(X.t==="det"){if(r2.length<2)return no("a 뒤에 이어서 놓아요.");const A=WORD[r2[1]];if(r2.length>2||A.t!=="act")return no("a는 셀 수 있는 것 바로 앞에 붙여요.");
       return R(S.sk+" "+hv+" a "+A.ko+" → "+A.ko+"는 셀 수 없어서 a가 튕겨 나간다",{kind:"apop",S,A:r2[1],hv,bad})}
     if(r2.length>1)return no(hv+" 뒤엔 하나만 놓아요.");
@@ -4972,6 +4975,8 @@ const SC19={
     await cheer19(who,sp.win);
   },
   haveDoor(ctx){return SC19.door(ctx,1)},
+  async havegot(ctx){const{who,T,sp}=ctx;if(sp.bad){T(label19(sp.hv+" got",who[0].px,who[0].py-34,1));SFX.oops();await huh19(who);return}
+    await SC19.door(ctx);T(label19("지금도 그대로",who[0].px,who[0].py-36));await sleep(900)},
   /* 말이 문턱을 넘어 머리로 쏙(알겠다) · 문턱에 튕김(못 알아듣겠다) */
   async getit({who,T,sp},ok=1){
     const dx=CX19+16,d=T(obj19("door",dx,CY19+2));SFX.door();await sleep(300);
@@ -5186,6 +5191,75 @@ Object.assign(FURN,{
   tray20:{name:"저녁상",foot:[1,1],draw:fw=>{const o=mk(fw,14),x=o.x;R(x,"#a8703f",1,6,14,3);R(x,"#8a5a2a",2,9,2,5);R(x,"#8a5a2a",12,9,2,5);x.drawImage(SPR19.dinner,1,0);return outline(o,"#3d2616")}},
   pinwheel20:{name:"바람개비",foot:[1,1],draw:fw=>{const o=mk(fw,20),x=o.x;R(x,"#8a5a2a",7,8,2,12);R(x,"#f6c34a",3,1,5,5);R(x,"#e0506a",8,1,5,5);R(x,"#6aa0d8",3,6,5,5);R(x,"#6aa84f",8,6,5,5);R(x,"#fffdf8",7,5,2,2);return outline(o,"#3d2616")}},
   hammock20:{name:"해먹",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;R(x,"#8a5a2a",0,2,1,14);R(x,"#8a5a2a",fw-1,2,1,14);for(let i=1;i<fw-1;i++)R(x,i%3?"#e0506a":"#fffdf8",i,5+Math.round(Math.sin(i/(fw-1)*Math.PI)*4),1,2);return outline(o,"#3d2616")}},
+});
+
+/* ── 21과: get · 문턱 넘기. 엔진은 과/19.js ── */
+LESSONS.push({
+  no:21,title:"have와 같은 듯 다른 get",legend:"I have a letter.",core:"문턱 넘기",region:"island",island:1,
+  arrow:"have는 방 안에 있는 것, get은 문턱을 넘는 순간이다. get이 나오면 뭔가 바뀐다",
+  endLine:"have는 방 안에 있는 상태, get은 문턱을 넘는 순간이에요. 편지가 오든 몸이 바뀌든 말이 들어오든 get은 변화예요.",
+  hint:"have는 방 안에 <b>있는</b> 것, get은 문턱을 <b>넘는</b> 순간이다. get이 나오면 뭔가 바뀐다",
+  slots:[],next:"get과는 또 다른 take",free:1,max:4,parse:parse19,say:say9,groups:groups19,tick:tick6,tap:tap16,setup:setup16,begin:begin9,
+  start:[["narr","다음 날 아침. 섬 가운데에 낡은 문틀 하나가 떠밀려 와 서 있어요."],["jipge","집게! 이 문틀 좀 봐. 뭐든 이걸 넘어오면 달라져."],
+    ["mot","get도 갖는 거잖아. have랑 뭐가 달라?"],["sam","have는 이미 방 안에 있는 거야. get은 문턱을 넘어 들어오는 순간이고. 편지가 넘어오면 받는 거고, 몸이 피곤 쪽으로 넘어가면 피곤해지는 거야."],
+    ["sam","「have는 방 안에 있는 것, get은 문턱을 넘는 순간이다. get이 나오면 뭔가 바뀐다」. 오늘 배울 거야."]],
+  allDone:"문턱 넘기가 끝났어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge21",npc:"jipge",ask:"집게의 부탁",ko:"나는 편지를 받았다.",answer:["I","got","a letter"],tiles:["a letter","I","got","have","tired","has"],
+      tutorial:"편지가 문턱을 넘어 집게한테 들어오는 순간이에요. 그 순간은 get, 지난 일이니까 got.",
+      intro:[["jipge","집게! 방금 바다에서 병 하나가 떠밀려 왔는데, 안에 편지가 있었어!"],["jipge","없던 편지가 나한테 넘어왔어."],["jipge","「나는 편지를 받았다」. 말해 줘!"]],
+      again:[["jipge","편지가 문턱을 넘어온 순간! got! 집게!"]],
+      thanks:[["jipge","편지가 문턱을 훌쩍 넘어왔어! 집게!"],["sam","만화에선 남자가 이런 문자를 보내. I got your student card. 네 학생증이 문턱을 넘어 내 손에 들어왔다는 말이야."],["jipge","우체통 하나 줄게."]],
+      chat:["넘어오는 순간이 get!","I have a letter는 원래 방에 있던 편지야.","get 뒤에 tired가 오면 피곤해져. 집게!"],
+      reward:["mailbox21"],why:"없던 편지가 문턱을 넘어 들어오는 순간이 get이에요. 지난 일이라 got: I got a letter.",
+      miss:{"I have a letter.":"편지가 처음부터 방 안에 놓여 있어. 맞는 말이야. 그런데 넘어오는 순간이 없잖아. 방금 받은 건 got.",
+        "I has a letter.":"has 판이 빨개! 나(I)는 have야. 그리고 방금 넘어온 편지는 got.",
+        "I got tired.":"내가 문턱을 넘더니 눈이 스르륵, 피곤해졌어! 맞는 말이야. get 뒤에 상태가 오면 「~해지다」. 그런데 내가 원하는 건 편지야.",
+        "I have tired.":"have 성에 「피곤」 카드가 들어가려다 퐁 터졌어. 상태는 have로 못 들어가. 피곤해지는 건 get tired.",
+        "I has tired.":"has 판도 틀리고 「피곤」 카드도 퐁! 상태는 have로 못 들어가.",
+        "I have got a letter.":"편지가 넘어와서 지금도 내 손에 있어. 맞는 말이야. have got은 「받아서 지금 갖고 있다」(23과에 또 나와). 오늘은 넘어오는 순간, I got a letter.",
+        "I have got tired.":"피곤해져서 지금도 피곤하다는 말이야. 맞긴 한데 오늘 부탁은 편지야.",
+        "I has got a letter.":"has got 판이 빨개! 나(I)는 have. 그리고 오늘은 그냥 got.",
+        "I has got tired.":"has got 판이 빨개! 나(I)는 have. 그리고 오늘 부탁은 편지야.",
+        "I a letter.":"편지가 툭 떨어져 굴러갔어. 하는 말이 없어. I got a letter.",
+        "I tired.":"「피곤」 카드가 툭 굴러갔어. 하는 말이 없어. 그리고 오늘 부탁은 편지야."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 편지가 문턱을 넘어오는 거예요."},
+    {id:"kkomul21",npc:"kkomul",ask:"꼬물이의 부탁",ko:"삼돌이는 피곤해진다.",answer:["Samdol","gets","tired"],tiles:["tired","Samdol","get","gets","is","hungry"],
+      tutorial:"삼돌이 몸이 안 피곤한 쪽에서 피곤한 쪽으로 문턱을 넘어가요. 한 명이라 gets.",
+      intro:[["kkomul","…삼돌이는… 하루 종일 뛰어다녀…"],["kkomul","…그러다… 저녁이 되면… 눈이 감겨…"],["kkomul","…「삼돌이는 피곤해진다」… 말해 줘…"]],
+      again:[["kkomul","…한 명이면… gets… 피곤 쪽으로… 넘어가…"]],
+      thanks:[["kkomul","…삼돌이가… 문턱을 넘더니… 꾸벅꾸벅… 피곤해졌어…"],["sam","is tired는 이미 피곤한 상태고, gets tired는 피곤 쪽으로 넘어가는 순간이야."],["kkomul","…베개… 너 줄게…"]],
+      chat:["…is tired는… 이미 피곤해…","…gets tired는… 피곤해지는 순간…","…My sister gets very angry… 화 쪽으로 넘어가…"],
+      reward:["pillow21"],why:"몸이 피곤한 쪽으로 문턱을 넘어가는 게 get이에요. get 뒤에 상태가 오면 「~해지다」: Samdol gets tired.",
+      miss:{"Samdol is tired.":"…삼돌이는… 원래부터 피곤해… 맞는 말이야… 그런데… 피곤해지는 순간이… 없어… gets tired…",
+        "Samdol get tired.":"…get 판이… 빨개… 한 명이면… gets…",
+        "Samdol gets hungry.":"…삼돌이가 문턱을 넘더니… 꼬르륵… 배고파졌어… 맞는 말이야… 그런데… 피곤해지는 거야…",
+        "Samdol get hungry.":"…get 판이 빨개… 한 명이면 gets… 그리고… 배고픔 말고… 피곤…",
+        "Samdol is hungry.":"…삼돌이는… 원래 배고파… 그런데… 피곤해지는 순간이… 필요해…",
+        "Samdol tired.":"…「피곤」 카드가… 툭… 하는 말이 없어… Samdol gets tired…",
+        "Samdol hungry.":"…「배고픔」 카드가… 툭… 하는 말이 없어…"},
+      missDefault:"…말한 대로… 됐어… 그런데… 내가 원하는 건… 삼돌이가 피곤해지는 거야…"},
+    {id:"kkomul21b",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 못 알아듣겠다.",answer:["I","don't","get","it"],tiles:["it","I","don't","get","got","have"],
+      tutorial:"말이 머리 문턱을 넘어 들어오면 get it, 알겠다예요. 문턱에서 튕기면 don't get it, 못 알아듣겠다예요.",
+      intro:[["kkomul","…집게가… 편지를 읽어 줬는데…"],["kkomul","…말이… 머리 문턱에서… 자꾸 튕겨…"],["kkomul","…「나는 못 알아듣겠다」… 말해 줘…"]],
+      again:[["kkomul","…말이… 문턱을 못 넘어… don't get it…"]],
+      thanks:[["kkomul","…말이… 문턱에서 툭… 튕겼어… 그래… 못 알아듣겠어…"],["sam","만화에선 개똥이가 문자들을 보다가 말해. I get it. It's her money. 몰랐던 뜻이 머리 문턱을 넘어 들어온 거야. 알겠다!"],["kkomul","…전구… 너 줄게… 알게 되면… 반짝…"]],
+      chat:["…I get it은… 알겠다…","…I don't get it은… 못 알아듣겠다…","…go get help… 가서 도움을… 넘어오게 해…"],
+      reward:["bulb21"],why:"말이 머리 문턱을 못 넘어오면 don't get it, 못 알아듣겠다는 말이에요: I don't get it.",
+      miss:{"I get it.":"…말이 쏙… 머리로 넘어왔어… 알겠다… 만화 속 개똥이 말이야… 그런데… 나는 아직… 못 알아듣겠어…",
+        "I got it.":"…말이 쏙… 넘어왔어… 알아들었다는 말이야… 그런데… 나는 아직… 못 알아듣겠어…",
+        "I have it.":"…그게… 원래 방에 있어… 갖고 있다는 말이야… 말이 넘어오는 게… 아니야…",
+        "I don't have it.":"…나는… 그걸 안 갖고 있대… 맞는 말이야… 그런데… 말이 문턱을 못 넘는 건… don't get it…",
+        "I it.":"…그게… 툭… 굴러갔어… 하는 말이 없어… I don't get it…",
+        "I have got it.":"…받아서… 지금 갖고 있대… 알겠다는 뜻도 돼… 그런데… 나는 아직… 못 알아듣겠어…"},
+      missDefault:"…말한 대로… 됐어… 그런데… 내가 원하는 건… 말이 문턱에서 튕기는 거야…"},
+  ],
+});
+/* ── 21과 가구 셋(우체통 · 베개 · 전구) ── */
+Object.assign(FURN,{
+  mailbox21:{name:"우체통",foot:[1,1],draw:fw=>{const o=mk(fw,22),x=o.x;R(x,"#8a5a2a",7,12,2,10);R(x,"#d04040",2,2,12,10);R(x,"#e86060",2,2,12,2);R(x,"#3d2616",4,6,8,1);R(x,"#f6c34a",14,3,1,5);return outline(o,"#5a1a1a")}},
+  pillow21:{name:"베개",foot:[1,1],draw:fw=>{const o=mk(fw,10),x=o.x;blob(x,8,5,7,3.6,["#fffdf8","#f0ecf4","#d8d0e0"]);R(x,"#c8c0d8",4,5,8,1);return outline(o,"#5a4a6a")}},
+  bulb21:{name:"전구",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;blob(x,8,6,5,5,["#fff6a8","#f6e06a","#e0c040"]);R(x,"#9a99aa",6,11,4,3);R(x,"#6b6a7a",6,14,4,2);R(x,"#ffffff",6,3,2,2);return outline(o,"#6a5a20")}},
 });
 
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
