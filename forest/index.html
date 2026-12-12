@@ -3230,14 +3230,14 @@ function drawFrame12(g,f){
   }
   g.restore();
 }
-const FOCUS12={px:9*TS+8,py:11*TS+8};
+const FOCUS12={px:14*TS+8,py:11*TS+8};
 let FL12=null;
 function flash12(){
   tone(2000,.04,{type:"square",vol:.05});tone(900,.07,{type:"square",vol:.04,at:.06});
   try{if(!FL12){FL12=document.createElement("div");FL12.style.cssText="position:fixed;inset:0;background:#fff;pointer-events:none;opacity:0;z-index:60";document.body.appendChild(FL12)}
     FL12.style.transition="none";FL12.style.opacity=".8";setTimeout(()=>{FL12.style.transition="opacity .45s";FL12.style.opacity="0"},60)}catch(e){}
 }
-/* 서는 자리: 혼자면 (9,11), 게 셋이면 8 · 9 · 10 사이에 나란히 */
+/* 서는 자리: 혼자면 (14,11), 게 셋이면 13 · 14 · 15 사이에 나란히. (9,11)은 야자나무에 가려서 옮김 */
 const spot12=(i,n)=>n>1?FOCUS12.px+(i-1)*13:FOCUS12.px;
 async function stand12(who){
   await Promise.all(who.map((a,i)=>a.temp?crabTo(a,spot12(i,who.length),11*TS+16,700):goTo11(a,spot12(i,who.length),11)));
