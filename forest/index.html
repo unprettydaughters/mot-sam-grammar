@@ -72,6 +72,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .vid12{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;background:#3d3a4a;color:#fff;font-size:.7em;vertical-align:middle}
 #castEn .pp13{display:inline-block;padding:0 6px;border-radius:3px 8px 8px 3px;background:#fff6d8;color:#7a5a1a;box-shadow:inset 0 0 0 1.5px #e0c27a}
 #castEn .go14{display:inline-block;padding:0 6px;border-radius:8px;background:#f4ead4;color:#7a5a2a;border:1.5px dashed #c9a46a;line-height:1.15}
+#castEn .eq9.past15{background:#fde3c8;color:#8a4a2a;box-shadow:inset 0 0 0 1.5px #e0a070}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -2997,7 +2998,7 @@ function groups11(ws){
 }
 
 /* ── 11과 의자 셋: 섬 가운데(9,9) am · (11,9) is · (13~14,9) are ── */
-const SEAT11={am:{tx:9,ty:9,dx:0,dz:0,rot:0},is:{tx:11,ty:9,dx:0,dz:0,rot:0,broken:0},are:{tx:13,ty:9,dx:0,dz:0,rot:0}};
+const SEAT11={am:{tx:9,ty:9,dx:0,dz:0,rot:0},is:{tx:11,ty:9,dx:0,dz:0,rot:0,broken:0},are:{tx:13,ty:9,cx:14*TS,dx:0,dz:0,rot:0}};
 const SEATMSG11={am:"작은 의자 am · I만 앉아요",is:"보통 의자 is · 한 명 · 하나가 앉아요",are:"긴 의자 are · you와 여럿이 앉아요"};
 const SEATIMG11=(()=>{
   const L={a:["...",".##","#.#","#.#",".##"],m:[".....","##.#.","#.#.#","#.#.#","#.#.#"],i:["#",".","#","#","#"],s:["...",".##","##.","..#","##."],r:["...","#.#","##.","#..","#.."],e:["...",".##","###","#..",".##"]};
@@ -3008,7 +3009,8 @@ const SEATIMG11=(()=>{
   o=mk(34,18);x=o.x;R(x,W0,1,0,32,7);R(x,PL,11,0,13,6);word(x,"are",12,0);R(x,W0,0,8,34,3);R(x,"#c99560",0,8,34,1);R(x,W1,3,11,2,7);R(x,W1,29,11,2,7);const are=outline(o,"#3d2616").c;
   return{am,is,are};
 })();
-const seatX11=k=>k==="are"?14*TS:SEAT11[k].tx*TS+8;
+const BENCH11={are:1,were:1};
+const seatX11=k=>SEAT11[k].cx||SEAT11[k].tx*TS+8;
 let SEATS11=0;
 function setup11(){
   setup6();kkomul.star=0;sam.star=0;
@@ -3027,12 +3029,12 @@ function tap11(wx,wy){
 const FOCUS11={px:11*TS+8,py:9*TS+8};
 function crowd11(n){const cs=[];for(let i=0;i<n;i++){const c=tempCrab((11+i)*TS+8,13*TS+12);c.temp=1;c.dir="u";cs.push(c)}return cs}
 /* 앉을 자리(px): are는 혼자면 왼쪽 끝, 여럿이면 셋이 나란히 */
-function spot11(k,i,n){return k==="are"?(n>1?14*TS+(i-1)*11:14*TS-9):seatX11(k)}
+function spot11(k,i,n){const X=seatX11(k);return BENCH11[k]?(n>1?X+(i-1)*11:X-9):X}
 async function goTo11(a,px,ty){
   if(a.temp){await crabTo(a,px,ty*TS+16,600);return}
   const sp=a.speed;a.speed=Math.max(sp,4);await walkW(a,Math.floor(px/TS),ty);a.speed=sp;a.px=px;
 }
-async function sitAll11(who,k){await Promise.all(who.map((a,i)=>goTo11(a,spot11(k,i,who.length),9)));for(const a of who){a.dir="d";a.z=5}SFX.put();await sleep(350)}
+async function sitAll11(who,k){await Promise.all(who.map((a,i)=>goTo11(a,spot11(k,i,who.length),SEAT11[k].ty)));for(const a of who){a.dir="d";a.z=5}SFX.put();await sleep(350)}
 async function coconut11(a){
   const c={px:a.px,py:a.py-70};c.w={get y(){return a.py+1},get x(){return a.px},draw:g=>g.drawImage(COCO9,Math.round(c.px-4),Math.round(c.py-4))};W.dyn.push(c.w);
   const y0=c.py,y1=a.py-a.z-14;await tween(380,t=>{c.py=lerp(y0,y1,t*t)});SFX.plop();
@@ -3072,15 +3074,15 @@ async function stoolRuns11(a){
   await tween(500,t=>{s.dx=20*(1-t);s.dz=Math.sin(t*Math.PI)*6});s.dx=s.dz=0;SFX.pop();
 }
 /* is 의자에 I · you: 뱅글뱅글 돌다 튕겨 나간다 */
-async function spin11(a){
-  const s=SEAT11.is;await sitAll11([a],"is");
+async function spin11(a,k="is"){
+  const s=SEAT11[k];await sitAll11([a],k);
   tone(300,.9,{to:900,type:"triangle",vol:.05});await tween(900,t=>{a.rot=t*t*Math.PI*4;s.rot=Math.sin(t*24)*.08});
   a.rot=0;s.rot=0;const x0=a.px;await tween(450,t=>{a.px=x0-26*t;a.z=5+Math.sin(t*Math.PI)*16-5*t});
   a.z=0;SFX.thud();shake(1,150);say1(a,"?",900);await sleep(900);await tween(300,t=>{a.px=x0-26*(1-t)});
 }
 /* are 의자에 혼자: 시소처럼 휙 */
-async function seesaw11(a){
-  const s=SEAT11.are;await sitAll11([a],"are");
+async function seesaw11(a,k="are"){
+  const s=SEAT11[k];await sitAll11([a],k);
   await tween(500,t=>{s.rot=-.22*t;a.z=5-4*t});
   tone(260,.35,{to:1000,type:"triangle",vol:.06});const x0=a.px;
   await Promise.all([tween(220,t=>{s.rot=-.22+.44*t}),tween(850,t=>{a.z=1+Math.sin(t*Math.PI)*42;a.px=x0-28*t;a.rot=-t*Math.PI*2})]);
@@ -3088,8 +3090,8 @@ async function seesaw11(a){
   await tween(300,t=>{a.px=x0-28*(1-t)});
 }
 /* is 의자에 여럿: 한 마리 위에 한 마리, 우지끈 */
-async function pile11(cs){
-  const s=SEAT11.is,X=seatX11("is"),Y=9*TS+16;
+async function pile11(cs,k="is"){
+  const s=SEAT11[k],X=seatX11(k),Y=s.ty*TS+16;
   for(let i=0;i<cs.length;i++){await crabTo(cs[i],X,Y,420);cs[i].dir="d";cs[i].z=5+i*9;SFX.put();await sleep(120)}
   for(let i=0;i<5;i++){s.rot=i%2?.09:-.09;tone(230-i*20,.12,{type:"square",vol:.05});await sleep(150)}
   s.rot=0;s.broken=1;SFX.thud();shake(3,300);burst(X,Y-8,10,{type:"puff",col:"#c99560",sp:40});
@@ -3849,6 +3851,194 @@ Object.assign(FURN,{
   footmat:{name:"발자국 매트",foot:[1,1],draw:fw=>{const o=mk(fw,8),x=o.x;R(x,"#e8d6a8",1,1,14,6);for(const[a,b]of[[3,4],[7,2],[11,4]]){R(x,"#a8703f",a,b,2,2);R(x,"#a8703f",a+2,b-1,1,1)}return outline(o,"#8a5a2a")}},
   leafbed:{name:"나뭇잎 침대",foot:[1,1],draw:fw=>{const o=mk(fw,9),x=o.x;blob(x,8,5,7.5,3,["#5fa04a","#8fc46a","#3f7a32"]);R(x,"#3f7a32",2,5,12,1);R(x,"#fff4c8",3,3,3,2);return outline(o,"#2f5a24")}},
   umbrella:{name:"우산",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;blob(x,8,5,7,4,["#e0506a","#f08098","#c03a52"]);R(x,"#e0506a",1,5,14,2);R(x,"#3d2616",8,6,1,8);R(x,"#3d2616",6,13,2,1);return outline(o,"#3d2616")}},
+});
+
+/* ── 15과: be 동사의 과거형 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 무대: 섬, 14과 다음 날.
+   비틀기(어제 칸): 11과 오늘 의자(am · is · are) 아래 줄에 노을빛 「어제 칸」이 생긴다. 어제 칸엔 의자가 둘뿐.
+   was 의자(I · 한 명 · 하나) · were 긴 의자(you · 여럿). 집게가 어제 칸에 앉은 모습을 그림일기로 찰칵 찍는다.
+   틀린 자리: 오늘 be로 말하면 오늘 의자에 앉고 어제 칸은 텅 빈다 · was에 여럿이 앉으면 쌓이다 우지끈 ·
+   was에 you가 앉으면 뱅글 돌다 튕김 · were에 혼자 앉으면 시소처럼 휙. be가 없으면 앉을 자리를 못 찾는다 */
+Object.assign(WORD,{
+  "was":{ko:"=",t:"be",v:"be",be:"was",past:1},"were":{ko:"=",t:"be",v:"be",be:"were",past:1},
+});
+LESSONS.push({
+  no:15,title:"be 동사의 과거형",legend:"Crabs was happy.",core:"어제 칸",region:"island",island:1,
+  arrow:"과거 be는 어제 칸으로 옮긴 be. am·is는 was, are는 were",
+  endLine:"과거 be는 오늘의 be를 어제 칸으로 옮긴 거예요. am · is는 was, are는 were로 옮겨 앉아요.",
+  hint:"과거 be는 <b>어제 칸</b>으로 옮긴 be. am·is는 was, are는 were",
+  slots:[],next:"be 동사 총정리",free:1,max:4,parse:parse15,say:say9,groups:groups15,tick:tick6,tap:tap15,setup:setup15,begin:begin9,
+  start:[["narr","다음 날 아침. 섬 가운데 의자 아래에 노을빛 칸이 하나 생겼어요."],["jipge","집게! 그림일기 쓰려고 어제 칸을 만들었어. 여긴 어제 일만 앉는 자리야."],
+    ["mot","오늘 의자는 am · is · are 셋인데, 어제 칸엔 의자가 둘뿐이네."],["sam","응. am하고 is는 어제 칸으로 가면 was 의자, are는 were 긴 의자에 앉아."],
+    ["sam","「과거 be는 어제 칸으로 옮긴 be. am·is는 was, are는 were」. 오늘 배울 거야."]],
+  allDone:"그림일기 세 장이 다 채워졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge15a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 배가 고팠다.",answer:["Samdol","was","hungry"],tiles:["was","hungry","is","Samdol","were","Jipge"],
+      tutorial:"어제 일이에요. 삼돌이는 한 명이라 오늘이면 is, 어제 칸으로 옮기면 was.",
+      intro:[["jipge","집게! 그림일기 첫 장. 어제 삼돌이 배에서 꼬르륵 소리가 났거든."],["jipge","오늘 일 말고 어제 일이야. 어제 칸에 앉혀야 그려져."],["jipge","「삼돌이는 배가 고팠다」. 어제 칸에 앉혀 줘!"]],
+      again:[["jipge","한 명은 is, 어제 칸으로 가면 was! 집게!"]],
+      thanks:[["jipge","찰칵! 어제 삼돌이가 그림일기에 들어갔어. 집게!"],["jipge","그림일기 공책 줄게. 오두막에 놔."]],
+      chat:["오늘은 is, 어제는 was!","어제 칸엔 의자가 둘뿐이야.","그림일기는 어제 일을 쓰는 거야. 집게!"],
+      reward:["diarybook"],why:"어제 일이라 어제 칸으로 옮겨요. 삼돌이는 한 명이라 is가 was로: Samdol was hungry.",
+      miss:{"Samdol is hungry.":"삼돌이가 오늘 의자에 앉아서 코코넛을 냠냠. 그런데 어제 칸은 텅 비었어. 그림일기는 어제 일이에요. is를 어제 칸으로 옮기면 was.",
+        "Samdol were hungry.":"삼돌이 혼자 어제 칸 긴 의자 were에 앉았더니 시소처럼 휙! were는 여럿이 앉는 자리예요. 한 명은 was.",
+        "Samdol hungry.":"삼돌이가 앉을 의자를 못 찾고 두리번거려. 오늘 의자인지 어제 칸인지 정해 줄 be가 없어요.",
+        "Jipge was hungry.":"내가 어제 칸 was 의자에 앉았더니 코코넛이 툭. 냠냠! 집게! …그런데 그림일기 주인공은 삼돌이야.",
+        "Jipge is hungry.":"내가 오늘 의자에 앉아서 냠냠. 집게! 그런데 어제 칸은 비었고, 배고팠던 건 삼돌이야.",
+        "Jipge were hungry.":"나 혼자 긴 의자 were에 앉았더니 휙! 날아갔어. 나는 한 마리라서 was예요. 집게…",
+        "Jipge hungry.":"앉을 의자를 못 찾았어. be가 있어야 자리가 정해져요. 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 그림일기 주인공은 어제 배고팠던 삼돌이예요."},
+    {id:"kkomul15",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 피곤했다.",answer:["I","was","tired"],tiles:["tired","was","I","am","were","you"],
+      tutorial:"꼬물이가 하는 말이라 I예요. 오늘이면 am, 어제 칸으로 옮기면 was.",
+      intro:[["kkomul","…어제… 나… 많이… 피곤했어…"],["kkomul","…지금 말고… 어제…"],["kkomul","…「나는 피곤했다」… 그림일기에… 넣어 줘…"]],
+      again:[["kkomul","…I는 am… 어제 칸에선… was…"]],
+      thanks:[["kkomul","…어제의 나… 그림 속에서… 자고 있어… 좋다…"],["kkomul","…노을 전등… 너 줄게…"]],
+      chat:["…am도 is도… 어제 칸에선… was…","…어제는… 피곤했어… 오늘은… 괜찮아…","…zzz…"],
+      reward:["sunsetlamp"],why:"말하는 꼬물이가 I. 오늘 am을 어제 칸으로 옮기면 was: I was tired.",
+      miss:{"I am tired.":"…내가… 오늘 작은 의자에서… 쿨쿨… 그런데… 어제 칸은… 텅 비었어… 어제 일은… was…",
+        "I were tired.":"…나 혼자… 긴 의자 were에… 앉았더니… 휙… 날아갔어… I는… was…",
+        "I tired.":"…앉을 데를… 못 찾았어… be가… 있어야 해요…",
+        "You was tired.":"…못난이가… was 의자에서… 뱅글뱅글… 휙… you는… 어제 칸에서도… 긴 의자 were…",
+        "You am tired.":"…작은 의자가… 「나 아니잖아」… 도망갔어… am은… I만… 그리고… 어제 일은… 어제 칸에…",
+        "You were tired.":"…못난이가… 어제 칸 긴 의자에서… 쿨쿨… 맞게 앉았어… 그런데… 피곤했던 건… 나야…",
+        "You tired.":"…못난이가… 앉을 데를… 못 찾았어… be가… 있어야 해요…"},
+      missDefault:"…말한 대로… 됐어요… 그런데… 어제 피곤했던 건… 나예요…"},
+    {id:"jipge15b",npc:"jipge",ask:"집게의 부탁",ko:"게들은 행복했다.",answer:["crabs","were","happy"],tiles:["happy","crabs","were","was","are","a","crab"],
+      tutorial:"아기 게들은 여럿이에요. 오늘이면 are, 어제 칸으로 옮기면 were. 한 마리면 a crab.",
+      intro:[["jipge","집게! 그림일기 마지막 장. 어제 아기 게들이 다 같이 모래성을 쌓았어."],["jipge","다들 엄청 신났었지. 여럿이야."],["jipge","「게들은 행복했다」. 어제 칸에 다 같이 앉혀 줘!"]],
+      again:[["jipge","여럿은 are, 어제 칸에선 were! 집게!"]],
+      thanks:[["jipge","찰칵! 아기 게들 웃는 얼굴이 그림일기에! 집게!"],["jipge","모래성 하나 줄게. 오두막 앞에 놔."]],
+      chat:["여럿은 어제 칸에서도 긴 의자 were!","한 마리는 a crab, was.","그림일기 다 채웠어! 집게!"],
+      reward:["sandcastle"],why:"아기 게들은 여럿이라 오늘이면 are, 어제 칸으로 옮기면 were: Crabs were happy.",
+      miss:{"Crabs was happy.":"아기 게들이 어제 칸 was 의자 하나에 몽땅 올라갔어! 한 마리 위에 한 마리… 우지끈! was 의자는 하나만 앉아요. 여럿은 were.",
+        "Crabs are happy.":"아기 게들이 오늘 긴 의자에 앉아서 하트 뿅뿅. 그런데 어제 칸은 텅 비었어. 어제 일은 are를 옮긴 were.",
+        "Crabs happy.":"아기 게들이 앉을 데를 못 찾고 두리번거려. be가 있어야 자리가 정해져요.",
+        "A crab was happy.":"아기 게 한 마리가 어제 칸 was 의자에 앉아서 하트 뿅! 그런데 그림일기엔 아기 게들 모두가 나와야 해.",
+        "A crab were happy.":"아기 게 한 마리가 긴 의자 were에 혼자 앉았더니 휙! 한 마리는 was예요.",
+        "A crab are happy.":"아기 게 한 마리가 오늘 긴 의자 are에 혼자 앉았더니 휙! 한 마리는 is. 그리고 어제 일은 어제 칸에.",
+        "A crab happy.":"아기 게가 앉을 데를 못 찾았어. be가 있어야 해요."},
+      missDefault:"말한 대로 됐어요. 그런데 그림일기엔 어제 행복했던 아기 게들 모두가 나와야 해요."},
+  ],
+});
+
+/* ── 15과 풀이: 누가 → 오늘 be(am/is/are) 또는 어제 be(was/were) → 상태 ── */
+const KOPAST15={hungry:"배가 고팠다",happy:"행복했다",tired:"피곤했다",tall:"키가 컸다"};
+function parse15(ws){
+  const en=cap(ws.join(" "))+".",no=msg=>({ok:false,msg,en}),d0=WORD[ws[0]];let S,i=1;
+  if(d0.t==="det"){const n=WORD[ws[1]];
+    if(!n||n.t!=="noun")return no("a 딱지는 crab처럼 셀 수 있는 낱말 바로 앞에 붙여요.");
+    if(n.pl)return no("crabs는 여럿이라 a를 안 붙여요. 한 마리면 a crab.");
+    S={n:1,crab:1,w:"a "+ws[1],sk:"게 한 마리는",who:"게 한 마리"};i=2}
+  else if(d0.t==="noun"){if(!d0.pl)return no(ws[0]+" 혼자는 못 서요. 한 마리면 앞에 a를 붙여요.");S={n:3,crab:1,w:ws[0],sk:"게들은",who:"게들"}}
+  else if(d0.t==="char"){const a=ent(d0.id),I=ws[0]==="I",you=ws[0]==="you";
+    S={n:1,a,I,you,w:ws[0],sk:I?"나는":you?"너는":josa(d0.ko,"은/는"),who:I?"나("+NAME[a.id]+")":you?"너("+NAME[a.id]+")":NAME[a.id]}}
+  else return no(d0.t==="be"?"맨 앞은 「누가」 자리예요. was · were는 그다음.":"맨 앞은 「누가」 자리예요. 이름이나 I · you · crabs를 놓아 봐요.");
+  let rest=ws.slice(i);
+  if(!rest.length)return no("뒤에 이어서 놓아 봐요.");
+  if(rest.filter(w=>WORD[w].t==="be").length>1)return no("be는 한 장만 써요. 오늘 의자든 어제 칸이든 자리는 하나예요.");
+  let be=null,past=0;if(WORD[rest[0]].t==="be"){be=WORD[rest[0]].be;past=WORD[rest[0]].past?1:0;rest=rest.slice(1)}
+  if(!rest.length)return no(be+" 뒤에 상태를 놓아요. hungry · happy처럼.");
+  if(rest.length>1||WORD[rest[0]].t!=="adj")return no(WORD[rest[0]].t==="be"?"be는 「누가」 바로 뒤에 놓아요.":"이번엔 뒤에 상태(hungry · happy · tired) 하나만 놓아요.");
+  const C=WORD[rest[0]],many=S.you||S.n>1,now=S.I?"am":many?"are":"is",right=past?(many?"were":"was"):now,S0=cap(S.w);
+  const tile=b=>' <span class="eq9'+(b!==right?" bad":past?" past15":"")+'">'+b+"</span> ";
+  if(!be)return{ok:true,en,ko:S.sk+" ? "+C.ko+" → 앉을 자리가 없다",run:()=>scene15(S,null,0,C.st,right,0,S0+' <span class="eq9 gap">?</span> '+rest[0],"좌석 · "+S.who+" → 자리 없음")};
+  const lab=(past?"어제 칸 · ":"오늘 의자 · ")+S.who+" → "+be+" 의자";
+  if(be!==right)return{ok:true,en,ko:S.sk+(past?" 어제 ":" ")+be+" 자리 → "+right+" 자리가 맞다",run:()=>scene15(S,be,past,C.st,right,0,S0+tile(be)+rest[0],lab+"?")};
+  if(!past)return{ok:true,en,ko:S.sk+" "+C.ko+" (오늘) → 어제 칸은 비었다",run:()=>scene15(S,be,0,C.st,right,0,S0+tile(be)+rest[0],lab)};
+  return{ok:true,en,ko:S.sk+" "+KOPAST15[C.st]+".",run:win=>scene15(S,be,1,C.st,right,win,S0+tile(be)+rest[0],lab)};
+}
+/* 문장칸 칸 이름: 누가 · 오늘 의자/어제 칸 · 상태 */
+function groups15(ws){
+  const G=[];if(!ws.length)return G;
+  const si=WORD[ws[0]].t==="det"&&ws.length>1?[0,1]:[0];G.push({lab:"누가",i:si});
+  let k=si.length;if(k>=ws.length)return G;
+  if(WORD[ws[k]].t==="be"){G.push({lab:WORD[ws[k]].past?"어제 칸":"오늘 의자",i:[k]});k++}
+  if(k<ws.length)G.push({lab:"상태",cargo:1,i:ws.map((_,j)=>j).slice(k)});
+  return G;
+}
+
+/* ── 15과 어제 칸: (12~17,11) 노을빛 칸. was 의자 (13,11) · were 긴 의자 (15~16,11) ── */
+Object.assign(SEAT11,{was:{tx:13,ty:11,dx:0,dz:0,rot:0,broken:0},were:{tx:15,ty:11,cx:16*TS,dx:0,dz:0,rot:0}});
+const FRAME15={x0:12*TS+1,x1:17*TS+10,y0:11*TS-3,y1:11*TS+21,glow:0,flash:0,dx:0};
+const SEATMSG15={was:"어제 칸 was 의자 · I와 한 명 · 하나가 앉아요",were:"어제 칸 were 긴 의자 · you와 여럿이 앉아요",frame:"어제 칸 · 어제 일만 앉아요. am · is는 was, are는 were"};
+const SEATIMG15=(()=>{
+  const L={w:[".....","#...#","#.#.#","#.#.#",".#.#."],a:["...",".##","#.#","#.#",".##"],s:["...",".##","##.","..#","##."],r:["...","#.#","##.","#..","#.."],e:["...",".##","###","#..",".##"]};
+  const word=(x,w,ox,oy)=>{for(const ch of w){L[ch].forEach((r,j)=>[...r].forEach((c,k)=>{if(c==="#")R(x,"#5a3a2a",ox+k,oy+j,1,1)}));ox+=L[ch][0].length+1}};
+  const W0="#b8805a",W1="#8a5a3a",PL="#ffe6c8";
+  let o=mk(20,22),x=o.x;R(x,W0,2,0,16,10);R(x,PL,3,2,14,7);word(x,"was",4,2);R(x,W0,1,11,18,3);R(x,"#d8a070",1,11,18,1);R(x,W1,2,14,2,8);R(x,W1,16,14,2,8);const was=outline(o,"#3d2616").c;
+  o=mk(38,18);x=o.x;R(x,W0,1,0,36,7);R(x,PL,9,0,20,6);word(x,"were",10,0);R(x,W0,0,8,38,3);R(x,"#d8a070",0,8,38,1);R(x,W1,3,11,2,7);R(x,W1,33,11,2,7);const were=outline(o,"#3d2616").c;
+  o=mk(11,7);x=o.x;blob(x,5.5,6,4.5,4,["#f08a3c","#ffc078","#d86a2a"]);R(x,"#c06a8a",0,6,11,1);const sun=o.c;
+  return{was,were,sun};
+})();
+let FRAMED15=0;
+function setup15(){
+  setup11();
+  if(FRAMED15)return;FRAMED15=1;const F=FRAME15;
+  ISLAND.draws.push({y:F.y0-3,x:F.x0,draw(g){if(LESSON.no<15)return;
+    const X0=Math.round(F.x0+F.dx),W2=F.x1-F.x0,H=F.y1-F.y0;
+    g.save();g.globalAlpha=.3+.35*F.glow;R(g,"#f6c890",X0,F.y0,W2,H);g.globalAlpha=.6+.4*F.glow;
+    for(let i=0;i<W2;i+=5){R(g,"#b07048",X0+i,F.y0,3,1);R(g,"#b07048",X0+i,F.y1-1,3,1)}for(let j=0;j<H;j+=5){R(g,"#b07048",X0,F.y0+j,1,3);R(g,"#b07048",X0+W2-1,F.y0+j,1,3)}
+    g.globalAlpha=1;g.drawImage(SEATIMG15.sun,X0-4,F.y0-5);
+    if(F.flash){g.globalAlpha=F.flash;R(g,"#ffffff",X0,F.y0,W2,H)}g.restore()}});
+  for(const k of["was","were"]){const s=SEAT11[k];
+    ISLAND.draws.push({y:s.ty*TS+12,x:s.tx*TS,draw(g){if(LESSON.no<15)return;const im=SEATIMG15[k],X=Math.round(seatX11(k)+s.dx+FRAME15.dx),Y=Math.round(s.ty*TS+16-s.dz);
+      g.save();g.translate(X,Y);if(s.broken)g.rotate(1.35);else if(s.rot)g.rotate(s.rot);g.drawImage(im,-(im.width>>1),-im.height);g.restore()}})}
+}
+function tap15(wx,wy){
+  if(W===ISLAND){
+    for(const k of["was","were"]){const s=SEAT11[k],hw=k==="were"?19:10;
+      if(Math.abs(wx-seatX11(k))<=hw&&wy>=s.ty*TS-6&&wy<=s.ty*TS+18){SFX.bonk();toast(SEATMSG15[k],2600);return}}
+    const F=FRAME15;if(wx>=F.x0&&wx<=F.x1&&wy>=F.y0&&wy<=F.y1){SFX.tap();toast(SEATMSG15.frame,2600);return}
+  }
+  tap11(wx,wy);
+}
+
+/* ── 15과 장면 ── */
+const FOCUS15={px:13*TS+8,py:10*TS+8};
+async function feel15(who,st){
+  if(st==="tired"){for(const a of who)a.eye="-";for(let i=0;i<2;i++){for(const a of who)zzz(a);await sleep(600)}}
+  else await feel11(who,st);
+}
+/* 어제 칸으로: 칸이 노을빛으로 밝아지고 하늘이 저녁으로 */
+async function toYesterday15(on){
+  const F=FRAME15;if(on){tone(900,.45,{to:300,type:"triangle",vol:.05});F.t0=TOD_TARGET;TOD_TARGET=Math.max(TOD_TARGET,.6)}else TOD_TARGET=F.t0;
+  await tween(450,t=>{F.glow=on?t:1-t});
+}
+async function snap15(win){
+  const F=FRAME15;tone(1600,.05,{type:"square",vol:.05});await sleep(60);tone(1200,.05,{type:"square",vol:.05});
+  F.flash=1;await tween(500,t=>{F.flash=1-t});F.flash=0;
+  if(win){SFX.win();burst((F.x0+F.x1)/2,F.y0-12,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1})}
+}
+/* 오늘 be로 말하면: 오늘 의자에 앉고, 어제 칸은 텅 비어 흔들린다 */
+async function emptyFrame15(who){
+  const F=FRAME15;SFX.oops();for(let i=0;i<6;i++){F.dx=i%2?2:-2;await sleep(90)}F.dx=0;
+  burst((F.x0+F.x1)/2,F.y0+10,6,{type:"puff",col:"#e8d0b0",sp:20});for(const a of who)say1(a,"?",900);await sleep(1000);
+}
+async function scene15(S,be,past,st,right,win,html,ko){
+  await withScene(FOCUS15,async()=>{
+    castHtml(html,ko);
+    const who=S.crab?crowd11(S.n):[S.a];if(S.crab){SFX.pop();await sleep(250)}
+    if(past)await toYesterday15(1);
+    if(!be)await noSeat11(who);
+    else if(be===right){await sitAll11(who,be);await feel15(who,st);if(past)await snap15(win);else await emptyFrame15(who);await sleep(800)}
+    else if(be==="was"&&who.length>1)await pile11(who,"was");
+    else if(be==="was")await spin11(who[0],"was");
+    else if(be==="were")await seesaw11(who[0],"were");
+    else if(be==="is"&&who.length>1)await pile11(who);
+    else if(be==="am")await stoolRuns11(who[0]);
+    else if(be==="is")await spin11(who[0]);
+    else await seesaw11(who[0]);
+    if(past)await toYesterday15(0);
+    for(const a of who){a.z=0;a.rot=0;if(!a.temp)a.eye="o"}
+    if(S.crab){for(const c of who)crabTo(c,c.px+rnd(-20,20),13*TS+30,600).then(()=>dropTemp(c));await sleep(650)}
+  });
+}
+
+/* ── 15과 가구 셋(그림일기 공책 · 노을 전등 · 모래성) ── */
+Object.assign(FURN,{
+  diarybook:{name:"그림일기 공책",foot:[1,1],draw:fw=>{const o=mk(fw,12),x=o.x;R(x,"#e0506a",2,2,12,9);R(x,"#fffdf8",4,3,9,7);R(x,"#f6c890",5,4,7,3);blob(x,9,5.5,1.5,1.2,["#f08a3c","#ffc078","#d86a2a"]);R(x,"#b8a890",5,8,7,1);return outline(o,"#7a2a3a")}},
+  sunsetlamp:{name:"노을 전등",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;blob(x,8,5,5,4.5,["#f08a3c","#ffc078","#d86a2a"]);R(x,"#c06a8a",3,9,10,1);R(x,"#8a5a2a",7,10,2,5);R(x,"#8a5a2a",4,14,8,2);return outline(o,"#5a2a1a")}},
+  sandcastle:{name:"모래성",foot:[1,1],draw:fw=>{const o=mk(fw,14),x=o.x;R(x,"#ecd59a",2,6,12,8);R(x,"#ecd59a",3,3,3,3);R(x,"#ecd59a",10,3,3,3);R(x,"#ecd59a",6,1,4,5);R(x,"#d8b878",2,12,12,2);R(x,"#a8703f",7,9,2,4);R(x,"#e0506a",8,0,2,1);return outline(o,"#8a6a3a")}},
 });
 
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
@@ -5186,6 +5376,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l15|b15a|b15k|b15b|end15)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<15);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=14;S.lesson=15;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b15k"||DEV==="b15b"||DEV==="end15")S.done.jipge15a=1;if(DEV==="b15b"||DEV==="end15")S.done.kkomul15=1;if(DEV==="end15"){S.done.jipge15b=1;S.owned.push("diarybook","sunsetlamp","sandcastle")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b15a:[7,8,6,8],b15k:[15,7,14,7],b15b:[7,8,6,8],end15:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b15a:"jipge15a",b15k:"kkomul15",b15b:"jipge15b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end15"){S.ended=15;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l14|b14a|b14k|b14b|end14)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<14);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=13;S.lesson=14;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(DEV==="b14k"||DEV==="b14b"||DEV==="end14")S.done.jipge14a=1;if(DEV==="b14b"||DEV==="end14")S.done.kkomul14=1;if(DEV==="end14"){S.done.jipge14b=1;S.owned.push("footmat","leafbed","umbrella")}
     applySaved();LESSON.begin();setMode("play");
