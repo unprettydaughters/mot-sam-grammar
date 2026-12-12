@@ -66,6 +66,8 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .eq9{display:inline-block;min-width:1.1em;padding:0 8px;border-radius:10px;background:#e4f0fb;color:#2c5a86;box-shadow:inset 0 0 0 1.5px #8db8e0;animation:one .45s cubic-bezier(.3,1.4,.5,1)}
 #castEn .eq9.gap{background:transparent;color:#b8b0a6;box-shadow:inset 0 0 0 1.5px #d8d0c6;animation:blink9 .5s steps(2) 4}
 #castEn .eq9.bad{background:#fbe4e4;color:#a33;box-shadow:inset 0 0 0 1.5px #e0a0a0;animation:jit9 .12s linear 8}
+#castEn .act10{display:inline-block;padding:0 6px;border-radius:8px;background:#fde7ec;color:#a8324c;box-shadow:inset 0 0 0 1.5px #eea0b2}
+#castEn .act10.bad{animation:jit9 .12s linear 8}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -2665,6 +2667,231 @@ async function sceneGlitch9(a,html){
   });
 }
 
+/* ── 10과: be 동사로 상태를 말한다 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 무대: 섬, 9과 다음 날 아침.
+   비틀기(명찰): 「누가 is 상태」를 말하면 가슴에 명찰이 꽂히고, 명찰에 적힌 상태가 된다(피곤 · 선생님).
+   「누가 runs」처럼 손발이 하는 일은 명찰 없이 몸이 바로 움직인다(달리기 · 가르치기).
+   is가 빠지면 명찰이 꽂히지 않고 툭 떨어진다(sceneDrop10). is 뒤에 손발이 하는 일을 달면 명찰이 덜덜, 다리만 동동(sceneTwist10).
+   I 뒤 is는 9과처럼 지지직(sceneGlitch9). 모양(am · is · are)은 11과 */
+Object.assign(WORD,{
+  "runs":{v:"run",ko:"달린다",act:"run"},"run":{v:"run",ko:"달린다",act:"run",bare:1},"teaches":{v:"teach",ko:"가르친다",act:"teach"},
+  "tired":{ko:"피곤하다",t:"adj",st:"tired",tag:"피곤"},
+  "teacher":{ko:"선생님",t:"noun",n:"teacher"},
+});
+LESSONS.push({
+  no:10,title:"be 동사로 상태를 말한다",legend:"Jipge is a teacher.",core:"손발 · 명찰",region:"island",island:1,
+  arrow:"행동은 손발이 하는 일, 상태(be)는 지금 나에게 달린 명찰",
+  endLine:"행동은 손발이 하는 일이고, 상태는 be가 다는 명찰이에요. be 뒤에 tired · teacher 같은 말이 오면 상태예요.",
+  hint:"행동은 <b>손발</b>이 하는 일, 상태(be)는 지금 나에게 달린 <b>명찰</b>",
+  slots:[],next:"be 동사의 형태",free:1,max:4,parse:parse10,say:say9,groups:groups10,tick:tick6,tap:tap6,setup:setup10,begin:begin9,
+  start:[["narr","다음 날 아침. 섬 바닷가에 아기 게들이 모였어요."],["jipge","집게! 오늘은 명찰 놀이야. 「누가 is 무엇」 하고 말하면 가슴에 명찰이 꽂혀."],
+    ["mot","어제는 머리 위에 창이 떴는데, 오늘은 가슴에 명찰이구나."],["sam","그런데 「달린다」 같은 건 명찰에 안 붙어. 그건 손발이 하는 일이라 몸이 바로 움직여."],
+    ["sam","「행동은 손발이 하는 일, 상태(be)는 지금 나에게 달린 명찰」. 오늘 배울 거야."]],
+  allDone:"아기 게들이 학교에 갔어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge10a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 달린다.",answer:["Samdol","runs"],tiles:["runs","is","Samdol","tired","Jipge"],
+      tutorial:"달리는 건 손발이 하는 일이에요. 손발이 하는 일엔 is가 필요 없어요. 삼돌이 + runs.",
+      intro:[["jipge","집게! 섬 한 바퀴 달리기 시합 하자!"],["jipge","나는 옆으로 달려도 빨라. 삼돌이가 달려야 시작이야."],["jipge","「삼돌이는 달린다」. 달리는 건 손발이 하는 일이야!"]],
+      again:[["jipge","집게! 달리는 건 명찰이 아니라 손발!"]],
+      thanks:[["jipge","헉헉… 빠르다! 집게!"],["jipge","이긴 친구한테 주는 깃발이야. 오두막에 꽂아 둬."]],
+      chat:["달리는 건 손발! is 없이 runs!","명찰엔 상태만 붙어. 달리기는 안 붙어.","다음엔 내가 이길 거야! 집게!"],
+      reward:["runflag"],why:"달리는 건 손발이 하는 일이라 is가 필요 없어요: Samdol runs.",
+      miss:{"Samdol is tired.":"삼돌이 가슴에 「피곤」 명찰이 꽂혔어! 달리긴커녕 주저앉아 하품만 해. 명찰은 지금의 상태예요.",
+        "Samdol tired.":"「피곤」 명찰이 붙다가 툭 떨어졌어! 명찰을 꽂아 줄 is가 없어요.",
+        "Samdol is runs.":"「달린다」 명찰을 달았더니 다리만 동동, 제자리야! 달리기는 명찰이 아니라 손발이 하는 일이에요.",
+        "Jipge runs.":"내가 달렸어! 옆으로! 집게! 그런데 삼돌이가 안 달리면 시합이 아니잖아.",
+        "Jipge is tired.":"내 가슴에 「피곤」 명찰… 하암… 시합 전에 지쳐 버렸어. 집게…",
+        "Jipge tired.":"명찰이 붙다가 떨어졌어! is가 있어야 명찰이 꽂혀요.",
+        "Jipge is runs.":"「달린다」 명찰을 달았더니 집게발만 동동! 달리기는 손발이 하는 일이에요."},
+      missDefault:"말한 대로 됐어요. 그런데 나는 삼돌이랑 달리고 싶어요."},
+    {id:"kkomul10",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 피곤하다.",answer:["I","am","tired"],tiles:["tired","am","I","run","is"],
+      tutorial:"이번엔 꼬물이가 하는 말이에요. 피곤한 건 손발이 하는 일이 아니라 지금 달린 명찰이에요. I 뒤엔 am.",
+      intro:[["kkomul","…어제… 별이 돼서… 밤새… 반짝였어…"],["kkomul","…그래서… 너무… 그런데… 다들… 달리기 하재…"],["kkomul","…「나는 피곤하다」… 명찰을… 달고 싶어… 만들어 줄래…?"]],
+      again:[["kkomul","…피곤한 건… 명찰… I 뒤엔… am…"]],
+      thanks:[["kkomul","…명찰… 보고… 다들… 조용히 해 줬어…"],["kkomul","…해먹… 줄게… 너희도… 피곤하면… 누워…"]],
+      chat:["…나 = 피곤… 명찰…","…달리기는… 손발… 나는… 손발이… 없어…","…zzz…"],
+      reward:["hammock"],why:"말하는 꼬물이가 I. 피곤한 건 지금 달린 명찰이라 am으로 달아요: I am tired.",
+      miss:{"I run.":"…달렸어… 슝… 슝… 손발이 하는 일은… is 없이… 되는데… 더… 피곤해…",
+        "I tired.":"…명찰이… 붙다가… 툭… 떨어졌어… am이… 있어야… 꽂혀요…",
+        "I am run.":"…「달린다」… 명찰… 껍데기만… 덜덜… 달리기는… 명찰이… 아니에요…",
+        "I is tired.":"…명찰이… 지지직… I 뒤엔… am이 와요…",
+        "I is run.":"…지지직… I 뒤엔… am… 그리고… 달리기는… 명찰이… 아니에요…"},
+      missDefault:"…말한 대로… 됐어요… 그런데 나는… 쉬고 싶어요…"},
+    {id:"jipge10b",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 선생님이다.",answer:["Samdol","is","a","teacher"],tiles:["teacher","is","Samdol","a","teaches","Jipge"],
+      tutorial:"선생님은 하는 일이 아니라 그 사람에게 달린 명찰이에요. 선생님은 한 명이니까 a teacher.",
+      intro:[["jipge","집게! 우리 아기 게들이 학교에 가고 싶대."],["jipge","그런데 누가 선생님인지 몰라서 아무나 따라가."],["jipge","「삼돌이는 선생님이다」. 명찰을 달면 다 알아볼 거야!"]],
+      again:[["jipge","집게! 선생님은 명찰이야. 한 명이니까 a!"]],
+      thanks:[["jipge","봐! 아기 게들이 줄을 섰어! 집게!"],["jipge","모래에 글씨 쓰던 칠판이야. 선생님 오두막에 놔."]],
+      chat:["삼돌이 = 선생님 명찰!","가르치는 건 손발, 선생님은 명찰.","아기 게들이 is를 배웠대!"],
+      reward:["chalkboard"],why:"선생님은 지금 삼돌이에게 달린 명찰이에요. 한 명이라서 a: Samdol is a teacher.",
+      miss:{"Samdol teaches.":"삼돌이가 모래에 글씨를 쓰며 가르쳐! 그런데 명찰이 없어서 아기 게들이 선생님인 줄 몰라. 가르치는 건 손발이에요.",
+        "Samdol is teaches.":"「가르친다」 명찰을 달았더니 손만 허우적! 가르치는 건 손발이 하는 일이라 명찰에 안 붙어요.",
+        "Samdol a teacher.":"「선생님」 명찰이 붙다가 툭 떨어졌어! is가 있어야 꽂혀요.",
+        "Jipge teaches.":"내가 가르쳤어! 앞으로 걷는 법! …집게! 다들 옆으로 걷네.",
+        "Jipge is a teacher.":"내가 선생님 명찰을 달았어! 「다들 앞으로!」 했는데… 나부터 옆으로 가. 아기 게들이 전부 따라 옆으로!",
+        "Jipge a teacher.":"명찰이 떨어졌어! is가 있어야 꽂혀요.",
+        "Jipge is teaches.":"「가르친다」 명찰을 달았더니 집게발만 허우적! 가르치는 건 손발이에요."},
+      missDefault:"말한 대로 됐어요. 그런데 아기 게들한테는 삼돌이 선생님이 필요해요."},
+  ],
+});
+
+/* ── 10과 풀이: 누가 → 손발이 하는 일 / 누가 → is(am) → 상태 · a 이름 ── */
+function parse10(ws){
+  const en=cap(say9(ws))+".",no=msg=>({ok:false,msg,en}),P=[];
+  for(let i=0;i<ws.length;i++){
+    const w=ws[i],d=WORD[w],pv=WORD[ws[i-1]],nx=WORD[ws[i+1]];
+    if(d.t==="det"){if(!nx||nx.t!=="noun")return no(nx&&nx.t==="char"?"a 딱지는 이름 앞엔 안 붙여요.":"a 딱지는 teacher처럼 셀 수 있는 낱말 바로 앞에 붙여요.");continue}
+    P.push({w,d,det:pv&&pv.t==="det"?pv:null});
+  }
+  const Sb=P[0];
+  if(Sb.d.t!=="char"||Sb.det)return no(Sb.d.t==="be"?"맨 앞은 「누가」 자리예요. is · am은 그다음.":"맨 앞은 「누가」 자리예요. 친구 이름이나 I를 놓아 봐요.");
+  if(P.filter(p=>p.d.t==="be").length>1)return no("is · am은 한 장만 써요. 명찰 핀은 하나면 돼요.");
+  const B=P[1],C=P[2];
+  if(!B)return no("뒤에 무엇을 이을지 놓아 봐요.");
+  if(B.d.t==="char")return no("이름 둘이 붙어 있어요. 이름 하나 뒤에 하는 일이나 명찰을 놓아요.");
+  const a=ent(Sb.d.id),isI=Sb.w==="I",who=NAME[a.id],sk=isI?"나는":josa(Sb.d.ko,"은/는"),S0=cap(Sb.w);
+  if(B.d.act){
+    if(C)return no(B.w+" 뒤에서 문장이 끝나요. 손발이 하는 일엔 명찰이 안 붙어요.");
+    if(!!B.d.bare!==isI)return no(isI?"I 뒤엔 s 없는 "+B.d.v+"를 써요.":"한 명 뒤엔 "+B.d.v+"s처럼 s를 붙여요.");
+    return{ok:true,en,ko:sk+" "+B.d.ko+".",run:win=>sceneAct10(a,B.d.act,win,S0+' <span class="act10">'+B.w+"</span>","손발 · "+who+" "+B.d.ko)};
+  }
+  if(B.d.t!=="be"){
+    if(C)return no("문장이 끝났는데 낱말이 더 있어요. 하나를 빼 봐요.");
+    if(B.d.t==="noun"&&!B.det)return no(B.w+" 혼자는 못 서요. 한 명이면 앞에 a를 붙여요.");
+    const st=stOf10(B);return{ok:true,en,ko:sk+" ? "+st.ko+" → 명찰을 꽂을 핀이 없다",run:()=>sceneDrop10(a,st.id,S0+' <span class="eq9 gap">?</span> '+st.en,"명찰 · "+who+" ? "+st.tag)};
+  }
+  if(!C)return no("is 뒤에 명찰에 쓸 상태를 놓아요. tired나 a teacher처럼.");
+  if(P.length>3)return no("문장이 끝났는데 낱말이 더 있어요. 하나를 빼 봐요.");
+  if(C.d.t==="char")return no("is 뒤에 친구 이름을 두면 그 친구가 돼요. 오늘은 상태 명찰을 달아요.");
+  if(C.d.t==="noun"&&!C.det)return no(C.w+" 혼자는 못 서요. 한 명이면 앞에 a를 붙여요.");
+  if(B.d.be!==(isI?"am":"is"))return{ok:true,en,ko:isI?"I 뒤엔 am이 와요":josa(Sb.d.ko,"은/는")+" am이 아니라 is",
+    run:()=>sceneGlitch9(a,S0+' <span class="eq9 bad">'+B.w+"</span> "+(C.d.act?C.w:stOf10(C).en))};
+  if(C.d.act)return{ok:true,en,ko:sk+" 「"+C.d.ko+"」 명찰 → 손발이 하는 일은 명찰에 안 붙는다",run:()=>sceneTwist10(a,C.d.act,S0+' <span class="eq9">'+B.w+'</span> <span class="act10 bad">'+C.w+"</span>","명찰 · "+who+" = "+C.d.ko+"?")};
+  const st=stOf10(C);
+  return{ok:true,en,ko:sk+" "+st.ko+".",run:win=>sceneTag10(a,st.id,win,S0+' <span class="eq9">'+B.w+"</span> "+st.en,"명찰 · "+who+" = "+st.tag)};
+}
+/* 문장칸 칸 이름: 주어 · 손발 / 주어 · 명찰 핀 · 명찰 */
+function stOf10(c){return c.d.t==="adj"?{id:c.d.st,ko:c.d.ko,tag:c.d.tag,en:c.w}:{id:c.d.n,ko:josa(c.d.ko,"이다/다"),tag:c.d.ko,en:"a "+c.w}}
+function groups10(ws){
+  const all=ws.map((_,i)=>i),G=[];if(!ws.length)return G;
+  G.push({lab:"주어",i:[0]});if(ws.length<2)return G;
+  const d=WORD[ws[1]];
+  if(d.act){G.push({lab:"손발",i:all.slice(1)});return G}
+  if(d.t==="be"){G.push({lab:"명찰 핀",i:[1]});if(ws.length>2)G.push({lab:"명찰",cargo:1,i:all.slice(2)});return G}
+  G.push({lab:"명찰",cargo:1,i:all.slice(1)});return G;
+}
+function setup10(){setup6();kkomul.star=0;sam.star=0}
+
+/* ── 10과 그림: 가구 셋(달리기 깃발 · 해먹 · 작은 칠판) ── */
+Object.assign(FURN,{
+  runflag:{name:"달리기 깃발",foot:[1,1],draw:fw=>{const o=mk(fw,24),x=o.x;
+    R(x,"#8a5a2a",5,3,2,20);R(x,"#6b4429",3,21,6,2);
+    for(let j=0;j<8;j++)for(let i=0;i<9;i++)R(x,(i+j)%2?"#ffffff":"#3d3a4a",7+i,3+j,1,1);
+    return outline(o,"#2a2733")}},
+  hammock:{name:"해먹",foot:[2,1],draw:fw=>{const o=mk(fw,16),x=o.x;
+    R(x,"#8a5a2a",1,2,2,14);R(x,"#8a5a2a",fw-3,2,2,14);
+    for(let i=3;i<fw-3;i++){const y=6+Math.round(Math.sin((i-3)/(fw-6)*Math.PI)*4);R(x,"#f4acc8",i,y,1,3);R(x,"#fff6ea",i,y+1,1,1)}
+    return outline(o,"#5a3a2a")}},
+  chalkboard:{name:"작은 칠판",foot:[1,1],draw:fw=>{const o=mk(fw,20),x=o.x;
+    R(x,"#8a5a2a",2,2,14,11);R(x,"#3f6b4f",3,3,12,9);R(x,"#ffffff",5,5,4,1);R(x,"#ffffff",5,8,6,1);R(x,"#f4acc8",11,5,2,1);
+    R(x,"#6b4429",4,13,2,6);R(x,"#6b4429",12,13,2,6);
+    return outline(o,"#3d2616")}},
+});
+
+/* ── 10과 장면: 가슴에 명찰 · 손발은 바로 움직인다 ── */
+const TAG10=(()=>{
+  const P=(ink,f)=>{const o=mk(13,11),x=o.x;R(x,"#fffdf8",1,2,11,8);R(x,ink,1,2,11,1);R(x,"#e0506a",5,0,3,2);f(x);return outline(o,"#5b6fa8").c};
+  return{tired:P("#5b8fc7",x=>bitmap(x,["####","..#.",".#..","####"],{"#":"#5b8fc7"},3,4)),
+    teacher:P("#58b04f",x=>bitmap(x,["##.##","#.#.#","##.##"],{"#":"#3d3a4a"},4,5)),
+    run:P("#e0506a",x=>bitmap(x,["..##.","..###","#####"],{"#":"#e0506a"},4,5)),
+    teach:P("#e0506a",x=>bitmap(x,["#....",".#...","..###"],{"#":"#e0506a"},4,5))};
+})();
+const chestOf10=a=>a.py-(a.py-headOf9(a))*.42;
+function tagOn10(a,kind){
+  const o={kind,dy:0,a:1,rot:0};
+  o.w={get y(){return a.py+400},get x(){return a.px},draw:g=>{
+    const im=TAG10[kind];g.save();g.globalAlpha=o.a;g.translate(Math.round(a.px+(o.dx||0)),Math.round(chestOf10(a)+o.dy));if(o.rot)g.rotate(o.rot);
+    g.drawImage(im,-Math.round(im.width/2),-Math.round(im.height/2));g.restore()}};
+  W.dyn.push(o.w);SFX.put();return o;
+}
+async function dropTag10(o){SFX.plop();await tween(450,t=>{o.dy=t*t*22;o.rot=t*.9;o.a=1-t*.6});await tween(300,t=>{o.a=.4*(1-t)});dropTemp(o)}
+function babies10(a){const cs=[-1,0,1].map(i=>tempCrab(a.px+i*18,a.py+30));cs.forEach(c=>{c.dir="u"});return cs}
+async function lap10(a,fast){
+  const sp=a.speed,nh=a.nohop;a.speed=fast||7;a.nohop=0;
+  for(const[x,y]of[[15,8],[15,11],[9,11],[9,8],[12,9]]){SFX.step();await walkW(a,x,y)}
+  a.speed=sp;a.nohop=nh;
+}
+const ACT10={
+  async run(a,win){
+    if(a===kkomul){await lap10(a,9);for(let i=0;i<6;i++){a.dir=i%2?"l":"r";burst(a.px,a.py-20,1,{type:"star",sp:20,g:0,l0:.3,l1:.5});await sleep(140)}a.eye="-";say1(a,"…",900);await sleep(1000);return}
+    const rival=a===sam?jipge:null;
+    if(rival)lap10(rival,6.2);
+    await lap10(a,7);
+    if(win){SFX.win();burst(a.px,headOf9(a),12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1});a.eye="^";if(rival){rival.eye="^";face(rival,a)}}
+    else{face(a,mot);say1(a,"?",900)}
+    await sleep(1200);
+  },
+  async teach(a,win){
+    const cs=babies10(a);face(a,cs[1]);a.dir="d";await sleep(300);
+    for(let i=0;i<3;i++){a.lean=.2;tone(520+i*80,.08,{type:"square",vol:.04});burst(a.px+rnd(-10,10),a.py+16,3,{type:"dot",col:"#fff6ea",sp:12,g:0,l0:.6,l1:.9});await sleep(260);a.lean=0;await sleep(200)}
+    if(a===jipge)for(const c of cs){c.dir=c.dir==="l"?"r":"l";await crabTo(c,c.px+24,c.py,300)}
+    else for(const c of cs){c.dir="l";await sleep(120);c.dir="r";await sleep(120)}
+    for(const c of cs)say1(c,"?",900);await sleep(1000);
+    for(const c of cs)crabTo(c,c.px+rnd(-40,40),c.py+40,600).then(()=>dropTemp(c));await sleep(650);
+  },
+};
+async function sceneAct10(a,act,win,html,ko){
+  await withScene(a,async()=>{castHtml(html,ko);SFX.pop();await jump(a,5,260);await ACT10[act](a,win)});
+}
+const STATE10={
+  async tired(a,win){
+    a.eye="-";a.hd=1;for(let i=0;i<2;i++){tone(300,.3,{to:180,type:"sine",vol:.05});a.lean=.18;await sleep(450);a.lean=0;await sleep(200)}
+    for(let i=0;i<3;i++){zzz(a);await sleep(500)}
+    if(a===sam){face(jipge,sam);say1(jipge,"!",800)}await sleep(800);
+  },
+  async teacher(a,win){
+    const cs=babies10(a);a.dir="d";await sleep(300);
+    if(a===jipge){
+      for(const c of cs){c.dir="d";await sleep(150)}
+      say1(a,"!",700);await sleep(700);
+      a.dir="l";const ax=a.px;await tween(500,t=>{a.px=ax-30*t});
+      for(const c of cs)crabTo(c,c.px-30,c.py,500);await sleep(550);
+      for(const c of cs)say1(c,"h",900);await sleep(900);
+      await tween(400,t=>{a.px=ax-30*(1-t)});
+    }else{
+      for(const c of cs){SFX.pop();await jump(c,4,220)}
+      if(win){a.eye="^";for(const c of cs)say1(c,"h",900);SFX.win()}
+      await sleep(900);
+    }
+    for(const c of cs)crabTo(c,c.px+rnd(-40,40),c.py+40,600).then(()=>dropTemp(c));await sleep(650);
+  },
+};
+async function sceneTag10(a,st,win,html,ko){
+  await withScene(a,async()=>{
+    const o=tagOn10(a,st);await sleep(450);castHtml(html,ko);SFX.spark();await sleep(600);
+    await STATE10[st](a,win);
+    dropTemp(o);
+  });
+}
+/* is가 없다: 명찰이 꽂히지 않고 툭 떨어진다 */
+async function sceneDrop10(a,st,html,ko){
+  await withScene(a,async()=>{
+    const o=tagOn10(a,st);castHtml(html,ko);await sleep(500);
+    for(let i=0;i<3;i++){o.rot=i%2?.15:-.15;await sleep(140)}
+    await dropTag10(o);SFX.oops();face(a,mot);say1(a,"?",1000);await sleep(1000);
+  });
+}
+/* is 뒤에 손발이 하는 일: 명찰은 덜덜, 다리만 동동 제자리 */
+async function sceneTwist10(a,act,html,ko){
+  await withScene(a,async()=>{
+    const o=tagOn10(a,act);castHtml(html,ko);await sleep(500);
+    a.moving=true;
+    for(let i=0;i<8;i++){a.dir=act==="run"?(i%2?"l":"r"):"d";a.lean=act==="teach"?(i%2?.2:-.2):0;o.dx=i%2?1:-1;tone(400+(i%2)*120,.05,{type:"square",vol:.035});a.walkT+=.2;await sleep(150)}
+    a.moving=false;a.lean=0;o.dx=0;
+    await dropTag10(o);face(a,mot);say1(a,"?",1000);await sleep(1000);
+  });
+}
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -4000,6 +4227,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l10|b10a|b10k|b10b|end10)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<10);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=9;S.lesson=10;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b10k"||DEV==="b10b"||DEV==="end10")S.done.jipge10a=1;if(DEV==="b10b"||DEV==="end10")S.done.kkomul10=1;if(DEV==="end10"){S.done.jipge10b=1;S.owned.push("runflag","hammock","chalkboard")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b10a:[7,8,6,8],b10k:[15,7,14,7],b10b:[7,8,6,8],end10:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b10a:"jipge10a",b10k:"kkomul10",b10b:"jipge10b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end10"){S.ended=10;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l9|b9a|b9k|b9b|end9)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<9);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=8;S.lesson=9;S.beach=1;S.isle=1;S.owned=[...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])];
     if(DEV!=="l9")S.done.jipge9a=1;if(DEV==="b9b"||DEV==="end9")S.done.kkomul9=1;if(DEV==="end9"){S.done.jipge9b=1;S.owned.push("coconutcup","flowercrown","starlamp")}if(DEV==="b9a")delete S.done.jipge9a;
     S.owned=[...new Set(S.owned)];applySaved();begin9();setMode("play");
