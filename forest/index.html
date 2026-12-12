@@ -2580,9 +2580,9 @@ async function sceneBe9(a,st,win,html,ko){
 const BECOME9={
   async tall(a){
     if(a===sam){
-      await walkW(sam,5,6);sam.dir="u";await sleep(150);await growTo9(sam,2);await sleep(200);
-      for(let i=0;i<2;i++){sam.lean=-.15;SFX.bonk();shake(1,100);burst(5*TS+8,5*TS-30,5,{type:"leaf",col:"#86d06e",sp:26,g:40,l0:.6,l1:1});await sleep(200);sam.lean=0;await sleep(150)}
-      const c={px:5*TS+14,py:6*TS+16,z:56};c.w={get y(){return c.py},get x(){return c.px},draw:g=>g.drawImage(COCO9,Math.round(c.px-4),Math.round(c.py-9-c.z))};W.dyn.push(c.w);
+      await walkW(sam,8,13);sam.dir="u";await sleep(150);await growTo9(sam,2);await sleep(200);
+      for(let i=0;i<2;i++){sam.lean=-.15;SFX.bonk();shake(1,100);burst(8*TS+8,12*TS-30,5,{type:"leaf",col:"#86d06e",sp:26,g:40,l0:.6,l1:1});await sleep(200);sam.lean=0;await sleep(150)}
+      const c={px:8*TS+14,py:13*TS+16,z:56};c.w={get y(){return c.py},get x(){return c.px},draw:g=>g.drawImage(COCO9,Math.round(c.px-4),Math.round(c.py-9-c.z))};W.dyn.push(c.w);
       await tween(420,t=>{c.z=56*(1-t*t)});SFX.thud();shake(1,120);await tween(260,t=>{c.z=Math.sin(t*Math.PI)*8});
       SFX.roll();const x0=c.px,gx=jipge.px-12;await tween(600,t=>{c.px=lerp(x0,gx,ease(t))});
       face(jipge,c);jipge.eye="^";SFX.heart(0);burst(jipge.px,jipge.py-24,4,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9});await jump(jipge,6,300);
