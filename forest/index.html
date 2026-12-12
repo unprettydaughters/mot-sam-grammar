@@ -70,6 +70,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .act10.bad{animation:jit9 .12s linear 8}
 #castEn .ing12{display:inline-block;padding:0 6px;border-radius:8px;background:#e6f4e4;color:#2f6b3a;box-shadow:inset 0 0 0 1.5px #9fd0a2}
 #castEn .vid12{display:inline-block;margin-left:4px;padding:0 6px;border-radius:8px;background:#3d3a4a;color:#fff;font-size:.7em;vertical-align:middle}
+#castEn .pp13{display:inline-block;padding:0 6px;border-radius:3px 8px 8px 3px;background:#fff6d8;color:#7a5a1a;box-shadow:inset 0 0 0 1.5px #e0c27a}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -3338,6 +3339,272 @@ Object.assign(FURN,{
   drum:{name:"작은 북",foot:[1,1],draw:fw=>{const o=mk(fw,14),x=o.x;R(x,"#e0506a",2,4,12,8);R(x,"#f4efe4",2,2,12,3);R(x,"#c03a52",2,11,12,1);R(x,"#f6c34a",3,6,2,4);R(x,"#f6c34a",11,6,2,4);R(x,"#8a5a2a",12,0,1,4);return outline(o,"#3d2616")}},
 });
 
+/* ── 13과: be 동사로 만드는 수동태 ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md). 무대: 섬, 12과 다음 날.
+   비틀기(결과표): 집게가 꼬리표 묶음을 가져왔다. 물건에 결과표를 걸면 그 물건이 표에 적힌 결과가 된다.
+   be는 표를 거는 고리(is는 표 한 장 · are는 여럿에 표 세 장), broken 같은 과거분사가 표에 적힌 결과. 누가 했는지는 안 적는다.
+   틀린 자리: be 없이 broken = 걸 고리가 없어 표가 툭 떨어진다 · be 없이 breaks = 매일 깨졌다 붙었다 하는 일 ·
+   하나에 are = 표 세 장이 무거워 넘어진다 · 여럿에 is = 표 한 장 끈이 팽팽하다 툭 끊어진다 ·
+   표에 하는 일(is break)을 적으면 그 일이 계속 일어난다(쩍쩍 가루 · 뚜껑이 탁탁 · 거품이 산더미) */
+Object.assign(WORD,{
+  "the coconut":{ko:"코코넛",t:"thing",id:"coconut"},"the box":{ko:"상자",t:"thing",id:"box"},"the shells":{ko:"조개들",t:"thing",id:"shell",pl:1},
+  "broken":{ko:"깨진",t:"pp",pp:"break",res:"깨져 있다"},"closed":{ko:"닫힌",t:"pp",pp:"close",res:"닫혀 있다"},"washed":{ko:"씻긴",t:"pp",pp:"wash",res:"씻겨 있다"},
+  "break":{v:"break",ko:"깨진다"},"breaks":{v:"break",ko:"깨진다"},"close":{v:"close",ko:"닫힌다"},"closes":{v:"close",ko:"닫힌다"},"wash":{v:"wash",ko:"씻는다"},
+});
+LESSONS.push({
+  no:13,title:"be 동사로 만드는 수동태",legend:"The coconut is break.",core:"결과표",region:"island",island:1,
+  arrow:"이 과의 수동태는 be + 과거분사. 누가 했나는 빼고 결과표처럼 지금의 결과만 말한다",
+  endLine:"이 과의 수동태는 결과표예요. be 고리에 broken 같은 결과를 걸어서, 누가 했는지 대신 지금 어떻게 됐는지를 말해요.",
+  hint:"이 과의 수동태는 <b>be + 과거분사</b>. 누가 했나는 빼고 <b>결과표</b>처럼 지금의 결과만 말한다",
+  slots:[],next:"be 동사로 만드는 미래",free:1,max:4,parse:parse13,say:say9,groups:groups13,tick:tick6,tap:tap11,setup:setup13,begin:begin9,
+  start:[["narr","다음 날 아침. 집게가 꼬리표 한 묶음을 들고 왔어요."],["jipge","집게! 결과표야. 물건에 걸면 표에 적힌 대로 된 모습이 돼."],
+    ["mot","누가 했는지는 안 적어?"],["sam","응. 결과표엔 지금 어떻게 됐는지만 적어. be는 표를 거는 고리고, broken 같은 말이 표에 적힌 결과야."],
+    ["sam","「이 과의 수동태는 be + 과거분사. 누가 했나는 빼고 결과표처럼 지금의 결과만 말한다」. 오늘 배울 거야."]],
+  allDone:"결과표 세 장이 다 걸렸어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge13a",npc:"jipge",ask:"집게의 부탁",ko:"코코넛이 깨져 있다.",answer:["the coconut","is","broken"],tiles:["broken","is","the coconut","break","breaks","are"],
+      tutorial:"코코넛이 지금 어떻게 됐는지만 말해요. 코코넛은 하나라 is 고리, 표에 적힌 결과는 broken.",
+      intro:[["jipge","집게! 코코넛 물 마시고 싶은데 너무 딱딱해."],["jipge","누가 깼는지는 몰라도 돼. 깨져 있기만 하면 돼!"],["jipge","「코코넛이 깨져 있다」. 결과표 걸어 줘!"]],
+      again:[["jipge","하나는 is 고리! 표에는 결과 broken! 집게!"]],
+      thanks:[["jipge","쩍 갈라졌다! 꿀꺽꿀꺽, 시원해! 집게!"],["jipge","코코넛 그릇 줄게. 오두막에 놔."]],
+      chat:["결과표엔 누가 했는지 안 적어.","깨는 일은 break, 깨진 결과는 broken.","코코넛 물 최고야. 집게!"],
+      reward:["cocobowl"],why:"코코넛이 지금 어떻게 됐나만 말해요. 하나라 is 고리, 결과는 broken: The coconut is broken.",
+      miss:{"The coconut is break.":"결과표를 걸었더니 코코넛이 쩍! 또 쩍! 쩍쩍쩍… 가루가 됐어! break는 깨는 일이라 표에 적으면 그 일이 계속 일어나요. 표엔 결과 broken.",
+        "The coconut is breaks.":"표에 breaks를 적었더니 코코넛이 쩍쩍 깨지다 가루가 됐어! 하는 일은 결과표에 못 적어요. 결과는 broken.",
+        "The coconut breaks.":"코코넛이 낮엔 쩍 깨지고, 밤엔 다시 붙고, 또 깨지고… 매일 일어나는 일이 됐어. 지금 깨져 있는 결과는 is broken.",
+        "The coconut broken.":"결과표가 툭 떨어졌어. 걸 고리가 없어서요. 결과표는 be 고리에 걸어요.",
+        "The coconut are broken.":"are는 여럿에 거는 표 세 장이야. 코코넛 하나에 세 장을 걸었더니 무거워서 데굴 넘어졌어. 하나는 is.",
+        "The coconut are break.":"코코넛 하나에 표 세 장! 무거워서 데굴 넘어졌어. 하나는 is 고리, 표엔 결과 broken.",
+        "The coconut are breaks.":"코코넛 하나에 표 세 장! 무거워서 데굴. 하나는 is, 표엔 결과 broken."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 깨져 있는 코코넛이에요."},
+    {id:"kkomul13",npc:"kkomul",ask:"꼬물이의 부탁",ko:"상자가 닫혀 있다.",answer:["the box","is","closed"],tiles:["closed","is","the box","close","closes","are"],
+      tutorial:"상자가 지금 어떻게 돼 있는지만 말해요. 상자는 하나라 is 고리, 결과는 closed.",
+      intro:[["kkomul","…내 보물 상자… 열려 있어서… 모래가 들어가…"],["kkomul","…닫혀 있으면… 그 위에서… 자고 싶어…"],["kkomul","…「상자가 닫혀 있다」… 결과표…"]],
+      again:[["kkomul","…하나는… is 고리… 결과는… closed…"]],
+      thanks:[["kkomul","…탁… 닫혔다… 따뜻해… zzz…"],["kkomul","…작은 이불… 줄게… 너도… 덮어…"]],
+      chat:["…닫는 일은… close… 닫힌 결과는… closed…","…누가 닫았는지는… 몰라도 돼…","…zzz…"],
+      reward:["blanket"],why:"상자가 지금 어떻게 돼 있나만 말해요. 하나라 is 고리, 결과는 closed: The box is closed.",
+      miss:{"The box is close.":"…표를 걸었더니… 뚜껑이 탁 닫고… 열고… 탁… 탁… 나는… 튕겨 날아갔어… close는 닫는 일… 결과는… closed…",
+        "The box is closes.":"…표에… closes를 적었더니… 뚜껑이 탁탁… 나는… 튕겨 날아갔어… 하는 일은… 결과표에 못 적어… 결과는… closed…",
+        "The box are closes.":"…표 세 장이… 무거워서… 털썩… 하나는 is… 결과는… closed…",
+        "The box closes.":"…상자가… 낮엔 닫히고… 밤엔 열리고… 매일 일어나는 일이 됐어… 지금 닫혀 있는 건… is closed…",
+        "The box closed.":"…결과표가… 툭 떨어졌어… 걸 고리… be가 없어… (be 없는 closed는 「닫았다」는 지난 일 말이라… 나중에 배워요…)",
+        "The box are closed.":"…표 세 장이… 무거워서… 상자가 찌그러지고… 넘어졌어… 하나는… is…",
+        "The box are close.":"…표 세 장이… 무거워서… 털썩… 하나는 is… 결과는… closed…"},
+      missDefault:"…말한 대로… 됐어요… 그런데… 내가 원하는 건… 닫혀 있는 상자예요…"},
+    {id:"jipge13b",npc:"jipge",ask:"집게의 부탁",ko:"조개들이 씻겨 있다.",answer:["the shells","are","washed"],tiles:["washed","the shells","are","is","wash"],
+      tutorial:"조개는 여럿이에요. 여럿은 표 세 장 are 고리, 결과는 washed.",
+      intro:[["jipge","집게! 섬 장식으로 조개를 모았는데 모래투성이야."],["jipge","누가 씻는지는 상관없어. 씻겨 있으면 돼!"],["jipge","「조개들이 씻겨 있다」. 셋 다 반짝이게!"]],
+      again:[["jipge","여럿은 are! 표 세 장! 집게!"]],
+      thanks:[["jipge","반짝반짝! 집게!"],["jipge","조개 풍경 줄게. 바람 불면 딸랑딸랑."]],
+      chat:["여럿은 are 고리, 표 세 장!","씻는 일은 wash, 씻긴 결과는 washed.","조개가 반짝여. 집게!"],
+      reward:["shellchime"],why:"조개들이 지금 어떻게 됐나만 말해요. 여럿이라 are 고리, 결과는 washed: The shells are washed.",
+      miss:{"The shells are wash.":"표를 걸었더니 조개들이 씻고 또 씻고… 거품이 산더미가 됐어! wash는 씻는 일이라 계속 일어나요. 결과는 washed.",
+        "The shells wash.":"조개들이 낮엔 씻고, 밤엔 모래 묻고, 또 씻고… 매일 하는 일이 됐어. 지금 씻겨 있는 결과는 are washed.",
+        "The shells washed.":"결과표가 툭 떨어졌어. 걸 고리가 없어서요. (be 없는 washed는 「씻었다」는 지난 일 말이라 나중에 배워요.)",
+        "The shells is washed.":"is는 표 한 장이야. 한 장 끈을 조개 셋에 걸었더니 팽팽… 툭 끊어졌어! 여럿은 are.",
+        "The shells is wash.":"표 한 장 끈이 툭 끊어졌어! 여럿은 are, 표엔 결과 washed."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 씻겨 있는 조개들이에요."},
+  ],
+});
+
+/* ── 13과 풀이: 무엇이 → (is/are 고리) → 결과(과거분사) 또는 하는 일 ── */
+const VERB13={coconut:"break",box:"close",shell:"wash"};
+function parse13(ws){
+  const en=cap(ws.join(" "))+".",no=msg=>({ok:false,msg,en}),d0=WORD[ws[0]];
+  if(d0.t!=="thing")return no(d0.t==="be"?"맨 앞은 「무엇이」 자리예요. is · are는 그다음.":"맨 앞은 결과표를 걸 물건 자리예요. the coconut처럼 놓아 봐요.");
+  const T={id:d0.id,pl:!!d0.pl,w:ws[0],sk:josa(d0.ko,"이/가"),who:d0.ko};
+  let rest=ws.slice(1);
+  if(!rest.length)return no("뒤에 이어서 놓아 봐요.");
+  if(rest.filter(w=>WORD[w].t==="be").length>1)return no("is · are는 한 장만 써요. 고리는 하나예요.");
+  let be=null;if(WORD[rest[0]].t==="be"){be=WORD[rest[0]].be;rest=rest.slice(1)}
+  if(!rest.length)return no(be+" 고리만 있고 결과표가 없어요. 뒤에 broken처럼 결과를 놓아요.");
+  if(rest.some(w=>WORD[w].t==="be"))return no("is · are는 물건 바로 뒤에 놓아요.");
+  if(rest.length>1)return no("이번엔 뒤에 말 하나만 놓아요.");
+  const w=rest[0],C=WORD[w],pp=C.t==="pp",act=!pp&&!!C.v;
+  if(!pp&&!act)return no("뒤에는 broken 같은 결과 말을 놓아요.");
+  const A=pp?C.pp:C.v;
+  if(A!==VERB13[T.id])return no(T.who+"에는 다른 결과표가 어울려요.");
+  const right=T.pl?"are":"is",S0=cap(T.w);
+  const B9=b=>'<span class="eq9'+(b===right?"":" bad")+'">'+b+"</span>",W13=cls=>'<span class="'+cls+'">'+w+"</span>";
+  if(!be){
+    if(pp)return{ok:true,en,ko:T.sk+" ? "+C.ko+" → 걸 고리가 없다",run:()=>scene13(T,"fall",A,right,0,S0+' <span class="eq9 gap">?</span> '+W13("pp13"),"결과표 · "+T.who+" → 고리 없음")};
+    const bare=w===C.v;
+    if(T.pl&&!bare)return no("여럿 뒤에선 "+C.v+"에 s를 안 붙여요. 지금 어떻게 됐는지면 be + 결과.");
+    if(!T.pl&&bare)return no(T.who+"(은)는 하나라 "+C.v+"에 s를 붙여요(8과). 지금 어떻게 됐는지면 be + 결과.");
+    return{ok:true,en,ko:T.sk+" "+C.ko+" → 매일 일어나는 일",run:()=>scene13(T,"video",A,right,0,S0+" "+W13("act10")+' <span class="vid12">▶ 매일</span>',"매일 · "+T.who+" → "+A)};
+  }
+  if(be!==right)return{ok:true,en,ko:T.sk+" "+be+" 고리 → "+right+" 고리가 맞다",run:()=>scene13(T,"wrong",A,right,0,S0+" "+B9(be)+" "+W13(pp?"pp13":"act10"),"결과표 · "+T.who+" → "+be+" 고리?",be)};
+  if(act)return{ok:true,en,ko:T.sk+" "+be+" 고리에 "+w+" → 표에 하는 일",run:()=>scene13(T,"hit",A,right,0,S0+" "+B9(be)+" "+W13("act10 bad"),"결과표 · "+T.who+" → 표에 "+A+"?",be)};
+  return{ok:true,en,ko:T.sk+" "+C.res+".",run:win=>scene13(T,"tag",A,right,win,S0+" "+B9(be)+" "+W13("pp13"),"결과표 · "+T.who+" → "+w,be)};
+}
+/* 문장칸 칸 이름: 물건 · 고리 · 결과(또는 하는 일) */
+function groups13(ws){
+  const G=[];if(!ws.length)return G;G.push({lab:"물건",i:[0]});let k=1;if(k>=ws.length)return G;
+  if(WORD[ws[k]].t==="be"){G.push({lab:"고리",i:[k]});k++}
+  if(k<ws.length)G.push({lab:WORD[ws[k]].t==="pp"?"결과":"하는 일",cargo:1,i:ws.map((_,j)=>j).slice(k)});
+  return G;
+}
+function setup13(){setup11()}
+
+/* ── 13과 물건 셋: 코코넛 · 상자 · 조개 셋 ── */
+const SPR13=(()=>{
+  const BR=["#8a5a2a","#a8703f","#6b4429"];
+  let o=mk(14,13),x=o.x;blob(x,7,6.8,6,5.8,BR);R(x,"#3d2616",5,4,1,1);R(x,"#3d2616",8,4,1,1);R(x,"#3d2616",6,7,1,1);const coco=outline(o,"#3d2616").c;
+  o=mk(11,9);x=o.x;blob(x,5.5,5,5,3.6,BR);blob(x,5.5,2.6,4,1.5,["#f4efe4","#ffffff","#e0d8c4"]);const half=outline(o,"#3d2616").c;
+  o=mk(20,11);x=o.x;R(x,"#c98a4a",1,0,18,10);R(x,"#a8703f",1,3,18,1);R(x,"#a8703f",1,6,18,1);R(x,"#e0a868",1,0,18,1);R(x,"#f6c34a",9,1,2,3);const box=outline(o,"#3d2616").c;
+  o=mk(20,5);x=o.x;R(x,"#b07a3a",0,0,20,4);R(x,"#d49a5a",0,0,20,1);R(x,"#f6c34a",9,2,2,2);const lid=outline(o,"#3d2616").c;
+  return{coco,half,box,lid,shell:makeItem("shell")};
+})();
+const H13={coconut:13,box:15,shell:11},FOCUS13={px:14*TS+8,py:11*TS+8};
+const CRUMB13=[[-7,-2],[-3,-4],[1,-1],[5,-3],[8,-1],[-5,0],[3,0],[-1,-5],[6,0],[-9,0]];
+function thing13(id,cx,by){
+  const o={id,cx,by,z:0,dx:0,rot:0,sy:1,a:1,st:"whole",gap:1,crumb:0,lid:id==="box"?1:0,sand:id==="shell"?1:0,foam:0,sp:0,spin:0};
+  o.w={get y(){return o.by},get x(){return o.cx},draw:g=>drawThing13(g,o)};W.dyn.push(o.w);return o;
+}
+function drawThing13(g,o){
+  g.save();g.globalAlpha=o.a;g.translate(Math.round(o.cx+o.dx),Math.round(o.by-o.z));g.rotate(o.rot);g.scale(1,o.sy);
+  if(o.id==="coconut"){
+    if(o.st==="whole")g.drawImage(SPR13.coco,-7,-13);
+    else if(o.st==="broken"){g.drawImage(SPR13.half,-11-o.gap,-9);g.save();g.scale(-1,1);g.drawImage(SPR13.half,-11-o.gap,-9);g.restore()}
+    else CRUMB13.forEach(([a,b],i)=>{const k=1+o.crumb*1.6;R(g,i%3?"#8a5a2a":"#f4efe4",Math.round(a*k),Math.round(b*k)-2,i%3?2:1,i%3?2:1)});
+  }else if(o.id==="box"){
+    g.drawImage(SPR13.box,-10,-11);if(o.lid>.2)R(g,"#5a3a1a",-9,-11,18,1);
+    g.save();g.translate(-10,-11);g.rotate(-o.lid*1.9);g.drawImage(SPR13.lid,0,-4);g.restore();
+  }else{
+    for(let i=-1;i<=1;i++){const x=i*(13+o.sp);g.save();g.translate(x,0);if(o.spin)g.rotate(Math.sin(o.spin+i)*.5);g.drawImage(SPR13.shell,-8,-14);
+      if(o.sand>0){g.globalAlpha=o.a*o.sand;for(const[a,b]of[[-4,-9],[1,-11],[3,-6],[-2,-5],[5,-10],[-5,-12],[0,-8]])R(g,"#a8875a",a,b,1,1);g.globalAlpha=o.a}
+      g.restore()}
+    if(o.foam>0){const n=Math.round(o.foam*6);for(let k=0;k<n;k++){const a=k*2.4,r=2+(k%3),fx=Math.round(Math.cos(a)*(6+k*1.6)),fy=Math.round(-6-Math.abs(Math.sin(a))*(3+k*1.1));R(g,"#ffffff",fx-r,fy-r,r*2,r*2);R(g,"#d8eef8",fx-r,fy+r-1,r*2,1)}}
+  }
+  g.restore();
+}
+/* 결과표: 고리(be 판) + 끈. to는 끈이 닿는 물건 쪽 x들 */
+function tag13(o,be,x,bad,to){
+  const t={o,be,x,bad:bad?1:0,to:to||[x],z:60,dx:0,dy:0,rot:0,a:1,str:be?1:0};
+  t.w={get y(){return o.by+1},get x(){return o.cx+x},draw:g=>drawTag13(g,t)};W.dyn.push(t.w);return t;
+}
+function drawTag13(g,t){
+  const o=t.o,top=o.by-o.z-H13[o.id]*o.sy,p=t.be?PLATE12[t.be][t.bad]:null,cw=p?p.width+2:10,ch=12;
+  const cx=Math.round(o.cx+o.dx+t.x+t.dx),cy=Math.round(top-t.z-ch-6+t.dy);
+  g.save();g.globalAlpha=t.a*o.a;
+  if(t.str){g.strokeStyle="#c03a52";g.lineWidth=1;g.beginPath();for(const tx of t.to){g.moveTo(cx+.5,cy+ch);g.lineTo(Math.round(o.cx+o.dx+tx)+.5,Math.round(top))}g.stroke()}
+  g.translate(cx,cy+ch/2);g.rotate(t.rot);
+  R(g,"#3d2616",-(cw>>1)-1,-ch/2-1,cw+2,ch+2);R(g,"#fffdf8",-(cw>>1),-ch/2,cw,ch);R(g,"#f6e7a6",-(cw>>1),ch/2-3,cw,3);R(g,"#3d2616",-1,-ch/2+1,2,1);
+  if(p)g.drawImage(p,-(p.width>>1),-ch/2+2);else{R(g,"#b8b0a6",-1,-2,2,1);R(g,"#b8b0a6",0,-1,1,2)}
+  g.restore();
+}
+async function hang13(o,be,bad,xs,to){
+  const ts=xs.map(x=>tag13(o,be,x,bad,to));await tween(420,t=>{ts.forEach(T=>T.z=60*(1-t)*(1-t))});ts.forEach(T=>T.z=0);SFX.put();
+  for(let i=0;i<3;i++){ts.forEach(T=>T.rot=i%2?-.15:.15);await sleep(90)}ts.forEach(T=>T.rot=0);return ts;
+}
+const tagXs13=(o,n)=>o.id==="shell"?(n>1?[-13,0,13]:[0]):(n>1?[-6,0,6]:[0]);
+/* 상자 위로 꼬물이가 올라간다 */
+async function kkomulOn13(o){
+  await goTo11(kkomul,o.cx+18,11);kkomul.dir="l";const x0=kkomul.px;
+  await tween(420,t=>{kkomul.px=lerp(x0,o.cx,t);kkomul.z=11*t+Math.sin(t*Math.PI)*10});kkomul.z=11;SFX.put();
+}
+/* 결과가 된다: 쩍 갈라짐 · 탁 닫힘 · 반짝 */
+async function result13(o,A){
+  if(A==="break"){for(let i=0;i<4;i++){o.rot=i%2?-.1:.1;await sleep(80)}o.rot=0;SFX.bonk();o.st="broken";shake(1,120);
+    burst(o.cx,o.by-8,8,{type:"dot",col:"#f8f4ea",sp:30,up:25,g:90,s:1});await sleep(200);SFX.plop()}
+  else if(A==="close"){await tween(300,t=>{o.lid=1-t});o.lid=0;SFX.door();shake(1,100);await sleep(250);await kkomulOn13(o);kkomul.eye="-";zzz(kkomul);await sleep(500);zzz(kkomul)}
+  else{for(let i=0;i<6;i++){spawn({type:"puff",col:"#ffffff",x:o.cx+rnd(-18,18),y:o.by-rnd(4,12),vx:0,vy:-14,g:0,life:.7});await sleep(70)}
+    noise(.35,{f:2200,vol:.05});await tween(500,t=>{o.sand=1-t});o.sand=0;SFX.spark();for(const dx of[-13,0,13])burst(o.cx+dx,o.by-10,3,{type:"star",sp:22,g:0,l0:.3,l1:.6})}
+}
+async function scene13(T,kind,A,right,win,html,ko,be){
+  await withScene(FOCUS13,async()=>{
+    castHtml(html,ko);
+    const o=thing13(T.id,FOCUS13.px,11*TS+16);let tags=[];
+    await tween(350,t=>{o.z=30*(1-t)*(1-t)});o.z=0;SFX.put();burst(o.cx,o.by-2,5,{type:"puff",col:"#efe3c4",sp:24});await sleep(300);
+    if(kind==="fall")tags=await fall13(o);
+    else if(kind==="video")await video13(o,A);
+    else if(kind==="wrong")tags=await wrong13(o,be,right);
+    else if(kind==="hit")tags=await hit13(o,be,A);
+    else{
+      tags=await hang13(o,be,0,tagXs13(o,T.pl?3:1));await sleep(250);await result13(o,A);
+      if(win){SFX.win();burst(o.cx,o.by-24,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1})}
+      await sleep(900);
+    }
+    await tween(450,t=>{o.a=1-t});dropTemp(o);tags.forEach(dropTemp);
+    kkomul.z=0;kkomul.eye="o";kkomul.rot=0;
+  });
+}
+/* be 없이 결과만: 걸 고리가 없어 표가 툭 떨어진다 */
+async function fall13(o){
+  const t=tag13(o,null,0,0),H=H13[o.id]+18;
+  await tween(700,k=>{t.z=60*(1-k);t.dy=H*k*k;t.dx=14*k;t.rot=1.3*k});SFX.plop();burst(o.cx+14,o.by-2,4,{type:"puff",col:"#efe3c4",sp:20});
+  await tween(250,k=>{t.dy=H-Math.sin(k*Math.PI)*4});
+  SFX.oops();for(let i=0;i<4;i++){o.rot=i%2?-.08:.08;await sleep(130)}o.rot=0;await sleep(700);
+  return[t];
+}
+/* be 없이 하는 일: 낮엔 그렇게 되고 밤엔 돌아온다, 매일 세 번 */
+async function video13(o,A){
+  const t0=TOD;
+  for(let i=0;i<3;i++){
+    if(A==="break"){SFX.bonk();o.st="broken";burst(o.cx,o.by-8,4,{type:"dot",col:"#f8f4ea",sp:24,up:20,g:90})}
+    else if(A==="close"){await tween(200,t=>{o.lid=1-t});SFX.door()}
+    else{noise(.25,{f:2200,vol:.05});await tween(250,t=>{o.sand=1-t});SFX.spark()}
+    await sleep(350);TOD=.82;tone(330,.25,{to:220,type:"sine",vol:.04});
+    if(A==="break")o.st="whole";else if(A==="close")o.lid=1;else o.sand=1;
+    await sleep(450);TOD=t0;await sleep(200);
+  }
+  TOD=t0;
+}
+/* 고리가 안 맞다: 하나에 표 세 장은 무거워 넘어지고, 여럿에 표 한 장은 끈이 끊어진다 */
+async function wrong13(o,be,right){
+  if(o.id==="shell"&&be==="is"){
+    const ts=await hang13(o,"is",1,[0],[-13,0,13]);
+    for(let i=0;i<4;i++){o.sp=-1-i;tone(200+i*40,.1,{type:"square",vol:.04});await sleep(180)}
+    tone(900,.25,{to:200,type:"triangle",vol:.07});ts[0].str=0;o.sp=0;
+    await Promise.all([tween(500,t=>{ts[0].z=40*t;ts[0].a=1-t;ts[0].rot=t*3}),tween(400,t=>{o.sp=10*t;o.spin=t*6})]);
+    SFX.thud();shake(1,150);burst(o.cx,o.by-4,6,{type:"puff",col:"#efe3c4",sp:30});await sleep(800);
+    await tween(300,t=>{o.sp=10*(1-t);o.spin=0});return ts;
+  }
+  if(be==="am"){
+    const ts=await hang13(o,"am",1,[0],o.id==="shell"?[-13,0,13]:null);
+    SFX.bonk();await tween(600,t=>{ts[0].z=Math.sin(t*Math.PI)*30+t*20;ts[0].dx=40*t;ts[0].rot=t*4;ts[0].a=1-t*.8});
+    SFX.oops();await sleep(600);return ts;
+  }
+  /* 하나에 are: 표 세 장 */
+  const ts=await hang13(o,"are",1,tagXs13(o,3));
+  for(let i=0;i<4;i++){tone(180-i*15,.12,{type:"square",vol:.05});await tween(150,t=>{o.sy=1-(i+t)*.06})}
+  await tween(400,t=>{o.rot=1.4*t;o.dx=8*t});SFX.thud();shake(2,200);burst(o.cx+8,o.by-2,6,{type:"puff",col:"#efe3c4",sp:30});
+  await tween(500,t=>{ts.forEach((T,i)=>{T.dy=t*16;T.dx=(i-1)*10*t;T.a=1-t})});await sleep(500);
+  await tween(300,t=>{o.rot=1.4*(1-t);o.dx=8*(1-t);o.sy=.76+.24*t});return ts;
+}
+/* 표에 하는 일: 그 일이 멈추지 않고 일어난다 */
+async function hit13(o,be,A){
+  const ts=await hang13(o,be,0,tagXs13(o,o.id==="shell"?3:1));await sleep(300);
+  if(A==="break"){
+    SFX.bonk();o.st="broken";shake(1,120);burst(o.cx,o.by-8,5,{type:"dot",col:"#f8f4ea",sp:30,up:20,g:90});await sleep(380);
+    for(let i=0;i<4;i++){o.gap=i%2?1:3;await sleep(70)}SFX.bonk();o.st="crumbs";o.crumb=.4;shake(1,120);burst(o.cx,o.by-6,6,{type:"puff",col:"#a8703f",sp:30});await sleep(380);
+    SFX.bonk();SFX.munch();await tween(250,t=>{o.crumb=.4+.6*t});shake(2,180);burst(o.cx,o.by-6,10,{type:"puff",col:"#c99560",sp:40});
+    await tween(400,t=>{ts.forEach(T=>{T.dy=t*14;T.rot=t*1.2})});await sleep(700);
+  }else if(A==="close"){
+    await tween(200,t=>{o.lid=1-t});SFX.door();await sleep(200);await kkomulOn13(o);await sleep(200);
+    for(let i=0;i<4;i++){const h=14+i*6,ms=320-i*40;
+      tone(500+i*80,.08,{type:"square",vol:.05});await tween(ms*.5,t=>{o.lid=.7*t;kkomul.z=11+h*t});
+      await tween(ms*.5,t=>{o.lid=.7*(1-t);kkomul.z=11+h*(1-t)});SFX.door()}
+    const x0=kkomul.px;tone(300,.35,{to:1000,type:"triangle",vol:.06});kkomul.eye="w";
+    await tween(700,t=>{o.lid=t<.2?t*4:.8;kkomul.z=11+Math.sin(t*Math.PI)*40-11*t;kkomul.px=x0+26*t;kkomul.rot=t*Math.PI*2});
+    kkomul.rot=0;kkomul.z=0;SFX.thud();shake(1,150);say1(kkomul,"?",900);await tween(200,t=>{o.lid=.8*(1-t)});SFX.door();await sleep(800);
+  }else{
+    for(let i=0;i<6;i++){noise(.18,{f:1800+i*200,vol:.05});o.foam=(i+1)/6;o.spin=i*1.3;
+      for(let k=0;k<3;k++)spawn({type:"puff",col:"#ffffff",x:o.cx+rnd(-22,22),y:o.by-rnd(6,24),vx:rnd(-10,10),vy:-18,g:0,life:.9});await sleep(260)}
+    o.foam=1.6;await sleep(400);SFX.pop();burst(o.cx,o.by-14,16,{type:"puff",col:"#ffffff",sp:50});o.foam=0;o.spin=0;o.sand=0;
+    await tween(400,t=>{ts.forEach(T=>{T.dy=t*12;T.a=1-t})});await sleep(500);
+  }
+  return ts;
+}
+
+/* ── 13과 가구 셋(코코넛 그릇 · 작은 이불 · 조개 풍경) ── */
+Object.assign(FURN,{
+  cocobowl:{name:"코코넛 그릇",foot:[1,1],draw:fw=>{const o=mk(fw,12),x=o.x;blob(x,8,7,6.5,4.5,["#8a5a2a","#a8703f","#6b4429"]);blob(x,8,4,5.2,1.8,["#f4efe4","#ffffff","#e0d8c4"]);return outline(o,"#3d2616")}},
+  blanket:{name:"작은 이불",foot:[1,1],draw:fw=>{const o=mk(fw,10),x=o.x;R(x,"#9db8e8",1,2,14,7);R(x,"#c8d8f4",1,2,14,2);for(const a of[3,7,11])R(x,"#f6e7a6",a,5,2,2);R(x,"#7a96c8",1,8,14,1);return outline(o,"#4a5a8a")}},
+  shellchime:{name:"조개 풍경",foot:[1,1],draw:fw=>{const o=mk(fw,18),x=o.x;R(x,"#8a5a2a",2,1,12,2);for(const[a,h]of[[3,6],[7,9],[11,7]]){R(x,"#c9b8a0",a+1,3,1,h-3);blob(x,a+1.5,h+2,2.2,2,["#f6c8b8","#ffe4da","#d89a88"])}return outline(o,"#3d2616")}},
+});
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -4673,6 +4940,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l13|b13a|b13k|b13b|end13)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<13);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=12;S.lesson=13;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b13k"||DEV==="b13b"||DEV==="end13")S.done.jipge13a=1;if(DEV==="b13b"||DEV==="end13")S.done.kkomul13=1;if(DEV==="end13"){S.done.jipge13b=1;S.owned.push("cocobowl","blanket","shellchime")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b13a:[7,8,6,8],b13k:[15,7,14,7],b13b:[7,8,6,8],end13:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b13a:"jipge13a",b13k:"kkomul13",b13b:"jipge13b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end13"){S.ended=13;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l12|b12a|b12k|b12b|end12)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<12);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=11;S.lesson=12;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(DEV==="b12k"||DEV==="b12b"||DEV==="end12")S.done.jipge12a=1;if(DEV==="b12b"||DEV==="end12")S.done.kkomul12=1;if(DEV==="end12"){S.done.jipge12b=1;S.owned.push("photoframe","moonpillow","drum")}
     applySaved();LESSON.begin();setMode("play");
