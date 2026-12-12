@@ -102,7 +102,7 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 
   <div class="say" aria-live="polite">
     <div class="en" id="en">&nbsp;</div>
-    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐</div>
+    <div class="ko" id="ko">아래 낱말을 눌러 기차에 태워 봐요</div>
   </div>
 
   <div class="train" id="train">
@@ -288,10 +288,10 @@ const CARD={
   h1:"<b>자리</b>를 지키고, <b>숫자</b>를 밝히고,<br>he·she·it 뒤 동사에 <b>s</b>",
   need:3, optional3:false, cols:4, size:{sam:96,mot:112},
   carLabels:["첫째 칸, 누가","둘째 칸, 한다","셋째 칸, 무엇을"],
-  hints:{none:"낱말을 눌러 태워 봐. -s는 낱말 바로 뒤에 눌러"},
-  hint(s){const j=lastAt(s);return j>=0&&typ(s[j])==="a"?"이어서 낱말을 눌러. 같은 칸에 붙어":"";},
+  hints:{none:"낱말을 눌러 태워 봐요. -s는 낱말 바로 뒤에 눌러요"},
+  hint(s){const j=lastAt(s);return j>=0&&typ(s[j])==="a"?"이어서 낱말을 눌러요. 같은 칸에 붙어요":"";},
   reject:"-s는 동사나 낱말 바로 뒤에 한 번만",
-  allSeen:"서른두 장면을 다 봤다",
+  allSeen:"서른두 장면을 다 봤어요",
   css:BASE_CSS+`.head h1{font-size:17px}`,
   attach(k,s){const j=lastAt(s),t=WORDS[k].t,cur=j>=0?typ(s[j]):"";
     if(t==="s")return cur==="v"||/o$/.test(cur)?j:-2;
@@ -300,11 +300,11 @@ const CARD={
   why(ty,r){
     if(typ(r[0])!=="p"||!/^vs?$/.test(typ(r[1]))||!/^[ao]/.test(typ(r[2])))return RULE;
     const S=WORDS[r[0]],v=WORDS[keys(r[1])[0]],o=typ(r[2]),n=nounOf(r[2]);
-    if(S.sg3&&typ(r[1])==="v")return `Motnan은 she야. 동사에 s: ${v.s}`;
+    if(S.sg3&&typ(r[1])==="v")return `Motnan은 she예요. 동사에 s: ${v.s}`;
     if(!S.sg3&&typ(r[1])==="vs")return `${S.en} 뒤 동사엔 s가 없어: ${v.en}`;
-    if(o==="a")return "「a」 뒤에 낱말을 이어 태워";
+    if(o==="a")return "「a」 뒤에 낱말을 이어 태워요";
     if(o==="o")return `숫자를 밝혀: a ${WORDS[n].en} 아니면 ${WORDS[n].s}`;
-    if(o==="aos")return "a는 하나, -s는 여럿이야. 둘 다 붙일 순 없어";
+    if(o==="aos")return "a는 하나, -s는 여럿이에요. 둘 다 붙일 순 없어요";
     return RULE;
   },
   async act([s,v,o],my){
@@ -346,7 +346,7 @@ function lab(v){const out=[];let prev=null;for(const k of keys(v)){const w=WORDS
 const typ=v=>keys(v).map(k=>WORDS[k].t).join("");
 let seen=new Set();
 try{seen=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||"[]"))}catch(e){}
-const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐",some:"빈칸에 더 태워 봐",full:"다 탔다. 출발을 눌러 봐"},CARD.hints);
+const H=Object.assign({none:"아래 낱말을 눌러 기차에 태워 봐요",some:"빈칸에 더 태워 봐요",full:"다 탔어요. 출발을 눌러 봐요"},CARD.hints);
 document.title=CARD.title;$("h1").innerHTML=CARD.h1;
 if(CARD.css)document.head.insertAdjacentHTML("beforeend","<style>"+CARD.css+"</style>");
 if(CARD.stage)stage.insertAdjacentHTML("beforeend",CARD.stage);
