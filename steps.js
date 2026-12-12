@@ -132,7 +132,7 @@ function renderSteps(root, D) {
       var v = $('.verdict', el); if (v) v.remove();
       if (s.res !== null) {
         var d = document.createElement('div'); d.className = 'verdict ' + (s.res ? 'right' : 'wrong');
-        d.innerHTML = (s.res ? '맞았어. <b>' + esc(q.a) + '</b>' : '정답 <b>' + esc(q.a) + '</b>') + (q.why ? ' — ' + esc(q.why) : '') + (q.tr ? train2(q.tr, true) : '');
+        d.innerHTML = (s.res ? '맞았어요. <b>' + esc(q.a) + '</b>' : '정답 <b>' + esc(q.a) + '</b>') + (q.why ? ' — ' + esc(q.why) : '') + (q.tr ? train2(q.tr, true) : '');
         $('.acts', el).before(d);
       }
       var ck = $('[data-act="check"]', el), cl = $('[data-act="clear"]', el);
