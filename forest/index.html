@@ -77,6 +77,10 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .have17{display:inline-block;padding:0 6px;border-radius:8px;background:#f6e2b8;color:#7a4a1a;box-shadow:inset 0 0 0 1.5px #c99a5a;animation:one .45s cubic-bezier(.3,1.4,.5,1)}
 #castEn .have17.bad{background:#fbe4e4;color:#a33;box-shadow:inset 0 0 0 1.5px #e0a0a0;animation:jit9 .12s linear 8}
 #castEn .have17.gap{background:transparent;color:#b8b0a6;box-shadow:inset 0 0 0 1.5px #d8d0c6;animation:blink9 .5s steps(2) 4}
+#castEn .pp18{display:inline-block;padding:0 6px;border-radius:4px;background:#ecd2a0;color:#5a3a1a;box-shadow:inset 0 0 0 1.5px #a8703f;animation:one .45s cubic-bezier(.3,1.4,.5,1)}
+#castEn .pp18.bad{background:#fbe4e4;color:#a33;box-shadow:inset 0 0 0 1.5px #e0a0a0;animation:jit9 .12s linear 8}
+#castEn .ago18{display:inline-block;padding:0 6px;border-radius:8px;background:#fde3c8;color:#8a4a2a;box-shadow:inset 0 0 0 1.5px #e0a070}
+#castEn .night18{display:inline-block;padding:0 6px;border-radius:8px;background:#e0dcf4;color:#4a3a8a;box-shadow:inset 0 0 0 1.5px #a89ad8}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -4438,6 +4442,247 @@ Object.assign(FURN,{
   sandclock:{name:"모래 시계탑",foot:[1,1],draw:fw=>{const o=mk(fw,20),x=o.x;R(x,"#c99a5a",3,8,10,12);R(x,"#e8c890",3,8,10,1);R(x,"#c99a5a",3,6,2,2);R(x,"#c99a5a",7,6,2,2);R(x,"#c99a5a",11,6,2,2);blob(x,8,13,3.5,3.5,["#fffdf8","#fffdf8","#e8e0d0"]);R(x,"#3d3a4a",8,11,1,3);R(x,"#3d3a4a",8,13,2,1);return outline(o,"#5a3a2a")}},
 });
 
+/* ── 18과: 현재완료는 경험을 갖고 있는 상태 ──
+   핵심 줄은 사이트 그대로 (사이트 data.js 18과). 무대: 섬, 17과 다음 날.
+   비틀기(다리): 한 일은 노을빛 어제 칸에서 일어난다. have · has라고 말하면 어제 칸에서 지금 자리까지 나무 다리가 놓이고,
+   다리 판은 과거분사(broken · closed · washed). 그 결과(깨진 코코넛 · 닫힌 상자 · 씻긴 조개)가 다리를 건너 지금까지 온다.
+   틀린 말: have · has 없이 지난 일만 말하면 다리가 없어 결과는 어제 칸에 남는다(맞는 말, 그때 일) ·
+   다리 판에 broke · close를 대면 그 판이 뚝 · has 다리에 I · 여럿, have 다리에 한 명이면 입구 판이 빨개지고 와르르 ·
+   last night를 붙이면 말뚝이 다리를 어제에 묶어 무너진다 · have + 물건이면 17과 성(갖고 있다) · 지금 하는 일이면 지금 자리에서 한다 */
+Object.assign(WORD,{
+  "broke":{v:"break",ko:"깼다",t:"past18"},
+  "last night":{ko:"어젯밤",t:"time18"},
+});
+WORD.washed.past18=1;WORD.closed.past18=1;
+const DO18={
+  break:{done:"깨 놨다",ago:"깼다",now:"깬다",pp:"broken"},
+  close:{done:"닫아 놨다",ago:"닫았다",now:"닫는다",pp:"closed"},
+  wash:{done:"씻어 놨다",ago:"씻었다",now:"씻는다",pp:"washed"},
+};
+LESSONS.push({
+  no:18,title:"현재완료는 경험을 갖고 있는 상태",legend:"I have washed the shells last night.",core:"다리",region:"island",island:1,
+  arrow:"현재완료는 과거와 지금을 잇는 다리다. have + 과거분사",
+  endLine:"현재완료는 have + 과거분사. 지난 일이 지금과 이어질 때 쓰는 다리예요.",
+  hint:"현재완료는 과거와 지금을 잇는 <b>다리</b>다. have + 과거분사",
+  slots:[],next:"책임감마저 소유하는 have to",free:1,max:5,parse:parse18,say:say9,groups:groups18,tick:tick6,tap:tap16,setup:setup16,begin:begin9,
+  start:[["narr","다음 날 아침. 섬 아래쪽 어제 칸이 노을빛으로 반짝여요."],["jipge","집게! 어제 한 일은 어제 칸에 남아. 지금 여기로는 안 넘어와."],
+    ["mot","그럼 어제 깬 코코넛이 지금도 깨져 있으면 어떻게 말해?"],["sam","have로 다리를 놓으면 돼. 어제 칸에서 지금 여기까지. 다리 판은 과거분사야. broken · closed · washed."],
+    ["sam","「현재완료는 과거와 지금을 잇는 다리다. have + 과거분사」. 오늘 배울 거야."]],
+  allDone:"다리 놓기가 끝났어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge18a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 코코넛을 깨 놨다.",answer:["Samdol","has","broken","the coconut"],tiles:["broke","Samdol","the coconut","have","broken","has"],
+      tutorial:"어제 깬 코코넛이 지금도 깨져 있어요. 삼돌이는 한 명이라 has. 다리 판은 과거분사예요.",
+      intro:[["jipge","집게! 어제 삼돌이가 코코넛을 쩍 깼어."],["jipge","그런데 지금도 깨진 채로 여기 있어. 어제 일이 지금까지 이어진 거야."],["jipge","「삼돌이는 코코넛을 깨 놨다」. 말해 줘!"]],
+      again:[["jipge","어제 칸에서 지금까지 has 다리! 판은 broken! 집게!"]],
+      thanks:[["jipge","깨진 코코넛이 다리를 건너 지금 여기 왔어! 어제 일이 지금까지 이어졌어. 집게!"],["jipge","나무 다리 모형 하나 줄게. 오두막에 놔."]],
+      chat:["지금까지 이어지면 have 다리!","다리 판은 과거분사. broke 말고 broken.","한 명이면 has. 집게!"],
+      reward:["woodbridge"],why:"어제 깬 코코넛이 지금도 깨져 있어요. 지금과 이어진 지난 일이라 has + 과거분사: Samdol has broken the coconut.",
+      miss:{"Samdol broke the coconut.":"어제 칸에서 코코넛이 쩍 깨졌어. 맞는 말이야! 그런데 다리가 없어서 깨진 코코넛은 어제 칸에 남았어. 지금까지 이어진 건 has broken.",
+        "Samdol has broke the coconut.":"has 다리를 놓는데 가운데 판이 broke야. broke는 지난 모양이라 판이 못 돼서 뚝! 코코넛이 떨어졌어. has 뒤엔 과거분사 broken.",
+        "Samdol have broken the coconut.":"다리 입구 판에 have! 삼돌이 한 명한테 have 다리는 빨개지더니 와르르. 한 명이면 has.",
+        "Samdol have broke the coconut.":"다리 입구 판에 have, 빨개지면서 와르르! 한 명이면 has. 그리고 다리 판은 broke 말고 broken.",
+        "Samdol has the coconut.":"삼돌이 성 안에 코코넛이 툭. 그런데 멀쩡한 코코넛이야. 깬 일이 지금까지 이어진 건 has broken.",
+        "Samdol have the coconut.":"성문 판에 have, 빨개지고 와르르! 한 명이면 has. 그리고 깬 일은 has broken."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 어제 깬 코코넛이 다리를 건너 지금까지 오는 거예요."},
+    {id:"kkomul18",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 조개들을 씻어 놨다.",answer:["I","have","washed","the shells"],tiles:["last night","I","washed","has","the shells","have"],
+      tutorial:"어제 씻은 조개가 지금도 깨끗해요. 말하는 꼬물이가 I예요. 때를 딱 정하면 다리가 못 놓여요.",
+      intro:[["kkomul","…어제… 조개들을… 씻었어…"],["kkomul","…지금도… 반짝반짝… 깨끗해…"],["kkomul","…「나는 조개들을 씻어 놨다」… 말해 줘…"]],
+      again:[["kkomul","…I는… have… 다리 판은… washed…"]],
+      thanks:[["kkomul","…반짝이는 조개가… 다리를 건너… 지금 여기… 왔어…"],["kkomul","…조개 그릇… 너 줄게…"]],
+      chat:["…last night랑은… have 안 써…","…딱 정해진 때면… 그냥 washed…","…I는… have…"],
+      reward:["shellbowl"],why:"씻은 일이 지금까지 이어져서 조개가 지금도 깨끗해요. 딱 정해진 때가 없어야 다리가 놓여요: I have washed the shells.",
+      miss:{"I have washed the shells last night.":"…have 다리를 놓는데… last night 말뚝이… 어제 칸에 쾅… 다리가 어제에 묶여서… 와르르… 딱 정해진 때랑은… have 안 써… 그럴 땐… washed…",
+        "I washed the shells last night.":"…어젯밤에… 조개를 씻었어… 맞는 말이야… 그런데 그때 일이라… 조개는 어제 칸에 남았어… 지금까지 이어진 건… have washed…",
+        "I washed the shells.":"…어제 칸에서… 씻었어… 그런데 다리가 없어서… 조개는… 어제 칸에 남았어… have가 있어야… 다리가 놓여…",
+        "I has washed the shells.":"…다리 입구 판에… has… 빨개지고… 와르르… I는… have…",
+        "I has washed the shells last night.":"…has 판이 빨개지고… 와르르… I는 have… 그리고… last night는… 빼야 해…",
+        "I have the shells.":"…내 성 안에… 조개가 들어왔어… 그런데… 모래투성이야… 씻은 일이 이어진 건… have washed…",
+        "I has the shells.":"…성문 판에 has… 빨개지고… 와르르… I는… have…"},
+      missDefault:"…말한 대로… 됐어요… 그런데… 내가 원하는 건… 씻은 조개가… 지금까지 오는 거예요…"},
+    {id:"jipge18b",npc:"jipge",ask:"집게의 부탁",ko:"아기 게들은 상자를 닫아 놨다.",answer:["crabs","have","closed","the box"],tiles:["close","the box","has","crabs","closed","have"],
+      tutorial:"어제 닫은 상자가 지금도 닫혀 있어요. 아기 게들은 여럿이라 have. 다리 판은 과거분사예요.",
+      intro:[["jipge","집게! 어제 아기 게들이 보물 상자를 탁 닫았어."],["jipge","지금도 닫혀 있어. 그래서 아무도 못 열어 봐."],["jipge","「아기 게들은 상자를 닫아 놨다」. 말해 줘!"]],
+      again:[["jipge","여럿이면 have 다리! 판은 closed! 집게!"]],
+      thanks:[["jipge","닫힌 상자가 다리를 건너 지금까지 왔어! 지난 일이 다리를 건너 지금에 닿으면 have + 과거분사. 집게!"],["jipge","보물 상자 하나 줄게."]],
+      chat:["여럿이면 have!","close는 기본 모양, 다리 판은 closed.","어제 일이 지금까지 이어지면 have 다리. 집게!"],
+      reward:["treasure18"],why:"어제 닫은 상자가 지금도 닫혀 있어요. 여럿이라 have + 과거분사: Crabs have closed the box.",
+      miss:{"Crabs closed the box.":"어제 칸에서 아기 게들이 상자를 탁 닫았어. 맞는 말이야! 그런데 다리가 없어서 닫힌 상자는 어제 칸에 남았어. 지금까지 이어진 건 have closed.",
+        "Crabs has closed the box.":"다리 입구 판에 has! 아기 게 셋한테 has 다리는 좁아서 빨개지더니 와르르. 여럿이면 have.",
+        "Crabs have close the box.":"have 다리 가운데 판이 close야. close는 기본 모양이라 판이 못 돼서 뚝! 상자가 떨어졌어. 다리 판은 과거분사 closed.",
+        "Crabs has close the box.":"has 판이 빨개지고 와르르! 여럿이면 have. 그리고 다리 판은 close 말고 closed.",
+        "Crabs close the box.":"아기 게들이 지금 여기서 상자를 탁 닫아. 지금 하는 일은 close. 어제 닫은 게 지금까지 이어진 건 have closed.",
+        "Crabs have the box.":"아기 게들 성 안에 열린 상자가 툭. 갖고 있긴 한데 닫힌 건 아니야. 닫아 놓은 건 have closed.",
+        "Crabs has the box.":"성문 판에 has, 빨개지고 와르르! 여럿이면 have."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 어제 닫은 상자가 다리를 건너 지금까지 오는 거예요."},
+  ],
+});
+
+/* ── 18과 풀이: 누가 → (have/has 다리) → 한 일 → 무엇을 → (last night) ── */
+function parse18(ws){
+  const en=cap(ws.join(" "))+".",no=msg=>({ok:false,msg,en});
+  const sj=subj17(ws);
+  if(!sj)return no(WORD[ws[0]].t==="time18"?"last night는 맨 뒤에 놓아요.":"맨 앞은 「누가」 자리예요. 이름이나 I · crabs를 놓아 봐요.");
+  const{S,i}=sj,S0=cap(S.w);let rest=ws.slice(i);
+  const ti=rest.indexOf("last night"),T=ti>=0;
+  if(T&&ti!==rest.length-1)return no("last night는 맨 뒤에 놓아요.");
+  if(T)rest=rest.slice(0,-1);
+  if(!rest.length)return no(T?"last night 앞에 한 일을 놓아요.":"뒤에 이어서 놓아 봐요.");
+  if(rest.filter(w=>WORD[w].hv).length>1)return no("have · has는 한 장만 써요.");
+  const right=(S.I||S.you||S.n>1)?"have":"has",d1=WORD[rest[0]],NT=T?' <span class="night18">last night</span>':"";
+  const verbish=d=>d&&(d.t==="pp"||d.t==="past18"||(d.v&&!d.t&&!d.hv));
+  const objOf=(k,A)=>{const w=rest[k];if(!w)return{err:"무엇을 했나요? 뒤에 물건을 놓아요."};const O=WORD[w];
+    if(O.t!=="thing")return{err:"한 일 뒤엔 물건(코코넛 · 상자 · 조개들)을 놓아요."};
+    if(VERB13[O.id]!==A)return{err:josa(O.ko,"은/는")+" "+VERB13[O.id]+"예요."};
+    if(rest.length>k+1)return{err:"물건 뒤엔 더 놓지 않아요."};return{O,w}};
+  if(d1.hv){
+    const hv=d1.hv,X=WORD[rest[1]],H='<span class="have17'+(hv===right?"":" bad")+'">'+hv+"</span>";
+    if(!X)return no(hv+" 뒤에 이어서 놓아요.");
+    if(X.t==="thing"){
+      if(rest.length>2)return no(hv+" 뒤엔 물건 하나만 놓아요.");
+      if(T)return no("last night는 지난 일에 붙여요. 「갖고 있다」엔 안 붙여요.");
+      const O={k:X.id,touch:1,ko:X.ko,tag:X.ko};
+      if(hv!==right)return{ok:true,en,ko:S.sk+" "+hv+" 성 → "+right+" 성이 맞다",run:()=>scene17(S,"wrong",O,right,0,S0+" "+H+" "+rest[1],"성 · "+S.who+" → "+hv+" 성?",hv)};
+      return{ok:true,en,ko:S.sk+" "+josa(X.ko,"이/가")+" 있다 → 한 일은 안 보인다",run:()=>scene17(S,"win",O,right,0,S0+" "+H+" "+rest[1],S.who+" 성 안에 "+X.ko+" → 갖고 있다",hv)};
+    }
+    if(!verbish(X))return no(hv+" 뒤엔 다리 판(과거분사)이나 물건을 놓아요.");
+    const A=X.pp||X.v,D=DO18[A],ob=objOf(2,A);if(ob.err)return no(ob.err);
+    const good=X.t==="pp",P='<span class="pp18'+(good?"":" bad")+'">'+rest[1]+"</span>",html=S0+" "+H+" "+P+" "+ob.w+NT,obj=josa(ob.O.ko,"을/를");
+    const kind=hv!==right?"mismatch":!good?"form":T?"night":"win";
+    const ko=kind==="mismatch"?S.sk+" "+hv+" 다리 → "+right+" 다리가 맞다":kind==="form"?S.sk+" "+hv+" + "+rest[1]+" → 다리 판은 과거분사 "+D.pp
+      :kind==="night"?S.sk+" 어젯밤 "+obj+" "+D.done+" → 어제에 묶여 다리가 무너진다":S.sk+" "+obj+" "+D.done+".";
+    const cast=kind==="win"?"어제 칸 → 다리("+hv+" + "+rest[1]+") → 지금":kind==="night"?"last night → 어제에 묶임 → 다리 와르르":kind==="form"?"다리 판 · "+rest[1]+" → 과거분사가 아니라 뚝":"다리 입구 · "+S.who+" → "+hv+" 다리?";
+    return{ok:true,en,ko,run:win=>scene18(S,kind,A,ob.O.id,hv,right,T,win,html,cast,rest[1])};
+  }
+  if(d1.t==="pp"&&!d1.past18)return no(rest[0]+"은 혼자 못 서요. 앞에 have · has를 놓아요.");
+  if(d1.t==="pp"||d1.t==="past18"){
+    const A=d1.pp||d1.v,D=DO18[A],ob=objOf(1,A);if(ob.err)return no(ob.err);
+    return{ok:true,en,ko:S.sk+" "+(T?"어젯밤 ":"")+josa(ob.O.ko,"을/를")+" "+D.ago+" → 그때 일",run:()=>scene18(S,"past",A,ob.O.id,null,right,T,0,S0+' <span class="ago18">'+rest[0]+"</span> "+ob.w+NT,"어제 칸 · "+S.who+" "+D.ago+" → 다리 없음")};
+  }
+  if(verbish(d1)){
+    if(T)return no("last night는 지난 일에 붙여요. 지금 하는 일엔 안 붙여요.");
+    const A=d1.v,D=DO18[A],sing=!(S.I||S.you||S.n>1),s=rest[0].endsWith("s");
+    if(sing!==s)return no(sing?"한 명이면 "+A+"s예요.":"여럿 · I · you면 s를 빼요.");
+    const ob=objOf(1,A);if(ob.err)return no(ob.err);
+    return{ok:true,en,ko:S.sk+" 지금 "+josa(ob.O.ko,"을/를")+" "+D.now,run:()=>scene18(S,"now",A,ob.O.id,null,right,0,0,S0+" "+rest[0]+" "+ob.w,"지금 자리 · "+S.who+" "+D.now)};
+  }
+  if(d1.t==="thing")return no("「누가」 다음엔 한 일이나 have · has를 놓아요.");
+  return no("「누가」 뒤에 have · has나 한 일을 놓아요.");
+}
+/* 문장칸 칸 이름: 누가 · 다리(have) · 다리 판 / 그때 한 일 / 지금 하는 일 · 무엇을 · 언제 */
+function groups18(ws){
+  const G=[];if(!ws.length)return G;
+  const si=WORD[ws[0]].t==="det"&&ws.length>1?[0,1]:[0];G.push({lab:"누가",i:si});
+  let k=si.length,hv=0;
+  for(;k<ws.length;k++){const d=WORD[ws[k]];
+    const lab=d.hv?(hv=1,"다리"):d.t==="time18"?"언제":d.t==="thing"?(hv&&!G.some(g=>g.lab==="다리 판")?"성 안":"무엇을"):hv?"다리 판":d.t==="pp"||d.t==="past18"?"그때 한 일":d.v?"지금 하는 일":"?";
+    G.push({lab,i:[k],cargo:lab==="무엇을"||lab==="성 안"?1:0})}
+  return G;
+}
+
+/* ── 18과 그림: 성 안에 들어갈 상자 · 조개(17과 성 재사용) ── */
+SPR17.box=SPR13.box;
+SPR17.shell=(()=>{const o=mk(16,16);o.x.drawImage(SPR13.shell,0,2);for(const[a,b]of[[-4,-9],[1,-11],[3,-6],[-2,-5],[5,-10],[-5,-12],[0,-8]])R(o.x,"#a8875a",8+a,16+b,1,1);return o.c})();
+/* 무대: 어제 칸(15과) 왼쪽 → 지금 자리 (8,8). 다리는 어제 칸에서 둥글게 올라와 지금 자리에 닿는다 */
+const FOCUS18={px:11*TS+8,py:9*TS+8};
+const B18={p0:{x:12*TS+12,y:11*TS+6},c:{x:10*TS+12,y:8*TS-2},p1:{x:10*TS+2,y:8*TS+15},N:12};
+const Q18=t=>{const{p0,c,p1}=B18,u=1-t;return{x:u*u*p0.x+2*u*t*c.x+t*t*p1.x,y:u*u*p0.y+2*u*t*c.y+t*t*p1.y}};
+const PAST18={thing:13*TS+4,by:11*TS+16,who:14*TS+12},NOW18={thing:9*TS+6,by:8*TS+16,who:8*TS+2};
+function bridge18(){
+  const b={n:0,a:1,crumble:0,plate:null,pz:0,prot:0,bad:-1,txt:"",snap:0};
+  const pt=i=>{const p=Q18((i+.5)/B18.N),fall=b.crumble*(4+(i*7%5)*4)+(b.bad>=0&&i>=b.bad?b.snap*(12+(i-b.bad)*6):0);return{x:Math.round(p.x),y:Math.round(p.y+fall)}};
+  b.w={y:B18.p1.y-8,x:B18.p1.x,draw:g=>{if(b.n<=0&&!b.plate)return;g.save();g.globalAlpha=b.a;
+    const n=Math.min(B18.N,Math.ceil(b.n));g.strokeStyle="#6b4429";g.lineWidth=1;
+    for(let i=0;i+1<n;i++){if(b.bad>=0&&b.snap>0&&(i===b.bad-1||i===b.bad))continue;const p=pt(i),q=pt(i+1);g.beginPath();g.moveTo(p.x+.5,p.y-5.5);g.lineTo(q.x+.5,q.y-5.5);g.stroke()}
+    for(let i=0;i<n;i++){const p=pt(i),bad=i===b.bad;R(g,"#3d2616",p.x-4,p.y-2,8,4);R(g,bad?"#e07070":"#c98a4a",p.x-3,p.y-1,6,2);R(g,bad?"#f8b0b0":"#e8c890",p.x-3,p.y-1,6,1);R(g,"#6b4429",p.x,p.y-6,1,4)}
+    if(b.bad>=0&&b.bad<n&&b.txt){const p=pt(b.bad);g.font="bold 8px sans-serif";const w=Math.ceil(g.measureText(b.txt).width)+6,X=p.x-(w>>1),Y=p.y-21;
+      R(g,"#7a1a1a",X-1,Y-1,w+2,13);R(g,"#fbe4e4",X,Y,w,11);g.fillStyle="#a02828";g.fillText(b.txt,X+3,Y+9)}
+    if(b.plate){const p=b.plate,X=B18.p1.x+7,Y=B18.p1.y-b.pz+b.crumble*6;R(g,"#8a5a2a",X,Y-12,2,12);g.save();g.translate(X+1,Y-11);g.rotate(b.prot);g.drawImage(p,-(p.width>>1),-p.height);g.restore()}
+    g.restore()}};
+  W.dyn.push(b.w);return b;
+}
+async function build18(b,upto){const n0=b.n,to=upto||B18.N;await tween(110*(to-n0),t=>{const k=n0+(to-n0)*t;if(Math.floor(k)>Math.floor(b.n))tone(392+Math.floor(k)*30,.05,{type:"triangle",vol:.04});b.n=k});b.n=to}
+async function plate18(b,hv,bad){b.plate=SPR17.P[hv][bad?1:0];b.pz=40;await tween(350,t=>{b.pz=40*(1-t)*(1-t)});b.pz=0;SFX.put();await sleep(250)}
+async function crumble18(b){
+  for(let i=0;i<4;i++){b.prot=i%2?.15:-.15;tone(240-i*25,.1,{type:"square",vol:.05});await sleep(110)}b.prot=.5;
+  SFX.thud();shake(2,250);for(let i=0;i<5;i++){const p=Q18(rnd(0,1));burst(p.x,p.y,3,{type:"puff",col:"#e8c890",sp:24})}
+  await tween(500,t=>{b.crumble=t;b.a=1-t*.6});
+}
+/* 결과가 된다(지금 자리에서도 어제 칸에서도 같은 모습): 쩍 · 탁 · 반짝 */
+async function act18(o,A){
+  if(A==="break"){for(let i=0;i<4;i++){o.rot=i%2?-.1:.1;await sleep(80)}o.rot=0;SFX.bonk();o.st="broken";shake(1,120);burst(o.cx,o.by-8,8,{type:"dot",col:"#f8f4ea",sp:30,up:25,g:90,s:1})}
+  else if(A==="close"){await tween(300,t=>{o.lid=1-t});o.lid=0;SFX.door();shake(1,100)}
+  else{for(let i=0;i<6;i++){spawn({type:"puff",col:"#ffffff",x:o.cx+rnd(-18,18),y:o.by-rnd(4,12),vx:0,vy:-14,g:0,life:.7});await sleep(70)}
+    noise(.35,{f:2200,vol:.05});await tween(500,t=>{o.sand=1-t});o.sand=0;SFX.spark();for(const dx of[-13,0,13])burst(o.cx+dx,o.by-10,3,{type:"star",sp:22,g:0,l0:.3,l1:.6})}
+  await sleep(300);
+}
+/* 결과가 다리를 타고 지금으로: 어제 칸 → 다리 위 → 지금 자리. upto에서 멈출 수 있다 */
+async function cross18(o,upto){
+  const x0=o.cx,y0=o.by,s=Q18(0);await tween(300,t=>{o.cx=lerp(x0,s.x,t);o.by=lerp(y0,s.y+2,t);o.z=Math.sin(t*Math.PI)*8});o.z=0;
+  const end=upto==null?1:upto;await tween(1300*end,t=>{const p=Q18(t*end);o.cx=p.x;o.by=p.y+2;tone(300+t*400,.02,{type:"sine",vol:.02})});
+  if(upto==null){const x1=o.cx,y1=o.by;await tween(300,t=>{o.cx=lerp(x1,NOW18.thing,t);o.by=lerp(y1,NOW18.by,t);o.z=Math.sin(t*Math.PI)*8});o.z=0;SFX.put()}
+}
+async function scene18(S,kind,A,id,hv,right,T,win,html,ko,ppw){
+  await withScene(FOCUS18,async()=>{
+    castHtml(html,ko);
+    const F=FRAME15,who=S.crab?crowd11(S.n):[S.a];if(S.crab){SFX.pop();await sleep(250)}
+    const xsP=who.map((_,i)=>PAST18.who+(who.length>1?(i-1)*14+10:0)),xsN=who.map((_,i)=>NOW18.who+(who.length>1?(i-1)*14-12:0));
+    const tmp=[],t0=TOD_TARGET;let b=null,o=null;
+    try{
+      if(kind==="now"){
+        await Promise.all(who.map((a,i)=>goTo11(a,xsN[i],8)));for(const a of who)a.dir="r";
+        o=thing13(id,NOW18.thing,NOW18.by);tmp.push(o);await tween(350,t=>{o.z=30*(1-t)*(1-t)});o.z=0;SFX.put();await sleep(300);
+        await act18(o,A);await sleep(900);
+      }else{
+        await toYesterday15(1);
+        await Promise.all(who.map((a,i)=>goTo11(a,xsP[i],11)));for(const a of who)a.dir="l";
+        o=thing13(id,PAST18.thing,PAST18.by);tmp.push(o);await tween(350,t=>{o.z=30*(1-t)*(1-t)});o.z=0;SFX.put();await sleep(250);
+        await act18(o,A);
+        TOD_TARGET=t0;await tween(300,t=>{F.glow=1-t*.4});
+        await Promise.all(who.map((a,i)=>goTo11(a,xsN[i],8)));for(const a of who)a.dir="r";await sleep(200);
+        if(kind==="past"){
+          await sleep(300);await tween(900,t=>{F.glow=.6*(1-t);o.a=1-t});await sleep(700);
+        }else{
+          b=bridge18();tmp.push(b);
+          if(kind==="night"){
+            await build18(b,6);
+            const k=card17("last night",B18.p0.x+4,B18.p0.y+4);tmp.push(k);k.z=70;await tween(380,t=>{k.z=70*(1-t)*(1-t)});k.z=0;SFX.thud();shake(2,200);
+            burst(B18.p0.x+4,B18.p0.y+2,6,{type:"puff",col:"#e0dcf4",sp:26});await sleep(400);
+            for(let i=0;i<3;i++){b.n=6-i*.4;tone(300-i*40,.08,{type:"square",vol:.04});await sleep(140)}
+            await crumble18(b);await tween(800,t=>{F.glow=.6*(1-t);o.a=1-t});for(const a of who)say1(a,"?",900);await sleep(900);
+          }else{
+            await build18(b);await plate18(b,hv,hv!==right);
+            if(kind==="mismatch"){await crumble18(b);await tween(800,t=>{F.glow=.6*(1-t);o.a=1-t});for(const a of who)say1(a,"?",900);await sleep(900)}
+            else if(kind==="form"){
+              b.bad=B18.N>>1;b.txt=ppw;SFX.oops();await sleep(500);
+              await cross18(o,(b.bad-.5)/B18.N);noise(.15,{f:900,vol:.06});SFX.bonk();
+              const y0=o.by;await tween(600,t=>{b.snap=t;o.by=y0+t*t*30;o.a=1-t});SFX.plop();
+              for(const a of who)say1(a,"?",900);await tween(500,t=>{F.glow=.6*(1-t)});await sleep(800);
+            }else{
+              await cross18(o);await tween(500,t=>{F.glow=.6*(1-t)});
+              for(const a of who){a.eye="^";jump(a,5,300)}SFX.heart(0);
+              if(win){SFX.win();burst(NOW18.thing,NOW18.by-24,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1})}await sleep(1300);
+            }
+          }
+        }
+      }
+    }finally{
+      TOD_TARGET=t0;F.glow=0;
+      if(b){await tween(400,t=>{b.a=Math.min(b.a,1-t)})}
+      if(o&&o.a>0)await tween(350,t=>{o.a=1-t});
+      for(const x of tmp){x.a=0;dropTemp(x)}
+      for(const a of who){a.vis=true;a.z=0;a.rot=0;if(!a.temp)a.eye="o"}
+      if(S.crab){for(const k of who)crabTo(k,k.px+rnd(-20,20),13*TS+30,700).then(()=>dropTemp(k));await sleep(750)}
+    }
+  });
+}
+
+/* ── 18과 가구 셋(나무 다리 모형 · 조개 그릇 · 보물 상자) ── */
+Object.assign(FURN,{
+  woodbridge:{name:"나무 다리 모형",foot:[1,1],draw:fw=>{const o=mk(fw,12),x=o.x;for(let i=0;i<6;i++){const y=Math.round(6-Math.sin((i+.5)/6*Math.PI)*4);R(x,"#c98a4a",1+i*2.4,y,2,3);R(x,"#e8c890",1+i*2.4,y,2,1)}R(x,"#6b4429",1,2,1,9);R(x,"#6b4429",14,2,1,9);R(x,"#8a5a2a",0,10,16,2);return outline(o,"#3d2616")}},
+  shellbowl:{name:"조개 그릇",foot:[1,1],draw:fw=>{const o=mk(fw,12),x=o.x;blob(x,8,8,6.5,3.5,["#8fc8e8","#c8e8f8","#5a9ac0"]);R(x,"#f4d0c0",4,4,3,3);R(x,"#fbe4d8",8,3,3,3);R(x,"#f4d0c0",11,5,2,2);R(x,"#ffffff",9,3,1,1);return outline(o,"#3a6a8a")}},
+  treasure18:{name:"보물 상자",foot:[1,1],draw:fw=>{const o=mk(fw,13),x=o.x;R(x,"#c98a4a",1,4,14,9);R(x,"#b07a3a",1,1,14,4);R(x,"#d49a5a",1,1,14,1);R(x,"#a8703f",1,8,14,1);R(x,"#f6c34a",7,4,2,4);R(x,"#f6c34a",1,4,14,1);return outline(o,"#3d2616")}},
+});
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -5773,6 +6018,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l18|b18a|b18k|b18b|end18)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<18);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=17;S.lesson=18;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b18k"||DEV==="b18b"||DEV==="end18")S.done.jipge18a=1;if(DEV==="b18b"||DEV==="end18")S.done.kkomul18=1;if(DEV==="end18"){S.done.jipge18b=1;S.owned.push("woodbridge","shellbowl","treasure18")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b18a:[7,8,6,8],b18k:[15,7,14,7],b18b:[7,8,6,8],end18:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b18a:"jipge18a",b18k:"kkomul18",b18b:"jipge18b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end18"){S.ended=18;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l17|b17a|b17k|b17b|end17)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<17);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=16;S.lesson=17;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(DEV==="b17k"||DEV==="b17b"||DEV==="end17")S.done.jipge17a=1;if(DEV==="b17b"||DEV==="end17")S.done.kkomul17=1;if(DEV==="end17"){S.done.jipge17b=1;S.owned.push("castleflag","dreamcloud","sandclock")}
     applySaved();LESSON.begin();setMode("play");
