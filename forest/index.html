@@ -74,6 +74,9 @@ button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 #castEn .go14{display:inline-block;padding:0 6px;border-radius:8px;background:#f4ead4;color:#7a5a2a;border:1.5px dashed #c9a46a;line-height:1.15}
 #castEn .eq9.past15{background:#fde3c8;color:#8a4a2a;box-shadow:inset 0 0 0 1.5px #e0a070}
 #castEn .face16{display:inline-block;padding:0 8px;border-radius:10px;background:#f4ead4;color:#6b4429;box-shadow:inset 0 0 0 1.5px #c99560;animation:one .45s cubic-bezier(.3,1.4,.5,1)}
+#castEn .have17{display:inline-block;padding:0 6px;border-radius:8px;background:#f6e2b8;color:#7a4a1a;box-shadow:inset 0 0 0 1.5px #c99a5a;animation:one .45s cubic-bezier(.3,1.4,.5,1)}
+#castEn .have17.bad{background:#fbe4e4;color:#a33;box-shadow:inset 0 0 0 1.5px #e0a0a0;animation:jit9 .12s linear 8}
+#castEn .have17.gap{background:transparent;color:#b8b0a6;box-shadow:inset 0 0 0 1.5px #d8d0c6;animation:blink9 .5s steps(2) 4}
 #castEn .gap9{color:#b8b0a6}
 @keyframes blink9{50%{opacity:.15}}
 @keyframes jit9{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
@@ -3043,7 +3046,8 @@ async function coconut11(a){
   dropTemp(c);a.eye="^";
 }
 async function feel11(who,st){
-  if(st==="hungry"){for(let i=0;i<2;i++){tone(110,.18,{to:80,type:"sawtooth",vol:.04});await sleep(220)}await Promise.all(who.map(coconut11))}
+  if(st==="tired"){for(const a of who)a.eye="-";for(let i=0;i<2;i++){for(const a of who)zzz(a);await sleep(600)}}
+  else if(st==="hungry"){for(let i=0;i<2;i++){tone(110,.18,{to:80,type:"sawtooth",vol:.04});await sleep(220)}await Promise.all(who.map(coconut11))}
   else{SFX.heart(0);for(const a of who){a.eye="^";burst(a.px,a.py-a.z-24,5,{type:"heart",small:1,sp:22,g:-18,l0:.6,l1:.9})}await Promise.all(who.map(a=>jump(a,6,300)))}
   await sleep(300);
 }
@@ -4215,6 +4219,223 @@ Object.assign(FURN,{
   lunchbox:{name:"도시락 통",foot:[1,1],draw:fw=>{const o=mk(fw,10),x=o.x;R(x,"#5fa8d8",2,3,12,6);R(x,"#8fd0f0",2,2,12,2);R(x,"#fffdf8",7,1,2,2);R(x,"#e0506a",2,6,12,1);return outline(o,"#2a4a6a")}},
   boxbed:{name:"상자 침대",foot:[1,1],draw:fw=>{const o=mk(fw,12),x=o.x;R(x,"#c98a4a",1,3,14,8);R(x,"#b07a3a",1,2,14,2);R(x,"#f4acc8",4,1,8,2);R(x,"#f6c34a",7,5,2,2);return outline(o,"#3d2616")}},
   bemask:{name:"be 탈",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;blob(x,8,7,6.5,6,["#c99560","#e0b07a","#a8703f"]);R(x,"#3d3a4a",5,7,2,2);R(x,"#3d3a4a",9,7,2,2);R(x,"#3d3a4a",6,11,4,1);R(x,"#8a5a2a",7,13,2,3);return outline(o,"#3d2616")}},
+});
+
+/* ── 17과: 모든 것을 갖고 싶은 마음 have ──
+   핵심 줄은 사이트 그대로 (_재료/못삼영-뜻줄.md, 사이트 data.js 17과). 무대: 섬, 16과 다음 날.
+   비틀기(내 성): have · has라고 말하면 주어 둘레에 모래성이 선다. 성 안에 들어온 건 다 그 사람 것.
+   잡히는 코코넛은 하늘에서 툭 떨어져 들어오고, 안 잡히는 꿈 · 시간은 반짝이며 둥실 들어온다. 둘 다 성 안이면 have.
+   틀린 말: has 성에 I · you · 여럿, have 성에 한 명이면 성문 판이 빨개지고 와르르 ·
+   성 안에 상태(hungry)를 넣으면 상태는 못 들어와서 펑(I have happy X) · have 없이 물건만 대면 성이 없어 굴러간다 ·
+   be(=)로 물건을 대면 주어가 그 물건이 돼 버린다(I am a dream → 꼬물이가 구름) */
+Object.assign(WORD,{
+  "have":{v:"have",ko:"갖고 있다",tr:1,hv:"have"},
+  "a coconut":{ko:"코코넛",t:"obj17",k:"coconut",touch:1},
+  "a dream":{ko:"꿈",t:"obj17",k:"dream"},
+  "time":{ko:"시간",t:"obj17",k:"time"},
+});
+WORD.has.hv="has";
+LESSONS.push({
+  no:17,title:"모든 것을 갖고 싶은 마음 have",legend:"I am a dream.",core:"내 성 안",region:"island",island:1,
+  arrow:"have는 내 성 안에 있다. 잡히든 안 잡히든 상관없다",
+  endLine:"have는 내 성 안에 있다는 뜻이에요. 물건 · 사람 · 시간 · 꿈이 성 안에 있으면 have로 말해요.",
+  hint:"have는 <b>내 성 안</b>에 있다. 잡히든 안 잡히든 상관없다",
+  slots:[],next:"현재완료는 경험을 갖고 있는 상태",free:1,max:4,parse:parse17,say:say9,groups:groups17,tick:tick6,tap:tap16,setup:setup16,begin:begin9,
+  start:[["narr","다음 날. 집게가 모래로 작은 성을 쌓고 있어요."],["jipge","집게! 이건 내 성이야. 성 안에 들어온 건 다 내 거야."],
+    ["mot","코코넛은 손에 잡히는데, 꿈이나 시간은 안 잡히잖아."],["sam","잡히든 안 잡히든 상관없어. 성 안에 있으면 have야. 한 명 · 하나면 has."],
+    ["sam","「have는 내 성 안에 있다. 잡히든 안 잡히든 상관없다」. 오늘 배울 거야."]],
+  allDone:"성 쌓기 놀이가 끝났어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge17a",npc:"jipge",ask:"집게의 부탁",ko:"삼돌이는 코코넛이 있다.",answer:["Samdol","has","a coconut"],tiles:["have","Samdol","a coconut","is","has","hungry"],
+      tutorial:"코코넛이 삼돌이 성 안에 들어오게 해요. 삼돌이는 한 명이라 has.",
+      intro:[["jipge","집게! 삼돌이한테 코코넛을 주고 싶어."],["jipge","삼돌이 둘레에 성이 서고, 코코넛이 그 안에 들어가면 삼돌이 거야."],["jipge","「삼돌이는 코코넛이 있다」. 말해 줘!"]],
+      again:[["jipge","코코넛이 삼돌이 성 안으로! 한 명이면 has! 집게!"]],
+      thanks:[["jipge","코코넛이 삼돌이 성 안에 쏙! 이제 삼돌이 거야. 집게!"],["jipge","성 깃발 하나 줄게. 오두막에 꽂아."]],
+      chat:["성 안에 있으면 have!","한 명 · 하나면 has.","be는 =, have는 성 안. 집게!"],
+      reward:["castleflag"],why:"코코넛이 삼돌이 성 안에 있어요. 삼돌이는 한 명이라 has: Samdol has a coconut.",
+      miss:{"Samdol have a coconut.":"성문 판에 have가 붙더니 빨개지면서 성이 와르르! 코코넛이 밖으로 굴러갔어. 삼돌이 한 명이면 has.",
+        "Samdol is a coconut.":"is는 =야! 삼돌이 = 코코넛. 삼돌이가 코코넛이 돼 버렸어! 갖고 있는 건 has.",
+        "Samdol a coconut.":"코코넛이 툭 떨어졌는데 성이 없어서 데굴데굴 굴러가 버렸어. has가 있어야 성이 서요.",
+        "Samdol has hungry.":"성은 섰는데 「배고픔」은 성 안에 못 들어오고 펑! 배고픈 건 갖는 게 아니라 상태예요. 그럴 땐 is hungry.",
+        "Samdol have hungry.":"성이 와르르, 「배고픔」도 펑! 배고픈 건 상태라 is hungry. 그리고 지금 내가 주고 싶은 건 코코넛이야.",
+        "Samdol is hungry.":"삼돌이가 is 의자에 앉아 코코넛을 냠냠. 그런데 먹어 버리면 성 안에 남는 게 없어. 갖고 있는 건 has.",
+        "Samdol hungry.":"be가 없어서 삼돌이가 앉을 자리를 못 찾고 두리번거려. 집게…"},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 코코넛이 삼돌이 성 안에 있는 거예요."},
+    {id:"kkomul17",npc:"kkomul",ask:"꼬물이의 부탁",ko:"나는 꿈이 있다.",answer:["I","have","a dream"],tiles:["a dream","am","I","has","tired","have"],
+      tutorial:"꿈은 손에 안 잡혀요. 그래도 꼬물이 성 안에 있으면 have. 말하는 꼬물이가 I예요.",
+      intro:[["kkomul","…나… 꿈이 있어…"],["kkomul","…손에는… 안 잡히는데… 내 성 안에… 있어…"],["kkomul","…「나는 꿈이 있다」… 말해 줘…"]],
+      again:[["kkomul","…꿈이… 내 성 안에… I는… have…"]],
+      thanks:[["kkomul","…꿈이… 둥실… 성 안에 들어왔어… 안 잡혀도… 내 거야…"],["kkomul","…꿈 구름 등… 너 줄게…"]],
+      chat:["…안 잡혀도… 성 안이면… have…","…am은… =…","…I는… have… has 아니야…"],
+      reward:["dreamcloud"],why:"꿈은 안 잡혀도 꼬물이 성 안에 있어요. I 뒤엔 have: I have a dream.",
+      miss:{"I am a dream.":"…am은 =… 나 = 꿈… 내가… 구름이 돼 버렸어… 둥실… 꿈을 갖고 있는 건… have…",
+        "I has a dream.":"…성문 판에 has… 빨개지고… 와르르… 꿈이 날아갔어… I는… have…",
+        "I a dream.":"…꿈이 내려왔는데… 성이 없어서… 둥실… 날아가 버렸어… have가 있어야… 성이 서…",
+        "I have tired.":"…성은 섰는데… 「피곤함」은… 못 들어오고… 펑… 피곤한 건… 상태… am tired…",
+        "I has tired.":"…성이 와르르… 「피곤함」도 펑… 피곤한 건 am tired… 그리고… 나는 꿈 얘기…",
+        "I am tired.":"…am 의자에서… zzz… 그런데… 피곤한 거 말고… 꿈 얘기…",
+        "I tired.":"…be가 없어서… 앉을 데를… 못 찾았어…"},
+      missDefault:"…말한 대로… 됐어요… 그런데… 내가 원하는 건… 내 성 안의 꿈이에요…"},
+    {id:"jipge17b",npc:"jipge",ask:"집게의 부탁",ko:"아기 게들은 시간이 있다.",answer:["crabs","have","time"],tiles:["has","time","crabs","happy","have","are"],
+      tutorial:"시간도 손에 안 잡혀요. 그래도 성 안이면 have. 아기 게들은 여럿이라 have.",
+      intro:[["jipge","집게! 아기 게들이 오늘 할 일이 없대. 놀 시간이 많아."],["jipge","시간은 손에 안 잡히지만, 아기 게들 성 안에 있어."],["jipge","「아기 게들은 시간이 있다」. 말해 줘!"]],
+      again:[["jipge","시간이 아기 게들 성 안으로! 여럿이면 have! 집게!"]],
+      thanks:[["jipge","시계가 째깍째깍 성 안으로! 이제 아기 게들은 실컷 놀 수 있어. 집게!"],["jipge","모래 시계탑 하나 줄게."]],
+      chat:["여럿이면 have!","시간도 꿈도 성 안이면 have.","happy는 성에 못 들어와. 그건 are happy. 집게!"],
+      reward:["sandclock"],why:"시간은 안 잡혀도 아기 게들 성 안에 있어요. 여럿이라 have: Crabs have time.",
+      miss:{"Crabs has time.":"성문 판에 has! 아기 게 셋한테 has 성은 좁아서 빨개지더니 와르르! 시계도 날아갔어. 여럿이면 have.",
+        "Crabs are time.":"are는 =야! 아기 게들 = 시간. 아기 게들이 시계 셋이 돼 버렸어! 째깍째깍… 갖고 있는 건 have.",
+        "Crabs time.":"시계가 내려왔는데 성이 없어서 둥실 날아가 버렸어. have가 있어야 성이 서요.",
+        "Crabs have happy.":"성은 섰는데 「행복」은 못 들어오고 펑! 행복한 건 상태라 are happy. I have happy가 아니라 I am happy인 것처럼.",
+        "Crabs has happy.":"성이 와르르, 「행복」도 펑! 행복한 건 are happy. 그리고 지금은 시간 얘기야.",
+        "Crabs are happy.":"아기 게들이 are 의자에 앉아서 하트 뿅뿅. 좋아! 그런데 내가 말하고 싶은 건 놀 시간이 있다는 거야.",
+        "Crabs happy.":"be가 없어서 아기 게들이 앉을 데를 못 찾고 두리번거려."},
+      missDefault:"말한 대로 됐어요. 그런데 내가 원하는 건 아기 게들 성 안에 있는 시간이에요."},
+  ],
+});
+
+/* ── 17과 풀이: 누가 → have/has(성) → 성 안에 들어올 것. be면 11과 풀이(상태) 또는 = 장면 ── */
+function subj17(ws){
+  const d0=WORD[ws[0]];
+  if(d0.t==="det"){const n=WORD[ws[1]];if(!n||n.t!=="noun"||n.pl)return null;return{S:{n:1,crab:1,w:"a "+ws[1],sk:"게 한 마리는",who:"게 한 마리"},i:2}}
+  if(d0.t==="noun")return d0.pl?{S:{n:3,crab:1,w:ws[0],sk:"아기 게들은",who:"아기 게들"},i:1}:null;
+  if(d0.t==="char"){const a=ent(d0.id),I=ws[0]==="I",you=ws[0]==="you";
+    return{S:{n:1,a,I,you,w:ws[0],sk:I?"나는":you?"너는":josa(d0.ko,"은/는"),who:I?"나("+NAME[a.id]+")":you?"너("+NAME[a.id]+")":NAME[a.id]},i:1}}
+  return null;
+}
+function parse17(ws){
+  const en=cap(ws.join(" "))+".",no=msg=>({ok:false,msg,en});
+  const sj=subj17(ws);
+  if(!sj)return no(WORD[ws[0]].t==="det"?"a는 crab처럼 하나인 낱말 바로 앞에 붙여요.":"맨 앞은 「누가」 자리예요. 이름이나 I · crabs를 놓아 봐요.");
+  const{S,i}=sj,rest=ws.slice(i),S0=cap(S.w);
+  if(!rest.length)return no("뒤에 이어서 놓아 봐요.");
+  if(rest.filter(w=>WORD[w].hv||WORD[w].t==="be").length>1)return no("have · has · be는 한 장만 써요.");
+  const right=(S.I||S.you||S.n>1)?"have":"has",d1=WORD[rest[0]];
+  if(d1.t==="be"){
+    if(rest.length===2&&WORD[rest[1]].t==="obj17"){const O=WORD[rest[1]],be=d1.be,rb=S.I?"am":(S.you||S.n>1)?"are":"is";
+      if(be!==rb)return no(S.who+(S.I?"는 am":(S.you||S.n>1)?"은 are":"는 is")+"예요.");
+      return{ok:true,en,ko:S.sk+" = "+O.ko+" → "+josa(O.ko,"이/가")+" 돼 버린다",run:()=>scene17(S,"morph",O,right,0,S0+' <span class="eq9">'+be+"</span> "+rest[1],"= · "+S.who+" = "+O.ko)}}
+    return parse11(ws);
+  }
+  if(d1.hv){
+    const hv=d1.hv,X=rest[1]&&WORD[rest[1]];
+    if(!X)return no(hv+" 뒤에 성 안에 들어올 것을 놓아요.");
+    if(rest.length>2)return no(hv+" 뒤엔 하나만 놓아요.");
+    const H=(c)=>'<span class="have17'+(c?" "+c:"")+'">'+hv+"</span>";
+    if(X.t==="adj")return{ok:true,en,ko:S.sk+" "+hv+" 「"+X.tag+"」 → 상태는 성에 못 들어온다",run:()=>scene17(S,"adj",X,right,0,S0+" "+H(hv===right?"":"bad")+" "+rest[1],"성 · "+X.tag+" → 상태는 못 들어와요",hv)};
+    if(X.t!=="obj17")return no(hv+" 뒤엔 성 안에 들어올 것(코코넛 · 꿈 · 시간)을 놓아요.");
+    if(hv!==right)return{ok:true,en,ko:S.sk+" "+hv+" 성 → "+right+" 성이 맞다",run:()=>scene17(S,"wrong",X,right,0,S0+" "+H("bad")+" "+rest[1],"성 · "+S.who+" → "+hv+" 성?",hv)};
+    return{ok:true,en,ko:S.sk+" "+josa(X.ko,"이/가")+" 있다.",run:win=>scene17(S,"win",X,right,win,S0+" "+H()+" "+rest[1],S.who+" 성 안에 "+X.ko+" → "+(X.touch?"잡히는 것":"안 잡히는 것"),hv)};
+  }
+  if(d1.t==="obj17"){if(rest.length>1)return no("이번엔 「누가」 뒤에 have · has를 놓아요.");
+    return{ok:true,en,ko:S.sk+" ? "+d1.ko+" → 성이 없다",run:()=>scene17(S,"none",d1,right,0,S0+' <span class="have17 gap">?</span> '+rest[0],"성 · "+S.who+" → 성 없음")}}
+  if(d1.t==="adj")return parse11(ws);
+  return no("「누가」 뒤에 have · has나 am · is · are를 놓아요.");
+}
+/* 문장칸 칸 이름: 누가 · 성(have/has) 또는 좌석(be) · 성 안 또는 상태 */
+function groups17(ws){
+  const G=[];if(!ws.length)return G;
+  const si=WORD[ws[0]].t==="det"&&ws.length>1?[0,1]:[0];G.push({lab:"누가",i:si});
+  let k=si.length;if(k>=ws.length)return G;
+  const d=WORD[ws[k]];if(d.hv){G.push({lab:"성",i:[k]});k++}else if(d.t==="be"){G.push({lab:"= (be)",i:[k]});k++}
+  if(k<ws.length){const t=WORD[ws[k]].t;G.push({lab:t==="adj"?"상태":"성 안",cargo:1,i:ws.map((_,j)=>j).slice(k)})}
+  return G;
+}
+
+/* ── 17과 그림: 성문 판(have · has) · 물건 셋 ── */
+const SPR17=(()=>{
+  const L={h:["#..","#..","##.","#.#","#.#"],a:["...",".##","#.#","#.#",".##"],v:["...","#.#","#.#","#.#",".#."],e:["...",".##","###","#..",".##"],s:["...",".##","##.","..#","##."]};
+  const plate=(w,bad)=>{const n=[...w].reduce((s,c)=>s+L[c][0].length+1,0)+3,o=mk(n,9),x=o.x;R(x,bad?"#f8c8c8":"#fffdf8",0,0,n,9);R(x,bad?"#d04040":"#c99560",0,7,n,2);
+    let ox=2;for(const ch of w){L[ch].forEach((r,j)=>[...r].forEach((c,k)=>{if(c==="#")R(x,bad?"#a02828":"#3d3a4a",ox+k,1+j,1,1)}));ox+=L[ch][0].length+1}return outline(o,"#3d2616").c};
+  const P={};for(const w of["have","has"])P[w]=[plate(w,0),plate(w,1)];
+  let o=mk(14,10),x=o.x;blob(x,7,6,6,3.6,["#ffffff","#ffffff","#dfe8f4"]);blob(x,5,4,3.2,2.6,["#ffffff","#ffffff","#dfe8f4"]);blob(x,9,4,2.8,2.4,["#ffffff","#ffffff","#dfe8f4"]);R(x,"#f6c34a",6,4,2,2);R(x,"#f6c34a",5,5,1,1);R(x,"#f6c34a",8,5,1,1);const dream=outline(o,"#8a9ab8").c;
+  o=mk(11,11);x=o.x;blob(x,5.5,5.5,4.8,4.8,["#fffdf8","#fffdf8","#e8e0d0"]);R(x,"#3d3a4a",5,2,1,4);R(x,"#3d3a4a",5,5,3,1);R(x,"#e0506a",5,0,1,1);const time=outline(o,"#5a3a2a").c;
+  return{P,dream,time,coconut:COCO9};
+})();
+/* 무대: 섬 왼쪽 (7,8). 성은 주어 발밑을 가운데로 둘러선다 */
+const FOCUS17={px:7*TS+8,py:8*TS+8},CX17=7*TS+8,CY17=8*TS+16;
+function castle17(n){
+  const c={cx:CX17,cy:CY17,rx:n>1?30:17,ry:n>1?11:8,h:0,a:1,crumble:0,plate:null,pz:0,prot:0};
+  const block=(g,ang)=>{const bx=Math.round(c.cx+Math.cos(ang)*c.rx),by=Math.round(c.cy+Math.sin(ang)*c.ry),dy=Math.round(c.crumble*(4+(Math.abs(Math.sin(ang*7))*6))),
+    H=Math.round(c.h*(5-c.crumble*4)),tw=Math.abs(Math.cos(ang))>.97||Math.abs(Math.sin(ang))>.97;if(H<=0)return;
+    const hh=tw?H+3:H;R(g,"#c99a5a",bx-2,by-hh+dy,4,hh);R(g,"#e8c890",bx-2,by-hh+dy,4,1);if(tw){R(g,"#e8c890",bx-2,by-hh-1+dy,1,1);R(g,"#e8c890",bx+1,by-hh-1+dy,1,1)}};
+  const draw=back=>g=>{if(c.h<=0)return;g.save();g.globalAlpha=c.a;const N=c.rx>20?28:20;
+    for(let i=0;i<N;i++){const ang=i/N*Math.PI*2,s=Math.sin(ang);if(back?s<0:s>=0){if(!back&&Math.abs(Math.cos(ang))<.25)continue;block(g,ang)}}
+    if(!back&&c.plate){const p=c.plate;g.save();g.translate(c.cx,c.cy+c.ry-8-c.pz+c.crumble*8);g.rotate(c.prot);g.drawImage(p,-(p.width>>1),-p.height);g.restore()}
+    g.restore()};
+  c.wb={y:CY17-c.ry-1,x:CX17,draw:draw(1)};c.wf={y:CY17+c.ry+1,x:CX17,draw:draw(0)};W.dyn.push(c.wb,c.wf);return c;
+}
+const dropCastle17=c=>{for(const w of[c.wb,c.wf]){const i=W.dyn.indexOf(w);if(i>=0)W.dyn.splice(i,1)}};
+function thing17(k,x,y){const o={k,x,y,z:0,a:1,sc:1,rot:0,glow:0};
+  o.w={get y(){return o.y},get x(){return o.x},draw:g=>{const im=SPR17[k];g.save();g.globalAlpha=o.a;g.translate(Math.round(o.x),Math.round(o.y-o.z));g.rotate(o.rot);g.scale(o.sc,o.sc);
+    if(o.glow){g.globalAlpha=o.a*o.glow*.5;R(g,"#fff6a8",-(im.width>>1)-2,-im.height-2,im.width+4,im.height+4);g.globalAlpha=o.a}
+    g.drawImage(im,-(im.width>>1),-im.height);g.restore()}};W.dyn.push(o.w);return o}
+/* 상태 낱말 카드: 성 안으로 들어가려다 펑 */
+function card17(text,x,y){const o={x,y,z:30,a:1};
+  o.w={get y(){return o.y},get x(){return o.x},draw:g=>{g.save();g.globalAlpha=o.a;g.font="bold 8px sans-serif";const w=Math.ceil(g.measureText(text).width)+6,X=Math.round(o.x-w/2),Y=Math.round(o.y-o.z-12);
+    R(g,"#3d2616",X-1,Y-1,w+2,13);R(g,"#fbd0e0",X,Y,w,11);g.fillStyle="#7a2a4a";g.fillText(text,X+3,Y+9);g.restore()}};W.dyn.push(o.w);return o}
+
+/* 물건이 성 안으로: 잡히는 건 툭, 안 잡히는 건 둥실 */
+async function arrive17(O,x,y){
+  const o=thing17(O.k,x,y);
+  if(O.touch){o.z=80;await tween(420,t=>{o.z=80*(1-t)*(1-t)});o.z=0;SFX.plop();burst(x,y-2,4,{type:"puff",col:"#efe3c4",sp:18});await jump(o,5,240)}
+  else{o.z=60;o.a=0;o.glow=1;SFX.spark();await tween(1100,t=>{o.z=60-46*t+Math.sin(t*Math.PI*3)*3;o.a=Math.min(1,t*2)});o.z=14;burst(x,y-20,5,{type:"star",sp:18,g:0,l0:.3,l1:.6})}
+  return o;
+}
+async function scene17(S,kind,O,right,win,html,ko,hv){
+  await withScene(FOCUS17,async()=>{
+    castHtml(html,ko);
+    const who=S.crab?crowd11(S.n):[S.a];if(S.crab){SFX.pop();await sleep(250)}
+    const xs=who.map((_,i)=>CX17+(who.length>1?(i-1)*14:0));
+    await Promise.all(who.map((a,i)=>goTo11(a,xs[i],8)));for(const a of who)a.dir="d";await sleep(200);
+    const tmp=[];let c=null;
+    try{
+      if(kind==="morph")await morph17(who,O,tmp);
+      else if(kind==="none"){const ps=who.map((a,i)=>arrive17(O,xs[i]+10,CY17));const os=await Promise.all(ps);tmp.push(...os);await sleep(300);
+        SFX.oops();await Promise.all(os.map(o=>O.touch?tween(900,t=>{o.x+=1.2;o.rot+=.2;o.a=1-t*t}):tween(900,t=>{o.z+=1.2;o.x+=.6;o.a=1-t})));for(const a of who)say1(a,"?",900);await sleep(900)}
+      else{
+        c=castle17(who.length);tone(330,.5,{to:660,type:"triangle",vol:.05});
+        for(let i=0;i<3;i++)noise(.08,{f:700,vol:.05});await tween(500,t=>{c.h=t});
+        const bad=hv!==right;c.plate=SPR17.P[hv][bad?1:0];c.pz=40;await tween(350,t=>{c.pz=40*(1-t)*(1-t)});c.pz=0;SFX.put();await sleep(250);
+        if(kind==="adj"){
+          const k=card17(O.tag,CX17,CY17);tmp.push(k);await tween(600,t=>{k.z=30-16*t});await sleep(200);
+          for(let i=0;i<3;i++){k.x=CX17+(i%2?-3:3);await sleep(90)}SFX.pop();burst(k.x,CY17-k.z-6,8,{type:"puff",col:"#fbd0e0",sp:30});k.a=0;
+          for(const a of who)say1(a,"?",900);await sleep(700);if(bad)await crumble17(c);await sleep(500)}
+        else{
+          const os=await Promise.all(who.map((a,i)=>arrive17(O,xs[i]+(who.length>1?0:9),CY17+3)));tmp.push(...os);await sleep(300);
+          if(bad){await crumble17(c);await Promise.all(os.map(o=>tween(700,t=>{o.x+=1.4;o.z+=O.touch?0:1.4;o.a=1-t})));for(const a of who)say1(a,"?",900);await sleep(800)}
+          else{for(const a of who){a.eye="^";jump(a,5,300)}SFX.heart(0);if(win){SFX.win();burst(CX17,CY17-26,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1})}await sleep(1300)}
+        }
+      }
+    }finally{
+      if(c){await tween(400,t=>{c.a=1-t});dropCastle17(c)}
+      for(const o of tmp){o.a=0;dropTemp(o)}
+      for(const a of who){a.vis=true;a.z=0;a.rot=0;if(!a.temp)a.eye="o"}
+      if(S.crab){for(const k of who)crabTo(k,k.px+rnd(-20,20),13*TS+30,700).then(()=>dropTemp(k));await sleep(750)}
+    }
+  });
+}
+async function crumble17(c){
+  for(let i=0;i<4;i++){c.prot=i%2?.15:-.15;tone(240-i*25,.1,{type:"square",vol:.05});await sleep(110)}c.prot=.5;
+  SFX.thud();shake(2,250);for(let i=0;i<6;i++)burst(c.cx+rnd(-c.rx,c.rx),c.cy-rnd(0,4),3,{type:"puff",col:"#e8c890",sp:24});
+  await tween(450,t=>{c.crumble=t});
+}
+/* be(=)로 물건: 주어가 그 물건이 된다 */
+async function morph17(who,O,tmp){
+  for(const a of who){SFX.pop();burst(a.px,a.py-a.z-10,8,{type:"puff",col:"#ffffff",sp:30});a.vis=false;
+    const o=thing17(O.k,a.px,a.py+1);o.sc=O.k==="coconut"?2:1.6;if(!O.touch)o.z=6;tmp.push(o)}
+  await sleep(400);
+  for(let i=0;i<6;i++){for(const o of tmp){o.rot=i%2?.12:-.12;if(!O.touch)o.z=6+(i%2)*3}O.k==="time"?tone(1200,.04,{type:"square",vol:.04}):tone(500+i*40,.06,{type:"triangle",vol:.04});await sleep(160)}
+  for(const o of tmp)o.rot=0;SFX.oops();await sleep(600);
+  for(let i=0;i<who.length;i++){const a=who[i],o=tmp[i];burst(o.x,o.y-10,8,{type:"puff",col:"#ffffff",sp:30});o.a=0;a.vis=true;SFX.pop();say1(a,"?",900)}
+  await sleep(1000);
+}
+
+/* ── 17과 가구 셋(성 깃발 · 꿈 구름 등 · 모래 시계탑) ── */
+Object.assign(FURN,{
+  castleflag:{name:"성 깃발",foot:[1,1],draw:fw=>{const o=mk(fw,18),x=o.x;R(x,"#8a5a2a",7,2,2,16);R(x,"#e0506a",9,2,6,5);R(x,"#f6c34a",10,4,2,1);R(x,"#c99a5a",4,15,8,3);return outline(o,"#3d2616")}},
+  dreamcloud:{name:"꿈 구름 등",foot:[1,1],draw:fw=>{const o=mk(fw,14),x=o.x;blob(x,8,7,6.5,4,["#ffffff","#ffffff","#dfe8f4"]);blob(x,6,5,3.5,3,["#ffffff","#ffffff","#dfe8f4"]);R(x,"#f6c34a",7,6,2,2);R(x,"#8a5a2a",7,11,2,3);return outline(o,"#8a9ab8")}},
+  sandclock:{name:"모래 시계탑",foot:[1,1],draw:fw=>{const o=mk(fw,20),x=o.x;R(x,"#c99a5a",3,8,10,12);R(x,"#e8c890",3,8,10,1);R(x,"#c99a5a",3,6,2,2);R(x,"#c99a5a",7,6,2,2);R(x,"#c99a5a",11,6,2,2);blob(x,8,13,3.5,3.5,["#fffdf8","#fffdf8","#e8e0d0"]);R(x,"#3d3a4a",8,11,1,3);R(x,"#3d3a4a",8,13,2,1);return outline(o,"#5a3a2a")}},
 });
 
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
@@ -5552,6 +5773,11 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
+  if(/^(l17|b17a|b17k|b17b|end17)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<17);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=16;S.lesson=17;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+    if(DEV==="b17k"||DEV==="b17b"||DEV==="end17")S.done.jipge17a=1;if(DEV==="b17b"||DEV==="end17")S.done.kkomul17=1;if(DEV==="end17"){S.done.jipge17b=1;S.owned.push("castleflag","dreamcloud","sandclock")}
+    applySaved();LESSON.begin();setMode("play");
+    const t={b17a:[7,8,6,8],b17k:[15,7,14,7],b17b:[7,8,6,8],end17:[12,9,11,9]}[DEV];if(t){mot.place(t[0],t[1]);sam.place(t[2],t[3]);TRAIL.push({x:t[0],y:t[1]},{x:t[0],y:t[1]},{x:t[0],y:t[1]})}
+    const b={b17a:"jipge17a",b17k:"kkomul17",b17b:"jipge17b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end17"){S.ended=17;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
   if(/^(l16|b16a|b16k|b16b|end16)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<16);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=15;S.lesson=16;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(DEV==="b16k"||DEV==="b16b"||DEV==="end16")S.done.jipge16a=1;if(DEV==="b16b"||DEV==="end16")S.done.kkomul16=1;if(DEV==="end16"){S.done.jipge16b=1;S.owned.push("lunchbox","boxbed","bemask")}
     applySaved();LESSON.begin();setMode("play");
