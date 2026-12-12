@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="못난이삼돌이 영문법">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="못난이삼돌이 영문법">
-<meta property="og:description" content="복잡한 문법 용어는 다 뺐어. 아는 단어로 순서만 지키면 돼. 하루 한 과씩 카드뉴스로.">
+<meta property="og:description" content="복잡한 문법 용어는 다 뺐어요. 아는 단어로 순서만 지키면 돼요. 하루 한 과씩 카드뉴스로.">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" href="icon-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -292,8 +292,8 @@
     app.innerHTML=
       '<article class="notfound">'+
         '<img src="images/ch/thinking.webp" width="640" height="391" alt="">'+
-        '<h1>그런 과는 없어</h1>'+
-        '<p>01과부터 '+grammarData.length+'과까지 있어.</p>'+
+        '<h1>그런 과는 없어요</h1>'+
+        '<p>01과부터 '+grammarData.length+'과까지 있어요.</p>'+
       '</article>'+
       '<nav class="pager"><a href="grammar.html" style="text-align:center">'+
       '<span class="ttl">목록으로 돌아가기 →</span></a></nav>';
@@ -411,7 +411,7 @@
       var v=el.querySelector('.verdict')||document.createElement('div');
       v.className='verdict '+(ok?'right':'wrong');
       v.innerHTML=(showAnswer ? '<b>'+esc(q.a)+'</b>'+(q.why?' — ':'')
-                              : ok ? '맞았어. ' : '<b>정답 '+esc(q.a)+'</b>. ')
+                              : ok ? '맞았어요. ' : '<b>정답 '+esc(q.a)+'</b>. ')
                  +(q.why?esc(q.why):'');
       if(!el.querySelector('.verdict')) el.appendChild(v);
     }
