@@ -118,17 +118,21 @@
   .link small{display:block;font-size:14px;line-height:1.5;color:var(--ink-400)}
   .link .arw{flex:none;font-size:16px;color:var(--lav-400)}
 
-  /* 소개 영상 — 첫 장면이 보이고, 누르면 소리와 함께 바로 튼다. 저절로 안 튼다 (캐릭터 대사가 소리라서)
+  /* 영상 둘(소개 · 현재완료 강연) 나란히 — 첫 장면이 보이고, 누르면 소리와 함께 바로 튼다. 저절로 안 튼다 (대사가 소리라서)
      월별 목록은 grammar.html(영문법 탭)으로 옮겼다 */
   .intro{display:flex;flex-direction:row-reverse;align-items:center;gap:48px;padding:16px 0 48px}
   .intro-text{flex:1;min-width:0}
   .intro h2{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
   .intro .sub{margin-top:12px}
-  .intro-player{position:relative;flex:none;width:300px;max-width:100%;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;background:var(--ink-900);box-shadow:var(--shadow-up)}
+  .intro-videos{flex:none;display:flex;gap:16px;width:536px;max-width:100%}
+  .intro-clip{flex:1;min-width:0;margin:0}
+  .intro-clip figcaption{margin-top:10px;font-size:14px;color:var(--ink-400);text-align:center}
+  .intro-player{position:relative;width:100%;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;background:var(--ink-900);box-shadow:var(--shadow-up)}
   .intro-player video{display:block;width:100%;height:100%;object-fit:cover}
   .intro-play{position:absolute;inset:0;display:grid;place-items:center;border:none;background:none;cursor:pointer}
   .intro-play svg{width:72px;height:72px;padding:20px 18px 20px 22px;border-radius:999px;background:var(--cream-0);fill:var(--ink-900);box-shadow:var(--shadow-up)}
   .intro-player.playing .intro-play{display:none}
+  .intro-play.under-title svg{position:absolute;left:50%;top:79%;translate:-50% -50%}   /* 현재완료 첫 장면은 가운데에 제목이 있어서 단추를 다리 쪽으로 */
 
   /* 웹툰 — 오늘 읽을 과의 달부터 세 편. 그림은 책장 표지 */
   .toon{padding:16px 0 48px}
@@ -154,6 +158,10 @@
 
   footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-400)}
 
+  @media (max-width:900px){
+    .intro{flex-direction:column;gap:24px;text-align:center}
+    .intro .sub{margin-left:auto;margin-right:auto}
+  }
   @media (max-width:640px){
     .hero{flex-direction:column-reverse;gap:8px;padding:24px 0 32px;text-align:center}
     .hero-text{display:flex;flex-direction:column;align-items:center}
@@ -164,7 +172,8 @@
     .brush path{stroke-width:28}
     .train{justify-content:center}
     .cta-row{justify-content:center;gap:8px 20px}
-    .intro{flex-direction:column;gap:20px;padding:8px 0 32px;text-align:center}
+    .intro{gap:20px;padding:8px 0 32px}
+    .intro-videos{gap:12px}
     .toon{padding:8px 0 32px}
     .toon-head{flex-direction:column;align-items:center;gap:4px;text-align:center}
     .toon-grid{grid-template-columns:repeat(2,1fr)}
@@ -225,17 +234,33 @@
 
   <section class="intro" aria-labelledby="intro-title">
     <div class="intro-text">
-      <span class="kicker">소개 영상 · 24초</span>
+      <span class="kicker">영상 두 편</span>
       <h2 id="intro-title">기차, 드라마, 그림 한 줄</h2>
       <p class="sub">영어는 순서만 지키면 돼요. 단어 하나는 드라마 한 장면으로, 규칙은 그림 한 줄로 익혀요. 누르면 소리와 함께 바로 나와요.</p>
     </div>
-    <div class="intro-player" id="intro-player">
-      <video id="intro-video" playsinline preload="metadata" poster="images/intro-poster.jpg">
-        <source src="images/intro.mp4" type="video/mp4">
-      </video>
-      <button class="intro-play" id="intro-play" type="button" aria-label="소개 영상 보기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
-      </button>
+    <div class="intro-videos">
+      <figure class="intro-clip">
+        <div class="intro-player">
+          <video playsinline preload="metadata" poster="images/intro-poster.jpg">
+            <source src="images/intro.mp4" type="video/mp4">
+          </video>
+          <button class="intro-play" type="button" aria-label="소개 영상 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
+          </button>
+        </div>
+        <figcaption>소개 영상 · 24초</figcaption>
+      </figure>
+      <figure class="intro-clip">
+        <div class="intro-player">
+          <video playsinline preload="metadata" poster="images/present-perfect-poster.jpg">
+            <source src="images/present-perfect.mp4" type="video/mp4">
+          </video>
+          <button class="intro-play under-title" type="button" aria-label="현재완료 영상 보기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
+          </button>
+        </div>
+        <figcaption>너무 쉬운 현재완료 · 28초</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -285,18 +310,23 @@
 <script>
 (function(){
   // 첫 장면(포스터)이 보이다가, 누르면 소리와 함께 바로 튼다 — 사람이 누른 뒤라 브라우저가 안 막는다
-  var box = document.getElementById('intro-player');
-  var v = document.getElementById('intro-video');
-  document.getElementById('intro-play').addEventListener('click', function(){
-    v.setAttribute('controls', '');
-    box.classList.add('playing');
-    var p = v.play();
-    if (p && p.catch) p.catch(function(){ box.classList.remove('playing'); v.removeAttribute('controls'); });
-  });
-  v.addEventListener('ended', function(){
-    box.classList.remove('playing');
-    v.removeAttribute('controls');
-    v.load();   // 다시 첫 장면(포스터)으로
+  // 영상이 둘이라 하나를 틀면 다른 하나는 멈춘다
+  var vids = document.querySelectorAll('.intro-player video');
+  document.querySelectorAll('.intro-player').forEach(function(box){
+    var v = box.querySelector('video');
+    box.querySelector('.intro-play').addEventListener('click', function(){
+      vids.forEach(function(o){ if (o !== v) o.pause(); });
+      v.setAttribute('controls', '');
+      box.classList.add('playing');
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){ box.classList.remove('playing'); v.removeAttribute('controls'); });
+    });
+    v.addEventListener('play', function(){ vids.forEach(function(o){ if (o !== v) o.pause(); }); });
+    v.addEventListener('ended', function(){
+      box.classList.remove('playing');
+      v.removeAttribute('controls');
+      v.load();   // 다시 첫 장면(포스터)으로
+    });
   });
 })();
 </script>
