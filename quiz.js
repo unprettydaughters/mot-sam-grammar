@@ -155,7 +155,7 @@ const quizData = {
     {"t":"order","ctx":"「가방이 바뀌었다」 8화, 개똥이가","q":"'우리 영화는 우리한테 있어.'를 We로 시작해 순서대로 놓으세요","words":["have","our","film","We"],"a":"We have our film.","why":"우리 영화가 우리 성 안에."},
     {"t":"order","ctx":"「가방이 바뀌었다」 8화, 개똥이가","q":"'그리고 할머니 건 할머니한테 있어.'를 And로 시작해 순서대로 놓으세요","words":["has","hers","she","And"],"a":"And she has hers.","why":"she처럼 한 사람이면 has."}
   ] },
-  18: { core: "현재완료는 **다리**. have + 과거분사로 지난 일을 지금과 이어요.", qs: [
+  18: { core: "현재완료는 동사의 상태를 **가지고 있다**는 뜻이에요. have + 과거분사로 말해요.", qs: [
     {"t":"order","ctx":"「가방이 바뀌었다」 2화, 전화 속 남자가","q":"'열어 봤어?'를 Have로 시작해 순서대로 놓으세요","words":["it","you","opened","Have"],"a":"Have you opened it?","why":"연 일이 지금까지 이어지는지 물어요. have + 과거분사."},
     {"t":"order","ctx":"「가방이 바뀌었다」 2화, 전화 속 남자가","q":"'거짓말쟁이는 많이 만나 봤다, 꼬마야.'를 I로 시작해 순서대로 놓으세요","words":["liars","kid","I","have","met","many"],"a":"I have met many liars, kid.","why":"만나 본 경험을 갖고 있어: have + met."},
     {"t":"order","ctx":"「가방이 바뀌었다」 2화, 개똥이가","q":"'아무것도 못 봤어요.'를 I로 시작해 순서대로 놓으세요","words":["haven't","seen","anything","I"],"a":"I haven't seen anything.","why":"have 뒤에 not. 지금까지 본 게 없어요."},

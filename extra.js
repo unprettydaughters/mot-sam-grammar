@@ -562,7 +562,7 @@ const extraData = {
     "못난이: Yes. I have finished it.",
     "have finished는 끝낸 일이 지금도 내 곁에 있다는 말입니다. 그래서 지금 '다 됐다'가 돼요.",
     "@compare 과거형 :: 그때 있었던 일 :: I wrote it last night / I went to Seoul last year :: 현재완료 :: 지금과 이어진 일 :: I have written it / I have been to Seoul",
-    "= 현재완료는 과거와 지금을 잇는 **다리**예요. have + 과거분사",
+    "= 현재완료는 동사의 상태를 **가지고 있다**는 뜻이에요. have + 과거분사",
     "## 연습",
     "상황: 못난이는 작년에 서울에 갔어요. 때가 딱 정해진 일이에요.",
     "I ____ to Seoul last year. (went / have been)",
@@ -573,7 +573,7 @@ const extraData = {
     "못난이: No. I've stayed up all night.",
     "I've는 I have를 줄인 말입니다. 말할 때는 거의 이렇게 줄여요.",
     "! last night 같은 딱 정해진 때와는 have를 못 씁니다. 그럴 땐 과거형이에요.",
-    "~ 과거에 끝난 일이 다리를 건너 지금 여기 도착한 거죠.",
+    "~ 일은 과거에 끝났고, 그 상태는 지금도 내가 가지고 있는 거죠.",
     "## 비교",
     "과거형 — I wrote it last night. (어젯밤에 썼어요.)",
     "현재완료 — I have written it. (다 써 놨어요. 지금도 여기 있어요.)",
@@ -582,7 +582,7 @@ const extraData = {
     "삼돌이: Have you ever eaten durian?",
     "못난이: No, I ____ never eaten it. (have / am)",
     "> 정답: have — '먹어 본 적 없다'는 have + 과거분사(eaten)로 만들어요. am은 뜻이 이어지지 않아요.",
-    "+ 현재완료는 have + 과거분사. 지난 일이 지금과 이어질 때 쓰는 다리예요."
+    "+ 현재완료는 have + 과거분사. 그 동사의 상태를 지금 가지고 있다는 뜻이에요."
   ],
   19: [
     "## 상황",
@@ -756,7 +756,7 @@ const extraData = {
   24: [
     "## 한눈에",
     "17과 — 성 — I have a sister. (나에게는 여동생이 있어요.)",
-    "18과 — 다리 — I have been to Seoul. (서울에 가 본 적이 있어요.)",
+    "18과 — 가지고 있는 상태 — I have been to Seoul. (서울에 가 본 적이 있어요.)",
     "19과 — 짐 — I have to call my mom. (엄마에게 전화해야 해요.)",
     "20과 — 상자 — I have dinner. (나는 저녁을 먹어요.)",
     "21과 — 문턱 — I get hungry. (나는 배가 고파져요.)",

@@ -407,7 +407,7 @@ const grammarData = [
     content: [
       "2화에서 전화 속 남자가 물어요. **Have you opened it?** 「열었니」를 묻는데 open 앞에 have가 붙었어요. 왜일까요?",
       "@compare 과거형 :: 그때 있었던 일 :: I wrote it last night :: 현재완료 :: 지금과 이어진 일 :: I have written it",
-      "= 현재완료는 과거와 지금을 잇는 **다리**예요. have + 과거분사",
+      "= 현재완료는 동사의 상태를 **가지고 있다**는 뜻이에요. have + 과거분사",
       "## 2화에 나온 have + 과거분사",
       "과거분사는 have 뒤에 오는 동사 모양이에요. open → opened, meet → met, see → seen(see의 지난 모양은 saw).",
       "@say **Have** you opened it? :: it은 돈 가방. 연 일이 지금까지 이어져 있나요? :: 열어 봤어?",
@@ -415,13 +415,13 @@ const grammarData = [
       "@say I **haven't** seen anything. :: haven't는 have not. 지금까지 본 것이 하나도 없어요 :: 아무것도 못 봤어요.",
       "@say **Have** you left your student card in there? :: 두고 온 일이 지금까지 이어지나요? 말하자면 아직 거기 있나요? :: 너 학생증 그 가방에 넣어 뒀어?",
       "@say And I **have** seen your face, 개똥이. :: 얼굴을 본 일이 남아서 지금 알아요 :: 네 얼굴도 봤고. 개똥이.",
-      "~ 지난 일이 **다리를 건너 지금**에 닿으면 have + 과거분사예요.",
+      "~ 지난 일의 상태를 **지금도 가지고 있으면** have + 과거분사예요.",
       "## 만화에 없는 문장 — 때가 딱 정해진 일 · 줄인 말",
-      "@say I wrote it last night. :: 어젯밤이라는 그때에서 끝난 일. 다리가 필요 없어요 :: 어젯밤에 썼어.",
+      "@say I wrote it last night. :: 어젯밤이라는 그때에서 끝난 일. have가 필요 없어요 :: 어젯밤에 썼어.",
       "! last night처럼 딱 정해진 때와는 have를 안 써요. 그럴 땐 과거형이에요.",
       "@say I've stayed up all night. :: I've는 I have를 줄인 말. 밤샌 일이 지금 몸에 남아 있어요 :: 나 밤샜어.",
       "@say I **have** been to Seoul. :: been은 be의 과거분사. 서울에 있어 본 일이 지금도 내 것이에요 :: 나는 서울에 가 본 적 있어.",
-      "+ 현재완료는 have + 과거분사. 지난 일이 지금과 이어질 때 쓰는 다리예요."
+      "+ 현재완료는 have + 과거분사. 그 동사의 상태를 지금 가지고 있다는 뜻이에요."
     ]
   },
   {
@@ -539,7 +539,7 @@ const grammarData = [
       "= 셋째 달은 세 동사예요. have는 성 안에 **있고**, get은 문턱을 **넘고**, take는 손을 **뻗어요**",
       "## 만화에서 만난 장면",
       "@say I **have** the wrong bag! :: 17과 have, 성 안에 있는 것 :: 가방이 바뀌었어!",
-      "@say I **have** met many liars, kid. :: 18과 현재완료, 지금까지 이어진 다리 :: 거짓말쟁이는 많이 만나 봤다, 꼬마야.",
+      "@say I **have** met many liars, kid. :: 18과 현재완료, 지금도 가지고 있는 상태 :: 거짓말쟁이는 많이 만나 봤다, 꼬마야.",
       "@say We **have to** get it back. :: 19과 have to, 어깨에 멘 짐 :: 되찾아야 해.",
       "@say **Have** a bite. :: 20과 have + 명사, 경험 상자 :: 한 입 먹어.",
       "@say I **get** it. :: 21과 get, 문턱을 넘어 들어온 뜻 :: 알겠다.",
