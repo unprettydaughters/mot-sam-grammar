@@ -133,7 +133,7 @@
   .intro-play{position:absolute;inset:0;display:grid;place-items:center;border:none;background:none;cursor:pointer}
   .intro-play svg{width:72px;height:72px;padding:20px 18px 20px 22px;border-radius:999px;background:var(--cream-0);fill:var(--ink-900);box-shadow:var(--shadow-up)}
   .intro-player.playing .intro-play{display:none}
-  .intro-play.under-title svg{position:absolute;left:50%;top:79%;translate:-50% -50%}   /* 현재완료 첫 장면은 가운데에 제목이 있어서 단추를 다리 쪽으로 */
+  .intro-play.under-title svg{position:absolute;left:50%;top:79%;translate:-50% -50%}   /* 현재완료 · be동사 첫 장면은 가운데에 제목이 있어서 단추를 다리 쪽으로 */
 
   /* 웹툰 — 오늘 읽을 과의 달부터 세 편. 그림은 책장 표지 */
   .toon{padding:16px 0 48px}
@@ -172,6 +172,7 @@
     .intro{gap:20px;padding:8px 0 32px}
     .intro-videos{gap:8px}
     .intro-play svg{width:48px;height:48px;padding:13px 11px 13px 15px}   /* 폰에선 영상 셋이라 칸이 좁다 */
+    .intro-play.under-title svg{top:85%}   /* 좁은 칸에선 단추가 제목 둘째 줄을 덮어서 더 아래로 */
     .intro-clip figcaption{font-size:12px;line-height:1.5}
     .intro-clip .dur{display:block}   /* 폰에선 시간을 둘째 줄로, 세 칸이 같은 모양 */
     .intro-clip .dur::before{content:none}
@@ -269,7 +270,7 @@
           <video playsinline preload="metadata" poster="images/be-verb-poster.jpg">
             <source src="images/be-verb.mp4" type="video/mp4">
           </video>
-          <button class="intro-play" type="button" aria-label="be동사 영상 보기">
+          <button class="intro-play under-title" type="button" aria-label="be동사 영상 보기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
           </button>
         </div>
