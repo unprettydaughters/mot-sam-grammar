@@ -25,6 +25,7 @@
 <link rel="preload" as="image" href="hero/sheet/m_breathe.webp">
 <link rel="preload" as="image" href="hero/sheet/s_breathe.webp">
 <link rel="preload" as="image" href="hero/sheet/m_wave.webp" fetchpriority="low">
+<link rel="stylesheet" href="station/station.css?v=20261225230000">
 <style>
   /* 토큰 — 너무쉬운AI 이름 그대로, 바탕만 살구 종이 */
   :root{
@@ -47,7 +48,7 @@
     -webkit-font-smoothing:antialiased; word-break:keep-all; -webkit-text-size-adjust:100%;
   }
   a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible,.mhead:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 
   /* 상단 메뉴 */
@@ -103,87 +104,106 @@
     .word{top:calc(100% + 12px)}.turn{left:50cqw;top:calc(var(--f) + 66px);translate:-50% 0}
     .go3{top:auto;bottom:8px;left:20px;right:20px;flex-direction:column}.go3 a{display:flex;gap:10px;align-items:center;min-height:46px;padding:0}.go3 a+a{border-left:0;border-top:1px solid var(--line)}.go3 i{width:8.6em}
   }
-  /* 첫 화면 바로 아래 소개 줄 */
-  .about{padding:48px 0 40px;text-align:center}
-  .about .sub{margin:0 auto;text-wrap:balance}
-  .kicker{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-400);background:var(--cream-2);padding:5px 10px;border-radius:999px;margin-bottom:18px}
-  .sub{font-size:16px;line-height:1.75;color:var(--ink-700);margin-top:20px;max-width:30em}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--lav-400);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.01em;padding:0 28px;border-radius:var(--radius-sm);box-shadow:var(--shadow-up)}
-  .btn-ghost{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--lav-600)}
+  /* 첫 화면 아래: 먼저 한 문제 → 다음 역 → 56과 노선도 → 잠깐 내려서 보는 것. 기찻길 모양은 station/station.css */
+  .sec{padding:80px 0;overflow:hidden}
+  .sec-map{background:#F4EBE0}
 
-  /* 진도·바로가기 */
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:16px}
-  .tile{grid-column:1/-1;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
-  .tile-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .tile-label{font-size:14px;color:var(--ink-400)}
-  .tile-num{display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .tile-num b{font-size:20px;font-weight:600;color:var(--ink-900)}
-  .tile-num i{font-size:14px;font-style:normal;color:var(--ink-400)}
-  .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
-  .bar>div{height:100%;border-radius:999px;background:var(--peach-face);width:0;transition:width .35s cubic-bezier(.4,0,.2,1)}
-  .link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;color:var(--ink-900);transition:transform .2s,box-shadow .2s}
-  .link:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
-  .link b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
-  .link small{display:block;font-size:14px;line-height:1.5;color:var(--ink-400)}
-  .link .arw{flex:none;font-size:16px;color:var(--lav-400)}
+  /* 먼저 한 문제 — 아직 끝낸 과가 없는 사람에게만 */
+  .try{text-align:center;padding-bottom:0}
+  .ride{display:flex;justify-content:center;align-items:flex-end;max-width:640px;margin:36px auto 0}
+  .ride button{position:relative;flex:0 1 calc(var(--w)*.7px);min-width:0;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+  .ride img{display:block;width:100%;height:auto}
+  .ride .lamp{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s}
+  .ride .rope{position:absolute;left:-24.6%;bottom:35%;width:32%}
+  .ride .pic{position:relative;display:block}
+  .ride b{display:grid;place-items:center;height:56px;margin:14px 5px 0;border:2px dashed #CDBFA9;border-radius:14px;font-size:15px;font-weight:500;color:var(--ink-500)}
+  .ride .full b{border:0;background:#fff;box-shadow:0 2px 6px rgba(100,80,60,.14);font-size:22px;font-weight:700;color:var(--ink-900)}
+  .ride.ok .lamp{opacity:1}
+  .ride.ok .pic{animation:hop .5s ease-out}
+  .ride.ok button:nth-child(2) .pic{animation-delay:.1s}.ride.ok button:nth-child(3) .pic{animation-delay:.2s}
+  @keyframes hop{40%{transform:translateY(-10px)}}
+  .pick{display:flex;justify-content:center;gap:12px;margin-top:28px}
+  .pick button{display:grid;gap:2px;min-width:104px;min-height:64px;padding:8px 18px;border:0;border-radius:16px;background:#fff;box-shadow:0 2px 6px rgba(100,80,60,.14);font:700 20px/1.3 var(--sans);color:var(--ink-900);cursor:pointer;transition:transform .15s}
+  .pick button:hover:not(:disabled){transform:translateY(-2px)}
+  .pick button:disabled{background:none;box-shadow:inset 0 0 0 2px #E6DCCB;color:#B5A895;cursor:default}
+  .pick small{font-size:14px;font-weight:400;color:var(--ink-500)}.pick :disabled small{color:inherit}
+  .msg{min-height:58px;margin:20px auto 0;max-width:32em;font-size:18px;line-height:1.6;color:var(--ink-900);text-wrap:balance}
+  .try .go{margin-top:12px}.go[hidden]{display:none}
 
-  /* 영상 셋(소개 · 현재완료 강연 · be동사 강연) 나란히, 글은 위에 — 첫 장면이 보이고, 누르면 소리와 함께 바로 튼다. 저절로 안 튼다 (대사가 소리라서)
-     월별 목록은 grammar.html(영문법 탭)으로 옮겼다 */
-  .intro{scroll-margin-top:72px;display:flex;flex-direction:column;align-items:center;gap:32px;padding:16px 0 48px;text-align:center}
-  .intro-text{min-width:0}
-  .intro h2{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
-  .intro .sub{margin:12px auto 0}
-  .intro-videos{flex:none;display:flex;gap:16px;width:812px;max-width:100%}
-  .intro-clip{flex:1;min-width:0;margin:0}
-  .intro-clip figcaption{margin-top:10px;font-size:14px;color:var(--ink-400);text-align:center}
-  .intro-clip .dur::before{content:" · "}
-  .intro-player{position:relative;width:100%;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;background:var(--ink-900);box-shadow:var(--shadow-up)}
+  /* 다음 역: 그 과에서 하는 일이 철길 위에 차례로 선다 */
+  .nx{margin-top:6px;font-size:24px;font-weight:700;line-height:1.4;letter-spacing:-.02em;color:var(--lav-600)}
+  .stops{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;margin:40px 0;list-style:none}
+  .stops::before{content:"";position:absolute;left:-50vw;right:-50vw;bottom:49px;height:4px;background:var(--track)}
+  .stops.n3{max-width:640px}
+  .stops a{position:relative;display:block;text-align:center}
+  .stops .felt{padding:16px;transition:transform .2s}.stops a:hover .felt{transform:translateY(-4px)}
+  .shot{display:grid;place-content:center;gap:6px;overflow:hidden;aspect-ratio:7/5;border-radius:10px;background:#fff}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot .toon1{transform:scale(1.28)}
+  .shot span{justify-self:center;padding:3px 10px;border-radius:8px;background:var(--lav-100);font-size:15px;font-weight:700;line-height:1.4;color:var(--ink-900);white-space:nowrap}
+  .shot p{padding:0 10px;font-size:14px;font-weight:600;line-height:1.45;color:var(--ink-900);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .stops i{position:relative;display:block;width:22px;height:22px;margin:22px auto 10px;border-radius:50%;background:var(--bg);border:5px solid #CDBFA9}
+  .stops b{display:block;height:30px;font-size:18px;font-weight:600;line-height:30px;color:var(--ink-900)}
+  .stops .done i{background:var(--peach-face);border-color:var(--peach-face)}
+  .stops .now i{border-color:var(--lav-400);transform:scale(1.35)}.stops .now b{font-weight:700;color:var(--lav-600)}
+
+  /* 잠깐 내려서 보는 것 */
+  .rest{scroll-margin-top:65px}
+  .rest h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
+  .rest .sub{font-size:16px;line-height:1.75;color:var(--ink-700);margin-top:8px;max-width:34em}
+  .rest-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:56px 0 20px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .three .felt{padding:16px}
+  .three b,.three figcaption{display:block;margin-top:12px;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink-900)}
+  .three small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--ink-500)}
+  .three a img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--cream-2)}
+  .three a .felt{transition:transform .2s}.three a:hover .felt{transform:translateY(-4px)}
+  /* 영상 셋 — 첫 장면이 보이고, 누르면 소리와 함께 바로 튼다. 저절로 안 튼다 (대사가 소리라서) */
+  .intro-player{position:relative;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--ink-900)}
   .intro-player video{display:block;width:100%;height:100%;object-fit:cover}
-  .intro-play{position:absolute;inset:0;display:grid;place-items:center;border:none;background:none;cursor:pointer}
+  .intro-play{position:absolute;inset:0;z-index:1;display:grid;place-items:center;border:none;background:none;cursor:pointer}
   .intro-play svg{width:72px;height:72px;padding:20px 18px 20px 22px;border-radius:999px;background:var(--cream-0);fill:var(--ink-900);box-shadow:var(--shadow-up)}
   .intro-player.playing .intro-play{display:none}
   .intro-play.under-title svg{position:absolute;left:50%;top:79%;translate:-50% -50%}   /* 현재완료 · be동사 첫 장면은 가운데에 제목이 있어서 단추를 다리 쪽으로 */
-
-  /* 웹툰 — 오늘 읽을 과의 달부터 세 편. 그림은 책장 표지 */
-  .toon{padding:16px 0 48px}
-  .toon-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-  .toon h2{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
-  .toon .sub{margin-top:8px}
-  .toon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .ep{display:block;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .2s,box-shadow .2s}
-  .ep:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
-  .ep img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--cream-2)}
-  .ep-body{display:block;padding:14px 16px 16px}
-  .ep-no{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--lav-400)}
-  .ep-title{display:block;font-size:16px;font-weight:500;color:var(--ink-900);margin-top:4px;line-height:1.45}
-
-  /* 게임 — 웹툰 밑. 그림 둘은 게임 시험 때 찍은 화면(첫 화면 · 문장 채운 화면) */
-  .game{display:flex;align-items:center;gap:48px;padding:16px 0 48px}
+  /* 게임 — 그림 둘은 게임 시험 때 찍은 화면(첫 화면 · 문장 채운 화면) */
+  .game{display:flex;align-items:center;gap:48px;margin-top:64px}
   .game-text{flex:1;min-width:0}
-  .game h2{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
-  .game .sub{margin-top:12px}
-  .game .btn{margin-top:24px}
-  .game-shots{flex:none;display:flex;gap:16px;width:400px;max-width:100%}
-  .game-shots img{display:block;flex:1;min-width:0;height:auto;aspect-ratio:390/800;border-radius:var(--radius);box-shadow:var(--shadow-up);background:var(--cream-2)}
+  .game .go{margin-top:24px}
+  .game-shots{flex:none;display:flex;gap:16px;width:440px;max-width:100%;padding:18px}
+  .game-shots img{display:block;flex:1;min-width:0;height:auto;aspect-ratio:390/800;border-radius:12px;background:var(--cream-2)}
 
-  footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-400)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:64px}
+  .link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 22px;color:var(--ink-900);transition:transform .2s,box-shadow .2s}
+  .link:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
+  .link b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;margin-bottom:4px}
+  .link small{display:block;font-size:14px;line-height:1.5;color:var(--ink-500)}
+  .link .arw{flex:none;font-size:16px;color:var(--lav-400)}
 
-  @media (max-width:640px){
-    .about{padding:36px 0 28px}
-    .intro{gap:20px;padding:8px 0 32px}
-    .intro-videos{gap:8px}
+  footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-500)}
+
+  @media (max-width:900px){
+    .stops,.stops.n3{grid-auto-flow:row;gap:14px;max-width:480px;margin:28px 0 32px}
+    .stops::before{left:25px;right:auto;top:0;bottom:0;width:4px;height:auto;background:var(--track-y)}
+    .stops a{display:grid;grid-template-columns:22px 1fr 160px;gap:18px;align-items:center;text-align:left;padding-left:16px}
+    .stops i{order:0;margin:0}.stops b{order:1;height:auto;line-height:1.4}.stops .felt{order:2;padding:11px;border-radius:16px}.stops .felt::after{inset:5px;border-radius:12px}
+    .shot span{font-size:14px}.shot p{font-size:13px;padding:0 6px}
+  }
+  @media (max-width:760px){
+    .sec{padding:56px 0}
+    .ride{margin-top:28px}
+    .ride b{height:52px;margin:12px 3px 0;font-size:14px}.ride .full b{font-size:18px}
+    .pick{gap:8px}.pick button{min-width:0;flex:1;padding:8px 4px;font-size:18px}
+    .msg{font-size:16px}
+    .nx{font-size:20px}
+    .rest-head{margin:40px 0 16px}
+    .three{gap:8px}.three .felt{padding:9px;border-radius:14px}.three .felt::after{inset:4px;border-width:1.5px;border-radius:11px}
+    .three a img,.intro-player{border-radius:7px}
+    .three b,.three figcaption{margin-top:10px;font-size:14px}
     .intro-play svg{width:48px;height:48px;padding:13px 11px 13px 15px}   /* 폰에선 영상 셋이라 칸이 좁다 */
     .intro-play.under-title svg{top:85%}   /* 좁은 칸에선 단추가 제목 둘째 줄을 덮어서 더 아래로 */
-    .intro-clip figcaption{font-size:12px;line-height:1.5}
-    .intro-clip .dur{display:block}   /* 폰에선 시간을 둘째 줄로, 세 칸이 같은 모양 */
-    .intro-clip .dur::before{content:none}
-    .toon{padding:8px 0 32px}
-    .toon-head{flex-direction:column;align-items:center;gap:4px;text-align:center}
-    .toon-grid{grid-template-columns:repeat(2,1fr)}
-    .toon-grid .ep:nth-child(3){display:none}
-    .game{flex-direction:column;gap:20px;padding:8px 0 32px;text-align:center}
-    .game-text{display:flex;flex-direction:column;align-items:center}
+    .game{flex-direction:column;align-items:stretch;gap:24px;margin-top:48px}
     .game-shots{width:100%;gap:12px}
+    .stats{margin-top:48px}
   }
   @media (max-width:460px){.logo{font-size:0}.logo::before{content:"못삼영";font-size:16px}}@media (max-width:350px){header .wrap{padding:0 16px}.nav{gap:12px}header .menu{gap:12px}header .menu a{font-size:14px}}
   @media (max-width:480px){
@@ -191,9 +211,6 @@
     .soon-badge{display:none}
   }
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  @media (prefers-reduced-motion:reduce){
-    .bar>div{transition:none}
-  }
 </style>
 </head>
 <body>
@@ -237,94 +254,110 @@
   </section>
   <script>document.getElementById('hero').classList.add('wait')   /* 서 있던 기차가 갑자기 사라져 보이지 않게, 들어올 때까지 감춘다 */</script>
 
-  <div class="wrap">
-  <div class="about"><p class="sub">복잡한 문법 용어는 다 뺐어요. 아는 단어로 순서만 지키면 돼요. 하루 한 과씩, 우리 같이 하루 한 과씩만 가 봐요.</p></div>
-
-  <section class="intro" id="intro" aria-labelledby="intro-title">
-    <div class="intro-text">
-      <span class="kicker">영상 세 편</span>
-      <h2 id="intro-title">기차, 드라마, 그림 한 줄</h2>
-      <p class="sub">영어는 순서만 지키면 돼요. 단어 하나는 드라마 한 장면으로, 규칙은 그림 한 줄로 익혀요. 누르면 소리와 함께 바로 나와요.</p>
+  <!-- 먼저 한 문제. 1과 연습문제에 있는 문제 그대로다. 끝낸 과가 하나라도 있으면 안 보인다 -->
+  <section class="sec try" id="try" aria-labelledby="try-title" hidden><div class="wrap">
+    <h2 class="st-h" id="try-title">먼저 한 문제 풀어 볼까요?</h2>
+    <p class="st-p">「미나가 준을 사랑해」를 영어로 말해 봐요. 아래 낱말을 누르면 기차에 차례로 타요.</p>
+    <div class="ride" id="ride">
+      <button type="button" style="--w:320" data-s="0"><span class="pic"><img src="images/train/s.webp" width="320" height="301" alt=""></span><b>첫째 칸</b></button>
+      <button type="button" style="--w:264" data-s="1"><span class="pic"><img src="images/train/v-off.webp" width="264" height="294" alt=""><img class="lamp" src="images/train/v-on.webp" width="264" height="294" alt=""></span><b>둘째 칸</b></button>
+      <button type="button" style="--w:268;margin-left:5%" data-s="2"><span class="pic"><img src="images/train/o.webp" width="268" height="253" alt=""><img class="rope" src="images/train/link.webp" alt=""></span><b>셋째 칸</b></button>
     </div>
-    <div class="intro-videos">
-      <figure class="intro-clip">
-        <div class="intro-player">
+    <div class="pick" id="pick"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <a class="go" id="try-go" href="lap/#l1-webtoon" hidden>1과 시작하기</a>
+  </div></section>
+
+  <section class="sec" id="next" aria-labelledby="next-title"><div class="wrap">
+    <h2 class="st-h" id="next-title"></h2>
+    <p class="nx" id="next-name"></p>
+    <p class="st-p" id="next-lead"></p>
+    <ol class="stops" id="stops"></ol>
+    <a class="go" id="next-go" href="grammar.html"></a>
+  </div></section>
+
+  <section class="sec sec-map" aria-labelledby="map-title"><div class="wrap">
+    <h2 class="st-h" id="map-title">56과까지 가는 길이에요.</h2>
+    <p class="st-p" id="map-lead"></p>
+    <a class="go-sub" href="grammar.html">과 제목까지 다 보기 →</a>
+    <div class="line" id="line"></div>
+  </div></section>
+
+  <section class="sec rest" id="intro" aria-labelledby="intro-title"><div class="wrap">
+    <h2 class="st-h" id="intro-title">쉬고 싶으면 잠깐 내려요.</h2>
+
+    <div class="rest-head">
+      <div>
+        <h3>영상 세 편</h3>
+        <p class="sub">누르면 소리와 함께 바로 나와요. 한 편이 30초가 안 돼요.</p>
+      </div>
+    </div>
+    <div class="three">
+      <figure>
+        <div class="felt l"><div class="intro-player">
           <video playsinline preload="metadata" poster="images/intro-poster.jpg">
             <source src="images/intro.mp4" type="video/mp4">
           </video>
           <button class="intro-play" type="button" aria-label="소개 영상 보기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
           </button>
-        </div>
-        <figcaption>소개 영상<span class="dur">24초</span></figcaption>
+        </div></div>
+        <figcaption>소개 영상<small>24초</small></figcaption>
       </figure>
-      <figure class="intro-clip">
-        <div class="intro-player">
+      <figure>
+        <div class="felt p"><div class="intro-player">
           <video playsinline preload="metadata" poster="images/present-perfect-poster.jpg">
             <source src="images/present-perfect.mp4" type="video/mp4">
           </video>
           <button class="intro-play under-title" type="button" aria-label="현재완료 영상 보기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
           </button>
-        </div>
-        <figcaption>너무 쉬운 현재완료<span class="dur">28초</span></figcaption>
+        </div></div>
+        <figcaption>너무 쉬운 현재완료<small>28초</small></figcaption>
       </figure>
-      <figure class="intro-clip">
-        <div class="intro-player">
+      <figure>
+        <div class="felt l"><div class="intro-player">
           <video playsinline preload="metadata" poster="images/be-verb-poster.jpg">
             <source src="images/be-verb.mp4" type="video/mp4">
           </video>
           <button class="intro-play under-title" type="button" aria-label="be동사 영상 보기">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg>
           </button>
-        </div>
-        <figcaption>너무 쉬운 be동사<span class="dur">26초</span></figcaption>
+        </div></div>
+        <figcaption>너무 쉬운 be동사<small>26초</small></figcaption>
       </figure>
     </div>
-  </section>
 
-  <section class="toon" id="toon" aria-labelledby="toon-title" hidden>
-    <div class="toon-head">
+    <div class="rest-head">
       <div>
-        <h2 id="toon-title">웹툰으로 먼저 읽어 보세요</h2>
+        <h3>웹툰</h3>
         <p class="sub">한 달 여덟 과가 만화 한 편이에요. 이야기부터 보고, 문법은 그다음에 봐요.</p>
       </div>
-      <a class="btn-ghost" href="webtoon.html">웹툰 전체 보기 →</a>
+      <a class="go-sub" href="webtoon.html">웹툰 전체 보기 →</a>
     </div>
-    <div class="toon-grid" id="toon-grid"></div>
-  </section>
+    <div class="three" id="toon-grid"></div>
 
-  <section class="game" aria-labelledby="game-title">
-    <div class="game-text">
-      <span class="kicker">게임 · 1~32과</span>
-      <h2 id="game-title">못난이와 삼돌이의 숲</h2>
-      <p class="sub">낱말을 이어 영어 문장을 만들면, 숲이 그 문장대로 움직여요. 순서가 바뀌면 일도 뒤집혀요.</p>
-      <a class="btn" href="forest/">게임 하러 가기</a>
-    </div>
-    <a class="game-shots" href="forest/" aria-label="게임 하러 가기">
-      <img src="images/game/forest-title.webp" width="390" height="800" loading="lazy" alt="게임 첫 화면. 숲속 오두막 앞에 못난이와 삼돌이가 서 있다">
-      <img src="images/game/forest-play.webp" width="390" height="800" loading="lazy" alt="토리의 부탁 「토리가 당근을 먹어」에 Tori eats a carrot을 칸에 채운 화면">
-    </a>
-  </section>
-
-  <section class="stats">
-    <div class="tile">
-      <div class="tile-row">
-        <span class="tile-label">나의 진도</span>
-        <span class="tile-num"><b id="done-count">00</b><i id="total-count">/ 56과</i></span>
+    <div class="game">
+      <div class="game-text">
+        <h3>못난이와 삼돌이의 숲</h3>
+        <p class="sub">낱말을 이어 영어 문장을 만들면, 숲이 그 문장대로 움직이는 게임이에요. 순서가 바뀌면 일도 뒤집혀요. 1과부터 32과까지 있어요.</p>
+        <a class="go" href="forest/">게임 하러 가기</a>
       </div>
-      <div class="bar"><div id="bar-fill"></div></div>
+      <a class="game-shots felt l" href="forest/" aria-label="게임 하러 가기">
+        <img src="images/game/forest-title.webp" width="390" height="800" loading="lazy" alt="게임 첫 화면. 숲속 오두막 앞에 못난이와 삼돌이가 서 있다">
+        <img src="images/game/forest-play.webp" width="390" height="800" loading="lazy" alt="토리의 부탁 「토리가 당근을 먹어」에 Tori eats a carrot을 칸에 채운 화면">
+      </a>
     </div>
-    <a class="link" href="webtoon.html"><span><b>웹툰</b><small>달마다 한 편</small></span><span class="arw">→</span></a>
-    <a class="link" href="links.html?from=home"><span><b>만든 사람</b><small>영어 과외 · 단어 책 · AI 수업</small></span><span class="arw">→</span></a>
-    <a class="link" href="https://47realization.tistory.com/" target="_blank" rel="noopener"><span><b>삼돌이 블로그</b><small>매일 쓰는 아빠의 기록</small></span><span class="arw">↗</span></a>
-    <a class="link" id="ask-link" href="#"><span><b>질문 보내기</b><small>모르는 건 메일로 물어봐 주세요</small></span><span class="arw">→</span></a>
-  </section>
 
-  <footer>
-    <span>© 못난이삼돌이 · The Simplest Line</span>
-  </footer>
-  </div>
+    <div class="stats">
+      <a class="link" href="words/"><span><b>단어</b><small>단어 하나에 그림 하나</small></span><span class="arw">→</span></a>
+      <a class="link" href="links.html?from=home"><span><b>만든 사람</b><small>영어 과외 · 단어 책 · AI 수업</small></span><span class="arw">→</span></a>
+      <a class="link" href="https://47realization.tistory.com/" target="_blank" rel="noopener"><span><b>삼돌이 블로그</b><small>매일 쓰는 아빠의 기록</small></span><span class="arw">↗</span></a>
+      <a class="link" id="ask-link" href="#"><span><b>질문 보내기</b><small>모르는 건 메일로 물어봐 주세요</small></span><span class="arw">→</span></a>
+    </div>
+
+    <footer>© 못난이삼돌이 · The Simplest Line</footer>
+  </div></section>
 </main>
 
 <script>
@@ -351,66 +384,86 @@
 })();
 </script>
 
-<script src="data.js?v=20261108120000"></script>
+<script src="data.js?v=20261225230000"></script>
+<script src="quiz.js?v=20261204030000"></script>
 <script src="webtoon-data.js?v=20261204090000"></script>
-<script src="lap/lessons.js?v=20261121120000"></script>
+<script src="lap/lessons.js?v=20261204180000"></script>
+<script src="scene/lessons.js?v=20261225200000"></script>
+<script src="station/station.js?v=20261225230000"></script>
 <script>
 (function(){
-  var KEY = 'samdol-grammar-done';
+  var $ = function(id){ return document.getElementById(id); }, esc = Station.esc;
 
   // 메일 주소는 봇이 긁어가지 않게 조각내서 조립한다
   var MAIL = ['jongeek1', 'gmail.com'].join('@');
-  var ask = document.getElementById('ask-link');
-  ask.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[못난이삼돌이 영문법] 질문이요');
+  $('ask-link').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('[못난이삼돌이 영문법] 질문이요');
 
-  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  var pad = function(n){ return String(n).padStart(2, '0'); };
+  // 끝낸 과와 걸음은 과 화면에서 적는다. 홈은 읽기만 한다
+  var total = grammarData.length, count = Station.count(), all = count === total;
+  var d = Station.next() || grammarData[0], S = Station.steps(d), did = all ? [] : Station.stepsDone(d);
+  var going = did.indexOf(true) >= 0, k = going ? Math.max(did.indexOf(false), 0) : 0;   // 하던 과면 안 끝낸 걸음부터
+  var from = d.id + '과 ' + S[k].name + '부터 보기';
 
-  // 읽음 표시는 grammar.html(영문법 탭)·card.html에서 한다. 홈은 읽기만 한다
-  function load(){
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; }
+  $('kicker').textContent = total + '과 · 하루 한 과씩';
+  $('start-link').href = S[k].at;
+  $('start-who').textContent = all ? '다시 볼래요' : count || going ? '이어서 볼래요' : '처음이에요';
+  $('start-what').textContent = from + ' →';
+
+  /* ── 다음 역 ── */
+  $('next-title').textContent = all ? total + '과를 다 지나왔어요.' : going ? d.id + '과에서 이어서 가요.' : (count ? '다음' : '첫') + ' 역은 ' + d.id + '과예요.';
+  $('next-name').textContent = all ? '' : Station.title(d);
+  $('next-lead').textContent = all ? '다시 보고 싶은 과가 있으면 아래 노선도에서 그 역을 눌러요.'
+    : (count || going ? '' : '복잡한 문법 용어는 다 뺐어요. 한 역이 한 과예요. ') + (d.toon ? '만화로' : '설명으로') + ' 시작해서 연습문제로 끝나요. 혼자서도 차례대로 누르면 돼요.';
+  $('next-go').hidden = $('stops').hidden = all;
+  $('next-go').textContent = from;
+  $('next-go').href = S[k].at;
+
+  // 걸음마다 그 과에 진짜로 있는 것을 보여 준다
+  function shot(name){
+    var chips = function(a){ return a.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join(''); };
+    if (name === '만화'){ var e = [].concat(d.toon.ep)[0]; return '<img class="toon1" src="toon/' + d.toon.slug + '/img/' + ('0' + e).slice(-2) + '-1.' + (d.toon.slug === 'rhythm' ? 'webp' : 'jpg') + '" alt="" loading="lazy"' + (d.id === 1 ? ' style="object-position:50% 72%"' : '') + '>'; }   // 1화 첫 장만 그림이 두 칸이라 아래 칸으로 맞춘다
+    if (name === '낱말') return chips(LESSON[d.id].slice(0, 3).map(function(w){ return WORD[w][0]; }));
+    if (name === '게임') return '<img src="station/game' + d.id + '.webp" alt="" width="420" height="300" loading="lazy">';
+    if (name === '추가 설명') return '<p>같은 그림을 대화로 한 번 더 봐요</p>';
+    if (name === '연습문제'){ var q = quizData[d.id].qs.filter(function(q){ return q.words.length <= 3; })[0] || quizData[d.id].qs[0]; return chips(q.words.slice(0, 3)); }
+    return '<p>' + esc(d.content.filter(function(l){ return l.indexOf('= ') === 0; })[0].slice(2).replace(/\*\*/g, '').split(/ · |\. /)[0]) + '</p>';
   }
-  var done = load();
+  var color = {'만화': 'l', '낱말': 'p', '게임': 'l', '연습문제': 'p', '추가 설명': 'l'};
+  $('stops').classList.toggle('n3', S.length === 3);
+  $('stops').innerHTML = all ? '' : S.map(function(s, i){
+    return '<li><a class="' + (did[i] ? 'done' : i === k ? 'now' : '') + '" href="' + s.at + '"><div class="felt ' + (did[i] ? 'y' : color[s.name] || '') + '"><div class="shot">' + shot(s.name) + '</div></div><i></i><b>' + s.name + '</b></a></li>';
+  }).join('');
 
-  function paint(){
-    var total = grammarData.length;
-    var count = grammarData.filter(function(d){ return done[d.id]; }).length;
-    document.getElementById('kicker').textContent = total + '과 · 하루 한 과씩';
-    document.getElementById('total-count').textContent = '/ ' + total + '과';
-    document.getElementById('done-count').textContent = pad(count);
-    document.getElementById('bar-fill').style.width = Math.round(count / total * 100) + '%';
+  /* ── 56과 노선도 ── */
+  $('map-lead').textContent = count ? '노란 역은 끝낸 과예요. ' + total + '과 가운데 ' + count + '과를 지나왔어요.' : '역을 누르면 그 과가 열려요. 끝낸 역은 노란색으로 바뀌어요.';
+  Station.map($('line'));
 
-    var next = grammarData.find(function(d){ return !done[d.id]; }) || grammarData[0];
-    // 한 바퀴가 있는 과는 만화부터(lap/), 없는 과는 카드
-    var lap = typeof lapLessons !== 'undefined' && lapLessons.indexOf(next.id) >= 0;
-    var s = document.getElementById('start-link');
-    s.href = lap ? 'lap/#l' + next.id + '-webtoon' : 'card.html?id=' + next.id;
-    document.getElementById('start-who').textContent = count === total ? '다시 볼래요' : count ? '이어서 볼래요' : '처음이에요';
-    document.getElementById('start-what').textContent = pad(next.id) + (lap ? '과 만화부터 보기 →' : '과 바로 읽기 →');
-
-    return next;
-  }
-
-  var next = paint();
-
-  // ── 웹툰: 달마다 한 편(책장 윗줄)에서 오늘 읽을 과의 달부터 세 편
-  (function(){
-    if (typeof shelfToons === 'undefined') return;
-    var all = shelfToons.filter(function(t){ return t.slug; });
-    if (all.length < 3) return;
-    var at = all.findIndex(function(t){ return t.month >= next.month; });
-    if (at < 0) at = 0;
-    var cards = [0, 1, 2].map(function(k){
-      var t = all[(at + k) % all.length];
-      return '<a class="ep" href="toon/' + t.slug + '/">' +
-        '<img src="toon/' + t.slug + '/cover.webp" alt="" width="360" height="480" loading="lazy">' +
-        '<span class="ep-body"><span class="ep-no">' + t.month + '달 · ' + t.eps + '화</span>' +
-        '<span class="ep-title">' + esc(t.title) + '</span></span></a>';
-    }).join('');
-    document.getElementById('toon-grid').innerHTML = cards;
-    document.getElementById('toon').hidden = false;
+  /* ── 먼저 한 문제: 낱말을 누르면 앞 칸부터 타고, 칸을 누르면 내려온다 ── */
+  if (!count && !going) (function(){
+    var W = [['Jun', '준'], ['Mina', '미나'], ['loves', '사랑해요']], seat = [null, null, null], NAME = ['첫째 칸', '둘째 칸', '셋째 칸'];
+    $('try').hidden = false;
+    $('pick').innerHTML = W.map(function(w, i){ return '<button type="button" data-w="' + i + '">' + w[0] + '<small>' + w[1] + '</small></button>'; }).join('');
+    function paint(){
+      seat.forEach(function(w, i){ var b = $('ride').children[i]; b.classList.toggle('full', w !== null); b.querySelector('b').textContent = w === null ? NAME[i] : W[w][0]; });
+      [].forEach.call($('pick').children, function(b, i){ b.disabled = seat.indexOf(i) >= 0; });
+      var s = seat.indexOf(null) >= 0 ? '' : seat.map(function(w){ return W[w][0]; }).join(' '), ok = s === 'Mina loves Jun';
+      $('ride').classList.toggle('ok', ok);
+      $('try-go').hidden = !ok;
+      $('msg').textContent = !s ? '' : ok ? '맞았어요! 영어는 먼저 나온 쪽이 주인공이에요. 그래서 Mina가 맨 앞에 타요.'
+        : s === 'Jun loves Mina' ? '이 순서로 타면 「준이 미나를 사랑해」가 돼요. 칸을 누르면 낱말이 내려와요. 다시 태워 봐요.'
+        : 'loves는 둘째 칸에 타요. 칸을 누르면 낱말이 내려와요. 다시 태워 봐요.';
+    }
+    $('pick').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b && seat.indexOf(null) >= 0){ seat[seat.indexOf(null)] = +b.dataset.w; paint(); } });
+    $('ride').addEventListener('click', function(e){ var b = e.target.closest('button'); if (b){ seat[+b.dataset.s] = null; paint(); } });
+    paint();
   })();
+
+  /* ── 웹툰: 달마다 한 편(책장 윗줄)에서 오늘 읽을 과의 달부터 세 편 ── */
+  var T = shelfToons.filter(function(t){ return t.slug; }), at = Math.max(T.findIndex(function(t){ return t.month >= d.month; }), 0);
+  $('toon-grid').innerHTML = [0, 1, 2].map(function(i){
+    var t = T[(at + i) % T.length];
+    return '<a href="toon/' + t.slug + '/"><div class="felt ' + (i === 1 ? 'p' : 'l') + '"><img src="toon/' + t.slug + '/cover.webp" alt="" width="360" height="480" loading="lazy"></div><b>' + esc(t.title) + '</b><small>' + t.month + '달 · ' + t.eps + '화</small></a>';
+  }).join('');
 })();
 </script>
 

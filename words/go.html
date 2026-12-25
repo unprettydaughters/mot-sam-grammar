@@ -18,12 +18,12 @@
 <link rel="icon" type="image/png" href="../icon-192.png?v=2" sizes="192x192">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FBF6F2;--ink-900:#2C2420;--ink-700:#4A4039;--ink-400:#9C9288;--cream-0:#FFFFFF;--cream-2:#F5F3EF;--line:#E8E4DC;
 --lav-100:#F2EFF9;--lav-200:#E3DCF5;--lav-400:#7C6BAE;--lav-600:#54487A;--peach-100:#FDF8E7;--peach-300:#9A6E1E;
 --radius:18px;--shadow:0 1px 3px rgba(100,80,60,0.05);--shadow-up:0 4px 16px rgba(100,80,60,0.09);
---sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--mono:'DM Mono',monospace}
+--sans:'Pretendard Variable',Pretendard,system-ui,sans-serif;--mono:'DM Mono',monospace;--serif:'Noto Serif KR','Apple SD Gothic Neo',serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 color:var(--ink-700);font-family:var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -49,7 +49,7 @@ footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);font
 
 /* 책장 */
 .top{padding:44px 0 8px}
-.top h1{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.25;color:var(--ink-900);margin-top:14px}
+.top h1{font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:-.035em;line-height:1.35;color:var(--ink-900);margin-top:14px}
 .top .sub{font-size:17px;line-height:1.75;color:var(--ink-700);margin-top:14px;max-width:34em}
 .shelf{padding:32px 0 0}
 .mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -73,7 +73,7 @@ footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);font
 /* 단어 쪽 */
 .wp{max-width:720px;margin:0 auto}
 .wp .kicker{margin-top:12px}
-.wp h1{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink-900);margin-top:12px}
+.wp h1{font-family:var(--serif);font-size:48px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--ink-900);margin-top:12px}
 .def{margin-top:14px;padding:14px 18px;border-radius:16px;background:var(--lav-100);color:var(--lav-600);font-size:20px;font-weight:700;line-height:1.5;letter-spacing:-.01em}
 .sheet{margin-top:18px;padding:24px;background:var(--cream-0);border-radius:24px;box-shadow:var(--shadow)}
 .cap{margin-top:12px;text-align:center;font-size:17px;font-weight:700;line-height:1.6;color:var(--ink-900)}

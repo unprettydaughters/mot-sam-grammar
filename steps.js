@@ -1,38 +1,19 @@
-// 과 화면 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → (D.words가 있으면 낱말) → 설명 → (D.game이 있으면 게임) → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
-// 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js·extra.js·quiz.js에서 모아 만든다.
-// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, words|null, game|null, next|null, steps[3~5][2], mascot{start,mid,win} }
+// 과 화면의 걸음. 맨 위 역 띠에서 역을 누르면 그 걸음이 열리고, 끝낸 역은 노래진다. 한 번에 한 걸음만 보인다.
+// 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js · extra.js · quiz.js · station.js에서 모아 만든다.
+// D = { id, old[], neu[], quiz{core,qs[]}, lap, steps[{name,sub,hash}], done[], words, game, toon|null, next|null, again(단추), finish() }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var mark = function (t) { return esc(t).replace(/([A-Za-z])?\*\*([^*]+)\*\*/g, function (_, p, x) { return p ? p + '<mark style="padding:1px 0">' + x + '</mark>' : '<mark>' + x + '</mark>'; }); }; // 낱말 속 칠은 옆 여백 없이
   var KEY = 'motsam-steps-' + D.id;
-  var CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
-
-  var HOW = ['세', '네', '다섯'][(D.words ? 1 : 0) + (D.game ? 1 : 0)];
-
   root.classList.add('v4');
-  root.innerHTML =
-    '<div class="head"><div class="headtxt"><div class="badges" id="badges"></div><h1 id="ttl"></h1>' +
-    '<p class="lede">' + HOW + ' 걸음으로 익혀요. 눌러서 열고, 순서대로 가도 돼요.</p></div>' +
-    '<img class="mascot" id="mascot" width="640" height="391" alt="" src=""></div>' +
-    '<div class="prog" id="prog" aria-hidden="true"><div class="bars" id="bars"></div><span id="progTxt"></span></div>' +
-    '<ol class="steps" id="steps"></ol>';
 
   /* ── 설명 그리기 (data.js 형식) ── */
   // 「@train 누가: I | 한다: love | 누구를: you // 밑줄 글」 → 펠트 기차. 첫 칸 누가 + 둘째 칸 한다 = 붙은 기관차(동사 칸만 불),
-  // 무엇을·누구를 = 분홍 칸, 짐: = 짐칸. 「|」가 없으면 옛 네모 세 개(3·4과).
-  function train(spec) {
-    spec = (spec || '').trim();
-    if (spec.indexOf('|') >= 0) return train2(spec);
-    var w = (spec || '주어 · 동사 · 목적어').split('·').map(function (x) { return x.trim(); });
-    var cars = [['S', w[0] || '주어', '#B8A9D9'], ['V', w[1] || '동사', '#E8C547'], ['O', w[2] || '목적어', '#F0A9A9']];
-    return '<div class="fig"><div class="train">' + cars.map(function (c) {
-      return '<div class="car"><span class="cap">' + esc(c[1]) + '</span><span class="bx" style="background:' + c[2] + '">' + c[0] + '</span></div>';
-    }).join('<span class="lk"></span>') + '</div><div class="rl"></div><p>칸 순서는 절대 바뀌지 않는다</p></div>';
-  }
+  // 무엇을·누구를 = 분홍 칸, 짐: = 짐칸
   // bare: 밑줄 글 없이 기차만 (연습문제 정답 밑)
-  function train2(spec, bare) {
+  function train(spec, bare) {
     var cap = bare ? '' : '칸 순서는 절대 바뀌지 않는다', k = spec.indexOf(' // ');
     if (k >= 0) { cap = spec.slice(k + 4).trim(); spec = spec.slice(0, k); }
     var TERM = { '누가': '주어', '한다': '동사', '무엇을': '목적어', '누구를': '목적어' };
@@ -132,7 +113,7 @@ function renderSteps(root, D) {
       var v = $('.verdict', el); if (v) v.remove();
       if (s.res !== null) {
         var d = document.createElement('div'); d.className = 'verdict ' + (s.res ? 'right' : 'wrong');
-        d.innerHTML = (s.res ? '맞았어요. <b>' + esc(q.a) + '</b>' : '정답 <b>' + esc(q.a) + '</b>') + (q.why ? ' — ' + esc(q.why) : '') + (q.tr ? train2(q.tr, true) : '');
+        d.innerHTML = (s.res ? '맞았어요. <b>' + esc(q.a) + '</b>' : '정답 <b>' + esc(q.a) + '</b>') + (q.why ? ' — ' + esc(q.why) : '') + (q.tr ? train(q.tr, true) : '');
         $('.acts', el).before(d);
       }
       var ck = $('[data-act="check"]', el), cl = $('[data-act="clear"]', el);
@@ -146,9 +127,9 @@ function renderSteps(root, D) {
       $('#score', box).innerHTML = '<span>푼 문제 ' + n + ' / ' + Q.length + '</span><span><b>' + r + '</b> 맞음</span>';
       var fin = $('#fin', box);
       if (n === Q.length) {
-        fin.innerHTML = '<div class="done-card"><h3>' + D.id + '과 끝! ' + Q.length + '문제 중 ' + r + '개 맞았어요.</h3><p>틀린 건 위에서 「다시 풀기」로 한 번 더 놓아 봐요.</p>' +
-          (D.next ? '<a class="btn" href="card.html?id=' + D.next.id + '" style="display:inline-flex;align-items:center">다음 과로 →</a>' : '') + '</div>';
-        markDone(LAST);
+        fin.innerHTML = '<div class="done-card felt y"><img src="images/ch/victory_active.webp" width="640" height="391" alt=""><div><h3>' + D.id + '과를 끝냈어요!</h3><p>' + Q.length + '문제 중 ' + r + '개 맞았어요.' + (r < Q.length ? ' 틀린 건 위에서 「다시 풀기」로 한 번 더 놓아 봐요.' : '') + '</p>' +
+          '<a class="go" href="' + (D.next ? D.next.href + '">' + D.next.id + '과로 가기 →' : 'grammar.html">전체 노선 보기') + '</a></div></div>';
+        markDone(LAST); D.finish();
       } else fin.innerHTML = '';
     }
     if (box._h) box.removeEventListener('click', box._h);
@@ -167,107 +148,61 @@ function renderSteps(root, D) {
     Q.forEach(function (_, i) { paint(i); }); score();
   }
 
-  /* ── 새 만화 과(D.fresh): 만화 → 설명 → 연습문제 ── */
-  function freshBody() {
-    var f = D.fresh;
-    return '<img class="fcover" src="' + esc(f.cover) + '" width="900" height="1613" alt="' + esc('「' + f.name + '」 ' + f.eps[0].ep + '화 첫 장면') + '">' +
-      '<div class="eps">' + f.eps.map(function (e) { return '<a class="next seen" href="' + esc(e.href) + '">' + e.ep + '화 보기 →</a>'; }).join('') + '</div>' +
-      (D.lap ? '<p class="cap2">만화를 보고 나면 낱말 → 게임 → 문제가 이어져요.</p>' : '');
+  /* ── 걸음마다 들어가는 것 ── */
+  function toonBody() {
+    var f = D.toon;
+    return '<div class="cover felt l"><img src="' + esc(f.cover) + '" width="900" height="1613" alt="' + esc('「' + f.name + '」 ' + f.eps[0].ep + '화 첫 장면') + '"></div>' +
+      '<div class="eps">' + f.eps.map(function (e) { return '<a class="go seen" href="' + esc(e.href) + '">' + e.ep + '화 보기 →</a>'; }).join('') + '</div>' +
+      (D.lap ? '<p class="cap2">만화를 보고 나면 낱말, 게임, 문제가 이어져요.</p>' : '');
   }
 
-  /* 기차 게임(lap/gameN.html). 무거워서 걸음을 열 때 불러온다 */
-  function gameBody() { return '<iframe class="gframe" data-src="' + esc(D.game) + '" title="' + D.id + '과 기차 게임"></iframe>'; }
+  // 낱말 장면(scene/?l=N)과 기차 게임(lap/gameN.html)은 무거워서 걸음을 열 때 불러온다. 낱말 틀의 키는 안쪽 화면이 맞춘다
+  function frame(src, name) { return '<iframe class="gframe" data-src="' + esc(src) + '" title="' + D.id + '과 ' + name + '"></iframe>'; }
+  var BODY = {
+    '만화': toonBody, '낱말': function () { return frame(D.words, '낱말 장면'); }, '설명': function () { return render(D.old); },
+    '추가 설명': function () { return render(D.neu); }, '게임': function () { return frame(D.game, '기차 게임'); }, '연습문제': quizShell
+  };
+  var SAY = { '만화': '봤어요', '낱말': '알았어요', '설명': '이해했어요', '추가 설명': '이해했어요', '게임': '놀았어요' };
+  var TO = { '낱말': '낱말로', '설명': '설명으로', '추가 설명': '추가 설명으로', '게임': '게임으로', '연습문제': '연습문제로' };
 
-  /* 단어 장면(scene/?l=N). 틀의 키는 안쪽 화면이 맞춘다 */
-  function wordsBody() { return '<iframe class="gframe" data-src="' + esc(D.words) + '" title="' + D.id + '과 단어 장면"></iframe>'; }
+  var S = D.steps, N = S.length, LAST = N - 1, done = D.done, open = 0;
+  root.innerHTML = '<nav class="band" id="band" aria-label="이 과의 걸음"><ol>' + S.map(function (s, i) { return '<li><button type="button" data-go="' + i + '">' + s.name + '</button></li>'; }).join('') +
+    '</ol><img class="loco" src="station/train.webp" width="449" height="150" alt=""></nav>' +
+    S.map(function (s, i) {
+      return '<section class="step" data-i="' + i + '" aria-label="' + s.name + '" hidden><p class="lede">' + esc(s.sub) + '</p><div class="body">' + BODY[s.name]() + '</div>' +
+        (i < LAST ? '<button class="go" type="button" data-next="' + i + '">' + SAY[s.name] + '. ' + TO[S[i + 1].name] + ' →</button>' : '') + '</section>';
+    }).join('');
+  var band = $('#band'), quizBox = $('[data-i="' + LAST + '"] .body');
+  quizInit(quizBox);
 
-  /* ── 스텝 ── */
-  var NEXT = !D.fresh ? ['다 읽었어요 · 추가 설명으로', '이해했어요 · 연습문제로']
-    : (D.words ? ['봤어요 · 낱말로', '알았어요 · 설명으로'] : ['봤어요 · 설명으로']).concat(D.game ? ['이해했어요 · 게임으로', '놀았어요 · 연습문제로'] : ['이해했어요 · 연습문제로']);
-  var BODY = D.fresh ? [freshBody].concat(D.words ? [wordsBody] : [], [function () { return render(D.old); }], D.game ? [gameBody] : [], [quizShell])
-    : [function () { return render(D.old); }, function () { return render(D.neu); }, quizShell];
-  var STEPS = BODY.map(function (b, i) { return { title: D.steps[i][0], sub: D.steps[i][1], body: b }; });
-  var N = STEPS.length, LAST = N - 1;
-  var none = function () { return STEPS.map(function () { return false; }); };
-  var state = { done: none(), open: 0 };
-  // 게임 · 낱말 걸음이 생기기 전에 저장한 칸은 새 자리만 비워 넣어 살린다
-  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done) { if (D.game && sv.done.length === 3) sv.done.splice(2, 0, false); if (D.words && sv.done.length === N - 1) sv.done.splice(1, 0, false); if (sv.done.length === N) state.done = sv.done; } } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ done: state.done })); } catch (e) {} }
-
-  var stepsEl = $('#steps');
-  stepsEl.innerHTML = STEPS.map(function (s, i) {
-    return '<li class="step" id="step' + (i + 1) + '" data-i="' + i + '"><h2><button class="sbtn" type="button" aria-expanded="false" aria-controls="pn' + i + '">' +
-      '<span class="dot"><span class="num">' + (i + 1) + '</span></span><span class="stxt"><b>' + esc(s.title) + '</b><small>' + esc(s.sub) + '</small></span><span class="chev" aria-hidden="true"></span></button></h2>' +
-      '<div class="panel" id="pn' + i + '" role="region" aria-label="' + esc(s.title) + '"><div class="pin"><div class="body">' + s.body() +
-      (i < LAST ? '<button class="next" type="button" data-next="' + i + '">' + NEXT[i] + '</button>' : '') +
-      '</div></div></div></li>';
-  }).join('');
-  $('#ttl').textContent = D.title;
-  $('#badges').innerHTML = D.kicker.map(function (k) { return '<span class="kicker">' + esc(k) + '</span>'; }).join('');
-  $('#bars').innerHTML = STEPS.map(function () { return '<i></i>'; }).join('');
-  quizInit($('#pn' + LAST + ' .body'));
-
-  // 왼쪽 진행 레일(1000px↑에서만 보임, card.html이 #v4rail 칸을 만들어 둔다)
-  var rail = document.getElementById('v4rail');
-  if (rail) {
-    rail.innerHTML = '<h2>이 과의 ' + HOW + ' 걸음</h2><div id="railBtns">' + STEPS.map(function (s, i) {
-      return '<button type="button" data-go="' + i + '"><span class="dot"><span class="num">' + (i + 1) + '</span></span>' + esc(s.title) + '</button>';
-    }).join('') + '</div><div class="cnt"><span id="railCnt"></span><br><button class="again" id="resetBtn" type="button">처음부터 다시</button></div>';
-  }
-
-  function refresh() {
-    var n = state.done.filter(Boolean).length;
-    $$('.step').forEach(function (el, i) {
-      el.classList.toggle('open', state.open === i); el.classList.toggle('done', !!state.done[i]);
-      $('.sbtn', el).setAttribute('aria-expanded', state.open === i ? 'true' : 'false');
-      $('.dot', el).innerHTML = state.done[i] ? CHECK : '<span class="num">' + (i + 1) + '</span>';
+  function paint() {
+    $$('.band button').forEach(function (b, i) {
+      b.className = (done[i] ? 'd ' : '') + (i === open ? 'n' : '');
+      if (i === open) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
-    var gf = $('.step.open iframe[data-src]');
-    if (gf) { gf.src = gf.getAttribute('data-src'); gf.removeAttribute('data-src'); }
-    $$('#bars i').forEach(function (b, i) { b.className = state.done[i] ? 'done' : (state.open === i ? 'cur' : ''); });
-    if (rail) {
-      [].forEach.call(rail.querySelectorAll('#railBtns button'), function (b, i) {
-        var dot = b.querySelector('.dot');
-        b.classList.toggle('cur', state.open === i);
-        dot.style.background = state.done[i] ? 'var(--amb-face)' : (state.open === i ? 'var(--lav-400)' : '');
-        dot.style.color = state.done[i] ? 'var(--ink-900)' : (state.open === i ? '#fff' : '');
-        dot.innerHTML = state.done[i] ? CHECK : '<span class="num">' + (i + 1) + '</span>';
-      });
-      rail.querySelector('#railCnt').textContent = n + ' / ' + N + ' 걸음 끝냈어요';
-    }
-    $('#progTxt').textContent = n + ' / ' + N + ' 걸음';
-    var face = n >= N ? D.mascot.win : n >= 2 ? D.mascot.mid : D.mascot.start;
-    var m = $('#mascot'); if (m.getAttribute('src') !== face) m.setAttribute('src', face);
+    $$('.step').forEach(function (el, i) { el.hidden = i !== open; });
+    var f = $('.step:not([hidden]) iframe[data-src]');
+    if (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
   }
-  function markDone(i) { if (!state.done[i]) { state.done[i] = true; save(); refresh(); } }
-  // 앞 단계가 접히는 0.2초가 끝난 뒤에 스크롤해야 시작점에 선다(바로 하면 접히기 전 높이로 계산돼 끝부분이 보인다)
-  function goStep(i) {
-    setTimeout(function () { var el = $('#step' + (i + 1)); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 230);
-  }
-  function openStep(i, scroll) {
-    state.open = (state.open === i && !scroll) ? -1 : i; refresh();
-    if (scroll && state.open >= 0) goStep(i);
-  }
-  stepsEl.addEventListener('click', function (e) {
-    var nx = e.target.closest('[data-next]');
-    if (nx) { var i = +nx.getAttribute('data-next'); markDone(i); openStep(i + 1, true); return; }
-    if (e.target.closest('.seen')) { markDone(0); return; }
-    var sb = e.target.closest('.sbtn');
-    if (sb) { var j = +sb.closest('.step').getAttribute('data-i'); openStep(j, false); if (state.open === j) goStep(j); }
+  function markDone(i) { if (done[i]) return; done[i] = true; try { localStorage.setItem(KEY, JSON.stringify({ done: done })); } catch (e) {} paint(); }
+  function drive(ms) { setTimeout(function () { band.style.setProperty('--at', (open + .5) / N * 100 + '%'); }, ms); }
+  // 띠가 보이는 자리로 올라간 다음에 기차가 떠난다
+  function go(i) { open = i; paint(); band.scrollIntoView({ behavior: 'smooth', block: 'start' }); drive(350); }
+
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'), nx = e.target.closest('[data-next]');
+    if (b) go(+b.getAttribute('data-go'));
+    else if (nx) { markDone(+nx.getAttribute('data-next')); go(+nx.getAttribute('data-next') + 1); }
+    else if (e.target.closest('.seen')) markDone(0);
   });
-  if (rail) {
-    rail.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-go]'); if (b) { openStep(+b.getAttribute('data-go'), true); return; }
-      if (e.target.closest('#resetBtn')) {
-        state.done = none(); state.open = 0; save();
-        $('#pn' + LAST + ' .body').innerHTML = quizShell(); quizInit($('#pn' + LAST + ' .body')); refresh();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-  }
-  // #stepN은 낱말이 없던 때의 차례다(만화 쪽지들이 #step2로 설명을 연다). 낱말은 #words로 연다
-  var hs = (location.hash || '').replace('#', ''), hm = /^step([1-4])$/.exec(hs);
-  if (hm) { var hi = +hm[1] - 1; if (D.words && hi > 0) hi++; if (hi < N) state.open = hi; }
-  else if (hs === 'words' && D.words) state.open = 1;
-  refresh();
+  D.again.addEventListener('click', function () {
+    done = S.map(function () { return false; });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    quizBox.innerHTML = quizShell(); quizInit(quizBox); go(0);
+  });
+
+  // 주소가 걸음을 가리키면 그 걸음을, 아니면 아직 안 끝낸 걸음을 연다
+  var at = S.findIndex(function (s) { return '#' + s.hash === location.hash; });
+  open = at >= 0 ? at : Math.max(done.indexOf(false), 0);
+  paint(); drive(60);
 }

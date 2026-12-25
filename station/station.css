@@ -1,0 +1,84 @@
+/* 기찻길 모양. 홈 · 전체 목록 · 과 화면이 같이 쓴다. 한 과가 역 하나이고, 노란 역은 끝낸 과다(노랑은 다른 데 쓰지 않는다) */
+:root{
+  --serif:'Noto Serif KR','Apple SD Gothic Neo',serif; --ink-500:#6E645A;
+  --track:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='4'%3E%3Cpath d='M3 2h15' stroke='%23C9B79C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+  --track-y:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='28'%3E%3Cpath d='M2 3v15' stroke='%23C9B79C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-y;
+}
+.st-h{font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.35;letter-spacing:-.035em;color:var(--ink-900);text-wrap:balance}
+.st-p{margin-top:12px;font-size:18px;line-height:1.7;color:var(--ink-500);text-wrap:pretty}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--lav-600);color:#fff;font:700 18px/1.3 var(--sans);letter-spacing:-.01em;cursor:pointer}
+.go:hover{background:#43396A}
+.go-sub{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;color:var(--lav-600)}
+.go-sub:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* 펠트 천. 안쪽에 바늘땀 */
+.felt{position:relative;background:url(felt-c.webp);border-radius:24px}
+.felt::after{content:"";position:absolute;inset:8px;border:2px dashed rgba(70,45,25,.32);border-radius:17px;pointer-events:none}
+.felt.y{background-image:url(felt-y.webp)}.felt.l{background-image:url(felt-l.webp)}.felt.p{background-image:url(felt-p.webp)}
+
+/* 역 하나 */
+.stn{position:relative;display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#F4EBE0 url(felt-c.webp) center/130px;color:var(--ink-700);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;box-shadow:0 2px 3px rgba(80,55,30,.22);transition:transform .15s}
+.stn::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.5px dashed rgba(70,45,25,.38)}
+a:hover>.stn,a.stn:hover{transform:scale(1.1)}
+.stn.done{background-image:url(felt-y.webp);color:#4A3706}
+.stn.now{background-image:url(felt-l.webp);color:#2F2650}
+
+/* 노선도(홈) */
+.line{position:relative;margin-top:36px}
+.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.line .stn{position:absolute;margin:-26px 0 0 -26px}
+.line .stn.now{width:72px;height:72px;margin:-36px 0 0 -36px;font-size:24px}
+.line .sign{position:absolute;display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:15px;line-height:1.5;color:var(--ink-500);transform:translateY(-100%)}
+.line .sign b{font-size:18px;color:var(--ink-900)}
+.loco{display:block;aspect-ratio:449/150;height:auto}
+.line .loco{position:absolute;width:170px;transform:translate(-50%,-100%) scaleX(var(--d,-1));z-index:2;pointer-events:none;transition:left 1.6s cubic-bezier(.3,.1,.2,1)}
+
+/* 전체 노선: 한 달이 한 줄 */
+.row{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.row::before{content:"";position:absolute;left:0;right:0;top:24px;height:4px;background:var(--track)}
+.row a{position:relative;display:block;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-900);text-wrap:balance}
+.row .stn{margin:0 auto 12px}
+.row .stn.now{outline:4px solid var(--lav-400);outline-offset:3px}
+
+/* 과 화면 맨 위 역 이름판 */
+.plate{display:grid;grid-template-columns:1fr minmax(0,1.6fr) 1fr;align-items:center;gap:24px;padding:26px 36px;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(100,80,60,.12)}
+.plate>div{text-align:center}
+.plate small{display:block;margin-bottom:10px;font-size:14px;line-height:1.5;color:var(--ink-500)}
+.plate .no{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:8px;border-radius:50%;border:6px solid #D8CBB6;background:#fff;font-size:22px;font-weight:700;color:var(--ink-900);font-variant-numeric:tabular-nums}
+.plate .no.done{border-color:var(--peach-face)}
+.plate h1{margin:0;font:600 36px/1.3 var(--serif);letter-spacing:-.035em;color:var(--ink-900);text-wrap:balance}
+.plate a{font-size:15px;line-height:1.45;color:var(--ink-500);text-wrap:balance}
+.plate a:hover b{text-decoration:underline;text-underline-offset:4px}
+.plate a b{display:block;color:var(--ink-900);font-weight:600}
+.plate a:last-child{text-align:right}
+
+/* 과 안의 걸음 띠. 기차가 지금 걸음 위에 선다 */
+.band{position:relative;height:104px;margin-top:18px;scroll-margin-top:72px}
+.band::before,.band::after{content:"";position:absolute;top:61px;height:4px}
+.band::before{left:0;right:0;background:var(--track)}
+.band::after{left:0;width:var(--at,0);height:8px;top:59px;border-radius:9px;background:var(--peach-face);transition:width 1s cubic-bezier(.3,.1,.2,1)}
+.band ol{position:absolute;inset:40px 0 0;z-index:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;list-style:none}
+.band button{display:block;width:100%;min-height:64px;padding:0;border:0;background:none;font:500 16px/1.4 var(--sans);color:var(--ink-500);text-align:center;white-space:nowrap;cursor:pointer}
+.band button::before{content:"";display:block;box-sizing:border-box;width:30px;height:30px;margin:8px auto 4px;border-radius:50%;background:#fff;border:5px solid #CDBFA9;transition:transform .2s}
+.band button:hover::before{transform:scale(1.15)}
+.band .d::before{border-color:var(--peach-face);background:var(--peach-face)}
+.band .n{font-weight:700;color:var(--lav-600)}
+.band .n::before{border-color:var(--lav-400);background:#fff;transform:scale(1.25)}
+.band .d.n::before{background:var(--peach-face)}
+.band .loco{position:absolute;left:var(--at,0);top:0;width:148px;transform:translateX(-50%) scaleX(-1);transition:left 1s cubic-bezier(.3,.1,.2,1);pointer-events:none}
+
+@media(max-width:760px){
+  .st-h{font-size:28px}.st-p{font-size:16px}
+  .line .loco{width:120px}
+  .row{grid-template-columns:1fr;gap:12px}
+  .row::before{left:24px;right:auto;top:0;bottom:20px;width:4px;height:auto;background:var(--track-y)}
+  .row a{display:flex;align-items:center;gap:16px;text-align:left;font-size:16px}
+  .row .stn{margin:0}
+  .plate{grid-template-columns:1fr 1fr;padding:22px 20px;gap:18px}
+  .plate>div{grid-column:1/-1;order:-1}
+  .plate h1{font-size:28px}
+  .plate a{font-size:14px}
+  .band button{font-size:14px}
+  .band .loco{width:104px;top:15px}
+}
+@media(prefers-reduced-motion:reduce){.loco,.band::after,.stn{transition:none!important}}

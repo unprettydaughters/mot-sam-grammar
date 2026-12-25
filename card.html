@@ -18,7 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="station/station.css?v=20261225230000">
 <style>
   /* 토큰 — 너무쉬운AI 이름 그대로, 바탕만 살구 종이 */
   :root{
@@ -56,173 +57,36 @@
   .menu a.soon{color:var(--ink-400);cursor:default}
   .soon-badge{font-size:12px;font-weight:500;color:var(--ink-400);background:var(--cream-2);padding:2px 8px;border-radius:999px}
 
-  main{max-width:780px;margin:0 auto;padding:36px 20px 0}
+  main{max-width:960px;margin:0 auto;padding:36px 20px 0}
+  .after{max-width:780px;margin:0 auto}
 
-  .badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
-  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-400);background:var(--cream-2);padding:5px 10px;border-radius:999px}
-  .tag{background:var(--cream-2);color:var(--ink-400);font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px}
-  h1{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.3;color:var(--ink-900);margin:0 0 20px}
-
-  .prog{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-  .bar{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
-  .bar>div{height:100%;border-radius:999px;background:var(--lav-400)}
-  .prog span{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-400);flex:none}
-
-  /* 본문 */
-  article{background:var(--cream-0);border-radius:24px;box-shadow:var(--shadow);padding:38px 40px}
-  article p{font-size:16px;line-height:1.95;color:var(--ink-700);margin:0 0 14px}
-  article p:last-child{margin-bottom:0}
-  article h2{
-    font-size:20px;font-weight:600;color:var(--ink-900);
-    margin:34px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:-.02em;
-  }
-  article h2:first-child{margin-top:0}
-  article mark{background:rgba(232,197,71,.42);color:inherit;padding:1px 4px;border-radius:3px}
-
-  .pull{
-    font-weight:700;font-size:20px;line-height:1.7;
-    color:var(--lav-600);background:var(--lav-100);
-    margin:26px 0;padding:22px 26px;border-radius:16px;text-align:center;
-  }
-  .pull mark{background:rgba(232,197,71,.5)}
-  article p+.pull{margin-top:26px}
-
-  .note{display:flex;gap:12px;align-items:flex-start;margin:22px 0;padding:16px 20px;border-radius:14px}
-  .note p{margin:0!important;font-size:16px!important;line-height:1.75!important}
-  .note.warn{background:var(--peach-100)}
-  .note.aha{background:var(--lav-100)}
-
-  .formula{
-    margin:28px 0;padding:28px 26px;border-radius:18px;background:var(--ink-900);
-    text-align:center;font-weight:700;font-size:20px;color:#FFFDF9;line-height:1.6;
-  }
-  .formula .flabel{
-    display:block;font-family:var(--mono);font-weight:400;font-size:12px;
-    color:var(--peach-face);letter-spacing:.14em;margin-bottom:12px;
-  }
-  .formula mark{background:rgba(232,197,71,.35);color:#FFFDF9}
-
-  .point{margin:26px 0 0;padding:22px 24px;border-radius:16px;background:var(--cream-2)}
-  .point b{display:block;font-size:14px;font-weight:700;color:var(--lav-600);margin-bottom:8px}
-  .point p{margin:0!important;font-size:16px!important;line-height:1.8!important}
-
-  .fig{margin:26px 0;padding:26px 20px 18px;border-radius:16px;background:var(--cream-2)}
-  .train{display:flex;align-items:flex-end;justify-content:center;gap:0}
-  .car{display:flex;flex-direction:column;align-items:center;gap:7px}
-  .car .cap{font-size:12px;color:var(--ink-400)}
-  .car .box{
-    width:62px;height:52px;border-radius:10px;display:grid;place-items:center;
-    font-family:var(--mono);font-size:20px;color:var(--ink-700);
-  }
-  .link2{width:16px;height:3px;background:var(--line2);margin:0 0 24px;border-radius:2px}
-  .rail{height:3px;background:var(--line2);border-radius:2px;margin:9px auto 0;max-width:300px}
-  .figcap{margin:12px 0 0!important;text-align:center;font-size:14px!important;color:var(--ink-400)!important}
-
-  .cmpwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
-  .cmp{padding:18px;border-radius:14px;text-align:center}
-  .cmp.ko{background:var(--peach-100)}
-  .cmp.en{background:var(--lav-100)}
-  .cmp b{display:block;font-size:16px;font-weight:700;margin-bottom:6px;color:var(--ink-900)}
-  .cmp small{display:block;font-size:12px;color:var(--ink-400);margin-bottom:12px}
-  .cmp .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-  .cmp .chips span{background:var(--cream-0);font-size:14px;padding:5px 11px;border-radius:999px;color:var(--ink-900)}
-
-  /* 연습문제 — 채점 화면: 앰버=맞음 · 레드=틀림 */
-  .quizopen{
-    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
-    margin:32px 0 0;border:none;border-radius:var(--radius-sm);
-    background:var(--lav-400);color:#fff;font-family:var(--sans);font-size:16px;font-weight:700;letter-spacing:-.01em;
-    box-shadow:var(--shadow-up);cursor:pointer;
-  }
-  .quiz{margin-top:32px;background:var(--cream-0);border-radius:24px;box-shadow:var(--shadow);padding:32px 36px}
-  .qcore{background:var(--cream-2);border-radius:14px;padding:16px 20px;margin-bottom:26px;font-size:16px;line-height:1.75}
-  .qcore b{display:block;font-size:14px;font-weight:700;color:var(--ink-900);margin-bottom:6px}
-  .qitem{padding:22px 0;border-top:1px solid var(--line)}
-  .qitem:first-of-type{border-top:none;padding-top:0}
-  .qnum{display:flex;align-items:center;gap:9px;margin-bottom:12px}
-  .qnum b{width:26px;height:26px;border-radius:999px;background:var(--cream-2);color:var(--ink-400);
-    font-family:var(--mono);font-size:12px;font-weight:400;display:grid;place-items:center;flex:none}
-  .qnum span{font-family:var(--mono);font-size:12px;color:var(--ink-400);letter-spacing:.08em}
-  .qctx{font-size:14px;color:var(--ink-400);margin:0 0 10px}
-  .qq{font-size:16px!important;line-height:1.8!important;margin:0 0 14px!important;white-space:pre-line}
-  .qhint{font-size:14px;color:var(--ink-400);margin:0 0 12px!important}
-  .opts{display:flex;flex-direction:column;gap:8px}
-  .opt{text-align:left;min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);
-    background:var(--cream-0);font-family:var(--sans);font-size:16px;color:var(--ink-900);cursor:pointer;transition:.15s}
-  .opt:hover{background:var(--cream-2)}
-  .opt.ok{background:var(--peach-100);border-color:var(--peach-face);color:var(--peach-300);font-weight:600}
-  .opt.no{background:var(--red-100);border-color:var(--red-line);color:var(--red-600)}
-  .fillrow{display:flex;gap:8px}
-  .fillrow input{flex:1;min-width:0;min-height:48px;padding:0 15px;border-radius:12px;border:1px solid var(--line);
-    background:var(--cream-0);font-family:var(--sans);font-size:16px;color:var(--ink-900)}
-  .fillrow input:focus{outline:none;border-color:var(--lav-400)}
-  .fillrow button,.showa{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);
-    background:var(--cream-2);font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink-700);cursor:pointer;flex:none}
-  .fillrow button:hover,.showa:hover{background:#EDEAE3}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-  .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream-0);
-    font-family:var(--sans);font-size:16px;color:var(--ink-900);cursor:pointer}
-  .chip:hover{background:var(--cream-2)}
-  .chip.used{background:var(--cream-2);border-color:transparent;color:var(--ink-400);pointer-events:none}
-  .tray{min-height:48px;padding:12px 15px;border-radius:12px;background:var(--cream-2);
-    font-size:16px;color:var(--ink-900);margin-bottom:10px;cursor:pointer}
-  .tray:empty::before{content:'단어를 눌러 순서대로 놓으세요';color:var(--ink-400);font-size:14px}
-  .verdict{margin-top:12px;font-size:14px;line-height:1.75;padding:12px 16px;border-radius:12px}
-  .verdict.right{background:var(--peach-100);color:var(--peach-300)}
-  .verdict.wrong{background:var(--red-100);color:var(--red-600)}
-  .verdict b{font-weight:600}
-  .qscore{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
-    display:flex;align-items:center;justify-content:space-between;font-size:16px;font-variant-numeric:tabular-nums}
-  .qscore b{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--lav-600)}
-
-  /* 읽음·질문·이동 */
-  .readbtn{
-    display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;
-    margin:28px 0 0;border-radius:var(--radius-sm);border:1px solid var(--line);
-    background:var(--cream-0);color:var(--ink-700);font-family:var(--sans);font-size:16px;font-weight:600;
-    cursor:pointer;transition:background .2s,color .2s,border-color .2s;
-  }
+  /* 끝낸 과 표시 · 질문 · 이동 */
+  .readbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:28px 0 0;border-radius:999px;border:1px solid var(--line2);background:var(--cream-0);color:var(--ink-700);font:600 16px/1.4 var(--sans);cursor:pointer;transition:background .2s,color .2s}
   .readbtn:hover{background:var(--cream-2)}
   .readbtn.on{background:var(--peach-face);border-color:var(--peach-face);color:#5C4708}
+  .more{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;margin-top:12px}
+  .more a,.more button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:600 15px/1.4 var(--sans);color:var(--lav-600);cursor:pointer}
+  .more a:hover,.more button:hover{text-decoration:underline;text-underline-offset:5px}
 
-  .practicebtn,.askbtn{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;
-    font-size:14px;font-weight:600;color:var(--lav-600)}
-
-  nav.pager{display:flex;gap:14px;margin:32px 0 0}
-  nav.pager a,nav.pager span{
-    flex:1;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;
-    color:var(--ink-900);transition:transform .2s,box-shadow .2s;min-width:0;
-  }
+  nav.pager{display:flex;gap:14px;margin:32px 0 64px}
+  nav.pager>*{flex:1;min-width:0}
+  nav.pager a{background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;color:var(--ink-900);transition:transform .2s,box-shadow .2s}
   nav.pager a:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
-  nav.pager span{background:transparent;box-shadow:none}
-  nav.pager .lbl{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-400);margin-bottom:6px;letter-spacing:.08em}
-  nav.pager .ttl{display:block;font-size:14px;font-weight:500;line-height:1.5}
+  nav.pager small{display:block;margin-bottom:4px;font-size:14px;color:var(--ink-500)}
+  nav.pager b{display:block;font-size:15px;font-weight:600;line-height:1.5}
   nav.pager .next{text-align:right}
 
-  .tolist{display:flex;align-items:center;justify-content:center;min-height:44px;margin:16px 0 8px;font-size:14px;color:var(--ink-400)}
-  .tolist:hover{color:var(--ink-700)}
+  footer{max-width:960px;margin:0 auto;padding:26px 20px 60px;font-size:14px;color:var(--ink-500);border-top:1px solid var(--line)}
 
-  footer{max-width:780px;margin:0 auto;padding:26px 20px 60px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-400);border-top:1px solid var(--line)}
-  footer img{height:64px;width:auto;display:block}
-  footer img[hidden]{display:none}
-
-  .notfound{text-align:center;padding:20px 0 8px}
-  .notfound img{width:200px;max-width:60%;height:auto;display:block;margin:0 auto 20px}
-  .notfound h1{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
-  .notfound p{font-size:16px;color:var(--ink-700)}
+  .notfound{text-align:center;padding:40px 0 80px}
+  .notfound img{width:240px;max-width:60%;height:auto;display:block;margin:0 auto 24px}
+  .notfound .go{margin-top:28px}
 
   @media (max-width:640px){
-    main{padding:24px 20px 0}
-    article{padding:26px 22px;border-radius:20px}
-    article p{line-height:1.9}
-    .pull{font-size:16px;padding:18px 20px}
-    .formula{font-size:16px;padding:22px 18px}
-    .cmpwrap{grid-template-columns:1fr}
-    .car .box{width:52px;height:46px;font-size:16px}
-    .quiz{padding:24px 20px;border-radius:20px}
-    nav.pager{flex-direction:column;gap:10px}
+    main{padding-top:20px}
+    nav.pager{flex-direction:column;gap:10px;margin-bottom:48px}
+    nav.pager span{display:none}
     nav.pager .next{text-align:left}
-    footer{padding-left:20px;padding-right:20px}
   }
   @media (max-width:460px){.logo{font-size:0}.logo::before{content:"못삼영";font-size:16px}}@media (max-width:350px){header .wrap{padding:0 16px}.nav{gap:12px}header .menu{gap:12px}header .menu a{font-size:14px}}
   @media (max-width:480px){
@@ -230,23 +94,7 @@
     .soon-badge{display:none}
   }
 </style>
-<link rel="stylesheet" href="steps.css?v=20261204020000">
-<style>
-  /* 한 바퀴가 있는 과: 맨 위에 「만화부터」 문 하나 */
-  /* 새 만화 과: 만화 첫 장면, 대사 카드 */
-  .v4 .fcover{display:block;width:240px;max-width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:top;margin:8px auto 0;border-radius:14px;box-shadow:var(--shadow-up)}
-  .v4 a.seen{text-decoration:none}
-  .v4 .eps{display:flex;gap:10px}
-  .v4 .eps a.next{flex:1;display:flex;align-items:center;justify-content:center}
-  .v4 .say{margin:14px 0;padding:18px 20px;border-radius:14px;background:var(--cream-2)}
-  .v4 .say p{margin:0}
-  .v4 .say .en{font-size:20px;font-weight:700;line-height:1.5;color:var(--ink-900)}
-  .v4 .say .how{margin-top:8px;font-size:16px;font-weight:600;line-height:1.7;color:var(--lav-600)}
-  .v4 .say .ko{font-size:14px;line-height:1.7}
-  /* 4~8과 「게임」 걸음: 좁은 화면에선 칸 안쪽 여백까지 넓게 쓴다 */
-  .v4 .gframe{display:block;width:calc(100% + 40px);margin-inline:-20px;height:740px;border:0}
-  @media(min-width:700px){.v4 .gframe{width:100%;margin-inline:0}}
-</style>
+<link rel="stylesheet" href="steps.css?v=20261225230000">
 </head>
 <body>
 
@@ -265,267 +113,83 @@
 
 <main id="app"></main>
 
-<footer>
-  <span>© 못난이삼돌이 · The Simplest Line</span>
-  <img id="foot-img" src="images/ch/default_active.webp" width="95" height="64" alt="">
-</footer>
+<footer>© 못난이삼돌이 · The Simplest Line</footer>
 
-<script src="data.js?v=20261204060000"></script>
+<script src="data.js?v=20261225230000"></script>
 <script src="extra.js?v=20261108210000"></script>
 <script src="quiz.js?v=20261204030000"></script>
-<script src="steps.js?v=20261225200000"></script>
 <script src="lap/lessons.js?v=20261204180000"></script>
 <script src="scene/lessons.js?v=20261225200000"></script>
+<script src="station/station.js?v=20261225230000"></script>
+<script src="steps.js?v=20261225230000"></script>
 <script>
 (function(){
-  var KEY='samdol-grammar-done';
-  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
-  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
-  function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+  var esc = Station.esc, title = Station.title, app = document.getElementById('app');
+  var id = parseInt(new URLSearchParams(location.search).get('id'), 10) || 1;
+  var idx = grammarData.findIndex(function(d){ return d.id === id; });
 
-  var app=document.getElementById('app');
-  var id=parseInt(new URLSearchParams(location.search).get('id'),10)||1;
-  var idx=grammarData.findIndex(function(d){return d.id===id;});
-
-  var footImg=document.getElementById('foot-img');
-
-  if(idx===-1){
-    footImg.hidden=true;   // 한 화면에 캐릭터는 하나
-    app.innerHTML=
-      '<article class="notfound">'+
-        '<img src="images/ch/thinking.webp" width="640" height="391" alt="">'+
-        '<h1>그런 과는 없어요</h1>'+
-        '<p>01과부터 '+grammarData.length+'과까지 있어요.</p>'+
-      '</article>'+
-      '<nav class="pager"><a href="grammar.html" style="text-align:center">'+
-      '<span class="ttl">목록으로 돌아가기 →</span></a></nav>';
+  if (idx === -1){
+    app.innerHTML = '<div class="notfound"><img src="images/ch/thinking.webp" width="640" height="391" alt="">' +
+      '<h1 class="st-h">그런 역은 없어요</h1><p class="st-p">1과부터 ' + grammarData.length + '과까지 있어요.</p>' +
+      '<a class="go" href="grammar.html">전체 노선 보기</a></div>';
     return;
   }
 
-  var d=grammarData[idx];
-  var prev=grammarData[idx-1], next=grammarData[idx+1];
-  var meta=monthMeta[d.month]||{label:'MONTH '+d.month,theme:''};
-  document.title=d.title+' · 못난이삼돌이 영문법';
+  var d = grammarData[idx], prev = grammarData[idx - 1], next = grammarData[idx + 1];
+  document.title = title(d) + ' · 못난이삼돌이 영문법';
 
-  // **강조** → 형광펜
-  function mark(t){ return t.replace(/\*\*([^*]+)\*\*/g,'<mark>$1</mark>'); }
+  // 걸음(steps.js). 만화가 있는 과(d.toon): 만화 → 낱말 → 설명 → 게임 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제
+  // 1~3과의 만화 단추는 한 바퀴(lap/)를 연다. 두 화가 걸리는 과는 ep가 [2, 4]이고, 첫 그림은 앞 화의 1장
+  var lap = Station.isLap(id), t = d.toon, eps = t ? [].concat(t.ep) : [];
+  var sub = {'만화': t && '「' + t.name + '」 ' + eps.join('화 · ') + '화예요', '낱말': '삼돌이와 못난이가 몸으로 보여 줘요', '설명': t ? '만화 대사로 이 과의 핵심을 읽어요' : '먼저 이 과의 핵심을 읽어요',
+    '추가 설명': '같은 그림을 대화로 다시 확인해요', '게임': '낱말을 태운 순서대로 움직여요', '연습문제': '낱말을 순서대로 놓는 문제 일곱 개예요'};
 
-  function train(spec){
-    var w=(spec||'주어 · 동사 · 목적어').split('·').map(function(x){return x.trim();});
-    var cars=[['S',w[0]||'주어','#B8A9D9'],['V',w[1]||'동사','#E8C547'],['O',w[2]||'목적어','#F0A9A9']];
-    return '<div class="fig">'+
-      '<div class="train">'+cars.map(function(c){
-        return '<div class="car"><span class="cap">'+esc(c[1])+'</span>'+
-               '<span class="box" style="background:'+c[2]+'">'+c[0]+'</span></div>';
-      }).join('<span class="link2"></span>')+'</div>'+
-      '<div class="rail"></div>'+
-      '<p class="figcap">칸 순서는 절대 바뀌지 않는다</p></div>';
+  app.innerHTML =
+    '<div class="plate">' +
+      (prev ? '<a href="' + Station.href(prev.id) + '">← ' + prev.id + '과<b>' + esc(title(prev)) + '</b></a>' : '<span></span>') +
+      '<div><small>' + d.month + '달 · ' + esc(monthMeta[d.month].theme) + '</small><span class="no" id="no">' + id + '</span><h1>' + esc(title(d)) + '</h1></div>' +
+      (next ? '<a href="' + Station.href(next.id) + '">' + next.id + '과 →<b>' + esc(title(next)) + '</b></a>' : '<span></span>') +
+    '</div><div id="v4root"></div>' +
+    '<div class="after"><button class="readbtn" id="readbtn" type="button"></button>' +
+    '<div class="more"><button type="button" id="again">이 과 처음부터 다시</button>' +
+      (d.practice ? '<a href="' + esc(d.practice) + '" target="_blank" rel="noopener">블로그에서 더 풀기 ↗</a>' : '') +
+      '<a id="askbtn" href="#">이 과에 대해 질문 보내기</a><a href="grammar.html#month-' + d.month + '">전체 노선 보기</a></div>' +
+    '<nav class="pager" aria-label="앞뒤 과">' +
+      (prev ? '<a href="' + Station.href(prev.id) + '"><small>← ' + prev.id + '과</small><b>' + esc(title(prev)) + '</b></a>' : '<span></span>') +
+      (next ? '<a class="next" href="' + Station.href(next.id) + '"><small>' + next.id + '과 →</small><b>' + esc(title(next)) + '</b></a>' : '<span></span>') + '</nav></div>';
+
+  // 끝낸 과: 연습문제를 다 풀면 저절로, 아니면 이 단추로
+  var btn = document.getElementById('readbtn');
+  function paint(){
+    var on = Station.isDone(id);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '✓ 끝낸 과예요' : '끝낸 과로 표시하기';
+    document.getElementById('no').classList.toggle('done', on);
   }
+  btn.addEventListener('click', function(){ Station.mark(id, !Station.isDone(id)); paint(); });
+  paint();
 
-  function compare(spec){
-    var p=(spec||'').split('::').map(function(x){return x.trim();});
-    function col(t,o,ws,cls){
-      return '<div class="cmp '+cls+'"><b>'+esc(t)+'</b><small>'+esc(o)+'</small>'+
-        '<div class="chips">'+ws.split('/').map(function(x){
-          return '<span>'+esc(x.trim())+'</span>';}).join('')+'</div></div>';
-    }
-    return '<div class="cmpwrap">'+col(p[0],p[1],p[2]||'','ko')+col(p[3],p[4],p[5]||'','en')+'</div>';
-  }
-
-  var body=d.content.map(function(l){
-    if(l.indexOf('## ')===0)     return '<h2>'+mark(esc(l.slice(3)))+'</h2>';
-    if(l.indexOf('> ')===0)      return '<blockquote class="pull">'+mark(esc(l.slice(2)))+'</blockquote>';
-    if(l.indexOf('= ')===0)      return '<div class="formula"><span class="flabel">핵심 공식</span>'+mark(esc(l.slice(2)))+'</div>';
-    if(l.indexOf('! ')===0)      return '<div class="note warn"><p>'+mark(esc(l.slice(2)))+'</p></div>';
-    if(l.indexOf('~ ')===0)      return '<div class="note aha"><p>'+mark(esc(l.slice(2)))+'</p></div>';
-    if(l.indexOf('+ ')===0)      return '<div class="point"><b>이 과의 핵심</b><p>'+mark(esc(l.slice(2)))+'</p></div>';
-    if(l.indexOf('@train')===0)  return train(l.slice(6));
-    if(l.indexOf('@compare')===0)return compare(l.slice(8));
-    return '<p>'+mark(esc(l))+'</p>';
-  }).join('');
-
-  var pager=''
-    + (prev?'<a href="card.html?id='+prev.id+'"><span class="lbl">← 이전</span><span class="ttl">'+esc(prev.title)+'</span></a>':'<span></span>')
-    + (next?'<a class="next" href="card.html?id='+next.id+'"><span class="lbl">다음 →</span><span class="ttl">'+esc(next.title)+'</span></a>':'<span></span>');
-
-  // 걸음(steps.js). d.toon(새 만화 과): 만화 → 설명 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제
-  // 기차 게임만 있는 과(lap/lessons.js의 lapGames, 4~8과)는 설명과 연습문제 사이에 「게임」이 낀다
-  // 단어 장면이 있는 과(scene/lessons.js의 LESSON)는 만화 다음에 「낱말」이 낀다. 바퀴가 있는 1~3과는 바퀴 안에 있어서 뺀다
-  // 한 바퀴가 있는 과(lap/lessons.js)는 만화 단추가 바퀴(만화 → 낱말 → 게임 → 문제)를 연다
-  var lapHref = (typeof lapLessons!=='undefined' && lapLessons.indexOf(d.id)>=0) ? 'lap/#l'+d.id+'-webtoon' : null;
-  var useSteps = typeof renderSteps==='function' && typeof extraData!=='undefined' && (extraData[d.id] || d.toon) &&
-                 typeof quizData!=='undefined' && quizData[d.id];
-  // 두 화가 걸리는 과는 ep가 [2, 4]. 첫 그림은 앞 화의 1장
-  var fresh = d.toon ? (function(t){ var eps=[].concat(t.ep); return { eps:eps.map(function(e){ return { ep:e, href:lapHref || 'toon/'+t.slug+'/#ep'+e }; }),
-    cover:'toon/'+t.slug+'/img/'+('0'+eps[0]).slice(-2)+'-1.'+(t.slug==='rhythm'?'webp':'jpg'), label:eps.join('화 · ')+'화', name:t.name }; })(d.toon) : null;
-  var game = (fresh && typeof lapGames!=='undefined' && lapGames.indexOf(d.id)>=0) ? 'lap/game'+d.id+'.html' : null;
-  var words = (fresh && !lapHref && typeof LESSON!=='undefined' && (LESSON[d.id]||[]).length) ? 'scene/?l='+d.id : null;
-  var top = useSteps ? '<div id="v4root"></div>' :
-    '<div class="badges"><span class="kicker">'+esc(meta.label+' · '+meta.theme)+'</span>'+d.tags.map(function(t){return '<span class="tag">#'+esc(t)+'</span>';}).join('')+'</div>'+
-    '<h1>'+esc(d.title)+'</h1>'+
-    '<div class="prog"><div class="bar"><div style="width:'+Math.round((idx+1)/grammarData.length*100)+'%"></div></div>'+
-    '<span>'+(idx+1)+' / '+grammarData.length+'</span></div>'+
-    '<article>'+body+'</article>'+
-    (typeof quizData!=='undefined' && quizData[d.id]
-      ? '<button class="quizopen" id="quizopen" type="button">연습문제 풀기 (7문제)</button><div id="quizbox"></div>'
-      : '');
-  var tail =
-    (d.practice
-      ? '<a class="practicebtn" href="'+esc(d.practice)+'" target="_blank" rel="noopener">블로그에서 더 풀기 ↗</a>'
-      : '')+
-    '<button class="readbtn" id="readbtn" type="button"></button>'+
-    '<a class="askbtn" id="askbtn" href="#">이 과에 대해 질문 보내기</a>'+
-    '<nav class="pager">'+pager+'</nav>'+
-    '<a class="tolist" href="grammar.html#month-'+d.month+'">전체 목록 보기</a>';
-  // 걸음 화면은 넓은 화면(1000px↑)에서 왼쪽에 걸음 레일이 붙는다. 뒤따르는 단추·이동도 오른쪽 칸 안에 둔다
-  if(useSteps){ app.classList.add('wide'); app.innerHTML = '<div class="v4 v4wrap"><aside class="v4rail" id="v4rail" aria-label="진행 상황"></aside><div class="v4col">'+top+tail+'</div></div>'; }
-  else app.innerHTML = top + tail;
-
-  if(useSteps){
-    footImg.hidden=true;   // 한 화면에 캐릭터는 하나 — 걸음 화면 머리의 캐릭터가 표정을 맡는다
-    renderSteps(document.getElementById('v4root'), {
-      id:d.id, title:d.title, kicker:[meta.label+' · '+meta.theme],
-      old:d.content, neu:extraData[d.id], quiz:quizData[d.id],
-      lap:!!lapHref,
-      words:words,
-      game:game,
-      next: next ? {id:next.id, title:next.title} : null,
-      fresh:fresh,
-      steps:fresh ? [['만화','「'+fresh.name+'」 '+fresh.label]].concat(words ? [['낱말','삼돌이와 못난이가 몸으로 보여 줘요']] : [], [['설명','만화 대사로 이 과의 핵심을 읽어요']])
-              .concat(game ? [['게임','낱말을 태운 순서대로 움직여요']] : [], [['연습문제','순서 맞추기 7문제']]) :
-            [['설명','먼저 이 과의 핵심을 읽어요'],['추가 설명','같은 그림을 대화로 다시 확인'],
-             ['연습문제','순서 맞추기 7문제']],
-      mascot:{start:'images/ch/'+((typeof faceData!=='undefined' && faceData[d.id]) || 'default_active')+'.webp', mid:'images/ch/happy_active.webp', win:'images/ch/victory_active.webp'}
-    });
-  }
-
-  var MAIL=['jongeek1','gmail.com'].join('@');
-  document.getElementById('askbtn').href='mailto:'+MAIL
-    +'?subject='+encodeURIComponent('[못난이삼돌이 영문법] '+d.title+' 질문')
-    +'&body='+encodeURIComponent('\n\n---\n'+d.title+'\n'+location.href);
-
-  // ── 연습문제 ──
-  var qopen=document.getElementById('quizopen');
-  if(qopen){
-    var LABEL={scene:'장면에서',choice:'고르기',fill:'채우기',order:'조립하기',analyze:'분석하기'};
-    var Q=quizData[d.id], solved={}, opened=false;
-
-    function norm(s){return String(s).toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
-
-    function verdict(el,ok,q,showAnswer){
-      var v=el.querySelector('.verdict')||document.createElement('div');
-      v.className='verdict '+(ok?'right':'wrong');
-      v.innerHTML=(showAnswer ? '<b>'+esc(q.a)+'</b>'+(q.why?' — ':'')
-                              : ok ? '맞았어요. ' : '<b>정답 '+esc(q.a)+'</b>. ')
-                 +(q.why?esc(q.why):'');
-      if(!el.querySelector('.verdict')) el.appendChild(v);
-    }
-
-    function score(){
-      var n=Object.keys(solved).length, r=0;
-      for(var k in solved) if(solved[k]) r++;
-      var s=document.getElementById('qscore');
-      if(s) s.innerHTML='<span>푼 문제 '+n+' / 7</span><span><b>'+r+'</b> 맞음</span>';
-    }
-
-    function build(){
-      var html='<div class="quiz"><div class="qcore"><b>핵심</b>'+esc(Q.core)+'</div>';
-      Q.qs.forEach(function(q,i){
-        html+='<div class="qitem" data-i="'+i+'">'+
-          '<div class="qnum"><b>'+(i+1)+'</b><span>'+LABEL[q.t]+'</span></div>'+
-          (q.ctx?'<p class="qctx">'+esc(q.ctx)+'</p>':'')+
-          (q.lead?'<p class="qctx">'+esc(q.lead)+'</p>':'')+
-          '<p class="qq">'+esc(q.q)+'</p>'+
-          (q.hint?'<p class="qhint">힌트 · '+esc(q.hint)+'</p>':'');
-        if(q.t==='scene'||q.t==='choice'){
-          html+='<div class="opts">'+q.opts.map(function(o){
-            return '<button class="opt" type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join('')+'</div>';
-        } else if(q.t==='fill'){
-          html+='<div class="fillrow"><input type="text" placeholder="답을 쓰세요"><button type="button">확인</button></div>';
-        } else if(q.t==='order'){
-          html+='<div class="chips">'+q.words.map(function(w){
-            return '<button class="chip" type="button">'+esc(w)+'</button>';}).join('')+'</div>'+
-            '<div class="tray"></div><button class="showa" type="button">확인</button>';
-        } else {
-          html+='<button class="showa" type="button">정답 보기</button>';
-        }
-        html+='</div>';
-      });
-      html+='<div class="qscore" id="qscore"><span>푼 문제 0 / 7</span><span><b>0</b> 맞음</span></div></div>';
-      document.getElementById('quizbox').innerHTML=html;
-
-      document.getElementById('quizbox').addEventListener('click',function(e){
-        var item=e.target.closest('.qitem'); if(!item) return;
-        var i=+item.getAttribute('data-i'), q=Q.qs[i];
-
-        var o=e.target.closest('.opt');
-        if(o){
-          if(item.querySelector('.opt.ok')) return;
-          var ok=norm(o.getAttribute('data-v'))===norm(q.a);
-          [].forEach.call(item.querySelectorAll('.opt'),function(b){
-            if(norm(b.getAttribute('data-v'))===norm(q.a)) b.classList.add('ok');
-            else if(b===o) b.classList.add('no');
-          });
-          solved[i]=ok; verdict(item,ok,q); score(); return;
-        }
-        var chip=e.target.closest('.chip');
-        if(chip){ var tray=item.querySelector('.tray');
-          tray.textContent=(tray.textContent?tray.textContent+' ':'')+chip.textContent;
-          chip.classList.add('used'); return; }
-        var tray2=e.target.closest('.tray');
-        if(tray2){ tray2.textContent='';
-          [].forEach.call(item.querySelectorAll('.chip'),function(c){c.classList.remove('used')}); return; }
-        var b=e.target.closest('button');
-        if(!b) return;
-        if(q.t==='fill'){
-          var v=item.querySelector('input').value;
-          if(!v.trim()) return;
-          var ok2=norm(v)===norm(q.a);
-          solved[i]=ok2; verdict(item,ok2,q); score();
-        } else if(q.t==='order'){
-          var t=item.querySelector('.tray').textContent;
-          if(!t.trim()) return;
-          var ok3=norm(t)===norm(q.a);
-          solved[i]=ok3; verdict(item,ok3,q); score();
-        } else if(q.t==='analyze'){
-          if(solved[i]===undefined) solved[i]=true;
-          verdict(item,true,q,true); b.style.display='none'; score();
-        }
-      });
-    }
-
-    qopen.addEventListener('click',function(){
-      if(!opened){ build(); opened=true; qopen.textContent='연습문제 접기';
-        var bx=document.getElementById('quizbox');
-        if(bx.scrollIntoView) bx.scrollIntoView({behavior:'smooth',block:'start'}); }
-      else { var box=document.getElementById('quizbox');
-        var hide=box.style.display!=='none';
-        box.style.display=hide?'none':'block';
-        qopen.textContent=hide?'연습문제 풀기 (7문제)':'연습문제 접기'; }
-    });
-  }
-
-  var done=load();
-  var btn=document.getElementById('readbtn');
-  function paintBtn(){
-    var on=!!done[d.id];
-    btn.classList.toggle('on',on);
-    btn.setAttribute('aria-pressed',on?'true':'false');
-    btn.textContent=on?'✓ 읽었어':'다 읽었으면 눌러줘';
-    // 표정은 상태로: 읽었으면 신나고, 아직이면 평소
-    footImg.setAttribute('src','images/ch/'+(on?'happy_active':'default_active')+'.webp');
-    footImg.setAttribute('height',64);
-  }
-  btn.addEventListener('click',function(){
-    if(done[d.id]) delete done[d.id]; else done[d.id]=true;
-    save(done); paintBtn();
+  renderSteps(document.getElementById('v4root'), {
+    id: id, old: d.content, neu: extraData[id], quiz: quizData[id], lap: lap,
+    steps: Station.cardSteps(d).map(function(s){ return {name: s.name, sub: sub[s.name], hash: s.at.split('#')[1]}; }),
+    done: Station.cardDone(d),
+    words: 'scene/?l=' + id, game: 'lap/game' + id + '.html',
+    toon: t && {name: t.name, eps: eps.map(function(e){ return {ep: e, href: lap ? Station.href(id) : 'toon/' + t.slug + '/#ep' + e}; }),
+      cover: 'toon/' + t.slug + '/img/' + ('0' + eps[0]).slice(-2) + '-1.' + (t.slug === 'rhythm' ? 'webp' : 'jpg')},
+    next: next && {id: next.id, href: Station.href(next.id)},
+    again: document.getElementById('again'),
+    finish: function(){ Station.mark(id, true); paint(); }
   });
-  paintBtn();
 
-  document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowLeft'&&prev) location.href='card.html?id='+prev.id;
-    if(e.key==='ArrowRight'&&next) location.href='card.html?id='+next.id;
+  var MAIL = ['jongeek1', 'gmail.com'].join('@');
+  document.getElementById('askbtn').href = 'mailto:' + MAIL +
+    '?subject=' + encodeURIComponent('[못난이삼돌이 영문법] ' + d.title + ' 질문') +
+    '&body=' + encodeURIComponent('\n\n---\n' + d.title + '\n' + location.href);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft' && prev) location.href = Station.href(prev.id);
+    if (e.key === 'ArrowRight' && next) location.href = Station.href(next.id);
   });
 })();
 </script>

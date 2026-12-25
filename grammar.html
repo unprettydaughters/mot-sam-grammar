@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>영문법 전체 목록 — 못난이삼돌이 영문법</title>
-<meta name="description" content="못난이삼돌이 영문법 전체 목록. 하루 한 과씩, 번호를 누르면 읽은 과로 표시돼요.">
+<title>영문법 전체 노선 — 못난이삼돌이 영문법</title>
+<meta name="description" content="못난이삼돌이 영문법 전체 노선. 한 달이 노선 하나, 한 과가 역 하나예요. 56과를 차례대로 혼자 공부해요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="못난이삼돌이 영문법">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="영문법 전체 목록 — 못난이삼돌이 영문법">
-<meta property="og:description" content="못난이삼돌이 영문법 전체 목록. 하루 한 과씩, 번호를 누르면 읽은 과로 표시돼요.">
+<meta property="og:title" content="영문법 전체 노선 — 못난이삼돌이 영문법">
+<meta property="og:description" content="못난이삼돌이 영문법 전체 노선. 한 달이 노선 하나, 한 과가 역 하나예요. 56과를 차례대로 혼자 공부해요.">
 <meta property="og:url" content="https://unprettydaughters.github.io/mot-sam-grammar/grammar.html">
 <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
 <link rel="icon" type="image/png" href="icon-192.png?v=2" sizes="192x192">
@@ -20,7 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="station/station.css?v=20261225230000">
 <style>
   /* 토큰 — index.html과 같다 */
   :root{
@@ -43,7 +44,7 @@
     -webkit-font-smoothing:antialiased; word-break:keep-all; -webkit-text-size-adjust:100%;
   }
   a{color:inherit;text-decoration:none}
-  a:focus-visible,button:focus-visible,.mhead:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 
   /* 상단 메뉴 */
@@ -58,57 +59,38 @@
   .soon-badge{font-size:12px;font-weight:500;color:var(--ink-400);background:var(--cream-2);padding:2px 8px;border-radius:999px}
 
   /* 머리 */
-  .head{padding:48px 0 24px}
-  .kicker{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink-400);background:var(--cream-2);padding:5px 10px;border-radius:999px;margin-bottom:14px}
-  h1{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.25;color:var(--ink-900)}
-  .sub{font-size:16px;line-height:1.75;color:var(--ink-700);margin-top:10px}
+  .head{padding:56px 0 8px}
+  .head .go{margin-top:28px}
+  .mark-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+  .mark-row button{min-height:44px;padding:0;border:0;background:none;font:600 16px/1.4 var(--sans);color:var(--lav-600);cursor:pointer}
+  .mark-row button:hover{text-decoration:underline;text-underline-offset:5px}
+  .mark-row span{font-size:16px;line-height:1.6;color:var(--ink-500)}
 
-  /* 진도 */
-  .tile{background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
-  .tile-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .tile-label{font-size:14px;color:var(--ink-400)}
-  .tile-num{display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .tile-num b{font-size:20px;font-weight:600;color:var(--ink-900)}
-  .tile-num i{font-size:14px;font-style:normal;color:var(--ink-400)}
-  .bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden}
-  .bar>div{height:100%;border-radius:999px;background:var(--peach-face);width:0;transition:width .35s cubic-bezier(.4,0,.2,1)}
-  .next{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:16px;font-weight:600;color:var(--lav-600)}
+  /* 달 하나가 노선 하나 */
+  .month{padding:40px 0;border-bottom:1px solid var(--line);scroll-margin-top:65px}
+  .month header{all:unset;display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .month header .felt{flex:none;display:grid;place-items:center;width:84px;height:56px;border-radius:14px;font-weight:700;color:var(--ink-900)}
+  .month header .felt::after{inset:5px;border-radius:10px}
+  .month h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
+  .mtoon{margin-left:auto;display:flex;align-items:center;gap:10px;min-height:50px;font-size:15px;color:var(--ink-500)}
+  .mtoon img{flex:none;width:38px;height:50px;object-fit:cover;border-radius:6px;background:var(--cream-2)}
+  .mtoon:hover span{text-decoration:underline;text-underline-offset:4px}
+  .marking .row a{cursor:pointer}
+  .marking .row .stn{outline:2px dashed var(--lav-400);outline-offset:3px}
 
-  /* 달 묶음 */
-  section.month{padding-top:48px;scroll-margin-top:80px}
-  .mhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;margin-bottom:16px;cursor:pointer;user-select:none}
-  .mhead h2{font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink-900)}
-  .mhead .theme{font-size:14px;color:var(--ink-400)}
-  .mhead .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-400)}
-  .mhead .chev{font-size:12px;color:var(--ink-400);transition:transform .2s}
-  .grid{display:none;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-  .month.open .grid{display:grid}
-  .month.open .chev{transform:rotate(90deg)}
-  .lesson{display:flex;gap:14px;align-items:center;background:var(--cream-0);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 18px;color:var(--ink-900);transition:transform .2s,box-shadow .2s}
-  .lesson:hover{transform:translateY(-2px);box-shadow:var(--shadow-up)}
-  .num{flex:none;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;background:var(--cream-2);color:var(--ink-400);border:none;cursor:pointer;transition:background .2s,color .2s}
-  .num.done{background:var(--peach-face);color:#5C4708}
-  .lesson .t{display:block;font-size:16px;font-weight:500;line-height:1.5;margin-bottom:4px}
-  .lesson .g{display:block;font-size:12px;color:var(--ink-400)}
-  .lesson .g b{font-weight:600;color:var(--lav-600)}
-  /* 그 달 만화 한 편 — 달을 접어도 보인다 */
-  .mtoon{display:flex;align-items:center;gap:12px;min-height:44px;margin:-4px 0 16px;font-size:14px;color:var(--ink-700)}
-  .mtoon img{flex:none;width:36px;height:48px;object-fit:cover;border-radius:6px;background:var(--cream-2)}
-  .mtoon b{font-weight:600;color:var(--lav-600)}
+  footer{margin-top:40px;padding:28px 0 60px;font-size:14px;color:var(--ink-500)}
 
-  footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-400)}
-
-  @media (max-width:640px){
-    .head{padding:32px 0 20px}
-    section.month{padding-top:32px}
+  @media (max-width:760px){
+    .head{padding-top:36px}
+    .month{padding:32px 0}
+    .month header{flex-wrap:wrap;gap:12px 14px}
+    .month h2{flex:1;font-size:20px}
+    .mtoon{margin-left:0;width:100%}
   }
   @media (max-width:460px){.logo{font-size:0}.logo::before{content:"못삼영";font-size:16px}}@media (max-width:350px){header .wrap{padding:0 16px}.nav{gap:12px}header .menu{gap:12px}header .menu a{font-size:14px}}
   @media (max-width:480px){
     .menu{gap:16px}
     .soon-badge{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .bar>div{transition:none}
   }
 </style>
 </head>
@@ -129,120 +111,63 @@
 <main class="wrap">
 
   <section class="head">
-    <span class="kicker" id="kicker">하루 한 과씩</span>
-    <h1 id="title">영문법 전체 목록</h1>
-    <p class="sub">달을 누르면 과가 펼쳐져요. 번호를 누르면 읽은 과로 표시돼요.</p>
+    <h1 class="st-h">전체 노선</h1>
+    <p class="st-p" id="lead"></p>
+    <a class="go" id="next-link" href="card.html?id=1"></a>
+    <div class="mark-row"><button type="button" id="mark-btn" aria-pressed="false">끝낸 과 직접 표시하기</button><span id="mark-tip" aria-live="polite"></span></div>
   </section>
-
-  <div class="tile">
-    <div class="tile-row">
-      <span class="tile-label">나의 진도</span>
-      <span class="tile-num"><b id="done-count">00</b><i id="total-count">/ 56과</i></span>
-    </div>
-    <div class="bar"><div id="bar-fill"></div></div>
-    <a class="next" id="next-link" href="card.html?id=1">01과 이어 읽기 →</a>
-  </div>
 
   <div id="months"></div>
 
-  <footer>
-    <span>© 못난이삼돌이 · The Simplest Line</span>
-    <span>번호를 누르면 읽은 과로 표시돼요</span>
-  </footer>
+  <footer>© 못난이삼돌이 · The Simplest Line</footer>
 </main>
 
-<script src="data.js?v=20261108120000"></script>
-<script src="webtoon-data.js?v=20261121120000"></script>
-<script src="lap/lessons.js?v=20261121120000"></script>
+<script src="data.js?v=20261225230000"></script>
+<script src="webtoon-data.js?v=20261204090000"></script>
+<script src="lap/lessons.js?v=20261204180000"></script>
+<script src="scene/lessons.js?v=20261225200000"></script>
+<script src="station/station.js?v=20261225230000"></script>
 <script>
 (function(){
-  var KEY = 'samdol-grammar-done';   // index.html·card.html과 같은 자리에 저장한다
+  var $ = function(id){ return document.getElementById(id); }, esc = Station.esc, box = $('months');
+  var color = ['l', 'p', ''];   // 노랑은 끝낸 과에만 쓴다
 
-  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  var pad = function(n){ return String(n).padStart(2, '0'); };
-
-  function load(){
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; }
-  }
-  function save(d){
-    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e){}
-  }
-  var done = load();
-  // 한 바퀴가 있는 과는 만화부터(lap/), 없는 과는 카드
-  var lapOf = function(id){ return typeof lapLessons !== 'undefined' && lapLessons.indexOf(id) >= 0; };
-  var hrefOf = function(id){ return lapOf(id) ? 'lap/#l' + id + '-webtoon' : 'card.html?id=' + id; };
-  var toonOf = function(m){ return (typeof shelfToons !== 'undefined' && shelfToons.filter(function(t){ return t.month === m && t.slug; })[0]) || null; };
-
-  var months = [];
-  grammarData.forEach(function(d){ if (months.indexOf(d.month) === -1) months.push(d.month); });
-
-  document.getElementById('months').innerHTML = months.map(function(m){
-    var items = grammarData.filter(function(d){ return d.month === m; });
-    var meta = monthMeta[m] || { label: 'MONTH ' + m, theme: '' };
-    // 그 달 첫 과에 한 바퀴가 있으면 만화 줄도 한 바퀴로(만화만 보고 끝나지 않게, 11/21 종익)
-    var t = toonOf(m), lap0 = t && lapOf(items[0].id);
-    return '<section class="month" id="month-' + m + '">' +
-      '<div class="mhead" role="button" tabindex="0" aria-label="' + esc(meta.label) + ' 열고 닫기"><h2>' + esc(meta.label) + '</h2>' +
-      '<span class="theme">' + esc(meta.theme) + '</span>' +
-      '<span class="count">' + items.length + '과</span>' +
-      '<span class="chev">▸</span></div>' +
-      (t ? '<a class="mtoon" href="' + (lap0 ? hrefOf(items[0].id) : 'toon/' + t.slug + '/') + '"><img src="toon/' + t.slug + '/cover.webp" alt="" width="36" height="48" loading="lazy">' +
-        '<span>이 달의 만화 <b>「' + esc(t.title) + '」</b> · ' + (lap0 ? items[0].id + '과부터 →' : t.eps + '화 →') + '</span></a>' : '') +
-      '<div class="grid">' + items.map(function(d){
-        var n = pad(d.id);
-        return '<a class="lesson" href="' + hrefOf(d.id) + '">' +
-          '<button class="num" type="button" data-id="' + d.id + '" aria-label="' + n + '과 읽음 표시">' + n + '</button>' +
-          '<span><span class="t">' + esc(d.title) + '</span>' +
-          '<span class="g">' + (lapOf(d.id) ? '<b>만화부터</b> · ' : '') + d.tags.map(esc).join(' · ') + '</span></span></a>';
+  box.innerHTML = Object.keys(monthMeta).map(function(m, i){
+    var L = grammarData.filter(function(d){ return d.month === +m; }), t = shelfToons.filter(function(t){ return t.month === +m && t.slug; })[0];
+    // 그 달 첫 과에 한 바퀴가 있으면 만화도 한 바퀴로 연다(만화만 보고 끝나지 않게, 11/21 종익)
+    return '<section class="month" id="month-' + m + '"><header><span class="felt ' + color[i % 3] + '">' + m + '달</span><h2>' + esc(monthMeta[m].theme) + '</h2>' +
+      (t ? '<a class="mtoon" href="' + (Station.isLap(L[0].id) ? Station.href(L[0].id) : 'toon/' + t.slug + '/') + '"><img src="toon/' + t.slug + '/cover.webp" alt="" width="38" height="50" loading="lazy"><span>만화 「' + esc(t.title) + '」</span></a>' : '') +
+      '</header><div class="row">' + L.map(function(d){
+        return '<a href="' + Station.href(d.id) + '" data-id="' + d.id + '"><span class="stn">' + d.id + '</span><span>' + esc(Station.title(d)) + '</span></a>';
       }).join('') + '</div></section>';
   }).join('');
 
-  // 카드 화면 「전체 목록 보기」는 grammar.html#month-N 으로 온다 — 그 달을 펼쳐 둔다
-  var hashTarget = document.getElementById(location.hash.slice(1));
-  if (hashTarget && hashTarget.classList.contains('month')) hashTarget.classList.add('open');
-
   function paint(){
-    var total = grammarData.length;
-    var count = grammarData.filter(function(d){ return done[d.id]; }).length;
-    document.getElementById('kicker').textContent = total + '과 · 하루 한 과씩';
-    document.getElementById('total-count').textContent = '/ ' + total + '과';
-    document.getElementById('done-count').textContent = pad(count);
-    document.getElementById('bar-fill').style.width = Math.round(count / total * 100) + '%';
-
-    var btns = document.querySelectorAll('.num');
-    for (var i = 0; i < btns.length; i++){
-      var on = !!done[btns[i].getAttribute('data-id')];
-      btns[i].classList.toggle('done', on);
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-
-    var next = grammarData.find(function(d){ return !done[d.id]; }) || grammarData[0];
-    var nl = document.getElementById('next-link');
-    nl.href = hrefOf(next.id);
-    nl.textContent = pad(next.id) + (lapOf(next.id) ? '과 만화부터 보기 →' : '과 이어 읽기 →');
+    var n = Station.count(), next = Station.next(), d = next || grammarData[0];
+    $('lead').textContent = '한 달이 노선 하나, 한 과가 역 하나예요. ' + (!n ? '역을 누르면 그 과가 열려요.' : next ? '노란 역은 끝낸 과예요. 지금 ' + d.id + '과에 있어요.' : '56과를 다 지나왔어요.');
+    $('next-link').href = Station.href(d.id);
+    $('next-link').textContent = next ? d.id + '과 ' + (n ? '이어서 하기' : '시작하기') : '1과부터 다시 하기';
+    [].forEach.call(box.querySelectorAll('[data-id]'), function(a){ a.firstChild.className = Station.stn(grammarData[a.dataset.id - 1], next && next.id); });
   }
 
-  document.getElementById('months').addEventListener('click', function(e){
-    var b = e.target.closest('.num');
-    if (b){
-      e.preventDefault();
-      var id = b.getAttribute('data-id');
-      if (done[id]) delete done[id]; else done[id] = true;
-      save(done);
-      paint();
-      return;
-    }
-    var mh = e.target.closest('.mhead');
-    if (mh) mh.closest('.month').classList.toggle('open');
+  // 다른 폰이나 책으로 먼저 공부한 사람이 끝낸 과를 손으로 칠한다
+  $('mark-btn').addEventListener('click', function(){
+    var on = document.body.classList.toggle('marking');
+    this.setAttribute('aria-pressed', on);
+    this.textContent = on ? '표시 끝내기' : '끝낸 과 직접 표시하기';
+    $('mark-tip').textContent = on ? '역을 누르면 노랗게 바뀌고, 다시 누르면 돌아와요.' : '';
   });
-  document.getElementById('months').addEventListener('keydown', function(e){
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    var mh = e.target.closest('.mhead');
-    if (mh && e.target === mh){ e.preventDefault(); mh.closest('.month').classList.toggle('open'); }
+  box.addEventListener('click', function(e){
+    var a = e.target.closest('[data-id]');
+    if (!a || !document.body.classList.contains('marking')) return;
+    e.preventDefault();
+    Station.mark(a.dataset.id, !Station.isDone(a.dataset.id)); paint();
   });
-
   paint();
+
+  // 과 화면 「전체 노선 보기」는 grammar.html#month-N 으로 온다
+  var h = /^#month-\d+$/.test(location.hash) && document.querySelector(location.hash);
+  if (h) h.scrollIntoView();
 })();
 </script>
 </body>
