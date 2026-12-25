@@ -52,11 +52,11 @@ scene('rain', 'It|is going to|rain', '비가|거야|올', () => {
 });
 scene('win', 'Now we|are going to|win', '이제 우리는|거야|이길', () => {
   const m = new Kid('m', 10).run(1.8).halt(), T = m.now - .7, X = m.x + 12; m.last = 'stop'; m.act('hooray', 1).still(2); const P = [[0, 96], [T + .9, X - 122]];
-  const s = new Kid('s', X - 214).walk(X - 86), S = s.now;
+  const s = new Kid('s', X - 86 - 68 * (T + 1.1)).walk(X - 86), S = s.now;
   s.act('clap', 1.6).still(4);
   return { on: [.3, 1, T], len: Math.max(T + 3.6, S + 1.6), still: T + 1.6, draw(g, t, W, H) {
     const cx = Math.min(m.X(t) + 30, X - 22); camera(g, W, H, t, [[0, 1.18, cx, 180]]); for (let i = 0; i < 5; i++) prop(g, 'tree', 60 + i * 130, G0 - 14, 92 + (i * 31) % 24);
-    g.fillStyle = 'rgba(255,255,255,.9)'; for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) if ((r + i) % 2) g.fillRect(X - 14 + r * 7 - i * 1.2, G0 - 6 + i * 6, 7, 6); prop(g, 'stake', X + 16, G0 - 6, 104, { rot: t > T ? Math.sin(t * 9) * .05 : 0 });
+    g.fillStyle = 'rgba(255,255,255,.9)'; for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) if ((r + i) % 2) g.fillRect(X - 14 + r * 7 - i * 1.2, G0 - 6 + i * 6, 7, 6); prop(g, 'stake', X + 34, G0 - 6, 104, { rot: t > T ? Math.sin(t * 9) * .05 : 0 });
     dog(g, t, P, 38); s.draw(g, t, { y: G0 + 10 }); m.draw(g, t);
     for (let i = 0; i < 34; i++) { const p = span(t, T + .35 + ((i * 7) % 11) * .05, T + 2.6 + (i * 5) % 7 * .12); if (p <= 0 || p >= 1) continue; const x = X - 10 + ((i * 47) % 150 - 75) * out(p * 2), y = 150 + (i * 31) % 30 - (52 + (i * 17) % 34) * Math.sin(Math.min(1, p * 2.4) * Math.PI / 2) + 170 * p * p; A(g, 1 - span(p, .8, 1), () => { g.translate(x, y); g.rotate(i + t * 5); g.fillStyle = ['#E26D5A', '#F2B84B', '#7A68AE', '#7DB24A'][i % 4]; g.fillRect(-3, -2, 6, 4); }); }
   } };
@@ -65,10 +65,10 @@ scene('win', 'Now we|are going to|win', '이제 우리는|거야|이길', () => 
 /* ── 15과 ── */
 scene('happy', 'I|was|very happy', '나는|했어|아주 행복', () => {
   const m = new Kid('m', 214).still(1).into('hooray', 1.2), a = m.at.hooray - .9; m.leave().act('hug', 1.2).still(2);
-  const s = new Kid('s', 118).still(.2).act('clap', .3).until(a + .6).act('clap', 2).still(3);
+  const s = new Kid('s', 118).still(.2).into('look', a - .9).leave().until(a + .6).act('clap', 2).still(3);
   return { on: [.3, a - .2, a + .4], len: a + 4.6, still: a + .9, cam: [[0, 1.2, 200, 182]], draw(g, t) {
     for (const [x, h, d] of [[60, 34, .5], [92, 26, .9], [158, 30, .3], [262, 32, .2], [292, 40, .6], [330, 30, 1], [350, 24, .4], [276, 24, 1.2]]) { const k = back(span(t, a + d, a + d + .5)); if (k > .02) prop(g, 'flower', x, G0 + (x * 7) % 16 - 4, h * k, { rot: Math.sin(t * 3 + x) * .07 }); }
-    s.draw(g, t); m.draw(g, t); const p = smooth(span(t, .3, 1.1)); if (t < a + .1) prop(g, 'gift', lerp(136, 172, p), G0 - 2 + (p < 1 ? -30 * Math.sin(Math.PI * p) : 0), 36, { sh: 1 }); else prop(g, 'gift', 172, G0 - 2, 36, { sh: 1 });
+    s.draw(g, t); m.draw(g, t); const p = span(t, .35, a - .1); prop(g, 'gift', 168, G0 - 2, 38, { sh: 1, rot: Math.sin(t * 22) * .07 * Math.sin(Math.PI * p) }); sparkle(g, t, .4, 168, G0 - 22, 34, 8);
     hearts(g, t, a + .5, 214, 128, 7, 30); sparkle(g, t, a + .2, 214, 150, 66, 12);
   } };
 });
@@ -115,7 +115,7 @@ scene('meet', 'I|have met|her', '나는|만난 적 있다|그 애를', () => {
 scene('haveto', 'You|have to|come alone', '너는|해야 한다|혼자 와야', () => {
   const s = new Kid('s', 20).walk(196, { rate: .62 }), a = s.now; s.act('worry', .9).act('dunno', .4).still(2);
   return { on: [.4, 1.7, 3], len: a + 3.4, still: 2.6, cam: [[0, 1.2, 190, 180], [a, 1.36, 196, 188]], draw(g, t) {
-    const x = s.X(t), w = t < a - .3, b = Math.abs(Math.sin(t * 6.2)) * (w ? 2 : 0), f = smooth(span(t, a - .75, a - .2)); prop(g, 'bag', x - 27 * (1 - f) - 0 * f, G0 - 26 + b + 2 * f, lerp(72, 78, f), { rot: lerp(-.16, 0, f) + (w ? Math.sin(t * 6.2) * .03 : 0) }); s.draw(g, t, { up: b * .4, rot: .05 * (1 - f) });
+    const x = s.X(t), w = t < a - .3, b = Math.abs(Math.sin(t * 6.2)) * (w ? 2 : 0), f = smooth(span(t, a - .75, a - .2)); prop(g, 'pack', x - 23 * (1 - f), G0 - 20 + b, lerp(62, 70, f), { sx: lerp(.78, 1.12, f), rot: lerp(-.12, 0, f) + (w ? Math.sin(t * 6.2) * .03 : 0) }); s.draw(g, t, { up: b * .4, rot: .05 * (1 - f) });
     g.strokeStyle = '#A07CC0'; g.lineWidth = 5.4; g.lineCap = 'round'; if (f < .5) { g.beginPath(); g.moveTo(x - 9, G0 - 50 + b); g.quadraticCurveTo(x + 8, G0 - 47 + b, x + 7, G0 - 30 + b); g.stroke(); } else for (const q of [-1, 1]) { g.beginPath(); g.moveTo(x + q * 15, G0 - 49); g.quadraticCurveTo(x + q * 14, G0 - 38, x + q * 17, G0 - 27); g.stroke(); }
     for (let i = 0; i < 2; i++) { const p = (t * .8 + i * .5) % 1; A(g, (w ? 1 : .4) * Math.sin(p * Math.PI), () => { g.fillStyle = '#7FB7E0'; g.beginPath(); g.ellipse(x + 20 + p * 8, G0 - 74 - 6 * p + 14 * p * p, 2.2, 3.4, -.5, 0, 7); g.fill(); }); }
   } };

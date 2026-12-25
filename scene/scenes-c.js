@@ -61,7 +61,7 @@ scene('remember', 'I|remember|locking it', '나는|기억난다|잠근 것이', 
 
 /* ── 27과 ── */
 scene('for', 'This|is|for you', '이건|야|네 거', () => {
-  const sh = 'm_hug', m = new Kid('m', 140); m.put(sh, [...R(60, 84), ...R(83, 55)]); m.put(sh, R(54, 33), { mix: 0 }); const T = m.now; for (let i = 0; i < 6; i++) m.put(sh, [...R(32, 20), ...R(21, 33)], { mix: 0 });
+  const sh = 'm_hug', m = new Kid('m', 140, -1); m.put(sh, [...R(60, 84), ...R(83, 55)]); m.put(sh, R(54, 33), { mix: 0 }); const T = m.now; for (let i = 0; i < 6; i++) m.put(sh, [...R(32, 20), ...R(21, 33)], { mix: 0 });
   const s = new Kid('s', 268, -1).still(.6).into('look', T - .4).leave().act('clap', 2).still(2);
   return { on: [.4, T - .1, T + .7], len: T + 4, still: T + 1.3, cam: [[0, 1.22, 200, 182], [T + .5, 1.32, 206, 186]], draw(g, t) {
     const c = smooth(span(t, T - .5, T)); s.draw(g, t); m.draw(g, t); prop(g, 'gift', lerp(141, 154, c), lerp(G0 - 34, G0 - 47, c), 34); if (t < T + .1) m.hands(g, t);
@@ -114,10 +114,15 @@ scene('on', 'The book|is on|the table', '책이|위에 있다|탁자', () => {
 
 /* ── 31과 ── */
 scene('off', 'get|off|the bus', '내린다|에서|버스', () => {
-  const T = 1.9, D = 168, s = new Kid('s', D, -1); s.put('s_look', Array(Math.round(T * FPS)).fill(20), { mix: 0 }); s.walk(78); const E = s.now; s.wave(1).still(2);
+  const T = 1.9, D = 168, s = new Kid('s', D, -1); s.still(T).walk(78); const E = s.now; s.wave(1).still(2);
   return { on: [T - .2, T + .6, T + 1.4], len: E + 2.6, still: T + 1, cam: [[0, 1.12, 200, 178], [T, 1.12, 200, 178], [E, 1.2, 184, 182]], draw(g, t) {
-    const px = PROP.bus[0] / PROP.bus[1], h = 132, w = h * px, door0 = .315, bx = key(t, [[0, -190], [1.45, D - w * door0 + 0]], (v) => out(v)) + 460 * Math.pow(span(t, E - .5, E + 2), 2), mv = t < 1.4 || t > E - .5, j = mv ? Math.sin(t * 30) * .8 : 0; prop(g, 'bus', bx, G0 - 2 + j, h, { sh: 1 });
-    if (t > 1.5) { const st = span(t, T + .05, T + .5); A(g, span(t, 1.5, T), () => s.draw(g, t, { y: G0 - 17 * (1 - smooth(st)), s: lerp(.86, 1, smooth(st)) })); }
+    const px = PROP.bus[0] / PROP.bus[1], h = 132, w = h * px, door0 = .212, bx = key(t, [[0, -190], [1.45, D - w * door0 + 0]], (v) => out(v)) + 460 * Math.pow(span(t, E - .5, E + 2), 2), mv = t < 1.4 || t > E - .5, j = mv ? Math.sin(t * 30) * .8 : 0; prop(g, 'bus', bx, G0 - 2 + j, h, { sh: 1 });
+    const dw = w * 56 / 340, dh = h * 93 / 193, dx = bx + w * (214 / 340 - .5), dy = G0 - 2 - h + j + h * 28 / 193, op = smooth(span(t, 1.45, 1.8)) * (1 - smooth(span(t, E - .95, E - .6))), st = span(t, T + .05, T + .6), e = smooth(st);
+    if (op > .01) {   // 문이 옆으로 접히고, 안에 서 있던 삼돌이가 보인다
+      g.save(); g.beginPath(); g.roundRect(dx, dy, dw, dh, 5); g.clip(); const q = g.createLinearGradient(0, dy, 0, dy + dh); q.addColorStop(0, '#FBE3A6'); q.addColorStop(1, '#D19A4A'); g.fillStyle = '#6B4A2E'; g.fillRect(dx, dy, dw, dh); g.fillStyle = q; g.fillRect(dx + 2.5, dy + 2.5, dw - 5, dh - 4); if (st <= 0) s.draw(g, t, { y: dy + dh - 2, s: .68, noShadow: 1 }); g.restore();
+      const I = IMG.bus, ix = I.width / 340, iy = I.height / 193; g.drawImage(I, 214 * ix, 28 * iy, 56 * ix, 93 * iy, dx - dw * .24 * op, dy, dw * (1 - op * .72), dh);
+    }
+    if (st > 0) s.draw(g, t, { y: lerp(dy + dh - 2, G0, e) - 9 * Math.sin(Math.PI * st), s: lerp(.68, 1, e), noShadow: st < .8 });
     arrow(g, D - 8, G0 + 22, 92, G0 + 22, smooth(span(t, T + .1, E - .4)), { a: 1 - span(t, E + .4, E + .9) });
   } };
 });

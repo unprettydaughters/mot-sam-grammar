@@ -38,7 +38,7 @@ canvas{display:block;width:100%;height:100%}
 .ctl .main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ctl button:disabled{opacity:.35;cursor:default}
 @media(max-width:360px){.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}}
-.words{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.words{display:grid;gap:12px;margin-top:18px}.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.row p{width:100%;text-align:center;color:var(--mute);font-size:14px;line-height:1.4}
 .words button{min-height:44px;padding:0 18px;border-radius:999px;background:var(--block);color:var(--ink);font-weight:700}
 #err{color:var(--red);font-size:14px;text-align:center;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.en span{transition:none}}
@@ -59,13 +59,13 @@ canvas{display:block;width:100%;height:100%}
 <div class="words" id="words"></div>
 <p id="err" role="status"></p>
 </main>
-<script src="meta.js"></script>
-<script src="lessons.js"></script>
-<script src="uses.js"></script>
-<script src="engine.js"></script>
-<script src="scenes-a.js"></script>
-<script src="scenes-b.js"></script>
-<script src="scenes-c.js"></script>
+<script src="meta.js?v=1226"></script>
+<script src="lessons.js?v=1226"></script>
+<script src="uses.js?v=1226"></script>
+<script src="engine.js?v=1226"></script>
+<script src="scenes-a.js?v=1226"></script>
+<script src="scenes-b.js?v=1226"></script>
+<script src="scenes-c.js?v=1226"></script>
 <script>
 {
   const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search), one = +Q.get('l'), cv = $('#cv'), g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,17 +81,18 @@ canvas{display:block;width:100%;height:100%}
   };
   const loop = (now) => { if (S && run && seen) { t += Math.min(now - last, 60) / 1000 * rate; if (t >= S.len) t = 0; show(); } last = now; requestAnimationFrame(loop); };
   const open = async (w) => {
-    id = w; const my = ++turn, L = LESSON[les], i = L.indexOf(w), N = SCENES[w](); S = null; $('#wait').hidden = false; $('#err').textContent = '';
+    id = w; const my = ++turn, L = LESSON[les], i = L.indexOf(w), N = SCENES[w](), G = AGAIN[les]?.[w]; if (G) { N.en = G[0].split('|'); N.ko = G[1].split('|'); if (G[2]) N.on = G[2].map((x) => Number.isInteger(x) ? N.on[x] : x); } S = null; $('#wait').hidden = false; $('#err').textContent = '';
     $('#en').replaceChildren(...N.en.map((e, k) => { const s = document.createElement('span'), m = document.createElement('small'); s.lang = 'en'; m.lang = 'ko'; s.textContent = e; m.textContent = N.ko[k]; s.append(m); return s; }));
     $('#mean').replaceChildren(Object.assign(document.createElement('b'), { textContent: WORD[w][0], lang: 'en' }), ' ' + WORD[w][1]); cv.setAttribute('aria-label', N.en.join(' ') + ' 장면');
-    [...$('#words').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); $('#prev').disabled = $('#next').disabled = L.length < 2; fit();
+    $('#words').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.w === w)); $('#prev').disabled = $('#next').disabled = L.length < 2; fit();
     try { await Promise.all(USES[w].map(load)); } catch (e) { if (my === turn) $('#err').textContent = '그림을 못 가져왔어요. 단어를 다시 눌러 주세요.'; return; }
     if (my !== turn) return; const nx = L[(i + 1) % L.length]; trim([...USES[w], ...USES[nx]]); S = N; t = 0; $('#wait').hidden = true; show(); USES[nx].forEach((n) => load(n).catch(() => {}));
   };
   const lesson = (n) => {
     les = n; const m = Math.ceil(n / 8); [...$('#months').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === m));
     $('#les').replaceChildren(...Array.from({ length: 8 }, (_, i) => { const k = (m - 1) * 8 + i + 1, b = document.createElement('button'); b.textContent = k + '과'; b.disabled = !LESSON[k].length; b.setAttribute('aria-pressed', k === n); b.onclick = () => lesson(k); return b; }));
-    $('#words').replaceChildren(...LESSON[n].map((w) => { const b = document.createElement('button'); b.textContent = WORD[w][0]; b.lang = 'en'; b.dataset.w = w; b.onclick = () => open(w); return b; })); open(LESSON[n][0]);
+    const k = AGAIN_N[n], row = (name, L) => { const d = document.createElement('div'), p = document.createElement('p'); d.className = 'row'; p.textContent = name; d.append(p, ...L.map((w) => { const b = document.createElement('button'); b.textContent = WORD[w][0]; b.lang = 'en'; b.dataset.w = w; b.onclick = () => open(w); return b; })); return d; };
+    $('#words').replaceChildren(...[k && row('다시 보기', LESSON[n].slice(0, k)), LESSON[n].length > k && row('새 단어', LESSON[n].slice(k))].filter(Boolean)); open(LESSON[n][0]);
   };
   /* 과 화면 안에 끼워 쓸 때(?l=5) 틀의 키를 내용에 맞춘다 */
   const fit = () => { if (one) try { frameElement.style.height = document.querySelector('main').offsetHeight + 'px'; } catch (e) {} };

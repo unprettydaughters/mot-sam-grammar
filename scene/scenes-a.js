@@ -114,8 +114,8 @@ scene('hide', 'She|hides', '그 애는|숨는다', () => {
   const m = new Kid('m', 148).still(.3).walk(268); const T = m.now; m.still(8);
   const s = new Kid('s', 10); s.freeze || 0; s.x = 10; s.put('s_walk', Array(Math.round((T - .2) * FPS)).fill(0), { mix: 0, scale: 0 }); s.x = -10; s.last = 'walk'; s.walk(128).act('look', .5).act('dunno', 1.2).still(2);
   return { on: [.25, T - .5], len: s.now - 1, still: s.at.dunno + .8, cam: [[0, 1.2, 200, 182]], draw(g, t) {
-    const pk = smooth(span(t, s.at.dunno, s.at.dunno + .35)) * (1 - smooth(span(t, s.at.dunno + 1.3, s.at.dunno + 1.6))); m.draw(g, t, { up: t > T ? 13 - 44 * pk : 13 * span(t, T - .8, T) });
-    const q = Math.sin(t * 30) * .05 * (Math.max(0, 1 - Math.abs(t - T + .4) * 3) + pk * .25); for (const [x, y, h] of [[214, 0, 74], [322, 0, 76], [240, 2, 100], [296, 2, 102], [268, 4, 104], [226, 12, 66], [310, 12, 66], [254, 14, 80], [284, 14, 82], [269, 20, 62], [246, 19, 50], [292, 19, 50]]) prop(g, 'tuft', x, G0 + y, h, { rot: q * (x > 268 ? 1 : -1), sx: 1.15 });
+    const pk = smooth(span(t, s.at.dunno, s.at.dunno + .35)) * (1 - smooth(span(t, s.at.dunno + 1.3, s.at.dunno + 1.6))); g.save(); g.beginPath(); g.rect(-300, -300, 1200, 300 + G0 + 6); g.clip(); m.draw(g, t, { up: t > T ? 24 - 68 * pk : 24 * smooth(span(t, T - .5, T)) }); g.restore();
+    const q = Math.sin(t * 30) * .05 * (Math.max(0, 1 - Math.abs(t - T + .4) * 3) + pk * .25); for (const [x, y, h] of [[252, -2, 104], [286, -2, 104], [269, -3, 112], [214, 0, 74], [322, 0, 76], [240, 2, 100], [296, 2, 102], [268, 4, 104], [226, 12, 66], [310, 12, 66], [254, 14, 80], [284, 14, 82], [269, 20, 62], [246, 19, 50], [292, 19, 50]]) prop(g, 'tuft', x, G0 + y, h, { rot: q * (x > 268 ? 1 : -1), sx: 1.15 });
     s.draw(g, t);
   } };
 });
