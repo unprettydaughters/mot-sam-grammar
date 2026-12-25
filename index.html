@@ -166,7 +166,13 @@
   .intro-player.playing .intro-play{display:none}
   .intro-play.under-title svg{position:absolute;left:50%;top:79%;translate:-50% -50%}   /* 현재완료 · be동사 첫 장면은 가운데에 제목이 있어서 단추를 다리 쪽으로 */
   /* 게임 — 그림 둘은 게임 시험 때 찍은 화면(첫 화면 · 문장 채운 화면) */
-  .game{display:flex;align-items:center;gap:48px;margin-top:64px}
+  .game{display:flex;flex-wrap:wrap;align-items:center;gap:32px 48px;margin-top:64px}
+  .film{flex:none;width:100%;padding:18px}
+  .film div{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:var(--ink-900)}
+  .film video{display:block;width:100%;height:100%;object-fit:cover}
+  .film button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:var(--cream-0);cursor:pointer}
+  .film svg{width:18px;height:18px;fill:var(--ink-900)}
+  .film .p,.film.off .s{display:none}.film.off .p{display:block}
   .game-text{flex:1;min-width:0}
   .game .go{margin-top:24px}
   .game-shots{flex:none;display:flex;gap:16px;width:440px;max-width:100%;padding:18px}
@@ -201,7 +207,8 @@
     .three b,.three figcaption{margin-top:10px;font-size:14px}
     .intro-play svg{width:48px;height:48px;padding:13px 11px 13px 15px}   /* 폰에선 영상 셋이라 칸이 좁다 */
     .intro-play.under-title svg{top:85%}   /* 좁은 칸에선 단추가 제목 둘째 줄을 덮어서 더 아래로 */
-    .game{flex-direction:column;align-items:stretch;gap:24px;margin-top:48px}
+    .game{flex-flow:column;align-items:stretch;gap:24px;margin-top:48px}
+    .film{padding:12px}.film div{border-radius:10px}
     .game-shots{width:100%;gap:12px}
     .stats{margin-top:48px}
   }
@@ -338,6 +345,12 @@
     <div class="three" id="toon-grid"></div>
 
     <div class="game">
+      <div class="film felt p off"><div>
+        <video muted loop playsinline preload="none" poster="images/game/forest-film-poster.webp" aria-label="못난이와 삼돌이가 숲길을 걷다가 손을 흔드는 영상. 소리는 없어요">
+          <source src="images/game/forest-film.mp4" type="video/mp4">
+        </video>
+        <button type="button" aria-label="영상 틀기"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15L19.5 12z"/><path class="s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      </div></div>
       <div class="game-text">
         <h3>못난이와 삼돌이의 숲</h3>
         <p class="sub">낱말을 이어 영어 문장을 만들면, 숲이 그 문장대로 움직이는 게임이에요. 순서가 바뀌면 일도 뒤집혀요. 1과부터 32과까지 있어요.</p>
@@ -381,6 +394,19 @@
       v.load();   // 다시 첫 장면(포스터)으로
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  // 숲 게임 영상은 소리가 없어서 화면에 보일 때 저절로 돈다. 「움직임 줄이기」를 켠 사람에게는 눌러야 돈다
+  var box = document.querySelector('.film'), v = box.querySelector('video'), b = box.querySelector('button'), held = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  v.muted = true;
+  function paint(){ box.classList.toggle('off', v.paused); b.setAttribute('aria-label', v.paused ? '영상 틀기' : '영상 멈추기'); }
+  function go(){ var p = v.play(); if (p && p.catch) p.catch(paint); }
+  v.addEventListener('play', paint); v.addEventListener('pause', paint);
+  b.addEventListener('click', function(){ held = !v.paused; if (held) v.pause(); else go(); });
+  new IntersectionObserver(function(e){ if (!e[e.length - 1].isIntersecting) v.pause(); else if (!held) go(); }, { threshold: .3 }).observe(box);
 })();
 </script>
 
