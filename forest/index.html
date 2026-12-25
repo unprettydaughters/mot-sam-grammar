@@ -6331,6 +6331,1997 @@ LESSONS.push({
 Object.assign(FURN,{flag32:furn19(SPR25.flag,"공연 깃발"),note32:{name:"음표 장식",foot:[1,1],draw:fw=>{const o=mk(fw,14),x=o.x;R(x,"#7C6BAE",9,1,2,10);R(x,"#7C6BAE",11,1,3,2);blob(x,7,11,3,2.4,["#9a8ace","#7C6BAE","#5a4a8a"]);return outline(o,"#2a2040")}},
   guitar32:{name:"기타",foot:[1,1],draw:fw=>{const o=mk(fw,22);o.x.drawImage(SPR25.guitar,(fw-SPR25.guitar.width)>>1,0);return o}}});
 
+/* ── 33~56과가 같이 쓰는 그림 무대 ──
+   설계: /mnt/project-files/숲게임-33-56/게임-설계.md. 놓을 문장 · 친구 영어 대사는 기준 목록(사이트 data.js · extra.js · quiz.js · 만화)에 글자 그대로 있는 것만.
+   풀이는 25과 표(parse25)를 그대로 쓴다. rows 한 줄 = 영어: [한국말, 장면, 틀림(1)이면 빨강].
+   장면은 그림 하나(PIC33)를 부른다. 틀린 전치사를 놓으면 그 전치사의 그림이 그대로 나온다 — 그래서 무엇이 달라졌는지 눈으로 보인다. */
+
+/* 낱말 칸 이름은 과마다 따로 둔다(앞 과의 칸 이름을 덮지 않게) */
+const LAB33={};
+function words33(no,o){LAB33[no]={};for(const[k,[ko,g,v]]of Object.entries(o)){LAB33[no][k]=g;if(!WORD[k])WORD[k]={ko,g,v,t:"w33"}}}
+function groups33(ws){const L=LAB33[LESSON.no]||{};return ws.map((w,i)=>{const d=WORD[w]||{};const lab=L[w]||d.g25||d.g||"?";return{lab,i:[i],cargo:/무엇|곳|기준|누구|때|하는 일|까닭|걸림돌/.test(lab)?1:0}})}
+
+/* ── 그림 ── */
+Object.assign(SPR25,(()=>{
+  const S={};let o,x;const D="#3d2616";
+  o=mk(26,12);x=o.x;for(let i=0;i<5;i++){R(x,"#c99560",1+i*5,0,3,12);R(x,"#e0b07a",1+i*5,0,3,1)}R(x,"#a8703f",0,3,26,2);R(x,"#a8703f",0,8,26,2);S.fence=outline(o,D).c;
+  o=mk(12,9);x=o.x;blob(x,5,6,4.5,3,["#f0a050","#e08a30","#c06a20"]);blob(x,9,3,2.6,2.6,["#f0a050","#e08a30","#c06a20"]);R(x,"#e08a30",7,0,1,2);R(x,"#e08a30",10,0,1,2);R(x,"#3d2616",8,3,1,1);R(x,"#3d2616",10,3,1,1);R(x,"#e08a30",0,2,1,4);S.cat=outline(o,"#5a3010").c;
+  o=mk(14,3);x=o.x;R(x,"#f2c94a",2,0,10,3);R(x,"#fbe0c8",12,0,1,3);R(x,"#3d3a4a",13,1,1,1);R(x,"#f4acc8",0,0,2,3);S.pencil=outline(o,"#5a4a3a").c;
+  o=mk(12,14);x=o.x;R(x,"#fffdf8",0,0,12,14);for(let i=0;i<4;i++)R(x,"#d8d0c0",2,3+i*3,8,1);S.paper=outline(o,"#8a8478").c;
+  o=mk(34,22);x=o.x;blob(x,17,14,16.5,12,["#8a8478","#6e695f","#55514a"]);blob(x,17,17,7,7,["#1a1a22","#1a1a22","#1a1a22"]);R(x,"#1a1a22",10,17,14,5);S.cave=outline(o,"#2a2822").c;
+  o=mk(30,16);x=o.x;for(let i=0;i<8;i++)R(x,"#c84a3a",i*2,7-i,30-i*4,1);R(x,"#c84a3a",0,8,30,2);R(x,"#e8d8b8",3,10,24,6);R(x,"#7a5a3a",13,11,4,5);S.house=outline(o,D).c;
+  o=mk(16,5);x=o.x;blob(x,8,2.5,7.5,2.4,["#2a1a10","#2a1a10","#1a1008"]);S.hole=o.c;
+  o=mk(7,7);x=o.x;blob(x,3.5,3.5,3.2,3.2,["#fffdf8","#e8e0d0","#c8c0b0"]);R(x,"#e04848",1,3,5,1);S.ball=outline(o,"#5a4a3a").c;
+  o=mk(24,24);x=o.x;for(let i=0;i<4;i++){R(x,"#b07a40",i*6,18-i*6,24-i*6,6);R(x,"#c99560",i*6,18-i*6,24-i*6,1)}S.stairs=outline(o,D).c;
+  o=mk(10,10);x=o.x;R(x,"#d8f0ff",0,0,10,10);R(x,"#ffffff",1,1,3,3);R(x,"#a8d8f0",6,6,3,3);S.ice=outline(o,"#5a8ab0").c;
+  o=mk(8,10);x=o.x;blob(x,4,6.5,3.5,3.4,["#8ec8e8","#5aa8d8","#3a88b8"]);R(x,"#5aa8d8",3,1,2,3);R(x,"#ffffff",2,5,1,2);S.water=outline(o,"#2a5a8a").c;
+  o=mk(14,14);x=o.x;blob(x,7,9,5,5,["#ffe27a","#f6a030","#e05a20"]);R(x,"#f6a030",6,1,2,5);R(x,"#ffe27a",5,7,3,4);R(x,"#6b4429",1,12,12,2);S.fire=outline(o,"#5a2010").c;
+  o=mk(14,20);x=o.x;blob(x,7,7,6.5,6.5,["#7ac860","#4a9a3a","#2a7a2a"]);R(x,"#8a5a2a",6,12,3,8);S.tree=outline(o,"#1a3a10").c;
+  o=mk(40,16);x=o.x;blob(x,20,16,19.5,15,["#8ad070","#5aa848","#3a8830"]);S.hill=o.c;
+  o=mk(20,18);x=o.x;R(x,"#8a5a2a",0,0,3,18);R(x,"#8a5a2a",17,0,3,18);R(x,"#c99560",0,0,20,3);R(x,"#e0b07a",0,0,20,1);S.gate=outline(o,D).c;
+  o=mk(14,16);x=o.x;for(let i=0;i<7;i++)R(x,"#5a8ad0",7-i,i,i*2,1);R(x,"#7aaae8",1,6,12,1);R(x,"#3d3a4a",7,7,1,8);R(x,"#3d3a4a",5,14,2,1);S.umbrella=outline(o,"#1a2a4a").c;
+  o=mk(12,5);x=o.x;R(x,"#3d3a4a",0,1,5,4);R(x,"#3d3a4a",7,1,5,4);R(x,"#bfe3f4",1,2,3,2);R(x,"#bfe3f4",8,2,3,2);R(x,"#3d3a4a",5,2,2,1);S.glasses=o.c;
+  o=mk(12,13);x=o.x;R(x,"#5a7ab0",2,0,8,13);R(x,"#5a7ab0",0,1,12,6);R(x,"#3a5a90",5,0,2,13);R(x,"#f2c94a",4,4,1,1);R(x,"#f2c94a",4,8,1,1);S.coat=outline(o,"#1a2a4a").c;
+  o=mk(10,26);x=o.x;R(x,"#b07a40",0,0,2,26);R(x,"#b07a40",8,0,2,26);for(let y=3;y<26;y+=5)R(x,"#c99560",2,y,6,2);S.ladder=outline(o,D).c;
+  o=mk(10,8);x=o.x;blob(x,5,4.5,4,3,["#7ac0f0","#4a9ae0","#2a7ac0"]);R(x,"#f2c94a",9,4,1,1);R(x,"#3d3a4a",7,3,1,1);R(x,"#2a7ac0",1,1,3,2);S.bird=outline(o,"#1a3a6a").c;
+  o=mk(10,14);x=o.x;R(x,"#a8b0c0",1,0,8,6);R(x,"#e04848",3,2,1,1);R(x,"#e04848",6,2,1,1);R(x,"#8890a0",2,6,6,5);R(x,"#8890a0",0,7,2,3);R(x,"#8890a0",8,7,2,3);R(x,"#6a7080",2,11,2,3);R(x,"#6a7080",6,11,2,3);S.robot=outline(o,"#3a3f4a").c;
+  o=mk(26,10);x=o.x;R(x,"#b07a40",0,4,26,6);R(x,"#f4ecd8",2,2,22,3);R(x,"#f4acc8",2,1,6,3);R(x,"#8a5a2a",0,0,2,10);R(x,"#8a5a2a",24,2,2,8);S.bed=outline(o,D).c;
+  o=mk(8,12);x=o.x;R(x,"#3d3a4a",0,0,8,12);R(x,"#8ec8e8",1,1,6,8);R(x,"#9a99aa",3,10,2,1);S.phone=outline(o,"#1a1a22").c;
+  o=mk(28,18);x=o.x;R(x,"#3d3a4a",0,0,28,16);R(x,"#8ec8e8",2,2,24,12);blob(x,12,9,4,3,["#ffe27a","#f6c34a","#e8a830"]);R(x,"#3d3a4a",12,16,4,2);S.screen=outline(o,"#1a1a22").c;
+  o=mk(10,9);x=o.x;blob(x,5,5.5,4.5,3.5,["#c99560","#a8703f","#8a5a2a"]);R(x,"#8a5a2a",3,0,4,3);R(x,"#f2c94a",4,5,2,2);S.pouch=outline(o,D).c;
+  o=mk(6,6);x=o.x;blob(x,3,3,2.6,2.6,["#ffe27a","#f6c34a","#c89a20"]);S.coin=outline(o,"#6a4a10").c;
+  o=mk(12,11);x=o.x;R(x,"#e04848",0,3,12,8);R(x,"#f2c94a",5,3,2,8);R(x,"#f2c94a",0,6,12,2);R(x,"#f2c94a",3,0,2,3);R(x,"#f2c94a",7,0,2,3);S.gift=outline(o,"#5a1a1a").c;
+  o=mk(14,12);x=o.x;R(x,"#3a6ab0",0,0,4,12);R(x,"#c84a3a",4,1,4,11);R(x,"#6aa84f",8,0,3,12);R(x,"#f2c94a",11,2,3,10);S.books=outline(o,"#1a2a4a").c;
+  o=mk(10,6);x=o.x;R(x,"#f6c34a",0,0,10,6);R(x,"#e8a830",3,0,1,6);R(x,"#3d3a4a",5,2,3,1);S.ticket=outline(o,"#6a4a10").c;
+  o=mk(10,6);x=o.x;blob(x,4,3,3.5,2.4,["#f0a050","#e08a30","#c06a20"]);R(x,"#e08a30",8,1,2,4);R(x,"#3d3a4a",2,2,1,1);S.fish=outline(o,"#5a3010").c;
+  o=mk(6,24);x=o.x;R(x,"#fffdf8",1,0,4,20);blob(x,3,20.5,2.8,2.8,["#ff6a6a","#e04848","#b02828"]);S.therm=outline(o,"#5a4a3a").c;
+  o=mk(14,26);x=o.x;R(x,"#8a8478",0,0,14,26);R(x,"#a8a294",0,0,14,2);for(let y=5;y<26;y+=6)R(x,"#6a6458",0,y,14,1);S.corner=outline(o,"#4a463e").c;
+  o=mk(12,12);x=o.x;blob(x,6,6,5.5,5.5,["#bfe3f4","#8ec8e8","#5aa8d8"]);R(x,"#ffffff",3,3,2,2);S.drop=o.c;
+  o=mk(12,7);x=o.x;R(x,"#5a8ad0",0,0,12,7);R(x,"#ffffff",1,1,10,5);R(x,"#e04848",1,1,10,1);S.tag=outline(o,"#1a2a4a").c;
+  o=mk(10,7);x=o.x;blob(x,5,4,4.5,3,["#9a9a9a","#7a7a7a","#5a5a5a"]);S.rock=outline(o,"#3a3a3a").c;
+  o=mk(36,14);x=o.x;blob(x,18,7,17.5,6.5,["#8ec8e8","#5aa8d8","#3a88b8"]);R(x,"#ffffff",10,5,4,1);R(x,"#ffffff",22,8,3,1);S.pond=outline(o,"#2a5a8a").c;
+  return S;
+})());
+
+/* ── 판 그리기 ── */
+const GY33=CY25+2,X0_33=CX25-40,X1_33=CX25+40;
+/* 가로 띠(강 · 시간 띠): x0~x1, y0~y1 */
+const band33=(x0,x1,y0,y1,col,lab)=>draw25((g,o)=>{R(g,"#3d2616",x0-1,y0-1,x1-x0+2,y1-y0+2);R(g,col,x0,y0,x1-x0,y1-y0);R(g,"#ffffff",x0,y0,x1-x0,1);
+  if(lab){g.font="bold 7px sans-serif";g.fillStyle="#3d3a4a";g.fillText(lab,x0+2,y0+7)}},y1-40);
+/* 세로 강: 위에서 아래로 흐르는 띠 */
+const river33=(cx,w)=>draw25((g,o)=>{const t=performance.now()/200;R(g,"#2a5a8a",cx-w/2-1,CY25-34,w+2,46);R(g,"#5aa8d8",cx-w/2,CY25-34,w,46);for(let i=0;i<4;i++)R(g,"#bfe3f4",cx-w/2+2+(i*5)%(w-4),CY25-30+((i*11+t*6)%40),3,1)},CY25-36);
+/* 가로 선(눈금선 · 수면) */
+const line33=(x0,x1,y,col,lab)=>draw25((g,o)=>{for(let x=x0;x<x1;x+=4)R(g,col,x,y,3,1);if(lab){g.font="bold 7px sans-serif";g.fillStyle=col;g.fillText(lab,x1+2,y+3)}},y+30);
+/* 숫자 칸(줄 세우기 · 시계 칸) */
+function card33(text,x,y,o0){const o=Object.assign({x,y,z:0,a:1,hi:0,bad:0},o0);o.w={get y(){return o.y},get x(){return o.x},draw:g=>{if(o.a<=0)return;g.save();g.globalAlpha=o.a;g.font="bold 8px sans-serif";const w=Math.max(12,Math.ceil(g.measureText(text).width)+6),X=Math.round(o.x-w/2),Y=Math.round(o.y-o.z-12);
+  R(g,"#3d2616",X-1,Y-1,w+2,13);R(g,o.bad?"#f8c8c8":o.hi?"#fff2b0":"#fffdf8",X,Y,w,11);g.fillStyle="#3d3a4a";g.fillText(text,X+3,Y+9);g.restore()}};W.dyn.push(o.w);return o}
+/* 말뚝 */
+const post33=(x,lab,col="#8a5a2a")=>draw25(g=>{R(g,"#3d2616",x-2,CY25-24,5,26);R(g,col,x-1,CY25-23,3,24);g.font="bold 7px sans-serif";g.fillStyle="#3d3a4a";g.fillText(lab,x-8,CY25-27)},CY25+3);
+/* 점선 동그라미(둘레): 점들이 빙빙 돈다 */
+function circ33(cx,cy,rx,ry,col="#7C6BAE"){return draw25((g,o)=>{if(o.p<=0)return;const t=performance.now()/600,n=16;for(let i=0;i<n*o.p;i++){const a=i/n*Math.PI*2+t;R(g,col,Math.round(cx+Math.cos(a)*rx)-1,Math.round(cy+Math.sin(a)*ry)-1,2,2)}},cy+ry+2)}
+/* 곧은 화살표(점선이면 가는 중) */
+function dash33(x0,y0,x1,y1,col="#e86a4a",dashed){return draw25((g,o)=>{if(o.p<=0)return;const L=Math.hypot(x1-x0,y1-y0),n=Math.round(L/2*o.p);for(let i=0;i<n;i++){if(dashed&&i%4>1)continue;const t=i*2/L;R(g,col,Math.round(lerp(x0,x1,t)),Math.round(lerp(y0,y1,t)),2,2)}
+  const tx=lerp(x0,x1,Math.min(1,n*2/L)),ty=lerp(y0,y1,Math.min(1,n*2/L)),a=Math.atan2(y1-y0,x1-x0);for(let k=1;k<5;k++){R(g,col,Math.round(tx-Math.cos(a-.6)*k),Math.round(ty-Math.sin(a-.6)*k),2,2);R(g,col,Math.round(tx-Math.cos(a+.6)*k),Math.round(ty-Math.sin(a+.6)*k),2,2)}},Math.max(y0,y1)+30)}
+/* 미는 줄(맞섬) */
+const push33=(x,y,d)=>draw25((g,o)=>{const t=(performance.now()/120)%6;for(let i=0;i<3;i++)R(g,"#ffffff",Math.round(x-d*(6+t+i*2)),y-6+i*5,4,1)},y+30);
+/* 반짝이 줄(딱 붙어서 함께) */
+const link33=(fa,fb,y)=>draw25(g=>{const a=fa(),b=fb(),t=performance.now()/100;for(let x=Math.min(a,b);x<=Math.max(a,b);x+=3)R(g,(x+Math.floor(t))%6<3?"#f6c34a":"#fff6a8",x,y()+Math.round(Math.sin(x/3+t)*1),2,2)},GY33+20);
+
+/* ── 손 ── */
+async function at33(c,ids,xs,dir="r"){const as=ids.map(id=>act25(c,id));await Promise.all(as.map((a,i)=>walk25(a,xs[i])));for(const a of as)a.dir=dir;return as}
+const keep33=(c,a)=>{const py=a.py;c.T({drop:()=>{a.py=py}})};
+const T33=(c,k,x,y=GY33,o)=>c.T(obj25(k,x,y,o));
+const L33=(c,t,x,y,bad)=>c.T(label19(t,x,y,bad));
+const won33=(c,as,x=CX25,y=CY25-8)=>good25(c,as,x,y);
+async function slide33(as,dx,ms=900){const x0=as.map(a=>a.px);await tween(ms,t=>{as.forEach((a,i)=>{a.px=x0[i]+dx*t})})}
+async function shiver33(o,n=4){for(let i=0;i<n;i++){o.x+=i%2?-2:2;await sleep(90)}}
+
+/* ── 그림 모음. s = {a:누가, b:함께인 친구, it:물건, ref:기준 그림, lab:기준 이름, ...} ── */
+const PIC33={
+  /* with: 둘이 반짝이 줄로 이어져 같이 간다. share면 하나를 둘이 나눈다, tool이면 손에 쥔 도구로 한다 */
+  async with(c,s){
+    const ids=[s.a].concat(s.b||[]),xs=ids.map((_,i)=>X0_33+i*12),as=await at33(c,ids,xs);const a=as[0];
+    if(s.mode==="share"){const o=T33(c,s.it||"coconut",a.px+6,GY33,{z:10});const k=c.T(link33(()=>as[0].px,()=>as[1].px,()=>GY33-20));SFX.spark();await sleep(400);
+      for(let i=0;i<3;i++){SFX.munch();o.sc=1-.25*(i+1);await sleep(300)}o.a=0;for(const b of as)b.eye="^";await won33(c,as,a.px+6,CY25-10);return}
+    if(s.mode==="tool"){const p=T33(c,s.ref||"paper",X1_33-10,GY33),o=T33(c,s.it,a.px+8,GY33,{z:8});const k=c.T(link33(()=>a.px,()=>o.x,()=>GY33-8));SFX.spark();await sleep(300);
+      await walk25(a,X1_33-24);a.dir="r";o.x=a.px+8;for(let i=0;i<4;i++){o.x=a.px+8+(i%2?3:-1);tone(900+i*60,.04,{type:"square",vol:.03});burst(X1_33-10,CY25-6,2,{type:"dot",col:"#3d3a4a",sp:8,g:0,l0:.2,l1:.3});await sleep(180)}
+      await won33(c,[a],X1_33-10,CY25-12);return}
+    const o=s.it?T33(c,s.it,a.px+9,GY33,{z:4}):null;const k=c.T(link33(()=>as[0].px,()=>o?o.x:as[as.length-1].px,()=>GY33-14));SFX.spark();await sleep(400);
+    if(s.ref)T33(c,s.ref,X1_33+4);
+    const x0=as.map(a=>a.px);await tween(1000,t=>{as.forEach((b,i)=>{b.px=x0[i]+50*t});if(o)o.x=as[0].px+9});await won33(c,as,as[0].px+6,CY25-10);
+  },
+  /* without: 있던 자리가 점선으로 비어 있다 */
+  async without(c,s){
+    const [a]=await at33(c,[s.a],[X0_33]);const g=T33(c,s.it,a.px+11,GY33,{ghost:1,z:s.z||0});L33(c,"빈자리",a.px+11,CY25-28);SFX.oops();await sleep(600);
+    if(s.ref)T33(c,s.ref,X1_33);if(s.mode==="rain"){for(let i=0;i<6;i++){burst(a.px+lerp(-10,40,Math.random()),CY25-44,2,{type:"dot",col:"#5aa8d8",sp:6,g:120,l0:.3,l1:.5});await sleep(90)}}
+    if(s.mode==="blur"){for(let i=0;i<5;i++){a.dir=i%2?"l":"r";await sleep(150)}a.dir="r"}
+    await slide33([a],40,900);if(s.mode==="say")for(const n of[kkomul,jipge])if(n.vis&&n!==a)say1(n,"…",900);
+    await sleep(300);if(c.win)await won33(c,[a],a.px,CY25-10);else if(c.bad)await huh25([a]);else{say1(a,"!",800);await sleep(900)}
+  },
+  /* to(틀린 자리에서): 물건이 화살표를 타고 날아가 툭 떨어지기만 한다. 같이는 아니다 */
+  async to(c,s){
+    const a=s.a?(await at33(c,[s.a],[X0_33]))[0]:null,ax=a?a.px:X0_33;const b=s.b?(await at33(c,[s.b],[X1_33-8],"l"))[0]:null;const tx=b?b.px-8:X1_33;
+    const o=s.it?T33(c,s.it,ax+9,GY33,{z:10}):null;if(s.ref&&!b)T33(c,s.ref,X1_33+6);await sleep(300);
+    const ar=c.T(arrow25(ax+8,tx-2,CY25+5));SFX.blip(500);await tween(500,t=>{ar.p=t});
+    if(o){await fly25(o,tx,GY33,600,16);thud25(tx,CY25)}else if(a){await walk25(a,tx-12);a.dir="r"}
+    const as=[a,b].filter(Boolean);await sleep(200);if(c.bad)await huh25(as);else await won33(c,as,tx,CY25-8);
+  },
+  /* for: 가슴에서 빛줄기 */
+  async for(c,s){
+    const [a]=await at33(c,[s.a],[X0_33]);const b=s.b?(await at33(c,[s.b],[X1_33-8],"l"))[0]:null;if(s.ref&&!b)T33(c,s.ref,X1_33);
+    const tx=b?b.px:X1_33,bm=c.T(beam25(a.px+3,CY25-14,tx,CY25-14));SFX.heart(0);await tween(600,t=>{bm.p=t});
+    if(s.lab)L33(c,s.lab,tx,CY25-30);await sleep(400);if(c.bad)await huh25(b?[a,b]:[a]);else await won33(c,b?[a,b]:[a],tx,CY25-10);
+  },
+  /* on: 면에 찰싹 */
+  async on(c,s){
+    const r=T33(c,s.ref,X1_33-6),h=sprK25(s.ref).height,o=T33(c,s.it,CX25-14,GY33,{z:10});if(s.lab)L33(c,s.lab,X1_33-6,CY25-h-14);await sleep(300);
+    await fly25(o,X1_33-6,GY33-h+1,600,12);SFX.put();burst(X1_33-6,GY33-h-2,5,{type:"star",sp:20,g:0,l0:.2,l1:.4});await sleep(500);if(c.bad)await huh25([]);else await won33(c,[],X1_33-6,CY25-h-6);
+  },
+  /* by: 바로 곁에 선다(앉는다) */
+  async by(c,s){
+    const rx=X1_33-10;let r=null;if(s.b)r=(await at33(c,[s.b],[rx],"l"))[0];else T33(c,s.ref,rx);if(s.lab)L33(c,s.lab,rx,CY25-32);
+    const [a]=await at33(c,[s.a],[X0_33]);await sleep(200);await walk25(a,rx-14);a.dir="r";if(s.sit){a.z=4;SFX.put()}
+    const k=c.T(circ33(rx-7,CY25-2,14,5,"#f6c34a"));await tween(400,t=>{k.p=t});L33(c,"곁",rx-7,CY25-34);await sleep(400);
+    if(s.days){for(let i=0;i<3;i++){c.T(card33(["월","화","수"][i],CX25-30+i*16,CY25-44));tone(700+i*80,.06,{type:"triangle",vol:.04});await sleep(220)}}
+    if(c.bad)await huh25([a]);else await won33(c,r?[a,r]:[a],rx-7,CY25-10);
+  },
+  /* by 혼자: 곁에 아무도 없이 나 혼자 — 곁에는 나 자신만 */
+  async byself(c,s){
+    const [a]=await at33(c,[s.a],[CX25-6]);const o=T33(c,s.it,CX25+14,GY33);
+    for(let i=0;i<3;i++){SFX.put();o.sc=.4+.2*(i+1);burst(CX25+14,CY25-4,3,{type:"puff",col:"#efe3c4",sp:16});await sleep(260)}
+    const k=c.T(circ33(a.px,CY25-6,10,14,"#f6c34a"));await tween(400,t=>{k.p=t});L33(c,s.lab||"나 혼자",a.px,CY25-36);await sleep(400);await won33(c,[a],CX25+14,CY25-12);
+  },
+  /* 시간 by: 그 시각 말뚝 곁까지만 오면 된다. 더 일찍 와도 된다 */
+  async byTime(c,s){
+    const px=X1_33-6;c.T(band33(X0_33-6,px,CY25+6,CY25+10,"#a8e070"));c.T(post33(px,s.lab));const [a]=await at33(c,[s.a],[X0_33-4]);await sleep(300);
+    await walk25(a,px-22);a.dir="r";glow25(px-22,CY25-14);L33(c,"말뚝 곁 안쪽",px-22,CY25-34);await sleep(500);await won33(c,[a],px-10,CY25-10);
+  },
+  /* at: 한 점에 핀. 시각이면 그 시각 정각 */
+  async at(c,s){
+    const px=X1_33-6;if(s.time){c.T(band33(X0_33-6,X1_33+8,CY25+6,CY25+10,"#d8d0c0"));c.T(post33(px,s.lab,"#e04848"))}else{T33(c,s.ref,px);if(s.lab)L33(c,s.lab,px,CY25-30)}
+    const p=T33(c,"pin",px,GY33-(s.time?6:sprK25(s.ref).height/2),{z:40});await tween(400,u=>{p.z=40*(1-u)*(1-u)});SFX.put();await sleep(300);
+    if(s.a){const [a]=await at33(c,[s.a],[X0_33]);await walk25(a,px-12);a.dir="r";if(s.time){L33(c,"딱 그 시각",px,CY25-38)}}
+    await sleep(400);if(c.bad)await huh25(s.a?[ent(s.a)]:[]);else{SFX.blip(700);await sleep(700)}
+  },
+  /* from: 화살표의 꼬리. 출발한 곳에 깃발, 몸이나 물건이 거기서 떠나온다 */
+  async from(c,s){
+    const sx=X0_33;T33(c,s.ref||"flag",sx-6);if(s.lab)L33(c,s.lab,sx-6,CY25-30);
+    let a=null,o=null;if(s.a){a=(await at33(c,[s.a],[sx+6]))[0]}else o=T33(c,s.it,sx+4,GY33,{z:6});await sleep(300);
+    const ar=c.T(arrow25(sx,X1_33,CY25+5,"#5a8ad0"));SFX.blip(450);L33(c,"꼬리",sx,CY25+18);
+    if(a)await Promise.all([tween(1000,t=>{ar.p=t}),walk25(a,X1_33-6)]);else await Promise.all([tween(900,t=>{ar.p=t}),fly25(o,X1_33-6,GY33,900,10)]);
+    if(s.end){c.T(post33(X1_33+4,s.end))}
+    if(a)a.dir="r";await sleep(300);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],X1_33-6,CY25-10);
+  },
+  /* 거꾸로 to: 화살표가 출발한 곳을 가리켜 되돌아간다 */
+  async back(c,s){
+    const sx=X0_33;T33(c,s.ref||"flag",sx-6);if(s.lab)L33(c,s.lab,sx-6,CY25-30);let a=null,o=null;
+    if(s.a){a=(await at33(c,[s.a],[X1_33-6],"l"))[0]}else o=T33(c,s.it,X1_33-6,GY33,{z:6});await sleep(300);
+    const ar=c.T(arrow25(X1_33-10,sx+6,CY25+5));SFX.blip(450);await tween(600,t=>{ar.p=t});if(a)await walk25(a,sx+8);else await fly25(o,sx+6,GY33,700,10);
+    await huh25(a?[a]:[]);
+  },
+  /* about: 한 점의 둘레를 빙 돈다(이야기 · 생각 · 대략) */
+  async about(c,s){
+    const tx=s.b?X1_33-10:CX25+20;let b=null;if(s.b)b=(await at33(c,[s.b],[tx],"l"))[0];else T33(c,s.ref,tx);if(s.lab)L33(c,s.lab,tx,CY25-34);
+    const as=s.a?await at33(c,[s.a],[X0_33]):[];const k=c.T(circ33(tx,CY25-10,16,10));await tween(700,t=>{k.p=t});
+    for(let i=0;i<4;i++){burst(tx+Math.cos(i*1.6)*16,CY25-10+Math.sin(i*1.6)*10,2,{type:s.glyph||"note",col:"#7C6BAE",sp:10,g:-6,l0:.4,l1:.7});tone(600+i*70,.06,{type:"triangle",vol:.04});await sleep(250)}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,b?as.concat(b):as,tx,CY25-12);
+  },
+  /* 대략 시각: 핀이 그 시각 둘레에서 흔들린다 */
+  async aboutTime(c,s){
+    const px=CX25+10;c.T(band33(X0_33-6,X1_33+8,CY25+6,CY25+10,"#d8d0c0"));c.T(post33(px,s.lab,"#7C6BAE"));
+    const k=c.T(circ33(px,CY25-2,14,6));await tween(500,t=>{k.p=t});const p=T33(c,"pin",px,GY33-6,{z:20});
+    for(let i=0;i<6;i++){p.x=px+Math.sin(i*1.3)*9;tone(500+i*30,.05,{type:"triangle",vol:.04});await sleep(170)}L33(c,"그 둘레쯤",px,CY25-38);await sleep(400);
+    if(c.bad)await huh25([]);else await won33(c,[],px,CY25-12);
+  },
+  /* 글자 테두리(in) */
+  async in(c,s){
+    const cx=s.at||CX25+10;if(s.ref)T33(c,s.ref,cx);const r=c.T(ring25(cx,CY25-4,16,8));SFX.roll();await tween(600,u=>{r.p=u});if(s.lab)L33(c,s.lab,cx,CY25-32);
+    if(s.a){const [a]=await at33(c,[s.a],[X0_33]);await walk25(a,cx);a.dir="d"}else if(s.it){const o=T33(c,s.it,cx,GY33-2,{z:28});await tween(400,u=>{o.z=28*(1-u)})}
+    if(s.burn){SFX.oops();burst(cx,CY25-10,10,{type:"puff",col:"#e05a20",sp:30});for(const n of s.burn)say1(ent(n),"!",900)}
+    await sleep(500);if(c.bad)await huh25(s.a?[ent(s.a)]:[]);else await won33(c,s.a?[ent(s.a)]:[],cx,CY25-10);
+  },
+  /* over: 떨어져서 위로 넘어간다 */
+  async over(c,s){
+    const rx=CX25+8;T33(c,s.ref,rx);if(s.lab)L33(c,s.lab,rx,CY25-30);const h=sprK25(s.ref).height;
+    if(s.float){const o=T33(c,s.it,rx,GY33-h-14);c.T(dash33(rx,GY33-h-4,rx,GY33-h-11,"#7C6BAE",1)).p=1;L33(c,"떨어진 위",rx,CY25-h-30);await sleep(900);if(c.bad)await huh25([]);else{say1(mot,"?",800);await sleep(800)}return}
+    const [a]=s.a?await at33(c,[s.a],[X0_33]):[null];const o=a?null:T33(c,s.it,X0_33,GY33);await sleep(200);
+    if(a){const x0=a.px;await tween(800,t=>{a.px=lerp(x0,rx+26,t);a.z=Math.sin(t*Math.PI)*(h+16)});a.z=0;SFX.put()}else{await fly25(o,rx+26,GY33,800,h+16)}
+    await sleep(300);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],rx,CY25-h-10);
+  },
+  /* under: 그 밑에 있다 · 밑으로 */
+  async under(c,s){
+    const rx=CX25+8;T33(c,s.ref,rx,GY33);const h=sprK25(s.ref).height;if(s.lab)L33(c,s.lab,rx,CY25-h-16);
+    if(s.a){const [a]=await at33(c,[s.a],[X0_33]);if(s.crawl){await walk25(a,rx-18);a.dir="r";a.z=-2;a.rot=.25;SFX.oops();await sleep(600);a.rot=0;a.z=0;await huh25([a]);return}
+      await walk25(a,rx-16);a.dir="r";const gz=c.T(gaze25(a.px+4,CY25-14,rx,GY33-2));await tween(500,u=>{gz.p=u})}
+    const o=T33(c,s.it,rx,GY33,{z:-1});o.y=GY33-1;if(s.peek){o.a=0;await sleep(300);o.a=1;SFX.find()}else{o.a=0;await tween(400,u=>{o.a=u})}
+    await sleep(500);if(c.bad)await huh25([]);else await won33(c,s.a?[ent(s.a)]:[],rx,CY25-4);
+  },
+  /* 수 줄: over · under · above · below 숫자(10 넘게/아래, 0 위/아래) */
+  async num(c,s){
+    const y=CY25-10;c.T(band33(X0_33,X1_33,y-1,y+1,"#3d3a4a"));c.T(card33(s.mark,CX25,y+16,{hi:1}));const m=c.T(draw25(g=>{R(g,"#e04848",CX25-1,y-30,2,60)},y+40));
+    const up=/over|above/.test(s.p2),o=T33(c,s.it||"pin",CX25+18,y+(up?-6:24),{z:0});L33(c,up?(s.p2==="over"?"선을 넘음":"선보다 위"):(s.p2==="under"?"선 밑":"선보다 아래"),CX25+18,up?y-26:y+40);
+    SFX.blip(up?800:400);await tween(500,u=>{o.y=y+(up?-6-10*u:24+6*u)});await sleep(400);if(c.bad)await huh25([]);else await won33(c,[],CX25+18,y-4);
+  },
+  /* into: 경계 밖에서 안으로 들어간다. turn이면 들어가서 다른 것이 된다 */
+  async into(c,s){
+    const cx=CX25+14;if(s.ref)T33(c,s.ref,cx);const r=c.T(ring25(cx,CY25-4,13,7));await tween(400,u=>{r.p=u});if(s.lab)L33(c,s.lab,cx,CY25-30);
+    let o=s.it?T33(c,s.it,X0_33,GY33):null,a=null;if(s.a){a=(await at33(c,[s.a],[X0_33]))[0];o=T33(c,s.it||"hand",a.px+8,GY33,{z:8})}
+    const ar=c.T(dash33(X0_33+8,CY25-4,cx-14,CY25-4,"#e86a4a"));await tween(400,u=>{ar.p=u});
+    if(a)await walk25(a,cx-22);a&&(a.dir="r");await fly25(o,cx,GY33-2,600,8);SFX.put();
+    if(s.turn){SFX.spark();burst(cx,CY25-8,8,{type:"star",sp:22,g:0,l0:.3,l1:.5});o.k=s.turn;await sleep(400)}
+    if(s.grab){SFX.oops();await shiver33(o,6);await fly25(o,cx-14,GY33,400,4)}
+    await sleep(400);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],cx,CY25-10);
+  },
+  /* out of: 경계 안에서 밖으로 나온다. empty면 다 빠져나가 텅 빈다 */
+  async outOf(c,s){
+    const cx=CX25+0;T33(c,s.ref,cx);const r=c.T(ring25(cx,CY25-4,13,7));await tween(400,u=>{r.p=u});if(s.lab)L33(c,s.lab,cx,CY25-30);
+    const n=s.n||3,os=[];for(let i=0;i<n;i++)os.push(T33(c,s.it,cx-4+i*4,GY33-3,{z:4}));await sleep(300);
+    for(let i=0;i<n;i++){SFX.pop();await fly25(os[i],X1_33-4+i*5,GY33,450,12)}
+    if(s.empty){L33(c,"텅",cx,CY25+16);for(let i=0;i<3;i++){r.sq=i%2?.8:1;await sleep(120)}}
+    const as=s.a?await at33(c,[s.a],[X0_33]):[];await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33,CY25-8);
+  },
+  /* up · down: 위쪽 · 아래쪽 화살표 */
+  async updown(c,s){
+    const up=s.dir==="up";
+    if(s.ref==="stairs"){const st=T33(c,"stairs",CX25+10,GY33);const [a]=await at33(c,[s.a],[CX25-12]);keep33(c,a);const ar=c.T(dash33(CX25-2,up?GY33-4:GY33-28,CX25+22,up?GY33-28:GY33-4,up?"#e86a4a":"#5a8ad0"));await tween(400,u=>{ar.p=u});
+      const x0=a.px,z0=up?0:24;if(!up){a.px=CX25+22;a.z=24}await tween(1100,t=>{a.px=up?lerp(x0,CX25+20,t):lerp(CX25+22,CX25-14,t);a.z=up?24*t:24*(1-t)});await sleep(300);
+      if(c.bad)await huh25([a]);else if(up)await won33(c,[a],CX25+20,CY25-40);else{say1(a,"!",800);await sleep(900)}a.z=0;return}
+    if(s.meter){const m={v:s.v0||.4};c.T(draw25(g=>{R(g,"#3d2616",CX25-5,CY25-41,12,42);R(g,"#fffdf8",CX25-4,CY25-40,10,40);R(g,up?"#e86a4a":"#5a8ad0",CX25-4,CY25-40*m.v,10,40*m.v);for(let i=1;i<5;i++)R(g,"#d8d0c0",CX25-4,CY25-i*8,3,1)},CY25+2));
+      if(s.lab)L33(c,s.lab,CX25,CY25-46);const ar=c.T(dash33(CX25+14,up?CY25-6:CY25-36,CX25+14,up?CY25-36:CY25-6,up?"#e86a4a":"#5a8ad0"));await tween(400,u=>{ar.p=u});
+      for(let i=0;i<5;i++){m.v+=up?.1:-.06;tone(up?400+i*90:700-i*70,.08,{type:"square",vol:.04});await sleep(200)}await sleep(300);if(c.bad)await huh25([]);else await won33(c,[],CX25,CY25-30);return}
+    if(s.calm){const [a]=await at33(c,[s.a],[CX25-6],"d");keep33(c,a);if(up){for(let i=0;i<4;i++){a.z=6+(i%2)*6;tone(500+i*80,.05,{type:"square",vol:.05});await sleep(150)}a.z=0;await huh25([a]);return}
+      for(let i=0;i<4;i++){a.z=8-i*2;await sleep(150)}a.z=0;a.eye="-";burst(a.px,CY25-24,3,{type:"z",sp:8,g:-6});await sleep(600);await won33(c,[a],a.px,CY25-14);return}
+    /* 물건들이 위에서 아래로 쏟아진다 · 위로 솟는다 */
+    const as=s.a?await at33(c,[s.a],[X0_33]):[];const os=[];for(let i=0;i<4;i++)os.push(T33(c,s.it,CX25-10+i*8,up?GY33:GY33,{z:up?0:50+i*8}));
+    for(let i=0;i<4;i++){SFX.plop();if(up)await tween(260,u=>{os[i].z=40*u});else await tween(260,u=>{os[i].z=(50+i*8)*(1-u)})}
+    await sleep(400);if(c.bad)await huh25(as);else if(c.win)await won33(c,as,CX25,CY25-10);else{for(const a of as)say1(a,"!",800);await sleep(900)}
+  },
+  /* through: 한쪽으로 들어가서 반대쪽으로 나온다. into면 안에서 멈춘다 */
+  async through(c,s){
+    const cx=CX25+8,r=T33(c,s.ref,cx);const w=sprK25(s.ref).width;if(s.lab)L33(c,s.lab,cx,CY25-sprK25(s.ref).height-10);
+    let a=null,o=null;if(s.a)a=(await at33(c,[s.a],[X0_33]))[0];else o=T33(c,s.it,X0_33,s.drop?GY33-40:GY33,{z:s.drop?40:4});await sleep(200);
+    const stop=s.mode==="into",top=s.mode==="on";
+    if(s.drop){/* 위에서 아래로: 지붕 · 구멍을 뚫고 */const ys=s.drop;o.x=cx;await tween(500,u=>{o.z=40*(1-u)+ (stop||top?0:0)});
+      if(top){SFX.plop();burst(cx,GY33-sprK25(s.ref).height,6,{type:"dot",col:"#5aa8d8",sp:14,g:60});await sleep(500);await huh25([]);return}
+      o.a=0;await sleep(300);const o2=T33(c,s.it,cx,GY33+14,{z:0});SFX.splash&&SFX.splash();await sleep(500);if(c.bad)await huh25([]);else await won33(c,[],cx,CY25-6);return}
+    const m=a||o;const go=async(x,ms)=>{if(a){await walk25(a,x);a.dir="r"}else await tween(ms,u=>{o.x=lerp(o.x,x,u)})};
+    await go(cx-w/2+4,600);m.vis!==undefined?(m.vis=false):(m.a=0);SFX.step&&SFX.step();
+    if(stop){L33(c,"안에서 멈춤",cx,CY25+16);await sleep(700);if(a)a.vis=true;else o.a=1;if(c.bad)await huh25(a?[a]:[]);else{say1(a||mot,"?",800);await sleep(900)}return}
+    await sleep(500);if(a){a.px=cx+w/2-2;a.vis=true;await walk25(a,X1_33);a.dir="r"}else{o.x=cx+w/2;o.a=1;await tween(400,u=>{o.x=lerp(cx+w/2,X1_33,u)})}
+    const ar=c.T(arrow25(X0_33,X1_33,CY25+6));await tween(400,u=>{ar.p=u});L33(c,"반대쪽으로 나옴",X1_33,CY25-30);await won33(c,a?[a]:[],X1_33,CY25-10);
+  },
+  /* between: 둘 사이에 낀다 */
+  async between(c,s){
+    const gp=s.gap||16,L=CX25+10-gp,Rr=CX25+10+gp,mid=(L+Rr)/2;let as=[];
+    if(s.pair)as=await at33(c,s.pair,[L,Rr],"d");else{T33(c,s.ref,L);T33(c,s.ref,Rr)}if(s.lab)L33(c,s.lab,mid,CY25-34);
+    let m=null,o=null;if(s.a){m=(await at33(c,[s.a],[X0_33]))[0];await walk25(m,mid);m.dir="d";if(s.sit){m.z=4;SFX.put()}}else{o=T33(c,s.it,mid,GY33,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
+    const k1=c.T(dash33(L+8,CY25-20,mid-6,CY25-20,"#7C6BAE",1)),k2=c.T(dash33(Rr-8,CY25-20,mid+6,CY25-20,"#7C6BAE",1));await tween(400,u=>{k1.p=u;k2.p=u});L33(c,"둘 사이",mid,CY25-44);
+    await sleep(400);if(c.bad)await huh25(as);else await won33(c,as.concat(m||[]),mid,CY25-10);
+  },
+  /* among: 여럿 속에 섞인다 */
+  async among(c,s){
+    const xs=[-18,-6,6,18,30];let crowd=[];
+    if(s.crowd){crowd=crowd11(5);for(const k of crowd)c.T({w:k.w,drop:()=>dropTemp(k)});await Promise.all(crowd.map((k,i)=>crabTo(k,CX25+xs[i],CY25+((i%2)?6:-2),700)))}
+    else for(let i=0;i<5;i++)T33(c,s.ref,CX25+xs[i],GY33+((i%2)?4:-2));if(s.lab)L33(c,s.lab,CX25+6,CY25-34);
+    let m=null,o=null;if(s.a){m=(await at33(c,[s.a],[X0_33-10]))[0];await walk25(m,CX25);m.dir="d"}else{o=T33(c,s.it,CX25,GY33+2,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
+    const k=c.T(circ33(CX25+6,CY25,30,10,"#7C6BAE"));await tween(500,u=>{k.p=u});L33(c,"여럿 속",CX25+6,CY25-44);await sleep(400);
+    if(c.bad)await huh25(m?[m]:[]);else await won33(c,m?[m]:[],CX25,CY25-12);
+  },
+  /* before · after: 줄 세우기. 기준 칸 앞(왼쪽)이면 먼저, 뒤(오른쪽)면 나중 */
+  async line(c,s){
+    const y=CY25-4,base=c.T(card33(s.mark,CX25+6,y));const ar=c.T(arrow25(X0_33,X1_33+8,CY25+8,"#d8d0c0"));ar.p=1;L33(c,"먼저",X0_33,CY25+22);L33(c,"나중",X1_33+6,CY25+22);
+    const pos={before:CX25-18,after:CX25+30}[s.p2],o=c.T(card33(s.text,CX25+6,y,{z:30,hi:1,bad:c.bad}));await sleep(300);
+    await tween(600,u=>{o.x=lerp(CX25+6,pos,u);o.z=30*(1-u)*(1-u)});SFX.put();if(s.swap){SFX.oops();await shiver33(o,6)}
+    await sleep(400);if(c.bad)await huh25([]);else await won33(c,[],pos,y-10);
+  },
+  /* above · below: 눈금선을 긋고 위 · 아래 */
+  async level(c,s){
+    const y=s.y||CY25-14,col=s.col||"#e04848";c.T(line33(X0_33-10,X1_33,y,col,s.lab));let a=null;
+    if(s.ref)T33(c,s.ref,CX25-6,y+2);if(s.a){a=(await at33(c,[s.a],[CX25],"d"))[0]}
+    const up=s.p2==="above",o=s.it?T33(c,s.it,CX25+20,up?y-2:y+16):null;if(o){o.a=0;await tween(400,u=>{o.a=u})}
+    const ar=c.T(dash33(CX25+34,y,CX25+34,up?y-16:y+16,up?"#e86a4a":"#5a8ad0"));await tween(400,u=>{ar.p=u});L33(c,up?"선보다 위":"선보다 아래",CX25+34,up?y-20:y+32);
+    await sleep(500);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],CX25+20,y-4);
+  },
+  /* around: 가운데를 빙 둘러 앉는다(sit) · 한 바퀴 돈다(walk) · 모퉁이를 돌면(corner) */
+  async around(c,s){
+    const cx=CX25+8;T33(c,s.ref,cx,GY33);if(s.lab)L33(c,s.lab,cx,CY25-30);
+    if(s.mode==="sit"){const ids=s.ids,ang=[Math.PI,0,-Math.PI/2,Math.PI/2],as=ids.map(id=>act25(c,id));for(const a of as)keep33(c,a);
+      await Promise.all(as.map((a,i)=>walk25(a,cx+Math.round(Math.cos(ang[i])*22))));as.forEach((a,i)=>{a.py+=Math.round(Math.sin(ang[i])*8);a.dir=Math.cos(ang[i])>.5?"l":Math.cos(ang[i])<-.5?"r":"d";a.z=3});SFX.put();
+      const k=c.T(circ33(cx,CY25-2,24,10,"#f6c34a"));await tween(500,u=>{k.p=u});await sleep(400);if(c.bad)await huh25(as);else await won33(c,as,cx,CY25-10);return}
+    if(s.mode==="corner"){const w=T33(c,"corner",cx,GY33);const [a]=await at33(c,[s.a],[X0_33]);keep33(c,a);await walk25(a,cx-14);a.dir="r";
+      const p0=a.py;await tween(700,u=>{a.px=cx-14+u*26;a.py=p0-Math.sin(u*Math.PI)*12});a.py=p0;const o=T33(c,s.it,cx+22,GY33);o.a=0;await tween(300,u=>{o.a=u});SFX.find();L33(c,"돌면 있음",cx+22,CY25-30);
+      await won33(c,[a],cx+22,CY25-10);return}
+    const ids=s.ids||[s.a],as=ids.map(id=>act25(c,id));for(const a of as)keep33(c,a);await Promise.all(as.map((a,i)=>walk25(a,cx-26+i*6)));
+    const p0=as.map(a=>a.py),k=c.T(circ33(cx,CY25-2,26,12,"#5aa8d8"));await tween(1400,u=>{const t=u*Math.PI*2;as.forEach((a,i)=>{const q=t-i*.35;a.px=cx-Math.cos(q)*26;a.py=p0[i]-Math.sin(q)*12;a.dir=Math.sin(q)>0?"u":"d"});k.p=u});
+    as.forEach((a,i)=>{a.py=p0[i]});L33(c,"한 바퀴",cx,CY25-40);await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,cx,CY25-12);
+  },
+  /* across: 세로 강을 가로질러 건넌다. along: 강을 따라 위아래로 간다. through: 강물 속을 뚫고(틀린 그림) */
+  async river(c,s){
+    const cx=CX25+6;if(s.road)c.T(draw25(g=>{R(g,"#6b4429",cx-12,CY25-34,24,46);R(g,"#c99560",cx-11,CY25-34,22,46);for(let y=CY25-30;y<CY25+10;y+=8)R(g,"#fffdf8",cx-1,y,2,4)},CY25-36));else c.T(river33(cx,22));if(s.lab)L33(c,s.lab,cx,CY25-38);
+    if(s.path){const al=s.p2==="along",th=s.p2==="through";const k=c.T(dash33(al?cx+18:X0_33,al?CY25-30:CY25-4,al?cx+18:X1_33,al?CY25+10:CY25-4,"#c99560",1));await tween(800,u=>{k.p=th?u*.5:u});
+      if(th){SFX.splash&&SFX.splash();burst(cx,CY25-4,8,{type:"dot",col:"#5aa8d8",sp:20});L33(c,"길이 물속으로?",cx,CY25+20,1);await sleep(600);await huh25([]);return}
+      L33(c,al?"강을 따라 쭉":"강을 가로질러",al?cx+18:cx,al?CY25+22:CY25+20);await sleep(500);if(c.bad)await huh25([]);else if(c.win)await won33(c,[],cx,CY25-10);else{say1(mot,"!",800);await sleep(900)}return}
+    if(s.trees){const al=s.p2==="along";for(let i=0;i<3;i++){const t=T33(c,"tree",al?cx+20:cx-14+i*14,al?CY25-18+i*14:CY25-4,{rot:al?0:Math.PI/2});t.a=0;await tween(250,u=>{t.a=u})}
+      L33(c,al?"따라서 쭉":"가로질러 누움",cx,CY25+20);await sleep(500);if(c.bad)await huh25([]);else if(c.win)await won33(c,[],cx,CY25-10);else{say1(mot,"!",800);await sleep(900)}return}
+    const ids=s.ids||[s.a],as=ids.map(id=>act25(c,id));for(const a of as)keep33(c,a);
+    if(s.p2==="along"){await Promise.all(as.map((a,i)=>walk25(a,cx+20+i*8)));const p0=as.map(a=>a.py);const ar=c.T(dash33(cx+30,CY25-30,cx+30,CY25+10,"#5a8ad0"));
+      await Promise.all([tween(500,u=>{ar.p=u}),tween(1200,u=>{as.forEach((a,i)=>{a.dir="d";a.py=p0[i]-24+34*u})})]);L33(c,"강을 따라",cx+30,CY25-40);await sleep(300);
+      if(c.bad)await huh25(as);else await won33(c,as,cx,CY25-10);return}
+    await Promise.all(as.map((a,i)=>walk25(a,X0_33+i*8)));as.forEach(a=>a.dir="r");
+    if(s.p2==="through"){for(const a of as){a.z=-4;a.vis=false}SFX.splash&&SFX.splash();burst(cx,CY25-4,8,{type:"dot",col:"#5aa8d8",sp:20});await sleep(700);for(const a of as)a.vis=true;await huh25(as);return}
+    const ar=c.T(arrow25(X0_33+6,X1_33,CY25+6,"#e86a4a"));await tween(400,u=>{ar.p=u});const x0=as.map(a=>a.px);
+    await tween(1300,u=>{as.forEach((a,i)=>{a.px=x0[i]+(X1_33-6-x0[0])*u;a.z=(a.px>cx-11&&a.px<cx+11)?-3:0})});SFX.splash&&SFX.splash();as.forEach(a=>{a.z=0});L33(c,"이쪽 끝에서 저쪽 끝",cx,CY25+20);
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33-6,CY25-10);
+  },
+  /* behind: 뒤쪽(가려짐) · beside: 나란히 옆 */
+  async behind(c,s){
+    const rx=CX25+10;let r=null;if(s.b)r=(await at33(c,[s.b],[rx],"d"))[0];else T33(c,s.ref,rx,GY33);if(s.lab)L33(c,s.lab,rx,CY25-36);
+    const ids=[s.a],as=s.a?await at33(c,ids,[X0_33]):[];const a=as[0];if(a)keep33(c,a);
+    if(s.p2==="beside"&&!a){const o=T33(c,s.it,rx-16,GY33);o.a=0;await tween(400,u=>{o.a=u});L33(c,"나란히 옆",rx-8,CY25+22);await sleep(500);if(c.bad)await huh25([]);else{say1(r||mot,"!",800);await sleep(900)}return}
+    if(s.p2==="beside"){await walk25(a,rx-14);a.dir=r?"d":"d";if(s.sit){a.z=3;SFX.put()}const k=c.T(dash33(rx-14,CY25+8,rx,CY25+8,"#f6c34a",1));await tween(300,u=>{k.p=u});L33(c,"나란히 옆",rx-7,CY25+22);
+      await sleep(400);if(c.bad)await huh25(as);else await won33(c,r?[a,r]:as,rx-7,CY25-10);return}
+    if(s.it){/* 물건이 친구 뒤에 와 있다 */const o=T33(c,s.it,rx,GY33-8);o.a=0;await tween(500,u=>{o.a=u});L33(c,"뒤쪽",rx,CY25-40);if(r)say1(r,"!",800);await sleep(700);if(c.bad)await huh25([r||mot]);else await won33(c,r?[r]:[],rx,CY25-12);return}
+    await walk25(a,rx);a.dir="u";const p0=a.py;await tween(500,u=>{a.py=p0-8*u});a.a=.5;L33(c,"뒤쪽(가려짐)",rx,CY25-40);await sleep(600);
+    if(c.bad)await huh25([a]);else await won33(c,[a],rx,CY25-14);
+  },
+  /* after를 자리에 쓰면: 줄 순서를 묻는 말이 돼 버린다(틀림) */
+  async timeOnly(c,s){
+    c.T(card33(s.text||"?",CX25,CY25-20,{bad:1}));const ar=c.T(arrow25(X0_33,X1_33,CY25+8,"#d8d0c0"));ar.p=1;L33(c,"자리가 아니라 줄 순서?",CX25,CY25-40,1);SFX.oops();await sleep(900);await huh25([]);
+  },
+  /* during: 일이 벌어지는 띠 안에서 무슨 일이 생긴다. for: 길이 자 */
+  async during(c,s){
+    const y=CY25-30,x0=CX25-20,x1=CX25+40;c.T(band33(x0,x1,y,y+10,"#bfe3f4",s.lab));
+    const as=s.a?await at33(c,[s.a],[CX25+10],"d"):[];if(s.ref)T33(c,s.ref,CX25+10,y-2);
+    const m=c.T(draw25(g=>{R(g,"#e04848",m.x-1,y-4,2,18)},y+30));m.x=x0;await tween(900,u=>{m.x=lerp(x0,x1,u)});
+    m.x=lerp(x0,x1,.55);L33(c,"이 띠 안에서",CX25+10,y-14);
+    if(s.ev==="sleep"){for(const a of as){a.eye="-";for(let i=0;i<2;i++){zzz(a);await sleep(450)}}}
+    else if(s.ev==="ring"){const p=T33(c,"phone",CX25-6,GY33);for(let i=0;i<4;i++){p.x=CX25-6+(i%2?2:-2);tone(1300,.06,{type:"square",vol:.05});await sleep(140)}}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25+10,CY25-14);
+  },
+  async for_(c,s){
+    const y=CY25-30,x0=CX25-20,x1=CX25+30;c.T(draw25(g=>{R(g,"#3d2616",x0,y,x1-x0,2);R(g,"#3d2616",x0,y-4,2,10);R(g,"#3d2616",x1-2,y-4,2,10);for(let x=x0+10;x<x1;x+=10)R(g,"#3d2616",x,y-2,1,4)},y+30));
+    c.T(card33(s.lab,(x0+x1)/2,y-6,{hi:1}));const as=s.a?await at33(c,[s.a],[CX25+4],"d"):[];L33(c,"얼마나 길게",(x0+x1)/2,y-22);
+    for(const a of as){a.eye="-";for(let i=0;i<3;i++){zzz(a);await sleep(400)}}await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25+4,CY25-14);
+  },
+  /* until: 지금에서 끝 말뚝까지 줄이 쭉. since: 시작 말뚝에서 지금까지 쭉 */
+  async stake(c,s){
+    const y=CY25+6,x0=X0_33-6,x1=X1_33;const until=s.p2==="until",px=until?x1:x0;
+    c.T(post33(px,s.lab,until?"#e04848":"#5a8ad0"));c.T(post33(until?x0:x1,"지금","#9a9a9a"));
+    const bd=c.T(draw25((g,o)=>{const a=until?x0:x0,b=lerp(x0,x1,o.p);R(g,until?"#f6a0a0":"#a0c8f0",a,y,b-a,4)},y+30));bd.p=0;
+    const as=s.ids?await at33(c,s.ids,s.ids.map((_,i)=>CX25-4+i*12),"d"):[];await tween(1100,u=>{bd.p=u});L33(c,until?"끝 말뚝까지 쭉":"시작 말뚝부터 쭉",CX25,y+20);
+    if(s.wait)for(let i=0;i<2;i++){for(const a of as)say1(a,"…",400);await sleep(450)}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25,CY25-10);
+  },
+  /* against: 맞대고 기대거나 밀거나 겨룬다 */
+  async against(c,s){
+    if(s.mode==="lean"){const wx=X1_33-4;c.T(wall25(wx));const o=T33(c,s.it,CX25-10,GY33);await sleep(300);await tween(500,u=>{o.x=lerp(CX25-10,wx-6,u)});await tween(400,u=>{o.rot=.35*u});SFX.put();c.T(push33(wx-8,CY25-14,-1));
+      L33(c,"맞대고 기댐",wx-10,CY25-40);await sleep(600);if(c.bad)await huh25([]);else await won33(c,[],wx-6,CY25-14);return}
+    if(s.mode==="wind"){const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-14+i*12),"r");for(const a of as)a.lean=.25;c.T(push33(CX25+30,CY25-12,-1));c.T(push33(CX25+40,CY25-4,-1));
+      for(let i=0;i<4;i++){burst(X1_33+10,CY25-14+i*4,2,{type:"leaf",col:"#7ac860",sp:30,g:0});tone(200,.12,{to:120,type:"sawtooth",vol:.02});await sleep(260)}L33(c,"맞서서 밀어",CX25+30,CY25-38);
+      await sleep(300);for(const a of as)a.lean=0;if(c.bad)await huh25(as);else await won33(c,as,CX25,CY25-14);return}
+    /* 생각에 맞선다: 팻말 앞에서 팔을 뻗어 민다 */
+    const sg=T33(c,"card",X1_33-8,GY33-10);L33(c,s.lab,X1_33-8,CY25-36);const [a]=await at33(c,[s.a],[X1_33-26]);a.lean=.3;c.T(push33(X1_33-16,CY25-12,-1));SFX.bonk();await shiver33(sg,6);a.lean=0;
+    L33(c,"맞서서 밀어",X1_33-16,CY25+18);await sleep(300);if(c.bad)await huh25([a]);else await won33(c,[a],X1_33-12,CY25-14);
+  },
+  /* 기댈 자리에 on: 벽에 찰싹 붙기만 한다 */
+  async flat(c,s){const wx=X1_33-4;c.T(wall25(wx));const o=T33(c,s.it,CX25-10,GY33,{z:8});await fly25(o,wx-3,GY33-6,600,10);SFX.put();L33(c,"찰싹 붙음",wx-6,CY25-40);await sleep(700);if(c.bad)await huh25([]);else{say1(mot,"?",800);await sleep(900)}},
+  /* like: 거울에 닮은 모습이 비친다. as: 그 역할 명찰을 단다 */
+  async like(c,s){
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-14+i*12),"r");const m=T33(c,"mirror",X1_33-6,GY33);const r=T33(c,s.it,X1_33-6,GY33-6);r.a=0;await tween(400,u=>{r.a=u*.9});
+    L33(c,"거울: 닮았다",X1_33-6,CY25-34);if(s.dance)for(let i=0;i<4;i++){for(const a of as){a.dir=i%2?"l":"r";a.z=i%2?3:0}r.rot=i%2?.15:-.15;tone(500+i*100,.06,{type:"square",vol:.04});await sleep(200)}
+    if(s.sing)for(let i=0;i<4;i++){tone([784,988,1175,1319][i],.15,{type:"triangle",vol:.05});burst(as[0].px,CY25-24,2,{type:"note",col:"#7C6BAE",sp:16,g:-8});await sleep(200)}
+    for(const a of as){a.z=0;a.dir="r"}await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25,CY25-12);
+  },
+  async as(c,s){
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-22+i*12),"r");const o=s.it?T33(c,s.it,CX25+20,GY33):null;
+    const tagX=o?CX25+20:as[0].px,t=T33(c,"tag",tagX,o?GY33-sprK25(s.it).height-2:CY25-24,{z:20});await tween(400,u=>{t.z=20*(1-u)});L33(c,"명찰: "+s.lab,tagX,CY25-40);
+    if(s.sit&&o){const a=as[0];await walk25(a,CX25+20);a.z=sprK25(s.it).height-2;SFX.put();await sleep(400)}
+    if(s.sing)for(let i=0;i<3;i++){tone(1000,.1,{type:"square",vol:.04});await sleep(200)}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,tagX,CY25-14);
+  },
+  /* because of: 까닭을 등에 업고 간다. despite: 걸림돌을 지나쳐 그대로 간다 */
+  async because(c,s){
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>X0_33+i*12));const b=c.T(obj25(s.it,as[0].px,GY33,{z:20}));c.T({drop:()=>{}});
+    const fol=c.T(draw25(g=>{b.x=as[0].px-2},GY33+40));L33(c,"까닭을 업고",as[0].px,CY25-44);if(s.storm)for(let i=0;i<4;i++){burst(lerp(X0_33,X1_33,Math.random()),CY25-46,3,{type:"dot",col:"#5aa8d8",sp:6,g:120});await sleep(80)}
+    const x0=as.map(a=>a.px);await tween(1600,u=>{as.forEach((a,i)=>{a.px=x0[i]+40*u})});if(s.late){c.T(card33("늦음",X1_33,CY25-30,{bad:1}));SFX.oops()}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,as[0].px,CY25-12);
+  },
+  async despite(c,s){
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>X0_33+i*12));const rx=CX25+6;
+    if(s.rain){c.T(draw25(g=>{const t=performance.now()/60;for(let i=0;i<14;i++){const x=X0_33-10+((i*13)%90),y=CY25-50+((i*17+t*4)%50);R(g,"#5aa8d8",x,y,1,4)}},CY25+20))}
+    const st=T33(c,s.it||"rock",rx,GY33);L33(c,"걸림돌",rx,CY25-30);await sleep(300);
+    const x0=as.map(a=>a.px);await tween(1500,u=>{as.forEach((a,i)=>{a.px=x0[i]+70*u;a.z=Math.abs(a.px-rx)<8?6:0})});as.forEach(a=>{a.z=0});L33(c,"지나쳐 그대로",X1_33,CY25-30);
+    if(s.play){burst(X1_33,CY25-10,6,{type:"star",sp:20,g:0})}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33,CY25-12);
+  },
+  /* toward: 그쪽을 가리키며 가는 중(닿지 않음). to: 닿음. beyond: 선 너머 저편 */
+  async toward(c,s){
+    const rx=X1_33+6;T33(c,s.ref,rx,GY33);if(s.lab)L33(c,s.lab,rx,CY25-30);const [a]=await at33(c,[s.a],[X0_33-8]);
+    const ar=c.T(dash33(a.px+8,CY25-4,rx-14,CY25-4,"#e86a4a",1));await tween(500,u=>{ar.p=u});
+    if(s.reach){await walk25(a,rx-14);a.dir="r";glow25(rx,CY25-10);L33(c,"닿았다",rx-14,CY25+18);await sleep(500);if(c.bad)await huh25([a]);else{say1(a,"!",800);await sleep(900)}return}
+    await walk25(a,CX25);a.dir="r";L33(c,"그쪽으로 가는 중",CX25,CY25+18);await sleep(400);if(c.bad)await huh25([a]);else await won33(c,[a],CX25,CY25-12);
+  },
+  async beyond(c,s){
+    const hx=CX25+4;T33(c,s.ref,X1_33+4,GY33-10);const h=T33(c,"hill",hx,GY33+4);if(s.lab)L33(c,s.lab,hx,CY25-26);
+    const as=s.a?await at33(c,[s.a],[X0_33]):[];const ar=c.T(dash33(X0_33+10,CY25-20,X1_33,CY25-20,"#7C6BAE",1));await tween(600,u=>{ar.p=u});L33(c,"선 너머 저편",X1_33+4,CY25-40);
+    if(s.run&&as[0]){await walk25(as[0],X1_33+10);as[0].dir="r"}
+    await sleep(400);if(c.bad)await huh25(as);else await won33(c,as,X1_33+4,CY25-20);
+  },
+};
+async function pic33(c,s){const f=PIC33[s.p];if(!f)throw Error("그림 없음 "+s.p);await f(c,s)}
+const PREP33=/\b(out of|because of|because|with|without|by|from|about|over|under|into|up|down|through|between|among|before|after|above|below|around|across|along|behind|beside|during|for|until|since|against|like|as|despite|toward|beyond|to|in|on|at)\b/g;
+function scene33(spec,win,en,ko,bad){
+  return withScene(FOCUS19,async()=>{
+    castHtml(en.replace(PREP33,'<span class="have17'+(bad?" bad":"")+'">$1</span>'),ko||"");
+    const tmp=[],who=new Set(),c={win,bad,who,T:o=>{tmp.push(o);return o}};
+    try{await pic33(c,spec)}
+    finally{for(const o of tmp){o.a=0;if(o.drop)o.drop();else if(o.w)dropTemp(o)}for(const a of who){a.vis=true;a.z=0;a.rot=0;a.lean=0;a.a=1;if(!a.temp)a.eye="o"}}
+  });
+}
+/* rows 한 줄: R33(한국말, 그림, 틀림) → [한국말, 그림, 틀림] */
+const R33=(ko,spec,bad)=>bad?[ko,spec,1]:[ko,spec];
+/* 풀이: 25과와 같은 표 풀이. 장면만 scene33 */
+function parse33(ws){
+  const base=cap(ws.join(" ")),L=LESSON;
+  for(const q of L.quests)for(const en in q.rows)if(bare25(en)===base){const r=q.rows[en];return{ok:true,en,ko:r[0],run:win=>scene33(r[1],win,en,r[0],!!r[2]&&!win)}}
+  const no=msg=>({ok:false,msg,en:base+"."});
+  if(ws.length<2)return no("한 조각으로는 말이 안 돼요. 조각을 이어 붙여 봐요.");
+  const fits=q=>ws.every(w=>q.tiles.includes(w)),q=L.quests.find(q=>fits(q)&&ent(q.npc)===SPK)||L.quests.find(fits)||L.quests[0];
+  for(const[re,msg]of q.hints||[])if(new RegExp(re).test(base))return no(msg);
+  return no("부탁한 말과 달라요. 「"+q.order+"」 순서로 놓아 봐요.");
+}
+
+/* 과 하나를 올린다: 25과 이후 같은 틀 */
+function lesson33(o){LESSONS.push(Object.assign({region:"island",island:1,slots:[],free:1,parse:parse33,say:say9,groups:groups33,tick:tick6,tap:tap16,setup:setup16,begin:begin9},o))}
+
+/* ── 33과: WITH = 딱 붙어서 함께 ── */
+words33(33,{"drink":["마셔","하는 말",1],"it":["그거","무엇"],"with":["＋","＋ with",1],"me":["나","누구"],"to":["→","→ to",1],"for":["♥","♥ for",1],
+  "I":["나","누가"],"write":["쓴다","하는 말",1],"a pencil":["연필","도구"],"on":["▭","▭ on",1],"come":["와","하는 말",1],"us":["우리","누구"]});
+lesson33({
+  no:33,title:"WITH: 딱 붙어서 함께",legend:"Drink it to me.",core:"딱 붙어서 함께",max:4,
+  arrow:"with = 나한테 딱 붙어서 함께",
+  endLine:"with는 '함께'라는 그림 하나예요. 같이 다니는 사람이든 손에 쥔 도구든 몸에 붙은 특징이든, 나와 함께 있으면 with를 써요.",
+  hint:"with = <b>딱 붙어서</b> 함께",next:"BY: 바로 곁에",
+  start:[["narr","다섯째 달 첫날. 섬 친구들이 둘씩 짝을 지어 다녀요."],["sam","with는 딱 붙어서 함께야. 사람이든 도구든 나한테 붙어 있으면 with."],
+    ["mot","연필로 쓰는 것도?"],["sam","응. 연필이 내 손에 딱 붙어 있잖아. 그래서 with a pencil."],["sam","「WITH = 나한테 딱 붙어서 함께 있는 것」. 오늘 배울 거야."]],
+  allDone:"셋 다 딱 붙어서 함께했어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge33",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"나랑 같이 마시자.",answer:["drink","it","with","me"],tiles:["me","drink","with","it","to","for"],
+      order:"하는 말 → 무엇 → 함께(with) → 누구",
+      hints:[["^(It|Me|With|To|For)\\b","시키는 말은 하는 말 drink가 맨 앞이에요."]],
+      tutorial:"코코넛 하나를 못난이와 집게가 나눠 마셔요. 딱 붙어서 함께면 with.",
+      intro:[["jipge","집게! 코코넛 하나를 땄어."],["jipge","혼자 마시면 심심해. 반반 하자!"],["jipge","「나랑 같이 마시자」. 말해 줘!"]],
+      again:[["jipge","마셔(drink), 그거(it), 함께(with), 나(me)! 집게!"]],
+      thanks:[["jipge","둘이 딱 붙어서 반반! 집게!"],["sam","같이 마시는 친구가 나한테 붙어 있으니까 with야."],["jipge","코코넛 컵 하나 줄게!"]],
+      chat:["Drink it with me. 집게!","Can I eat with you? 같이 먹어도 돼?","딱 붙어서 함께면 with!"],
+      reward:["cup33"],why:"둘이 딱 붙어서 함께 마셔요: Drink it with me.",
+      rows:{
+        "Drink it with me.":R33("나랑 같이 마시자.",{p:"with",a:"mot",b:"jipge",it:"coconut",mode:"share"}),
+        "Drink it to me.":R33("나한테 마셔? → 코코넛이 날아가 툭",{p:"to",a:"mot",b:"jipge",it:"coconut"},1),
+        "Drink it for me.":R33("나를 위해 마셔.",{p:"for",a:"mot",b:"jipge",lab:"집게를 위해"})},
+      miss:{"Drink it to me.":"코코넛이 날아와서 툭 떨어졌어! 같이 마시려면 딱 붙어서 with! 집게!",
+        "Drink it for me.":"나를 위해 혼자 마신다고? 맞는 말이야. 그런데 나는 같이 마시고 싶어. with! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 나는 같이 마시고 싶어요."},
+    {id:"kkomul33",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"나는 연필로 써.",answer:["I","write","with","a pencil"],tiles:["a pencil","I","with","write","on","to"],
+      order:"누가 → 하는 말 → 함께(with) → 도구",
+      hints:[["^(Write|With|On|To|A pencil)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"연필이 꼬물이 손에 딱 붙어서 같이 움직여요. 손에 쥔 도구도 with.",
+      intro:[["kkomul","…편지를… 쓰고 싶어…"],["kkomul","…연필을… 꼭 쥐었어…"],["kkomul","…「나는 연필로 써」… 말해 줘…"]],
+      again:[["kkomul","…I… write… 함께 with… 연필…"]],
+      thanks:[["kkomul","…연필이… 손에 붙어서… 같이 움직였어…"],["sam","손에 쥔 도구는 나랑 딱 붙어 있으니까 with야."],["kkomul","…연필… 너 줄게…"]],
+      chat:["…I write with a pencil…","…손에 쥔 도구도… with…","…종이 위에 쓰는 건… on…"],
+      reward:["pencil33"],why:"연필이 손에 딱 붙어 함께 움직여요: I write with a pencil.",
+      rows:{
+        "I write with a pencil.":R33("나는 연필로 써.",{p:"with",a:"kkomul",it:"pencil",ref:"paper",mode:"tool"}),
+        "I write on a pencil.":R33("나는 연필 위에 써.",{p:"on",it:"card",ref:"pencil",lab:"연필 겉면"}),
+        "I write to a pencil.":R33("연필한테 써? → 편지가 연필한테 날아간다",{p:"to",a:"kkomul",it:"paper",ref:"pencil"},1)},
+      miss:{"I write on a pencil.":"…연필 겉면에… 글씨가 붙었어… 맞는 말이야… 그런데 나는… 연필을 쥐고 써… with…",
+        "I write to a pencil.":"…편지가… 연필한테 날아갔어… 연필은… 편지를 못 읽어… 손에 쥔 건… with…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 연필로 써…"},
+    {id:"jipge33b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"우리랑 같이 가자!",answer:["come","with","us"],tiles:["us","come","with","to","me"],
+      order:"하는 말 → 함께(with) → 누구",
+      hints:[["^(Us|With|To|Me)\\b","시키는 말은 come이 맨 앞이에요."]],
+      tutorial:"집게와 못난이가 꼬물이를 불러요. 꼬물이가 딱 붙으면 셋이 함께 가요.",
+      intro:[["jipge","집게! 바닷가로 놀러 갈 거야."],["jipge","꼬물이도 같이 가면 좋겠어."],["jipge","「우리랑 같이 가자!」. 꼬물이한테 말해 줘!"]],
+      again:[["jipge","와(come), 함께(with), 우리(us)! 집게!"]],
+      thanks:[["jipge","셋이 딱 붙어서 간다! 집게!"],["sam","오기만 하면 to us, 같이 붙어서 가면 with us야."],["jipge","조개 목걸이 하나 줄게!"]],
+      chat:["Come with us! 집게!","With me, you will win.","오기만 하면 to, 같이 가면 with!"],
+      reward:["necklace33"],why:"꼬물이가 우리한테 딱 붙어서 함께 가요: Come with us!",
+      rows:{
+        "Come with us!":R33("우리랑 같이 가자!",{p:"with",a:"jipge",b:["mot","kkomul"]}),
+        "Come to us!":R33("우리한테 와!",{p:"to",a:"kkomul",b:"jipge"}),
+        "Come with me!":R33("나랑 같이 가자!",{p:"with",a:"jipge",b:["kkomul"]})},
+      miss:{"Come to us!":"꼬물이가 우리한테 왔어. 맞는 말이야! 그런데 오기만 하고 같이 가지는 않아. 붙어서 가면 with! 집게!",
+        "Come with me!":"나랑 둘이 붙었네. 맞는 말이야! 그런데 못난이도 같이 가야지. 우리(us)! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 셋이 같이 가고 싶어요."},
+  ],
+});
+Object.assign(FURN,{cup33:furn19(COCO9,"코코넛 컵"),pencil33:furn19(SPR25.pencil,"노란 연필"),necklace33:furn19(SPR19.shell,"조개 목걸이")});
+
+/* ── 34과: BY = 바로 곁에 ──
+   그림은 곁. 곁에 앉고(장소), 6시 말뚝 곁까지만 오고(때), 곁에 아무도 없이 나 혼자(by myself). with는 딱 붙어서 함께, at은 딱 그 한 점. */
+words33(34,{"he":["걔","누가"],"sat":["앉았다","하는 말",1],"by":["┆","┆ by",1],"me":["나","기준"],"every day":["날마다","때"],"with":["＋","＋ with",1],
+  "come back":["돌아와","하는 말",1],"six":["6시","때"],"at":["📍","📍 at",1],"to":["→","→ to",1],
+  "I":["나","누가"],"did":["했다","하는 말",1],"it":["그거","무엇"],"myself":["나 자신","기준"]});
+lesson33({
+  no:34,title:"BY: 바로 곁에",legend:"Come back to six.",core:"바로 곁",max:5,
+  arrow:"by = 바로 곁에 서 있다",
+  endLine:"by는 곁이에요. 곁에 있는 장소가 되기도 하고, 곁에서 도와주는 방법이 되기도 하고, 곁에서 만든 사람이 되기도 해요.",
+  hint:"by = <b>바로 곁</b>",next:"FROM: 출발한 곳",
+  start:[["narr","오늘 섬에는 바닷가 의자가 하나 생겼어요."],["sam","by는 바로 곁이야. 붙지는 않았는데 아주 가까이."],
+    ["mot","with랑은 뭐가 달라?"],["sam","with는 딱 붙어서 함께, by는 곁에 서 있는 거야. 6시 곁까지 오라고 할 때도 by six."],["sam","「BY = 바로 곁에 서 있어요」. 오늘 배울 거야."]],
+  allDone:"셋 다 곁에 섰어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul34",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"쟤는 날마다 내 곁에 앉았어.",answer:["he","sat","by","me","every day"],tiles:["me","he","by","sat","every day","with"],
+      order:"누가 → 하는 말 → 곁(by) → 기준 → 때",
+      hints:[["^(Sat|By|Me|With|Every day)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"삼돌이가 꼬물이 바로 곁에 앉아요. 붙지는 않았어요. 곁이면 by.",
+      intro:[["kkomul","…삼돌이가… 날마다… 와서 앉았어…"],["kkomul","…내 바로 곁에…"],["kkomul","…「쟤는 날마다 내 곁에 앉았어」… 말해 줘…"]],
+      again:[["kkomul","…he… sat… 곁 by… 나 me… 날마다…"]],
+      thanks:[["kkomul","…삼돌이가… 내 곁에… 앉았어…"],["sam","붙어서 같이면 with, 곁에 있으면 by야."],["kkomul","…의자… 너 줄게…"]],
+      chat:["…He sat by me every day…","…곁이면… by…","…He was standing right by me!…"],
+      reward:["stool34"],why:"삼돌이가 꼬물이 바로 곁에 앉아요: He sat by me every day.",
+      rows:{
+        "He sat by me every day.":R33("쟤는 날마다 내 곁에 앉았어.",{p:"by",a:"sam",b:"kkomul",sit:1,days:1}),
+        "He sat with me every day.":R33("쟤는 날마다 나랑 같이 앉았어.",{p:"with",a:"sam",b:["kkomul"]})},
+      miss:{"He sat with me every day.":"…같이 붙어서… 갔어… 맞는 말이야… 그런데 삼돌이는… 곁에 앉았어… by…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 내 곁에 앉았어…"},
+    {id:"jipge34",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"6시까지 돌아와.",answer:["come back","by","six"],tiles:["six","come back","by","at","to"],
+      order:"하는 말 → 곁(by) → 때",
+      hints:[["^(Six|By|At|To)\\b","시키는 말은 come back이 맨 앞이에요."]],
+      tutorial:"6시 말뚝이 있어요. by six는 말뚝 곁 안쪽이면 돼요. 더 일찍 와도 괜찮아요.",
+      intro:[["jipge","집게! 못난이 놀러 가?"],["jipge","해 지기 전에는 와야 해. 6시 넘으면 안 돼."],["jipge","「6시까지 돌아와」. 말해 줘!"]],
+      again:[["jipge","돌아와(come back), 곁(by), 6시(six)! 집게!"]],
+      thanks:[["jipge","6시 말뚝 곁 안쪽으로 쏙! 집게!"],["sam","at six는 딱 6시 한 점이야. by six는 6시를 넘지만 않으면 돼."],["jipge","시계 하나 줄게!"]],
+      chat:["Come back by six. 집게!","6시 넘으면 안 돼! by!","Upload by six."],
+      reward:["clock34"],why:"6시 말뚝 곁 안쪽이면 돼요: Come back by six.",
+      rows:{
+        "Come back by six.":R33("6시까지 돌아와.",{p:"byTime",a:"mot",lab:"6시"}),
+        "Come back at six.":R33("6시 정각에 돌아와.",{p:"at",a:"mot",time:1,lab:"6시"}),
+        "Come back to six.":R33("6시로 돌아와? → 6시라는 곳으로 간다",{p:"to",a:"mot",ref:"clock"},1)},
+      miss:{"Come back at six.":"6시 정각 한 점에 핀! 맞는 말이야. 그런데 더 일찍 와도 돼. 6시 곁까지면 by! 집게!",
+        "Come back to six.":"6시라는 곳이 있어? 시계한테 걸어갔어! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 6시 넘기 전에만 오면 돼요."},
+    {id:"jipge34b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"나 혼자 해냈어.",answer:["I","did","it","by","myself"],tiles:["myself","I","by","did","it","with"],
+      order:"누가 → 하는 말 → 무엇 → 곁(by) → 나 자신",
+      hints:[["^(Did|It|By|Myself|With)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"집게가 모래성을 쌓아요. 곁에 아무도 없고 나 자신만 있어요. by myself.",
+      intro:[["jipge","집게! 모래성 봤어?"],["jipge","아무도 안 도와줬어. 곁에는 나밖에 없었어."],["jipge","「나 혼자 해냈어」. 말해 줘!"]],
+      again:[["jipge","나(I), 했다(did), 그거(it), 곁(by), 나 자신(myself)! 집게!"]],
+      thanks:[["jipge","곁에 나 자신만! 혼자 해냈어! 집게!"],["sam","by myself는 곁에 나 자신만 있다는 그림이야. 그래서 혼자."],["jipge","모래성 하나 줄게!"]],
+      chat:["I did it by myself. 집게!","곁에 나밖에 없으면 by myself!","It was decided by the school."],
+      reward:["castle34"],why:"곁에 나 자신만 있어요: I did it by myself.",
+      rows:{
+        "I did it by myself.":R33("나 혼자 해냈어.",{p:"byself",a:"jipge",it:"box",lab:"곁에 나 자신만"}),
+        "I did it with myself.":R33("나 자신과 함께? → 반짝이 줄이 이어질 데가 없다",{p:"with",a:"jipge"},1)},
+      miss:{"I did it with myself.":"반짝이 줄이 붙을 친구가 없어! 혼자면 곁에 나 자신만, by myself! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 나는 혼자 해냈어요."},
+  ],
+});
+Object.assign(FURN,{stool34:furn19(SPR25.stool,"바닷가 의자"),clock34:furn19(SPR25.clock,"6시 시계"),castle34:furn19(SPR19.box,"모래성")});
+
+/* ── 35과: FROM = 화살표의 꼬리, 출발한 곳 ──
+   그림은 화살표의 꼬리. 출발한 곳에 깃발을 꽂고 거기서 떠나온다. to를 놓으면 화살표 머리가 그쪽을 가리켜 거꾸로 간다. */
+words33(35,{"I'll":["나는 ~할래","누가"],"walk":["걷다","하는 말",1],"home":["집으로","곳"],"from":["◁","◁ from",1],"here":["여기","출발한 곳"],"to":["→","→ to",1],
+  "the gift":["선물","무엇"],"is":["=","= (be)",1],"my mom":["우리 엄마","출발한 곳"],"for":["♥","♥ for",1],
+  "the class":["수업","무엇"],"nine":["9시","출발한 때"],"ten":["10시","끝"],"at":["📍","📍 at",1]});
+lesson33({
+  no:35,title:"FROM: 출발한 곳",legend:"I'll walk home to here.",core:"화살표의 꼬리, 출발한 곳",max:6,
+  arrow:"from = 화살표의 꼬리, 출발한 곳",
+  endLine:"from은 화살표의 꼬리예요. 장소든 사람이든 시간이든, 어디서 시작했는지를 from 뒤에 놓아요.",
+  hint:"from = 화살표의 <b>꼬리</b>",next:"ABOUT: 주변을 빙 둘러",
+  start:[["narr","오늘 섬 바닷가에 출발 깃발이 꽂혔어요."],["sam","from은 화살표의 꼬리야. 어디서 떠나왔는지 말해."],
+    ["mot","to는 화살표 머리잖아."],["sam","맞아. to는 도착점, from은 출발한 곳. 한 화살표의 앞과 뒤야."],["sam","「FROM = 화살표의 꼬리, 출발한 곳」. 오늘 배울 거야."]],
+  allDone:"꼬리 셋이 다 이어졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul35",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"여기서부터는 걸어갈래.",answer:["I'll","walk","home","from","here"],tiles:["here","I'll","from","walk","home","to"],
+      order:"누가 → 하는 말 → 곳 → 꼬리(from) → 출발한 곳",
+      hints:[["^(Walk|Home|From|Here|To)\\b","맨 앞은 「누가」 I'll이에요."]],
+      tutorial:"꼬물이가 여기 깃발에서 출발해요. 꼬리는 여기, 머리는 집이에요.",
+      intro:[["kkomul","…배 타고… 여기까지 왔어…"],["kkomul","…이제… 여기서부터… 걸을래…"],["kkomul","…「여기서부터는 걸어갈래」… 말해 줘…"]],
+      again:[["kkomul","…I'll… walk… home… 꼬리 from… 여기…"]],
+      thanks:[["kkomul","…여기 깃발에서… 출발했어…"],["sam","화살표 꼬리는 from here, 머리는 home이야."],["kkomul","…출발 깃발… 너 줄게…"]],
+      chat:["…I'll walk home from here…","…꼬리는… from…","…I'll start again. From hello…"],
+      reward:["flag35"],why:"여기가 꼬리, 출발한 곳이에요: I'll walk home from here.",
+      rows:{
+        "I'll walk home from here.":R33("여기서부터는 걸어갈래.",{p:"from",a:"kkomul",lab:"여기"}),
+        "I'll walk home to here.":R33("여기로 걸어갈래? → 화살표가 거꾸로",{p:"back",a:"kkomul",lab:"여기"},1)},
+      miss:{"I'll walk home to here.":"…화살표가… 거꾸로 섰어… 여기로 돌아왔어… 출발한 곳은… from…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 여기서 출발해…"},
+    {id:"jipge35",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"이 선물은 엄마가 준 거야.",answer:["the gift","is","from","my mom"],tiles:["my mom","the gift","from","is","for","to"],
+      order:"무엇 → = (is) → 꼬리(from) → 출발한 곳",
+      hints:[["^(Is|From|For|To|My mom)\\b","맨 앞은 「무엇」 the gift예요."]],
+      tutorial:"선물이 엄마한테서 출발해 집게한테 왔어요. 출발한 사람 앞에 from.",
+      intro:[["jipge","집게! 바다 건너에서 선물이 왔어."],["jipge","우리 엄마가 보냈어!"],["jipge","「이 선물은 엄마가 준 거야」. 말해 줘!"]],
+      again:[["jipge","선물(the gift) = 꼬리(from) 우리 엄마(my mom)! 집게!"]],
+      thanks:[["jipge","선물이 엄마한테서 출발했어! 집게!"],["sam","for my mom이면 엄마한테 줄 선물이야. from my mom은 엄마가 보낸 선물."],["jipge","선물 상자 하나 줄게!"]],
+      chat:["The gift is from my mom. 집게!","출발한 사람 앞에 from!","No more gifts from that machine."],
+      reward:["gift35"],why:"선물이 엄마한테서 출발했어요: The gift is from my mom.",
+      rows:{
+        "The gift is from my mom.":R33("이 선물은 엄마가 준 거야.",{p:"from",it:"gift",ref:"house",lab:"엄마"}),
+        "The gift is for my mom.":R33("이 선물은 엄마 줄 거야.",{p:"for",a:"jipge",ref:"house",lab:"엄마"}),
+        "The gift is to my mom.":R33("선물이 엄마한테 도착? → 화살표가 거꾸로",{p:"back",it:"gift",ref:"house",lab:"엄마"},1)},
+      miss:{"The gift is for my mom.":"엄마한테 줄 선물이라고? 맞는 말이야. 그런데 이건 엄마가 보낸 거야. from! 집게!",
+        "The gift is to my mom.":"선물이 엄마한테 도로 날아갔어! 보낸 사람은 꼬리, from! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 이 선물은 엄마가 보냈어요."},
+    {id:"kkomul35b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"수업은 9시부터 10시까지야.",answer:["the class","is","from","nine","to","ten"],tiles:["ten","the class","from","is","nine","to","at"],
+      order:"무엇 → = (is) → 꼬리(from) → 9시 → 머리(to) → 10시",
+      hints:[["^(Is|From|To|At|Nine|Ten)\\b","맨 앞은 「무엇」 the class예요."],["from ten to nine","꼬리는 먼저 시작한 9시예요. from nine."]],
+      tutorial:"9시 깃발이 꼬리, 10시 말뚝이 머리예요. from은 시작, to는 끝.",
+      intro:[["kkomul","…섬 학교… 수업이… 생겼어…"],["kkomul","…9시에 시작해서… 10시에 끝나…"],["kkomul","…「수업은 9시부터 10시까지야」… 말해 줘…"]],
+      again:[["kkomul","…the class… is… 꼬리 from… 9시… 머리 to… 10시…"]],
+      thanks:[["kkomul","…9시 꼬리에서… 10시 머리까지…"],["sam","시간도 화살표야. 꼬리는 from, 머리는 to."],["kkomul","…시간표… 너 줄게…"]],
+      chat:["…The class is from nine to ten…","…시간에도… 꼬리랑 머리…","…No calls from anyone. Not one…"],
+      reward:["card35"],why:"9시가 꼬리, 10시가 머리예요: The class is from nine to ten.",
+      rows:{
+        "The class is from nine to ten.":R33("수업은 9시부터 10시까지야.",{p:"from",it:"book",ref:"flag",lab:"9시",end:"10시"}),
+        "The class is at nine.":R33("수업은 9시야.",{p:"at",time:1,lab:"9시"}),
+        "The class is from nine.":R33("수업은 9시부터야.",{p:"from",it:"book",ref:"flag",lab:"9시"})},
+      miss:{"The class is at nine.":"…9시 한 점에… 핀… 맞는 말이야… 그런데 끝나는 때도… 말해 줘…",
+        "The class is from nine.":"…꼬리는 있는데… 머리가 없어… 10시까지… to ten…"},
+      missDefault:"…말한 대로… 됐어… 그런데 수업은… 9시부터 10시까지야…"},
+  ],
+});
+Object.assign(FURN,{flag35:furn19(SPR25.flag,"출발 깃발"),gift35:furn19(SPR25.gift,"엄마 선물"),card35:furn19(SPR25.card,"시간표")});
+
+/* ── 36과: ABOUT = 한 점의 둘레 ──
+   그림은 한 점 둘레를 도는 점선. 이야기 · 생각이 그 둘레를 맴돌고(~에 대해), 시각 둘레에서 핀이 흔들린다(대략). at은 딱 한 점. */
+words33(36,{"tell":["말해","하는 말",1],"me":["나","누구"],"about":["◌","◌ about",1],"yourself":["너 자신","가운데 점"],"at":["📍","📍 at",1],"to":["→","→ to",1],
+  "it's":["지금은","누가"],"three o'clock":["3시","가운데 점"],"in":["◯","◯ in",1],
+  "what":["뭐","무엇"],"are":["~하는 중(be)","= (be)",1],"you":["너","누가"],"thinking":["생각하는","하는 말",1]});
+lesson33({
+  no:36,title:"ABOUT: 주변을 빙 둘러",legend:"Tell me at yourself.",core:"한 점의 둘레",max:5,
+  arrow:"about = 한 점의 둘레를 빙 돈다",
+  endLine:"about은 둘레예요. 정확히 한 점이 아니라서 '대략'이 되고, 그 둘레를 맴도는 이야기라서 '~에 대해'가 돼요.",
+  hint:"about = 한 점의 <b>둘레</b>",next:"OVER & UNDER: 위와 아래",
+  start:[["narr","오늘 섬 가운데에 동그란 모래 길이 생겼어요."],["sam","about은 한 점의 둘레야. 그 점 주변을 빙 돌아."],
+    ["mot","너에 대해 말해 줘, 할 때도?"],["sam","응. 이야기가 너라는 점 둘레를 빙빙 돌잖아. 3시쯤도 3시 둘레야."],["sam","「ABOUT = 한 점의 둘레를 빙 돌아요」. 오늘 배울 거야."]],
+  allDone:"둘레 셋이 다 그려졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge36",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"너에 대해 말해 봐.",answer:["tell","me","about","yourself"],tiles:["yourself","tell","about","me","at","to"],
+      order:"하는 말 → 누구 → 둘레(about) → 가운데 점",
+      hints:[["^(Me|About|At|To|Yourself)\\b","시키는 말은 tell이 맨 앞이에요."]],
+      tutorial:"못난이가 가운데 점이에요. 이야기가 못난이 둘레를 빙 돌아요.",
+      intro:[["jipge","집게! 못난이, 우리 처음 얘기하는 거지?"],["jipge","너에 대해 궁금해. 좋아하는 거, 잘하는 거."],["jipge","「너에 대해 말해 봐」. 말해 줘!"]],
+      again:[["jipge","말해(tell), 나(me), 둘레(about), 너 자신(yourself)! 집게!"]],
+      thanks:[["jipge","이야기가 못난이 둘레를 빙빙! 집게!"],["sam","말이 그 사람 둘레를 맴도니까 about이야."],["jipge","이야기 조개 하나 줄게!"]],
+      chat:["Tell me about yourself. 집게!","I know all about you.","이야기는 둘레를 돌아! about!"],
+      reward:["shell36"],why:"이야기가 못난이 둘레를 돌아요: Tell me about yourself.",
+      rows:{
+        "Tell me about yourself.":R33("너에 대해 말해 봐.",{p:"about",a:"jipge",b:"mot",glyph:"note"}),
+        "Tell me at yourself.":R33("너한테 콕 말해? → 핀만 꽂히고 이야기가 없다",{p:"at",a:"jipge",ref:"mirror"},1),
+        "Tell me to yourself.":R33("너한테 도착하게 말해? → 화살표만 간다",{p:"to",a:"jipge",b:"mot"},1)},
+      miss:{"Tell me at yourself.":"못난이한테 핀만 콕! 이야기가 둘레를 돌아야지. about! 집게!",
+        "Tell me to yourself.":"화살표만 휙 갔어! 이야기는 둘레를 빙빙, about! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 나는 너에 대해 듣고 싶어요."},
+    {id:"jipge36b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"대략 3시쯤이야.",answer:["it's","about","three o'clock"],tiles:["three o'clock","it's","about","at","in"],
+      order:"지금은 → 둘레(about) → 가운데 점",
+      hints:[["^(About|At|In|Three)\\b","맨 앞은 It's예요."]],
+      tutorial:"3시 말뚝 둘레에서 핀이 흔들려요. 딱 3시가 아니라 3시쯤이면 about.",
+      intro:[["jipge","집게! 지금 몇 시야?"],["jipge","시계가 없어서 해를 봤는데, 3시쯤 된 것 같아."],["jipge","「대략 3시쯤이야」. 말해 줘!"]],
+      again:[["jipge","지금은(It's), 둘레(about), 3시! 집게!"]],
+      thanks:[["jipge","3시 둘레쯤! 딱은 아니야! 집게!"],["sam","정확한 시각이면 at, 대충 짐작이면 about이야."],["jipge","해시계 하나 줄게!"]],
+      chat:["It's about three o'clock. 집게!","It's only about ten steps.","딱이면 at, 쯤이면 about!"],
+      reward:["sun36"],why:"3시 둘레에서 흔들려요: It's about three o'clock.",
+      rows:{
+        "It's about three o'clock.":R33("대략 3시쯤이야.",{p:"aboutTime",lab:"3시"}),
+        "It's at three o'clock.":R33("딱 3시야.",{p:"at",time:1,lab:"3시"}),
+        "It's in three o'clock.":R33("3시 안에? → 한 점에 테두리를 두르려다 엉킨다",{p:"in",lab:"3시",it:"clock"},1)},
+      miss:{"It's at three o'clock.":"딱 3시에 핀이 콕! 맞는 말이야. 그런데 나는 대충 짐작했어. about! 집게!",
+        "It's in three o'clock.":"3시 한 점에 테두리라니! 쯤이면 about! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 지금은 3시쯤이에요."},
+    {id:"kkomul36",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"뭘 생각하고 있어?",answer:["what","are","you","thinking","about"],tiles:["about","what","you","are","thinking","at"],
+      order:"무엇 → be → 누가 → 하는 말 → 둘레(about)",
+      hints:[["^(Are|You|Thinking|About|At)\\b","묻는 말은 what이 맨 앞이에요."],["^What you","what 다음엔 are예요. 묻는 말은 be가 앞으로 와요."]],
+      tutorial:"못난이 머리 위로 생각이 코코넛 둘레를 빙빙 돌아요. 무엇 둘레인지 물으면 What … about?",
+      intro:[["kkomul","…못난이… 아까부터… 멍하니 있어…"],["kkomul","…무슨 생각이… 빙빙 도는 걸까…"],["kkomul","…「뭘 생각하고 있어?」… 물어봐 줘…"]],
+      again:[["kkomul","…what… are… you… thinking… 둘레 about…"]],
+      thanks:[["kkomul","…생각이… 코코넛 둘레를… 돌고 있었구나…"],["sam","생각도 한 점 둘레를 맴돌아. 그래서 about이 끝에 남아."],["kkomul","…생각 모자… 너 줄게…"]],
+      chat:["…What are you thinking about?…","…생각은… 둘레를 돌아…","…I'm worried about you, dear…"],
+      reward:["hat36"],why:"생각이 한 점 둘레를 돌아요: What are you thinking about?",
+      rows:{
+        "What are you thinking about?":R33("뭘 생각하고 있어?",{p:"about",a:"mot",ref:"coconut",glyph:"dot"}),
+        "What are you thinking at?":R33("어디를 콕 생각해? → 핀만 꽂힌다",{p:"at",a:"mot",ref:"coconut"},1)},
+      miss:{"What are you thinking at?":"…핀만… 콕… 생각은… 둘레를 돌아… about…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 무슨 생각인지… 궁금해…"},
+  ],
+});
+Object.assign(FURN,{shell36:furn19(SPR19.shell,"이야기 조개"),sun36:furn19(SPR25.sun,"해시계"),hat36:furn19(SPR25.hat,"생각 모자")});
+
+/* ── 37과: OVER & UNDER = 떨어져서 위로 넘어간다 · 그 밑 ──
+   over는 닿지 않고 떨어진 위쪽을 넘어간다. under는 그 아래쪽. 숫자의 선을 넘느냐 못 넘느냐도 같은 그림. */
+words33(37,{"jump":["뛰어","하는 말",1],"over":["⌒","⌒ over",1],"the fence":["울타리","기준"],"under":["⌣","⌣ under",1],"on":["▭","▭ on",1],
+  "the cat":["고양이","무엇"],"is":["=","= (be)",1],"the table":["식탁","기준"],
+  "you":["너","누가"],"must be":["~여야 해","= (be)",1],"ten":["열 살","기준 선"]});
+lesson33({
+  no:37,title:"OVER & UNDER: 위와 아래",legend:"Jump on the fence.",core:"떨어져서 위로 넘어간다 · 그 밑",max:4,
+  arrow:"over = 떨어져서 위로 넘어간다 · under = 그 밑",
+  endLine:"over는 떨어진 위쪽, under는 그 아래쪽이에요. 진짜 위아래도 되고, 숫자의 선을 넘느냐 못 넘느냐도 돼요.",
+  hint:"over = <b>떨어진 위</b> · under = <b>그 밑</b>",next:"INTO & OUT OF: 안으로, 밖으로",
+  start:[["narr","오늘 섬 오두막 앞에 낮은 울타리가 생겼어요."],["sam","over는 닿지 않고 떨어진 위쪽이야. 위로 넘어가지."],
+    ["mot","on도 위잖아."],["sam","on은 찰싹 닿은 거야. over는 붕 떠서 위로 넘어가. under는 그 밑이고."],["sam","「OVER = 떨어져서 위로 넘어간다 · UNDER = 그 밑에 있어요」. 오늘 배울 거야."]],
+  allDone:"위와 밑이 다 정해졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge37",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"울타리를 뛰어넘어.",answer:["jump","over","the fence"],tiles:["the fence","jump","over","under","on"],
+      order:"하는 말 → 위로 넘어(over) → 기준",
+      hints:[["^(Over|Under|On|The fence)\\b","시키는 말은 jump가 맨 앞이에요."]],
+      tutorial:"못난이가 울타리에 닿지 않고 붕 떠서 넘어가요. 떨어진 위로 넘어가면 over.",
+      intro:[["jipge","집게! 울타리 너머에 공이 떨어졌어."],["jipge","돌아가면 멀어. 그냥 넘어가!"],["jipge","「울타리를 뛰어넘어」. 말해 줘!"]],
+      again:[["jipge","뛰어(jump), 위로 넘어(over), 울타리(the fence)! 집게!"]],
+      thanks:[["jipge","붕 떠서 넘어갔어! 집게!"],["sam","울타리에 닿지 않고 위로 넘어가니까 over야."],["jipge","울타리 한 칸 줄게!"]],
+      chat:["Jump over the fence. 집게!","닿으면 on, 붕 뜨면 over!","First place. Over everyone."],
+      reward:["fence37"],why:"닿지 않고 위로 넘어가요: Jump over the fence.",
+      rows:{
+        "Jump over the fence.":R33("울타리를 뛰어넘어.",{p:"over",a:"mot",ref:"fence"}),
+        "Jump under the fence.":R33("울타리 밑으로 뛰어? → 머리를 쿵",{p:"under",a:"mot",ref:"fence",crawl:1},1),
+        "Jump on the fence.":R33("울타리 위에 뛰어올라? → 찰싹 붙어 멈춘다",{p:"on",it:"ball",ref:"fence",lab:"울타리 위"},1)},
+      miss:{"Jump under the fence.":"밑으로 뛰다가 머리를 쿵! 넘어가려면 over! 집게!",
+        "Jump on the fence.":"울타리 위에 찰싹 붙어서 멈췄어! 넘어가는 건 over! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 울타리를 넘어가야 해요."},
+    {id:"kkomul37",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"고양이가 식탁 밑에 있어.",answer:["the cat","is","under","the table"],tiles:["the table","the cat","under","is","over","on"],
+      order:"무엇 → = (is) → 그 밑(under) → 기준",
+      hints:[["^(Is|Under|Over|On|The table)\\b","맨 앞은 「무엇」 the cat이에요."]],
+      tutorial:"고양이가 식탁 밑에 숨어 있어요. 그 밑이면 under.",
+      intro:[["kkomul","…섬에… 고양이가… 왔대…"],["kkomul","…어디 숨었나 했더니… 식탁 밑에…"],["kkomul","…「고양이가 식탁 밑에 있어」… 말해 줘…"]],
+      again:[["kkomul","…the cat… is… 밑 under… 식탁…"]],
+      thanks:[["kkomul","…식탁 밑에서… 야옹…"],["sam","식탁 아래쪽이니까 under. 식탁 면에 닿아 있으면 on이야."],["kkomul","…고양이 쿠션… 너 줄게…"]],
+      chat:["…The cat is under the table…","…밑이면… under…","…Mom, look under the door. Please…"],
+      reward:["cat37"],why:"고양이가 식탁 아래쪽에 있어요: The cat is under the table.",
+      rows:{
+        "The cat is under the table.":R33("고양이가 식탁 밑에 있어.",{p:"under",it:"cat",ref:"table"}),
+        "The cat is on the table.":R33("고양이가 식탁 위에 있어.",{p:"on",it:"cat",ref:"table"}),
+        "The cat is over the table.":R33("고양이가 식탁 위에 떠 있어?",{p:"over",it:"cat",ref:"table",float:1})},
+      miss:{"The cat is on the table.":"…식탁 면에… 찰싹… 맞는 말이야… 그런데 고양이는… 밑에 숨었어…",
+        "The cat is over the table.":"…고양이가… 붕 떠 있어… 떨어진 위… 그런데 고양이는… 밑에 있어…"},
+      missDefault:"…말한 대로… 됐어… 그런데 고양이는… 식탁 밑에 있어…"},
+    {id:"jipge37b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"열 살 미만이어야 해.",answer:["you","must be","under","ten"],tiles:["ten","you","under","must be","over","on"],
+      order:"누가 → ~여야 해 → 그 밑(under) → 기준 선",
+      hints:[["^(Must|Under|Over|On|Ten)\\b","맨 앞은 「누가」 you예요."]],
+      tutorial:"10이라는 빨간 선이 있어요. 그 밑이면 under ten, 넘으면 over ten.",
+      intro:[["jipge","집게! 모래 미끄럼틀은 어린 친구만 탈 수 있어."],["jipge","열 살 선 밑이어야 해."],["jipge","「열 살 미만이어야 해」. 말해 줘!"]],
+      again:[["jipge","너(you), ~여야 해(must be), 밑(under), 열(ten)! 집게!"]],
+      thanks:[["jipge","10 선 밑에 쏙! 집게!"],["sam","숫자에도 선이 있어. 그 밑이면 under, 넘으면 over."],["jipge","미끄럼틀 표 하나 줄게!"]],
+      chat:["You must be under ten. 집게!","I beat over a hundred kids!","선 밑이면 under, 넘으면 over!"],
+      reward:["ticket37"],why:"10이라는 선 밑이에요: You must be under ten.",
+      rows:{
+        "You must be under ten.":R33("열 살 미만이어야 해.",{p:"num",p2:"under",mark:"10"}),
+        "You must be over ten.":R33("열 살이 넘어야 해.",{p:"num",p2:"over",mark:"10"})},
+      miss:{"You must be over ten.":"10 선을 넘었어! 맞는 말이야. 그런데 미끄럼틀은 어린 친구 거야. under! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 열 살 선 밑이어야 해요."},
+  ],
+});
+Object.assign(FURN,{fence37:furn19(SPR25.fence,"울타리"),cat37:furn19(SPR25.cat,"고양이 쿠션"),ticket37:furn19(SPR25.ticket,"미끄럼틀 표")});
+
+/* ── 38과: INTO & OUT OF = 경계 안으로 · 경계 밖으로 ──
+   in은 가만히 안에 있는 것, into는 경계를 넘어 안으로 들어가는 움직임, out of는 안에서 밖으로 나오는 움직임. */
+words33(38,{"water":["물","무엇"],"turned":["변했다","하는 말",1],"into":["⇥◯","⇥ into",1],"ice":["얼음","경계 안"],"in":["◯","◯ in",1],"out of":["◯⇥","out of ⇥",1],
+  "don't":["~하지 마","하는 말",1],"reach":["손 뻗어","하는 말",1],"that hole":["그 구멍","경계 안"],
+  "I":["나","누가"],"ran":["다 됐다","하는 말",1],"money":["돈","경계 안"],"of":["…의","of",1]});
+lesson33({
+  no:38,title:"INTO & OUT OF: 안으로, 밖으로",legend:"Water turned out of ice.",core:"경계 안으로 · 경계 밖으로",max:4,
+  arrow:"into = 경계 안으로 들어가는 화살표 · out of = 경계 밖으로 나오는 화살표",
+  endLine:"in은 가만히 안에 있는 것이고, into는 안으로 들어가는 움직임이에요. 그 반대로 밖으로 나오는 움직임이 out of예요.",
+  hint:"into = 안으로 <b>들어감</b> · out of = 밖으로 <b>나옴</b>",next:"UP & DOWN: 올라가고 내려가고",
+  start:[["narr","오늘 섬 바위에 구멍이 하나 뚫렸어요."],["sam","in은 가만히 안에 있는 거야. into는 경계를 넘어 안으로 들어가는 움직임."],
+    ["mot","그럼 나올 때는?"],["sam","out of. 안에서 경계를 넘어 밖으로 나와."],["sam","「INTO = 경계 안으로 들어가는 화살표 · OUT OF = 경계 밖으로 나오는 화살표」. 오늘 배울 거야."]],
+  allDone:"들어가고 나오는 화살표가 다 그려졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul38",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"물이 얼음으로 변했어.",answer:["water","turned","into","ice"],tiles:["ice","water","into","turned","in","out of"],
+      order:"무엇 → 하는 말 → 안으로(into) → 경계 안",
+      hints:[["^(Turned|Into|In|Out of|Ice)\\b","맨 앞은 「무엇」 water예요."]],
+      tutorial:"물방울이 얼음 테두리 안으로 들어가서 얼음이 돼요. 안으로 들어가 바뀌면 into.",
+      intro:[["kkomul","…밤새… 추웠어…"],["kkomul","…물 그릇이… 딱딱해졌어…"],["kkomul","…「물이 얼음으로 변했어」… 말해 줘…"]],
+      again:[["kkomul","…water… turned… 안으로 into… 얼음…"]],
+      thanks:[["kkomul","…물이… 얼음 안으로… 쏙… 바뀌었어…"],["sam","경계를 넘어 안으로 들어가 다른 것이 되니까 into야."],["kkomul","…얼음 조각… 너 줄게…"]],
+      chat:["…Water turned into ice…","…들어가면… into…","…가만히 안에 있으면… in…"],
+      reward:["ice38"],why:"물이 얼음 경계 안으로 들어가 바뀌어요: Water turned into ice.",
+      rows:{
+        "Water turned into ice.":R33("물이 얼음으로 변했어.",{p:"into",it:"water",lab:"얼음",turn:"ice"}),
+        "Water turned in ice.":R33("물이 얼음 안에서 돌았어? → 테두리 안에 가만히",{p:"in",it:"water",lab:"얼음"},1),
+        "Water turned out of ice.":R33("물이 얼음에서 나왔어? → 거꾸로 빠져나간다",{p:"outOf",ref:"ice",it:"water",n:2},1)},
+      miss:{"Water turned in ice.":"…테두리 안에… 가만히 있기만 해… 들어가서 바뀌면… into…",
+        "Water turned out of ice.":"…물이… 얼음 밖으로… 빠져나왔어… 거꾸로야… into…"},
+      missDefault:"…말한 대로… 됐어… 그런데 물은… 얼음이 됐어…"},
+    {id:"jipge38",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그 구멍에 손 넣지 마!",answer:["don't","reach","into","that hole"],tiles:["that hole","don't","into","reach","in","out of"],
+      order:"하지 마 → 하는 말 → 안으로(into) → 경계 안",
+      hints:[["^(Reach|Into|In|Out of|That hole)\\b","하지 말라는 말은 Don't가 맨 앞이에요."]],
+      tutorial:"못난이 손이 구멍 테두리 안으로 들어가려고 해요. 안으로 뻗는 움직임은 into.",
+      intro:[["jipge","집게! 저 바위 구멍 안에 게가 살아."],["jipge","못난이가 손을 넣으면 물려!"],["jipge","「그 구멍에 손 넣지 마!」. 말해 줘!"]],
+      again:[["jipge","하지 마(Don't), 뻗어(reach), 안으로(into), 그 구멍(that hole)! 집게!"]],
+      thanks:[["jipge","손이 들어가다가 쏙 빠졌어! 휴, 집게!"],["sam","경계 안으로 들어가는 움직임이니까 into야."],["jipge","구멍 뚜껑 하나 줄게!"]],
+      chat:["Don't reach into that hole! 집게!","들어가는 움직임은 into!","I won't let you disappear into the dark."],
+      reward:["rock38"],why:"손이 구멍 안으로 들어가는 움직임이에요: Don't reach into that hole!",
+      rows:{
+        "Don't reach into that hole!":R33("그 구멍에 손 넣지 마!",{p:"into",a:"mot",ref:"hole",it:"hand",grab:1}),
+        "Don't reach in that hole!":R33("그 구멍 안에서 손 뻗지 마! → 손이 처음부터 안에 있다",{p:"in",ref:"hole",it:"hand"}),
+        "Don't reach out of that hole!":R33("구멍에서 손을 꺼내지 마? → 손이 밖으로 나온다",{p:"outOf",ref:"hole",it:"hand",n:1},1)},
+      miss:{"Don't reach in that hole!":"손이 처음부터 구멍 안에 있네? 안에서 뻗는 말이야. 들어가는 움직임은 into! 집게!",
+        "Don't reach out of that hole!":"손이 구멍 밖으로 나왔어! 거꾸로야. 들어가는 건 into! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 손을 구멍 안으로 넣으면 안 돼요."},
+    {id:"kkomul38b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"돈이 다 떨어졌어.",answer:["I","ran","out of","money"],tiles:["money","I","out of","ran","in","of"],
+      order:"누가 → 하는 말 → 밖으로(out of) → 경계 안의 것",
+      hints:[["^(Ran|Out of|In|Of|Money)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"주머니 테두리 안에서 동전이 하나씩 밖으로 빠져나가요. 다 나가면 텅. out of.",
+      intro:[["kkomul","…코코넛 가게에서… 너무 많이 샀어…"],["kkomul","…주머니가… 텅 비었어…"],["kkomul","…「돈이 다 떨어졌어」… 말해 줘…"]],
+      again:[["kkomul","…I… ran… 밖으로 out of… 돈…"]],
+      thanks:[["kkomul","…동전이… 주머니 밖으로… 다 나갔어… 텅…"],["sam","안에 있던 게 경계 밖으로 다 빠져나가면 out of야."],["kkomul","…빈 주머니… 너 줄게…"]],
+      chat:["…I ran out of money…","…다 빠져나가면… out of…","…I'm slipping out of everyone's memory…"],
+      reward:["pouch38"],why:"동전이 주머니 밖으로 다 빠져나가요: I ran out of money.",
+      rows:{
+        "I ran out of money.":R33("돈이 다 떨어졌어.",{p:"outOf",a:"kkomul",ref:"pouch",it:"coin",n:3,empty:1}),
+        "I ran in money.":R33("돈 안에서 뛰었어? → 테두리 안에 가만히",{p:"in",a:"kkomul",ref:"pouch"},1),
+        "I ran of money.":R33("돈의 뛰었어? → 빠져나가는 out이 없다",{p:"in",ref:"pouch",it:"coin"},1)},
+      miss:{"I ran in money.":"…주머니 안에서… 뱅뱅… 빠져나가려면… out of…",
+        "I ran of money.":"…동전이… 그대로야… 밖으로 나오려면… out이 있어야 해… out of…"},
+      missDefault:"…말한 대로… 됐어… 그런데 돈이… 다 빠져나갔어…"},
+  ],
+});
+Object.assign(FURN,{ice38:furn19(SPR25.ice,"얼음 조각"),rock38:furn19(SPR25.rock,"구멍 뚜껑"),pouch38:furn19(SPR25.pouch,"빈 주머니")});
+
+/* ── 39과: UP & DOWN = 위쪽 화살표 · 아래쪽 화살표 ──
+   계단 · 숫자 · 마음, 무엇이든 위로 가면 up, 아래로 가면 down. */
+words33(39,{"go":["가","하는 말",1],"up":["↑","↑ up",1],"the stairs":["계단","길"],"down":["↓","↓ down",1],"on":["▭","▭ on",1],
+  "calm":["가라앉혀","하는 말",1],"wake":["깨","하는 말",1],
+  "the volume":["볼륨","무엇"],"is":["~하는 중(be)","= (be)",1],"going":["가는","하는 말",1]});
+lesson33({
+  no:39,title:"UP & DOWN: 올라가고 내려가고",legend:"Calm up.",core:"위쪽 화살표 · 아래쪽 화살표",max:4,
+  arrow:"up = 위쪽 화살표 · down = 아래쪽 화살표",
+  endLine:"up은 위로, down은 아래로 가는 화살표예요. 눈에 보이는 높이도, 숫자와 마음의 오르내림도 같은 그림으로 읽어요.",
+  hint:"up = <b>위쪽</b> 화살표 · down = <b>아래쪽</b> 화살표",next:"다섯째 달 복습 (33과 - 39과)",
+  start:[["narr","오늘 섬 언덕에 나무 계단이 생겼어요."],["sam","up은 위쪽 화살표, down은 아래쪽 화살표야."],
+    ["mot","계단이 없어도?"],["sam","응. 숫자가 올라가도 up, 마음이 가라앉아도 down. 그림은 그대로야."],["sam","「UP = 위쪽 화살표 · DOWN = 아래쪽 화살표」. 오늘 배울 거야."]],
+  allDone:"위아래 화살표가 다 그려졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge39",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"계단을 올라가.",answer:["go","up","the stairs"],tiles:["the stairs","go","up","down","on"],
+      order:"하는 말 → 위쪽(up) → 길",
+      hints:[["^(Up|Down|On|The stairs)\\b","시키는 말은 go가 맨 앞이에요."]],
+      tutorial:"계단을 따라 위쪽 화살표가 생기고 못난이가 올라가요. 위로 가면 up.",
+      intro:[["jipge","집게! 언덕 위에서 불꽃놀이 한대."],["jipge","계단 위로 올라가야 잘 보여."],["jipge","「계단을 올라가」. 말해 줘!"]],
+      again:[["jipge","가(go), 위쪽(up), 계단(the stairs)! 집게!"]],
+      thanks:[["jipge","계단 위로 쑥쑥! 집게!"],["sam","위로 가니까 up. 내려오면 down the stairs야."],["jipge","계단 한 칸 줄게!"]],
+      chat:["Go up the stairs. 집게!","위로 가면 up!","Quick, pick them up!"],
+      reward:["stairs39"],why:"계단을 따라 위로 가요: Go up the stairs.",
+      rows:{
+        "Go up the stairs.":R33("계단을 올라가.",{p:"updown",dir:"up",a:"mot",ref:"stairs"}),
+        "Go down the stairs.":R33("계단을 내려가.",{p:"updown",dir:"down",a:"mot",ref:"stairs"}),
+        "Go on the stairs.":R33("계단 위에 가? → 찰싹 붙어 멈춘다",{p:"on",it:"ball",ref:"stairs"},1)},
+      miss:{"Go down the stairs.":"아래로 내려왔어! 맞는 말이야. 그런데 불꽃놀이는 위에서 해. up! 집게!",
+        "Go on the stairs.":"계단에 찰싹 붙어서 멈췄어! 올라가려면 up! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 계단 위로 올라가야 해요."},
+    {id:"kkomul39",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"진정해.",answer:["calm","down"],tiles:["down","calm","up","wake"],
+      order:"하는 말 → 아래쪽(down)",
+      hints:[["^(Down|Up)\\b","시키는 말은 하는 말이 맨 앞이에요."]],
+      tutorial:"집게가 너무 신나서 펄쩍펄쩍 뛰어요. 마음이 아래로 가라앉으면 down.",
+      intro:[["kkomul","…집게가… 불꽃놀이 때문에… 너무 신났어…"],["kkomul","…계속… 펄쩍펄쩍…"],["kkomul","…「진정해」… 말해 줘…"]],
+      again:[["kkomul","…calm… 아래쪽 down…"]],
+      thanks:[["kkomul","…집게 마음이… 아래로… 가라앉았어…"],["sam","마음도 위아래가 있어. 가라앉으면 down, 들뜨면 up."],["kkomul","…베개… 너 줄게…"]],
+      chat:["…Calm down…","…Wake up!… 하면… 눈이… 위로 번쩍…","…Chin up…"],
+      reward:["pillow39"],why:"들뜬 마음이 아래로 가라앉아요: Calm down.",
+      rows:{
+        "Calm down.":R33("진정해.",{p:"updown",dir:"down",a:"jipge",calm:1}),
+        "Calm up.":R33("위로 진정해? → 더 들뜬다",{p:"updown",dir:"up",a:"jipge",calm:1},1),
+        "Wake up.":R33("일어나.",{p:"updown",dir:"up",a:"jipge",calm:1}),
+        "Wake down.":R33("아래로 깨? → 눈이 도로 감긴다",{p:"updown",dir:"down",a:"jipge",calm:1},1)},
+      miss:{"Calm up.":"…집게가… 더 펄쩍… 가라앉히려면… down…",
+        "Wake up.":"…일어나라는 말이야… 맞는 말이야… 그런데 집게는… 벌써 깨어 있어… 가라앉혀야 해…",
+        "Wake down.":"…깨는 건… 위로 번쩍이야… 그리고 지금은… 진정해야 해… calm down…"},
+      missDefault:"…말한 대로… 됐어… 그런데 집게는… 진정해야 해…"},
+    {id:"jipge39b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"볼륨이 올라가고 있어.",answer:["the volume","is","going","up"],tiles:["up","the volume","going","is","down","on"],
+      order:"무엇 → be → 가는 중(going) → 위쪽(up)",
+      hints:[["^(Is|Going|Up|Down|On)\\b","맨 앞은 「무엇」 the volume이에요."]],
+      tutorial:"소리 막대가 위로 쑥쑥 올라가요. 숫자가 커져도 위쪽 화살표, up.",
+      intro:[["jipge","집게! 불꽃놀이 음악이 시작됐어."],["jipge","소리가 점점 커져!"],["jipge","「볼륨이 올라가고 있어」. 말해 줘!"]],
+      again:[["jipge","볼륨(the volume), ~하는 중(is going), 위쪽(up)! 집게!"]],
+      thanks:[["jipge","소리 막대가 위로 쑥쑥! 집게!"],["sam","숫자가 커지는 것도 위쪽 화살표야. 그래서 up."],["jipge","소리 상자 하나 줄게!"]],
+      chat:["The volume is going up. 집게!","숫자가 커지면 up!","Something in here just lit up."],
+      reward:["box39"],why:"소리 막대가 위로 올라가요: The volume is going up.",
+      rows:{
+        "The volume is going up.":R33("볼륨이 올라가고 있어.",{p:"updown",dir:"up",meter:1,lab:"볼륨"}),
+        "The volume is going down.":R33("볼륨이 내려가고 있어.",{p:"updown",dir:"down",meter:1,v0:.8,lab:"볼륨"}),
+        "The volume is going on.":R33("볼륨이 계속되고 있어? → 막대가 그대로",{p:"on",it:"card",ref:"box"},1)},
+      miss:{"The volume is going down.":"소리가 작아졌어! 맞는 말이야. 그런데 지금은 점점 커져. up! 집게!",
+        "The volume is going on.":"막대가 그대로 붙어 있어! 위로 가면 up! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 소리가 점점 커져요."},
+  ],
+});
+Object.assign(FURN,{stairs39:furn19(SPR25.stairs,"나무 계단"),pillow39:furn19(SPR25.bed,"낮은 침대"),box39:furn19(SPR19.box,"소리 상자")});
+
+/* ── 40과: 다섯째 달 복습 (33~39과) ──
+   일곱 그림(딱 붙어 함께 · 곁 · 꼬리 · 둘레 · 위아래 · 안팎 · 오르내림)이 한 섬에. 부탁마다 이번 달 전치사 셋이 섞여 있다. */
+words33(40,{"I":["나","누가"],"know":["안다","하는 말",1],"all":["다","얼마나"],"about":["◌","◌ about",1],"you":["너","가운데 점"],"with":["＋","＋ with",1],"by":["┆","┆ by",1],
+  "look":["봐","하는 말",1],"under":["⌣","⌣ under",1],"the bed":["침대","기준"],"over":["⌒","⌒ over",1],"into":["⇥◯","⇥ into",1],
+  "they":["그것들","누가"],"keep falling":["계속 떨어져","하는 말",1],"down":["↓","↓ down",1],"up":["↑","↑ up",1],"from":["◁","◁ from",1]});
+lesson33({
+  no:40,title:"다섯째 달 복습 (33과 - 39과)",legend:"I know all by you.",core:"일곱 과의 그림",max:5,
+  arrow:"전치사는 이번 달도 그림으로 기억해요",
+  endLine:"그림이 쌓일수록 전치사는 쉬워져요. 문장 안의 전치사 하나를 보면 그 뒤에 어떤 장면이 붙는지 머릿속에 그려져요.",
+  hint:"전치사는 <b>그림</b>으로",next:"THROUGH: 들어가서 반대쪽으로 나온다",
+  start:[["narr","다섯째 달 마지막 날. 섬 곳곳에 이번 달 그림 일곱 장이 붙었어요."],["sam","딱 붙어 함께, 곁, 꼬리, 둘레, 위아래, 안팎, 오르내림."],
+    ["mot","전치사가 두세 개 나오면?"],["sam","그림을 하나씩 대 보면 풀려."],["sam","「전치사는 이번 달도 그림으로 기억해요」. 오늘 배울 거야."]],
+  allDone:"이번 달 그림을 다 꺼내 썼어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul40",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"난 너에 대해 다 알아.",answer:["I","know","all","about","you"],tiles:["you","I","about","know","all","with","by"],
+      order:"누가 → 하는 말 → 다 → 둘레(about) → 가운데 점",
+      hints:[["^(Know|All|About|With|By|You)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"꼬물이가 아는 것들이 못난이 둘레를 빙 돌아요. 둘레면 about.",
+      intro:[["kkomul","…못난이랑… 한 달 내내… 같이 있었어…"],["kkomul","…좋아하는 것도… 다 알아…"],["kkomul","…「난 너에 대해 다 알아」… 말해 줘…"]],
+      again:[["kkomul","…I… know… all… 둘레 about… you…"]],
+      thanks:[["kkomul","…아는 게… 못난이 둘레를… 빙빙…"],["sam","그 사람 둘레를 도는 이야기니까 about이야."],["kkomul","…추억 조개… 너 줄게…"]],
+      chat:["…I know all about you…","…He doesn't know anything about me…","…둘레는… about…"],
+      reward:["shell40"],why:"아는 것들이 못난이 둘레를 돌아요: I know all about you.",
+      rows:{
+        "I know all about you.":R33("난 너에 대해 다 알아.",{p:"about",a:"kkomul",b:"mot",glyph:"heart"}),
+        "I know all with you.":R33("너랑 같이 다 알아.",{p:"with",a:"kkomul",b:["mot"]}),
+        "I know all by you.":R33("네 곁에서 다 알아? → 곁에 서기만 한다",{p:"by",a:"kkomul",b:"mot"},1)},
+      miss:{"I know all with you.":"…둘이 붙어서… 같이 알아… 맞는 말이야… 그런데 나는… 너에 대해… 알아… about…",
+        "I know all by you.":"…곁에… 서기만 했어… 아는 게… 둘레를 돌아야지… about…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 너에 대해… 다 알아…"},
+    {id:"jipge40",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"침대 밑을 봐.",answer:["look","under","the bed"],tiles:["the bed","look","under","over","into"],
+      order:"하는 말 → 그 밑(under) → 기준",
+      hints:[["^(Under|Over|Into|The bed)\\b","시키는 말은 look이 맨 앞이에요."]],
+      tutorial:"못난이가 침대 밑을 들여다봐요. 그 밑에 조개가 숨어 있어요.",
+      intro:[["jipge","집게! 내 조개가 없어졌어."],["jipge","침대 밑에 굴러간 것 같아."],["jipge","「침대 밑을 봐」. 말해 줘!"]],
+      again:[["jipge","봐(look), 그 밑(under), 침대(the bed)! 집게!"]],
+      thanks:[["jipge","침대 밑에 있었어! 집게!"],["sam","그 밑을 보니까 under. 위로 넘어가는 건 over였지."],["jipge","침대 하나 줄게!"]],
+      chat:["Look under the bed. 집게!","Go up the stairs.","밑이면 under, 넘어가면 over!"],
+      reward:["bed40"],why:"침대 밑을 들여다봐요: Look under the bed.",
+      rows:{
+        "Look under the bed.":R33("침대 밑을 봐.",{p:"under",a:"mot",ref:"bed",it:"shell",peek:1}),
+        "Look over the bed.":R33("침대 너머를 봐.",{p:"over",it:"shell",ref:"bed",float:1}),
+        "Look into the bed.":R33("침대 속을 들여다봐? → 침대 안으로 눈길이 쑥",{p:"into",ref:"bed",it:"pin"},1)},
+      miss:{"Look over the bed.":"침대 위 너머를 봤어. 맞는 말이야. 그런데 조개는 밑에 숨었어. under! 집게!",
+        "Look into the bed.":"침대 속으로 들어가 버렸어! 밑을 보는 건 under! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 조개는 침대 밑에 있어요."},
+    {id:"kkomul40b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"계속 쏟아져!",answer:["they","keep falling","down"],tiles:["down","they","keep falling","up","from"],
+      order:"누가 → 하는 말 → 아래쪽(down)",
+      hints:[["^(Keep|Down|Up|From)\\b","맨 앞은 「누가」 they예요. 코코넛들이에요."]],
+      tutorial:"코코넛이 나무에서 아래로 계속 떨어져요. 아래쪽 화살표, down.",
+      intro:[["kkomul","…바람이… 세게 불어…"],["kkomul","…코코넛이… 하나, 둘, 셋…"],["kkomul","…「계속 쏟아져!」… 말해 줘…"]],
+      again:[["kkomul","…they… keep falling… 아래쪽 down…"]],
+      thanks:[["kkomul","…코코넛이… 아래로… 쿵쿵…"],["sam","떨어지는 건 아래쪽 화살표, down이야."],["kkomul","…코코넛 바구니… 너 줄게…"]],
+      chat:["…They keep falling down!…","…Come out! Come with us!…","…아래로 가면… down…"],
+      reward:["basket40"],why:"코코넛이 아래로 계속 떨어져요: They keep falling down!",
+      rows:{
+        "They keep falling down!":R33("계속 쏟아져!",{p:"updown",dir:"down",it:"coconut",a:"kkomul"}),
+        "They keep falling up!":R33("위로 떨어져? → 코코넛이 하늘로 솟는다",{p:"updown",dir:"up",it:"coconut",a:"kkomul"},1)},
+      miss:{"They keep falling up!":"…코코넛이… 하늘로… 솟았어… 떨어지는 건… 아래로… down…"},
+      missDefault:"…말한 대로… 됐어… 그런데 코코넛이… 아래로… 쏟아져…"},
+  ],
+});
+Object.assign(FURN,{shell40:furn19(SPR19.shell,"추억 조개"),bed40:furn19(SPR25.bed,"작은 침대"),basket40:furn19(COCO9,"코코넛 바구니")});
+
+/* ── 41과: THROUGH = 한쪽으로 들어가서 반대쪽으로 나오는 터널 ──
+   into는 들어가서 끝, through는 들어가서 반대쪽으로 나온다. */
+words33(41,{"go":["가","하는 말",1],"through":["⊂⊃","⊂⊃ through",1],"the cave":["동굴","터널"],"into":["⇥◯","⇥ into",1],"over":["⌒","⌒ over",1],
+  "rain":["비","무엇"],"came":["왔다","하는 말",1],"the roof":["지붕","터널"],"on":["▭","▭ on",1],
+  "the ball":["공","무엇"],"went":["갔다","하는 말",1],"the hole":["구멍","터널"]});
+lesson33({
+  no:41,title:"THROUGH: 들어가서 반대쪽으로 나온다",legend:"Rain came on the roof.",core:"터널",max:4,
+  arrow:"through = 한쪽으로 들어가서 반대쪽으로 나오는 터널",
+  endLine:"through는 시작과 끝이 이어진 길이에요. 시장이든 터널이든 유리든 밤이든, 한쪽으로 들어가 반대쪽으로 나오면 through를 써요.",
+  hint:"through = <b>터널</b> (들어가서 반대쪽으로)",next:"BETWEEN & AMONG: 사이에 끼고, 속에 섞이고",
+  start:[["narr","여섯째 달 첫날. 섬 언덕에 동굴이 하나 뚫렸어요."],["sam","through는 터널이야. 한쪽으로 들어가서 반대쪽으로 나와."],
+    ["mot","into랑은 뭐가 달라?"],["sam","into는 들어가서 끝. through는 들어갔다가 저쪽으로 나와."],["sam","「THROUGH = 한쪽으로 들어가서 반대쪽으로 나오는 터널」. 오늘 배울 거야."]],
+  allDone:"터널 셋을 다 지나왔어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge41",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"동굴을 지나가.",answer:["go","through","the cave"],tiles:["the cave","go","through","into","over"],
+      order:"하는 말 → 터널(through) → 터널이 되는 것",
+      hints:[["^(Through|Into|Over|The cave)\\b","시키는 말은 go가 맨 앞이에요."]],
+      tutorial:"못난이가 동굴 한쪽으로 들어가서 반대쪽으로 나와요. 그게 through.",
+      intro:[["jipge","집게! 나가는 길이 어디냐고?"],["jipge","동굴을 지나가면 돼. 출구는 반대쪽에 있어."],["jipge","「동굴을 지나가」. 말해 줘!"]],
+      again:[["jipge","가(go), 터널(through), 동굴(the cave)! 집게!"]],
+      thanks:[["jipge","들어가서 반대쪽으로 쏙! 집게!"],["sam","들어가서 끝나면 into, 반대쪽으로 나오면 through야."],["jipge","동굴 돌 하나 줄게!"]],
+      chat:["Go through the cave. 집게!","The exit is on the other side.","들어가서 끝이면 into!"],
+      reward:["rock41"],why:"동굴 한쪽으로 들어가 반대쪽으로 나와요: Go through the cave.",
+      rows:{
+        "Go through the cave.":R33("동굴을 지나가.",{p:"through",a:"mot",ref:"cave",lab:"동굴"}),
+        "Go into the cave.":R33("동굴 안으로 들어가.",{p:"through",a:"mot",ref:"cave",lab:"동굴",mode:"into"}),
+        "Go over the cave.":R33("동굴을 넘어가.",{p:"over",a:"mot",ref:"cave"})},
+      miss:{"Go into the cave.":"동굴 안에서 멈췄어! 맞는 말이야. 그런데 출구는 반대쪽이야. through! 집게!",
+        "Go over the cave.":"동굴 위로 넘어갔어! 맞는 말이야. 그런데 속으로 지나가야 빨라. through! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 동굴을 지나가야 해요."},
+    {id:"kkomul41",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"비가 지붕을 뚫고 들어왔어.",answer:["rain","came","through","the roof"],tiles:["the roof","rain","through","came","on","into"],
+      order:"무엇 → 하는 말 → 터널(through) → 뚫린 곳",
+      hints:[["^(Came|Through|On|Into|The roof)\\b","맨 앞은 「무엇」 rain이에요."]],
+      tutorial:"빗방울이 지붕 위로 들어가서 아래쪽 방바닥으로 나와요. 지붕이 터널이 됐어요.",
+      intro:[["kkomul","…밤새… 비가 왔어…"],["kkomul","…그런데… 방바닥이… 젖었어…"],["kkomul","…「비가 지붕을 뚫고 들어왔어」… 말해 줘…"]],
+      again:[["kkomul","…rain… came… 터널 through… 지붕…"]],
+      thanks:[["kkomul","…빗방울이… 지붕 위에서… 방바닥까지…"],["sam","지붕 한쪽으로 들어가서 반대쪽으로 나왔으니까 through야."],["kkomul","…물방울… 너 줄게…"]],
+      chat:["…Rain came through the roof…","…Why is the floor wet?…","…지붕 위에만 있으면… on…"],
+      reward:["drop41"],why:"비가 지붕을 지나 반대쪽으로 나와요: Rain came through the roof.",
+      rows:{
+        "Rain came through the roof.":R33("비가 지붕을 뚫고 들어왔어.",{p:"through",it:"drop",ref:"house",drop:1,lab:"지붕"}),
+        "Rain came on the roof.":R33("비가 지붕 위에 왔어? → 지붕 위에서 멈춘다",{p:"through",it:"drop",ref:"house",drop:1,mode:"on",lab:"지붕"},1),
+        "Rain came into the roof.":R33("비가 지붕 안으로? → 지붕 속에서 멈춘다",{p:"into",ref:"house",it:"drop",lab:"지붕"},1)},
+      miss:{"Rain came on the roof.":"…지붕 위에서… 튀었어… 그럼 방은… 안 젖어… 뚫고 나왔으면… through…",
+        "Rain came into the roof.":"…지붕 속에서… 멈췄어… 방까지 나왔으면… through…"},
+      missDefault:"…말한 대로… 됐어… 그런데 비가… 지붕을 뚫고… 들어왔어…"},
+    {id:"jipge41b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"공이 구멍을 통과했어.",answer:["the ball","went","through","the hole"],tiles:["the hole","the ball","through","went","into","over"],
+      order:"무엇 → 하는 말 → 터널(through) → 구멍",
+      hints:[["^(Went|Through|Into|Over|The hole)\\b","맨 앞은 「무엇」 the ball이에요."]],
+      tutorial:"울타리 구멍으로 공이 들어가 반대쪽으로 나와요. 구멍도 터널이에요.",
+      intro:[["jipge","집게! 공을 찼는데 울타리 구멍으로 쏙!"],["jipge","울타리 저쪽으로 나갔어."],["jipge","「공이 구멍을 통과했어」. 말해 줘!"]],
+      again:[["jipge","공(the ball), 갔다(went), 터널(through), 구멍(the hole)! 집게!"]],
+      thanks:[["jipge","구멍 이쪽에서 저쪽으로! 집게!"],["sam","구멍 속에서 멈추면 into, 반대쪽으로 나오면 through야."],["jipge","공 하나 줄게!"]],
+      chat:["The ball went through the hole. 집게!","We came through!","구멍도 터널이야!"],
+      reward:["ball41"],why:"공이 구멍 이쪽에서 저쪽으로 나가요: The ball went through the hole.",
+      rows:{
+        "The ball went through the hole.":R33("공이 구멍을 통과했어.",{p:"through",it:"ball",ref:"fence",lab:"울타리 구멍"}),
+        "The ball went into the hole.":R33("공이 구멍 안으로 들어갔어.",{p:"through",it:"ball",ref:"fence",lab:"울타리 구멍",mode:"into"}),
+        "The ball went over the hole.":R33("공이 구멍 위로 넘어갔어.",{p:"over",it:"ball",ref:"fence"})},
+      miss:{"The ball went into the hole.":"공이 구멍 안에서 멈췄어! 맞는 말이야. 그런데 공은 저쪽으로 나갔어. through! 집게!",
+        "The ball went over the hole.":"공이 울타리 위로 넘어갔어! 맞는 말이야. 그런데 공은 구멍으로 지나갔어. through! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 공은 구멍을 지나갔어요."},
+  ],
+});
+Object.assign(FURN,{rock41:furn19(SPR25.rock,"동굴 돌"),drop41:furn19(SPR25.drop,"물방울"),ball41:furn19(SPR25.ball,"하얀 공")});
+
+/* ── 42과: BETWEEN & AMONG = 둘 사이에 끼기 · 여럿 속에 섞이기 ── */
+words33(42,{"he":["걔","누가"],"is":["=","= (be)",1],"among":["⁘","⁘ among",1],"the kids":["아이들","여럿"],"between":["┆┆","┆┆ between",1],"in":["◯","◯ in",1],
+  "who":["누가","누가"],"sitting":["앉아 있는","하는 말",1],"us":["우리","둘"],
+  "it's":["그건","무엇"],"two hills":["두 언덕","둘"],"on":["▭","▭ on",1]});
+lesson33({
+  no:42,title:"BETWEEN & AMONG: 사이에 끼고, 속에 섞이고",legend:"It's among two hills.",core:"둘 사이에 끼기 · 여럿 속에 섞이기",max:5,
+  arrow:"between = 둘 사이에 끼어 있다 · among = 여럿 속에 섞여 있다",
+  endLine:"사이에 낀 게 둘이면 between, 여럿 속에 섞이면 among이에요. 어느 쪽이든 기준은 테두리가 아니라 곁에 있는 이웃이에요.",
+  hint:"between = <b>둘 사이</b> · among = <b>여럿 속</b>",next:"BEFORE & AFTER: 줄의 앞과 뒤",
+  start:[["narr","오늘 섬 바닷가에 아기 게들이 놀러 왔어요."],["sam","between은 둘 사이에 끼는 거야. among은 여럿 속에 섞이는 거고."],
+    ["mot","셋이면?"],["sam","처음에는 둘은 between, 여럿은 among만 기억해."],["sam","「BETWEEN = 둘 사이에 끼어 있다 · AMONG = 여럿 속에 섞여 있어요」. 오늘 배울 거야."]],
+  allDone:"사이와 속이 다 정해졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul42",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔는 아이들 속에 있어.",answer:["he","is","among","the kids"],tiles:["the kids","he","among","is","between","in"],
+      order:"누가 → = (is) → 여럿 속(among) → 여럿",
+      hints:[["^(Is|Among|Between|In|The kids)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"삼돌이가 아기 게들 속에 섞여 있어요. 여럿 속이면 among.",
+      intro:[["kkomul","…삼돌이가… 안 보여…"],["kkomul","…아, 아기 게들 사이에… 섞여서… 놀고 있어…"],["kkomul","…「걔는 아이들 속에 있어」… 말해 줘…"]],
+      again:[["kkomul","…he… is… 여럿 속 among… 아이들…"]],
+      thanks:[["kkomul","…삼돌이가… 아기 게들 속에… 섞였어…"],["sam","여럿 속에 섞이면 among이야."],["kkomul","…모래 놀이 상자… 너 줄게…"]],
+      chat:["…He is among the kids…","…I was among friends…","…여럿 속은… among…"],
+      reward:["crab42"],why:"삼돌이가 아기 게들 속에 섞여요: He is among the kids.",
+      rows:{
+        "He is among the kids.":R33("걔는 아이들 속에 있어.",{p:"among",a:"sam",crowd:1,lab:"아기 게들"}),
+        "He is between the kids.":R33("걔는 아이들 사이에 있어.",{p:"between",a:"sam",pair:["kkomul","jipge"]}),
+        "He is in the kids.":R33("아이들 안에? → 테두리 안에 혼자",{p:"in",a:"sam",lab:"아이들"},1)},
+      miss:{"He is between the kids.":"…둘 사이에… 끼었어… 맞는 말이야… 그런데 아기 게는… 여럿이야… among…",
+        "He is in the kids.":"…테두리 안에… 혼자야… 여럿 속에… 섞이려면… among…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 아이들 속에 있어…"},
+    {id:"jipge42",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"누가 우리 사이에 앉아 있어?",answer:["who","is","sitting","between","us"],tiles:["us","who","between","is","sitting","among"],
+      order:"누가 → be → 하는 말 → 둘 사이(between) → 우리",
+      hints:[["^(Is|Sitting|Between|Among|Us)\\b","묻는 말은 who가 맨 앞이에요."]],
+      tutorial:"집게와 꼬물이 둘 사이에 누가 끼어 앉아요. 둘 사이면 between.",
+      intro:[["jipge","집게! 꼬물이랑 나 사이에 누가 앉았어."],["jipge","뒤통수만 보여서 모르겠어."],["jipge","「누가 우리 사이에 앉아 있어?」. 물어봐 줘!"]],
+      again:[["jipge","누가(who), ~하는 중(is sitting), 사이(between), 우리(us)! 집게!"]],
+      thanks:[["jipge","못난이였구나! 둘 사이에 쏙! 집게!"],["sam","우리는 둘이니까 between이야."],["jipge","둘 사이 방석 하나 줄게!"]],
+      chat:["Who is sitting between us? 집게!","Come between two and three.","둘이면 between!"],
+      reward:["seat42"],why:"집게와 꼬물이 둘 사이에 앉아요: Who is sitting between us?",
+      rows:{
+        "Who is sitting between us?":R33("누가 우리 사이에 앉아 있어?",{p:"between",a:"mot",pair:["jipge","kkomul"],sit:1}),
+        "Who is sitting among us?":R33("우리 여럿 속에? → 우리는 둘뿐",{p:"among",a:"mot",crowd:1},1)},
+      miss:{"Who is sitting among us?":"우리는 여럿이 아니야. 둘이야! 둘 사이는 between! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 누가 우리 사이에 있는지 궁금해요."},
+    {id:"kkomul42b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"그건 두 언덕 사이에 있어.",answer:["it's","between","two hills"],tiles:["two hills","it's","between","among","on"],
+      order:"그건 → 둘 사이(between) → 둘",
+      hints:[["^(Between|Among|On|Two)\\b","맨 앞은 It's예요."]],
+      tutorial:"꼬물이네 집이 언덕 두 개 사이에 쏙 들어가 있어요. 둘 사이면 between.",
+      intro:[["kkomul","…우리 집… 어디냐고…"],["kkomul","…언덕 두 개… 그 사이에… 있어…"],["kkomul","…「그건 두 언덕 사이에 있어」… 말해 줘…"]],
+      again:[["kkomul","…It's… 둘 사이 between… 두 언덕…"]],
+      thanks:[["kkomul","…우리 집이… 언덕 둘 사이에… 쏙…"],["sam","언덕이 딱 둘이니까 between이야."],["kkomul","…작은 집… 너 줄게…"]],
+      chat:["…It's between two hills…","…둘 사이는… between…","…He is standing between two trees…"],
+      reward:["house42"],why:"집이 언덕 둘 사이에 있어요: It's between two hills.",
+      rows:{
+        "It's between two hills.":R33("그건 두 언덕 사이에 있어.",{p:"between",it:"house",ref:"hill",gap:30}),
+        "It's among two hills.":R33("두 언덕 여럿 속에? → 둘은 여럿이 아니다",{p:"among",it:"house",ref:"tree"},1),
+        "It's on two hills.":R33("두 언덕 위에? → 집이 언덕에 걸친다",{p:"on",it:"house",ref:"hill"},1)},
+      miss:{"It's among two hills.":"…언덕은… 둘뿐이야… 둘이면… between…",
+        "It's on two hills.":"…집이… 언덕 위에… 얹혔어… 사이에 있어… between…"},
+      missDefault:"…말한 대로… 됐어… 그런데 우리 집은… 두 언덕 사이에 있어…"},
+  ],
+});
+Object.assign(FURN,{crab42:furn19(SPR19.box,"모래 놀이 상자"),seat42:furn19(SPR25.stool,"둘 사이 방석"),house42:furn19(SPR25.house,"작은 집")});
+
+/* ── 43과: BEFORE & AFTER = 줄의 앞 · 줄의 뒤 ──
+   기준 칸을 하나 세우고, 그 앞(먼저)에 서면 before, 뒤(나중)에 서면 after. 시간의 뒤는 after, 자리의 뒤는 behind. */
+words33(43,{"ten":["10","무엇"],"comes":["온다","하는 말",1],"after":["▷","▷ after",1],"nine":["9","기준"],"before":["◁","◁ before",1],"to":["→","→ to",1],
+  "wash":["씻어","하는 말",1],"your hands":["네 손","무엇"],"dinner":["저녁","기준"],"at":["📍","📍 at",1],
+  "it's":["지금은","누가"],"five minutes":["5분","얼마나"],"behind":["▣▷","behind",1]});
+lesson33({
+  no:43,title:"BEFORE & AFTER: 줄의 앞과 뒤",legend:"Ten comes before nine.",core:"줄의 앞 · 줄의 뒤",max:4,
+  arrow:"before = 줄에서 앞 (먼저) · after = 줄에서 뒤 (나중)",
+  endLine:"before는 줄의 앞이고 after는 줄의 뒤예요. 시간이든 순서든 누가 먼저 서 있는지만 보면 돼요.",
+  hint:"before = 줄의 <b>앞</b> · after = 줄의 <b>뒤</b>",next:"ABOVE & BELOW: 눈금선의 위와 아래",
+  start:[["narr","오늘 섬 친구들이 숫자 카드를 들고 줄을 섰어요."],["sam","before는 줄의 앞, after는 줄의 뒤야."],
+    ["mot","시간도?"],["sam","응. 기준 칸을 하나 세우고 먼저면 before, 나중이면 after."],["sam","「BEFORE = 줄에서 앞 (먼저) · AFTER = 줄에서 뒤 (나중)」. 오늘 배울 거야."]],
+  allDone:"줄이 다 섰어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul43",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"10은 9 다음에 와.",answer:["ten","comes","after","nine"],tiles:["nine","ten","after","comes","before","to"],
+      order:"무엇 → 하는 말 → 줄의 뒤(after) → 기준",
+      hints:[["^(Comes|After|Before|To|Nine)\\b","맨 앞은 「무엇」 ten이에요."]],
+      tutorial:"9 카드가 기준이에요. 10 카드는 그 뒤, 나중에 서요. after.",
+      intro:[["kkomul","…숫자 줄을… 세우는 중이야…"],["kkomul","…10은… 9 뒤에 서야지…"],["kkomul","…「10은 9 다음에 와」… 말해 줘…"]],
+      again:[["kkomul","…ten… comes… 뒤 after… nine…"]],
+      thanks:[["kkomul","…10이… 9 뒤에… 섰어…"],["sam","9 다음이니까 줄의 뒤, after. 거꾸로 말하면 Nine comes before ten."],["kkomul","…숫자 카드… 너 줄게…"]],
+      chat:["…Ten comes after nine…","…Nine comes before ten…","…What comes after nine?…"],
+      reward:["card43"],why:"10은 9 뒤에 서요: Ten comes after nine.",
+      rows:{
+        "Ten comes after nine.":R33("10은 9 다음에 와.",{p:"line",p2:"after",mark:"9",text:"10"}),
+        "Ten comes before nine.":R33("10이 9 앞에? → 줄이 흔들린다",{p:"line",p2:"before",mark:"9",text:"10",swap:1},1),
+        "Ten comes to nine.":R33("10이 9한테 와? → 화살표만 간다",{p:"to",it:"card",ref:"card"},1)},
+      miss:{"Ten comes before nine.":"…10이… 9 앞에 서니까… 줄이… 흔들려… 10은… 뒤야… after…",
+        "Ten comes to nine.":"…10이… 9한테 날아갔어… 줄을 서야지… after…"},
+      missDefault:"…말한 대로… 됐어… 그런데 10은… 9 다음이야…"},
+    {id:"jipge43",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"저녁 먹기 전에 손을 씻어.",answer:["wash","your hands","before","dinner"],tiles:["dinner","wash","before","your hands","after","at"],
+      order:"하는 말 → 무엇 → 줄의 앞(before) → 기준",
+      hints:[["^(Your|Before|After|At|Dinner)\\b","시키는 말은 wash가 맨 앞이에요."]],
+      tutorial:"저녁 칸이 기준이에요. 손 씻기 칸이 그 앞에 먼저 서요. before.",
+      intro:[["jipge","집게! 저녁 다 됐어."],["jipge","그런데 못난이 손에 모래가 잔뜩!"],["jipge","「저녁 먹기 전에 손을 씻어」. 말해 줘!"]],
+      again:[["jipge","씻어(wash), 네 손(your hands), 앞(before), 저녁(dinner)! 집게!"]],
+      thanks:[["jipge","손 씻기가 저녁보다 앞에 섰어! 집게!"],["sam","먼저 하는 일은 줄의 앞이니까 before야."],["jipge","비누 하나 줄게!"]],
+      chat:["Wash your hands before dinner. 집게!","I call my mom after school.","먼저면 before, 나중이면 after!"],
+      reward:["soap43"],why:"손 씻기가 저녁보다 먼저예요: Wash your hands before dinner.",
+      rows:{
+        "Wash your hands before dinner.":R33("저녁 먹기 전에 손을 씻어.",{p:"line",p2:"before",mark:"저녁",text:"손 씻기"}),
+        "Wash your hands after dinner.":R33("저녁 먹은 뒤에 손을 씻어.",{p:"line",p2:"after",mark:"저녁",text:"손 씻기"}),
+        "Wash your hands at dinner.":R33("저녁 먹을 때 손을 씻어.",{p:"at",time:1,lab:"저녁"})},
+      miss:{"Wash your hands after dinner.":"저녁 다 먹고 씻는다고? 맞는 말이야. 그런데 모래 손으로 먹으면 안 돼. before! 집게!",
+        "Wash your hands at dinner.":"밥 먹다가 씻으러 가? 맞는 말이긴 한데, 먼저 씻어야지. before! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 저녁 먹기 전에 씻어야 해요."},
+    {id:"kkomul43b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"9시에서 5분 지났어.",answer:["it's","five minutes","after","nine"],tiles:["nine","it's","after","five minutes","before","behind"],
+      order:"지금은 → 얼마나 → 줄의 뒤(after) → 기준",
+      hints:[["^(Five|After|Before|Behind|Nine)\\b","맨 앞은 It's예요."]],
+      tutorial:"9시 칸이 기준이에요. 지금은 그 뒤 5분, 9시 5분이에요. after.",
+      intro:[["kkomul","…9시에… 만나기로 했는데…"],["kkomul","…벌써… 5분이… 지났어…"],["kkomul","…「9시에서 5분 지났어」… 말해 줘…"]],
+      again:[["kkomul","…It's… 5분… 뒤 after… 9시…"]],
+      thanks:[["kkomul","…9시 뒤에… 5분…"],["sam","9시보다 나중이니까 after. 시간의 뒤는 after, 자리의 뒤가 behind야."],["kkomul","…손목시계… 너 줄게…"]],
+      chat:["…It's five minutes after nine…","…It's ten minutes before nine…","…시간의 뒤는… after…"],
+      reward:["clock43"],why:"9시보다 5분 나중이에요: It's five minutes after nine.",
+      rows:{
+        "It's five minutes after nine.":R33("9시에서 5분 지났어.",{p:"line",p2:"after",mark:"9시",text:"9시 5분"}),
+        "It's five minutes before nine.":R33("9시 5분 전이야.",{p:"line",p2:"before",mark:"9시",text:"8시 55분"}),
+        "It's five minutes behind nine.":R33("9시 뒤쪽 자리? → 시간에는 자리가 없다",{p:"timeOnly",text:"9시 뒤쪽 자리?"},1)},
+      miss:{"It's five minutes before nine.":"…9시 앞… 8시 55분… 맞는 말이야… 그런데 벌써… 지났어… after…",
+        "It's five minutes behind nine.":"…시간에는… 뒤쪽 자리가 없어… 시간의 뒤는… after…"},
+      missDefault:"…말한 대로… 됐어… 그런데 지금은… 9시 5분이야…"},
+  ],
+});
+Object.assign(FURN,{card43:furn19(SPR25.card,"숫자 카드"),soap43:furn19(SPR25.ice,"비누"),clock43:furn19(SPR25.clock,"손목시계")});
+
+/* ── 44과: ABOVE & BELOW = 선보다 위 · 선보다 아래 ──
+   선을 하나 긋고 높은지 낮은지만 본다. over는 떨어져서 넘어가는 모습, above는 높이만. */
+words33(44,{"is":["~야?(be)","= (be)",1],"my head":["내 머리","무엇"],"above":["▔↑","above",1],"the red line":["빨간 줄","선"],"below":["▁↓","below",1],"on":["▭","▭ on",1],
+  "the fish":["물고기들","무엇"],"swim":["헤엄쳐","하는 말",1],"the boat":["배","선"],
+  "the temperature":["기온","무엇"],"zero":["0도","선"],"in":["◯","◯ in",1]});
+lesson33({
+  no:44,title:"ABOVE & BELOW: 눈금선의 위와 아래",legend:"The fish swim on the boat.",core:"선보다 위 · 선보다 아래",max:4,
+  arrow:"above = 선보다 위 · below = 선보다 아래",
+  endLine:"선을 하나 긋고 위와 아래를 가르면 above와 below가 돼요. 바다의 수면이든 온도계의 0이든 목록의 칸이든 같은 그림이에요.",
+  hint:"above = 선보다 <b>위</b> · below = 선보다 <b>아래</b>",next:"AROUND: 빙 둘러서, 돌아서",
+  start:[["narr","오늘 섬 나무에 빨간 줄이 하나 그어졌어요."],["sam","선을 하나 그어. 그 위면 above, 아래면 below."],
+    ["mot","over랑 under랑은?"],["sam","over는 넘어가는 모습이 보일 때야. above는 높이만 봐."],["sam","「ABOVE = 선보다 위 · BELOW = 선보다 아래」. 오늘 배울 거야."]],
+  allDone:"선 위아래가 다 정해졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge44",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"내 머리가 빨간 줄 위에 있어?",answer:["is","my head","above","the red line"],tiles:["the red line","is","above","my head","below","on"],
+      order:"be → 무엇 → 선보다 위(above) → 선",
+      hints:[["^(My head|Above|Below|On|The red)\\b","묻는 말은 Is가 맨 앞이에요."]],
+      tutorial:"빨간 줄이 선이에요. 집게 머리가 그보다 높으면 above.",
+      intro:[["jipge","집게! 이 줄보다 커야 미끄럼틀을 탈 수 있대."],["jipge","내 머리, 줄보다 높아?"],["jipge","「내 머리가 빨간 줄 위에 있어?」. 물어봐 줘!"]],
+      again:[["jipge","~야?(Is), 내 머리(my head), 위(above), 빨간 줄(the red line)! 집게!"]],
+      thanks:[["jipge","내 머리가 줄보다 위! 탈 수 있다! 집게!"],["sam","선보다 높으면 above, 낮으면 below야."],["jipge","빨간 줄 자 하나 줄게!"]],
+      chat:["Is my head above the red line? 집게!","Yes. It's above the line.","They are below the line."],
+      reward:["ruler44"],why:"머리가 빨간 줄보다 높아요: Is my head above the red line?",
+      rows:{
+        "Is my head above the red line?":R33("내 머리가 빨간 줄 위에 있어?",{p:"level",p2:"above",a:"jipge",y:CY25-10,col:"#e04848",lab:"빨간 줄",it:"pin"}),
+        "Is my head below the red line?":R33("내 머리가 빨간 줄 아래에 있어?",{p:"level",p2:"below",a:"jipge",y:CY25-26,col:"#e04848",lab:"빨간 줄",it:"pin"}),
+        "Is my head on the red line?":R33("내 머리가 빨간 줄에 닿았어?",{p:"on",it:"pin",ref:"ladder",lab:"빨간 줄"})},
+      miss:{"Is my head below the red line?":"줄보다 아래면 못 타! 맞는 말이긴 한데, 나는 위인지 궁금해. above! 집게!",
+        "Is my head on the red line?":"줄에 딱 닿았는지 물어보는 거네. 맞는 말이야! 그런데 나는 줄보다 위인지 궁금해. above! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 내 머리가 줄보다 위인지 궁금해요."},
+    {id:"kkomul44",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"물고기들이 배 아래에서 헤엄쳐.",answer:["the fish","swim","below","the boat"],tiles:["the boat","the fish","below","swim","above","on"],
+      order:"무엇 → 하는 말 → 선보다 아래(below) → 선",
+      hints:[["^(Swim|Below|Above|On|The boat)\\b","맨 앞은 「무엇」 the fish예요."]],
+      tutorial:"물 위에 배가 떠 있어요. 그 수면 선보다 아래에서 물고기가 헤엄쳐요. below.",
+      intro:[["kkomul","…배를 타고… 바다에 나왔어…"],["kkomul","…밑을 보니까… 물고기가… 잔뜩…"],["kkomul","…「물고기들이 배 아래에서 헤엄쳐」… 말해 줘…"]],
+      again:[["kkomul","…the fish… swim… 아래 below… 배…"]],
+      thanks:[["kkomul","…수면 아래에서… 물고기가… 살랑살랑…"],["sam","배가 떠 있는 수면이 선이야. 그 아래니까 below."],["kkomul","…물고기 인형… 너 줄게…"]],
+      chat:["…The fish swim below the boat…","…The sun is above the sea…","…선보다 아래는… below…"],
+      reward:["fish44"],why:"수면 선보다 아래에서 헤엄쳐요: The fish swim below the boat.",
+      rows:{
+        "The fish swim below the boat.":R33("물고기들이 배 아래에서 헤엄쳐.",{p:"level",p2:"below",ref:"boat",it:"fish",y:CY25-10,col:"#5aa8d8",lab:"수면"}),
+        "The fish swim above the boat.":R33("물고기가 배 위로? → 물 밖으로 솟는다",{p:"level",p2:"above",ref:"boat",it:"fish",y:CY25-10,col:"#5aa8d8",lab:"수면"},1),
+        "The fish swim on the boat.":R33("물고기가 배 위에서 헤엄쳐? → 배 바닥에 찰싹",{p:"on",it:"fish",ref:"boat"},1)},
+      miss:{"The fish swim above the boat.":"…물고기가… 물 밖으로… 솟았어… 숨 막혀… 아래야… below…",
+        "The fish swim on the boat.":"…물고기가… 배 바닥에서… 파닥파닥… 물속이야… below…"},
+      missDefault:"…말한 대로… 됐어… 그런데 물고기는… 배 아래에서… 헤엄쳐…"},
+    {id:"jipge44b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"기온이 영하야.",answer:["the temperature","is","below","zero"],tiles:["zero","the temperature","below","is","above","in"],
+      order:"무엇 → = (is) → 선보다 아래(below) → 선",
+      hints:[["^(Is|Below|Above|In|Zero)\\b","맨 앞은 「무엇」 the temperature예요."]],
+      tutorial:"온도계의 0이 선이에요. 빨간 줄이 0보다 아래로 내려가면 below zero.",
+      intro:[["jipge","집게! 오늘 너무 추워."],["jipge","온도계 빨간 줄이 0 밑으로 내려갔어."],["jipge","「기온이 영하야」. 말해 줘!"]],
+      again:[["jipge","기온(the temperature) = 아래(below) 0도(zero)! 집게!"]],
+      thanks:[["jipge","0 선보다 아래! 영하야! 집게!"],["sam","0이라는 선을 긋고 그보다 낮으니까 below야."],["jipge","온도계 하나 줄게!"]],
+      chat:["The temperature is below zero. 집게!","Her name is above mine on the list.","0보다 위면 above!"],
+      reward:["therm44"],why:"0이라는 선보다 아래예요: The temperature is below zero.",
+      rows:{
+        "The temperature is below zero.":R33("기온이 영하야.",{p:"num",p2:"below",mark:"0",it:"therm"}),
+        "The temperature is above zero.":R33("기온이 영상이야.",{p:"num",p2:"above",mark:"0",it:"therm"}),
+        "The temperature is in zero.":R33("0 안에? → 선에 테두리가 엉킨다",{p:"in",lab:"0도",it:"therm"},1)},
+      miss:{"The temperature is above zero.":"0보다 위면 안 추운데? 맞는 말이야. 그런데 오늘은 영하야. below! 집게!",
+        "The temperature is in zero.":"선에 테두리를 둘렀어! 선보다 아래는 below! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 오늘은 영하예요."},
+  ],
+});
+Object.assign(FURN,{ruler44:furn19(SPR25.ladder,"빨간 줄 자"),fish44:furn19(SPR25.fish,"물고기 인형"),therm44:furn19(SPR25.therm,"온도계")});
+
+/* ── 45과: AROUND = 빙 둘러서 · 돌아서 ──
+   가운데를 동그랗게 둘러싸거나(앉기), 둘레를 한 바퀴 돌거나(걷기), 모퉁이를 돌아서 간다. about은 이야기 · 대략의 둘레. */
+words33(45,{"let's":["~하자","하는 말",1],"sit":["앉다","하는 말",1],"around":["⟲","⟲ around",1],"the fire":["모닥불","가운데"],"about":["◌","◌ about",1],"in":["◯","◯ in",1],
+  "we":["우리","누가"],"walked":["걸었다","하는 말",1],"the pond":["연못","가운데"],"into":["⇥◯","⇥ into",1],
+  "it's":["그건","무엇"],"the corner":["모퉁이","가운데"],"at":["📍","📍 at",1]});
+lesson33({
+  no:45,title:"AROUND: 빙 둘러서, 돌아서",legend:"Let's sit in the fire.",core:"빙 둘러서 · 돌아서",max:4,
+  arrow:"around = 가운데를 빙 둘러 있거나 · 한 바퀴 돌아서 간다",
+  endLine:"불 둘레에 앉든 호수를 걷든 모퉁이를 돌든, 둘레를 도는 그림이면 around예요.",
+  hint:"around = <b>빙 둘러</b> · <b>돌아서</b>",next:"ACROSS & ALONG: 가로질러, 따라서",
+  start:[["narr","오늘 밤 섬 바닷가에 모닥불을 피웠어요."],["sam","around는 가운데를 빙 둘러싸는 거야. 한 바퀴 돌아서 가는 것도 around."],
+    ["mot","about도 둘레잖아."],["sam","about은 이야기나 대략의 둘레, around는 몸이 둘레에 있거나 도는 거야."],["sam","「AROUND = 가운데를 빙 둘러 있거나 · 한 바퀴 돌아서 가요」. 오늘 배울 거야."]],
+  allDone:"둘레 셋을 다 돌았어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge45",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"불 둘레에 앉자.",answer:["let's","sit","around","the fire"],tiles:["the fire","let's","around","sit","about","in"],
+      order:"하자 → 하는 말 → 빙 둘러(around) → 가운데",
+      hints:[["^(Sit|Around|About|In|The fire)\\b","맨 앞은 Let's예요."]],
+      tutorial:"모닥불이 가운데예요. 친구들이 그 둘레를 동그랗게 둘러앉아요. around.",
+      intro:[["jipge","집게! 모닥불 피웠어. 따뜻해."],["jipge","다 같이 빙 둘러앉자."],["jipge","「불 둘레에 앉자」. 말해 줘!"]],
+      again:[["jipge","하자(Let's), 앉다(sit), 빙 둘러(around), 모닥불(the fire)! 집게!"]],
+      thanks:[["jipge","다 같이 불 둘레에 동그랗게! 집게!"],["sam","가운데를 빙 둘러싸니까 around야."],["jipge","장작 하나 줄게!"]],
+      chat:["Let's sit around the fire. 집게!","Where should we sit?","We sat around the fire."],
+      reward:["fire45"],why:"모닥불 둘레를 빙 둘러앉아요: Let's sit around the fire.",
+      rows:{
+        "Let's sit around the fire.":R33("불 둘레에 앉자.",{p:"around",mode:"sit",ref:"fire",ids:["mot","jipge","kkomul","sam"]}),
+        "Let's sit about the fire.":R33("불에 대해 앉자? → 말만 둘레를 돈다",{p:"about",ref:"fire",a:"mot",glyph:"dot"},1),
+        "Let's sit in the fire.":R33("불 안에 앉자? → 앗 뜨거",{p:"in",ref:"fire",a:"mot",burn:["mot"]},1)},
+      miss:{"Let's sit about the fire.":"말만 불 둘레를 빙빙! 몸이 둘러앉는 건 around! 집게!",
+        "Let's sit in the fire.":"앗 뜨거! 불 안에 앉으면 안 돼! 둘레에 앉는 건 around! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 불 둘레에 앉고 싶어요."},
+    {id:"kkomul45",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"우리는 연못을 한 바퀴 돌았어.",answer:["we","walked","around","the pond"],tiles:["the pond","we","around","walked","into","about"],
+      order:"누가 → 하는 말 → 돌아서(around) → 가운데",
+      hints:[["^(Walked|Around|Into|About|The pond)\\b","맨 앞은 「누가」 we예요."]],
+      tutorial:"연못이 가운데예요. 꼬물이와 못난이가 그 둘레를 한 바퀴 빙 돌아요. around.",
+      intro:[["kkomul","…아침에… 못난이랑… 산책했어…"],["kkomul","…연못 둘레를… 한 바퀴…"],["kkomul","…「우리는 연못을 한 바퀴 돌았어」… 말해 줘…"]],
+      again:[["kkomul","…we… walked… 돌아서 around… 연못…"]],
+      thanks:[["kkomul","…연못 둘레를… 빙 한 바퀴…"],["sam","둘레를 따라 한 바퀴 도니까 around야."],["kkomul","…연못 돌… 너 줄게…"]],
+      chat:["…We walked around the pond…","…I'm walking around the pond…","…This way goes around the lake…"],
+      reward:["pond45"],why:"연못 둘레를 한 바퀴 돌아요: We walked around the pond.",
+      rows:{
+        "We walked around the pond.":R33("우리는 연못을 한 바퀴 돌았어.",{p:"around",ref:"pond",ids:["kkomul","mot"]}),
+        "We walked into the pond.":R33("우리는 연못 안으로 걸어 들어갔어.",{p:"into",ref:"pond",a:"mot",it:"shell"}),
+        "We walked about the pond.":R33("연못에 대해 걸었어? → 말만 둘레를 돈다",{p:"about",ref:"pond",a:"kkomul",glyph:"dot"},1)},
+      miss:{"We walked into the pond.":"…연못 안으로… 첨벙… 맞는 말이야… 그런데 우리는… 둘레를 돌았어… around…",
+        "We walked about the pond.":"…말만… 빙빙… 몸이 도는 건… around…"},
+      missDefault:"…말한 대로… 됐어… 그런데 우리는… 연못을… 한 바퀴 돌았어…"},
+    {id:"jipge45b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그건 모퉁이를 돌면 있어.",answer:["it's","around","the corner"],tiles:["the corner","it's","around","at","about"],
+      order:"그건 → 돌아서(around) → 모퉁이",
+      hints:[["^(Around|At|About|The corner)\\b","맨 앞은 It's예요."]],
+      tutorial:"모퉁이를 돌아서 가면 가게가 나와요. 돌아서 가면 around.",
+      intro:[["jipge","집게! 코코넛 가게 어디냐고?"],["jipge","저 바위 모퉁이 돌면 바로 있어."],["jipge","「그건 모퉁이를 돌면 있어」. 말해 줘!"]],
+      again:[["jipge","그건(It's), 돌아서(around), 모퉁이(the corner)! 집게!"]],
+      thanks:[["jipge","모퉁이 돌았더니 가게가 짠! 집게!"],["sam","모퉁이 둘레를 돌아서 가니까 around. 모퉁이 그 한 점이면 at이야."],["jipge","가게 간판 하나 줄게!"]],
+      chat:["It's around the corner. 집게!","Wait for me around the corner.","It's around three o'clock."],
+      reward:["sign45"],why:"모퉁이를 돌아서 가면 있어요: It's around the corner.",
+      rows:{
+        "It's around the corner.":R33("그건 모퉁이를 돌면 있어.",{p:"around",mode:"corner",ref:"rock",a:"mot",it:"house"}),
+        "It's at the corner.":R33("그건 모퉁이에 있어.",{p:"at",ref:"corner",lab:"모퉁이"}),
+        "It's about the corner.":R33("모퉁이에 대한 이야기야? → 말만 둘레를 돈다",{p:"about",ref:"corner",glyph:"dot"},1)},
+      miss:{"It's at the corner.":"모퉁이 그 한 점에 핀! 맞는 말이야. 그런데 가게는 돌아서 가야 나와. around! 집게!",
+        "It's about the corner.":"모퉁이 이야기가 빙빙! 돌아서 가는 길은 around! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 가게는 모퉁이를 돌면 있어요."},
+  ],
+});
+Object.assign(FURN,{fire45:furn19(SPR25.fire,"모닥불"),pond45:furn19(SPR25.rock,"연못 돌"),sign45:furn19(SPR25.card,"가게 간판")});
+
+/* ── 46과: ACROSS & ALONG = 가로지르기 · 따라가기 ──
+   강이 길게 흐른다. 이쪽 끝에서 저쪽 끝으로 건너면 across, 강이 뻗은 쪽을 따라 쭉 가면 along. 속을 뚫고 나오면 through. */
+words33(46,{"he":["걔","누가"],"swims":["헤엄친다","하는 말",1],"across":["⟷","⟷ across",1],"the river":["강","길게 뻗은 것"],"along":["⇣","⇣ along",1],"through":["⊂⊃","⊂⊃ through",1],
+  "it":["그 길","무엇"],"goes":["간다","하는 말",1],
+  "there are":["~이 있다","있다",1],"trees":["나무들","무엇"],"the road":["길","길게 뻗은 것"]});
+lesson33({
+  no:46,title:"ACROSS & ALONG: 가로질러, 따라서",legend:"It goes through the river.",core:"가로지르기 · 따라가기",max:4,
+  arrow:"across = 이쪽 끝에서 저쪽 끝으로 가로지른다 · along = 길게 뻗은 것을 따라간다",
+  endLine:"across는 가로로 건너는 것이고 along은 길이를 따라가는 것이에요. 어느 쪽 방향으로 움직이는지가 두 단어를 갈라요.",
+  hint:"across = <b>가로지르기</b> · along = <b>따라가기</b>",next:"BEHIND & BESIDE: 뒤에 숨고, 옆에 서고",
+  start:[["narr","오늘 섬 한가운데로 시냇물이 길게 흘러요."],["sam","across는 이쪽 끝에서 저쪽 끝으로 건너는 거야. along은 강을 따라 쭉 가는 거고."],
+    ["mot","방향만 다르네."],["sam","맞아. 가로로 가면 across, 길이를 따라가면 along."],["sam","「ACROSS = 이쪽 끝에서 저쪽 끝으로 가로지른다 · ALONG = 길게 뻗은 것을 따라가요」. 오늘 배울 거야."]],
+  allDone:"가로지르고 따라가는 길이 다 생겼어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul46",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔는 강을 헤엄쳐 건너.",answer:["he","swims","across","the river"],tiles:["the river","he","across","swims","along","through"],
+      order:"누가 → 하는 말 → 가로질러(across) → 길게 뻗은 것",
+      hints:[["^(Swims|Across|Along|Through|The river)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"삼돌이가 강 이쪽 끝에서 저쪽 끝으로 헤엄쳐 건너요. across.",
+      intro:[["kkomul","…삼돌이가… 강 건너편에… 가고 싶대…"],["kkomul","…다리가 없어서… 헤엄쳐서…"],["kkomul","…「걔는 강을 헤엄쳐 건너」… 말해 줘…"]],
+      again:[["kkomul","…he… swims… 가로질러 across… 강…"]],
+      thanks:[["kkomul","…삼돌이가… 이쪽에서… 저쪽으로…"],["sam","강을 가로로 건너니까 across. 강을 따라 헤엄치면 along이야."],["kkomul","…튜브… 너 줄게…"]],
+      chat:["…He swims across the river…","…We walk across the bridge…","…How do we get to the other side?…"],
+      reward:["ring46"],why:"강 이쪽 끝에서 저쪽 끝으로 건너요: He swims across the river.",
+      rows:{
+        "He swims across the river.":R33("걔는 강을 헤엄쳐 건너.",{p:"river",p2:"across",a:"sam"}),
+        "He swims along the river.":R33("걔는 강을 따라 헤엄쳐.",{p:"river",p2:"along",a:"sam"}),
+        "He swims through the river.":R33("강 속을 뚫고? → 물속으로 사라진다",{p:"river",p2:"through",a:"sam"},1)},
+      miss:{"He swims along the river.":"…강을 따라… 쭉… 맞는 말이야… 그런데 삼돌이는… 건너편에 가고 싶어… across…",
+        "He swims through the river.":"…물속으로… 쏙… 사라졌어… 강은 터널이 아니야… 건너는 건… across…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 강을 건너…"},
+    {id:"jipge46",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그 길은 강을 따라 이어져.",answer:["it","goes","along","the river"],tiles:["the river","it","along","goes","across","through"],
+      order:"무엇 → 하는 말 → 따라서(along) → 길게 뻗은 것",
+      hints:[["^(Goes|Along|Across|Through|The river)\\b","맨 앞은 「무엇」 it이에요. 그 길이에요."]],
+      tutorial:"작은 길이 강 옆을 따라 쭉 이어져요. along.",
+      intro:[["jipge","집게! 이 길은 어디로 가?"],["jipge","보니까 강 옆을 따라 쭉 가네."],["jipge","「그 길은 강을 따라 이어져」. 말해 줘!"]],
+      again:[["jipge","그 길(it), 간다(goes), 따라서(along), 강(the river)! 집게!"]],
+      thanks:[["jipge","길이 강을 따라 쭉! 집게!"],["sam","강이 뻗은 쪽으로 같이 가니까 along이야."],["jipge","길 표지 하나 줄게!"]],
+      chat:["It goes along the river. 집게!","Where does this path go?","She walked along the pier."],
+      reward:["post46"],why:"길이 강을 따라 쭉 이어져요: It goes along the river.",
+      rows:{
+        "It goes along the river.":R33("그 길은 강을 따라 이어져.",{p:"river",p2:"along",path:1}),
+        "It goes across the river.":R33("그 길은 강을 가로질러 가.",{p:"river",p2:"across",path:1}),
+        "It goes through the river.":R33("길이 강 속을 뚫고? → 길이 물에 잠긴다",{p:"river",p2:"through",path:1},1)},
+      miss:{"It goes across the river.":"길이 강을 가로질렀어! 맞는 말이야. 그런데 이 길은 강 옆을 따라가. along! 집게!",
+        "It goes through the river.":"길이 물속으로 들어갔어! 따라가는 건 along! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 이 길은 강을 따라가요."},
+    {id:"kkomul46b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"길을 따라 나무가 서 있어.",answer:["there are","trees","along","the road"],tiles:["the road","there are","along","trees","across","through"],
+      order:"~이 있다 → 무엇 → 따라서(along) → 길게 뻗은 것",
+      hints:[["^(Trees|Along|Across|Through|The road)\\b","맨 앞은 There are예요."]],
+      tutorial:"섬 길을 따라 나무가 줄지어 서 있어요. along.",
+      intro:[["kkomul","…새 길에… 나무를 심었어…"],["kkomul","…길을 따라… 쭉…"],["kkomul","…「길을 따라 나무가 서 있어」… 말해 줘…"]],
+      again:[["kkomul","…There are… trees… 따라서 along… 길…"]],
+      thanks:[["kkomul","…나무가… 길을 따라… 쭉…"],["sam","길이 뻗은 쪽으로 줄지어 서 있으니까 along. 길을 가로질러 누우면 across야."],["kkomul","…묘목… 너 줄게…"]],
+      chat:["…There are trees along the road…","…I run along the beach…","…We're driving along the coast…"],
+      reward:["tree46"],why:"길을 따라 나무가 줄지어 서 있어요: There are trees along the road.",
+      rows:{
+        "There are trees along the road.":R33("길을 따라 나무가 서 있어.",{p:"river",p2:"along",trees:1,road:1}),
+        "There are trees across the road.":R33("길을 가로질러 나무가 있어.",{p:"river",p2:"across",trees:1,road:1}),
+        "There are trees through the road.":R33("나무가 길을 뚫고? → 길이 사라진다",{p:"through",it:"tree",ref:"cave"},1)},
+      miss:{"There are trees across the road.":"…나무가… 길을 가로질러… 누웠어… 맞는 말이야… 그런데 길이… 막혀… 우리 나무는… 따라서 서 있어… along…",
+        "There are trees through the road.":"…나무가… 터널로… 들어갔어… 줄지어 서면… along…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나무는… 길을 따라… 서 있어…"},
+  ],
+});
+Object.assign(FURN,{ring46:furn19(SPR25.pond,"튜브"),post46:furn19(SPR25.card,"길 표지"),tree46:furn19(SPR25.tree,"묘목")});
+
+/* ── 47과: BEHIND & BESIDE = 뒤쪽 · 나란한 옆 ──
+   기준 뒤쪽이면 behind(가려질 때가 많다), 나란히 서면 beside. 시간의 뒤는 after. */
+words33(47,{"she's":["걔는 ~에 있어","누가"],"behind":["▣▷","behind",1],"the tree":["나무","기준"],"beside":["▣▣","beside",1],"after":["▷","▷ after",1],
+  "can":["~해도 돼?","하는 말",1],"I":["나","누가"],"sit":["앉다","하는 말",1],"you":["너","기준"],"it's":["그건","무엇"]});
+lesson33({
+  no:47,title:"BEHIND & BESIDE: 뒤에 숨고, 옆에 서고",legend:"She's after the tree.",core:"뒤쪽 · 나란한 옆",max:5,
+  arrow:"behind = 나보다 뒤쪽 · beside = 나란히 서 있는 옆",
+  endLine:"숨바꼭질처럼 가려질 때가 많지만, 뒤쪽이면 behind, 나란히 서 있으면 beside예요.",
+  hint:"behind = <b>뒤쪽</b> · beside = <b>나란한 옆</b>",next:"여섯째 달 복습 (41과 - 47과)",
+  start:[["narr","오늘 섬 친구들이 숨바꼭질을 해요."],["sam","behind는 뒤쪽이야. 나무 뒤에 숨으면 behind the tree."],
+    ["mot","옆에 서 있으면?"],["sam","나란히 옆이면 beside. 시간의 뒤는 after였지."],["sam","「BEHIND = 나보다 뒤쪽 · BESIDE = 나란히 서 있는 옆」. 오늘 배울 거야."]],
+  allDone:"숨바꼭질이 끝났어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge47",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"걔는 나무 뒤에 있어.",answer:["she's","behind","the tree"],tiles:["the tree","she's","behind","beside","after"],
+      order:"걔는 ~에 있어 → 뒤쪽(behind) → 기준",
+      hints:[["^(Behind|Beside|After|The tree)\\b","맨 앞은 She's예요. 걔는 꼬물이예요."]],
+      tutorial:"꼬물이가 나무 뒤쪽에 숨어요. 앞에서는 잘 안 보여요. behind.",
+      intro:[["jipge","집게! 술래가 꼬물이를 못 찾아."],["jipge","나는 봤지. 나무 뒤에 숨었어."],["jipge","「걔는 나무 뒤에 있어」. 말해 줘!"]],
+      again:[["jipge","걔는(She's), 뒤쪽(behind), 나무(the tree)! 집게!"]],
+      thanks:[["jipge","찾았다! 나무 뒤쪽에 꼭꼭! 집게!"],["sam","나무보다 뒤쪽이니까 behind. 나란히 옆이면 beside야."],["jipge","숨바꼭질 깃발 하나 줄게!"]],
+      chat:["She's behind the tree. 집게!","Who is hiding behind the tree?","The cat is behind the door."],
+      reward:["flag47"],why:"꼬물이가 나무 뒤쪽에 숨어요: She's behind the tree.",
+      rows:{
+        "She's behind the tree.":R33("걔는 나무 뒤에 있어.",{p:"behind",a:"kkomul",ref:"tree"}),
+        "She's beside the tree.":R33("걔는 나무 옆에 있어.",{p:"behind",p2:"beside",a:"kkomul",ref:"tree"}),
+        "She's after the tree.":R33("나무 다음 차례? → 자리가 아니라 줄 순서",{p:"timeOnly",text:"나무 다음 차례?"},1)},
+      miss:{"She's beside the tree.":"나무 옆에 나란히 서 있으면 다 보이잖아! 맞는 말이긴 한데, 꼬물이는 숨었어. behind! 집게!",
+        "She's after the tree.":"나무 다음 차례라고? 자리의 뒤는 behind! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 꼬물이는 나무 뒤에 숨었어요."},
+    {id:"kkomul47",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"네 옆에 앉아도 돼?",answer:["can","I","sit","beside","you"],tiles:["you","can","beside","I","sit","behind"],
+      order:"해도 돼? → 누가 → 하는 말 → 나란한 옆(beside) → 기준",
+      hints:[["^(I|Sit|Beside|Behind|You)\\b","묻는 말은 Can이 맨 앞이에요."]],
+      tutorial:"꼬물이가 못난이 옆에 나란히 앉아요. beside.",
+      intro:[["kkomul","…숨바꼭질… 끝났어… 다리 아파…"],["kkomul","…못난이 옆에… 나란히… 앉고 싶어…"],["kkomul","…「네 옆에 앉아도 돼?」… 물어봐 줘…"]],
+      again:[["kkomul","…Can… I… sit… 나란히 beside… you…"]],
+      thanks:[["kkomul","…못난이 옆에… 나란히…"],["sam","나란히 옆이니까 beside. 뒤에 앉으면 behind야."],["kkomul","…방석… 너 줄게…"]],
+      chat:["…Can I sit beside you?…","…She stood beside me…","…I want to sit beside you…"],
+      reward:["seat47"],why:"못난이 옆에 나란히 앉아요: Can I sit beside you?",
+      rows:{
+        "Can I sit beside you?":R33("네 옆에 앉아도 돼?",{p:"behind",p2:"beside",a:"kkomul",b:"mot",sit:1}),
+        "Can I sit behind you?":R33("네 뒤에 앉아도 돼?",{p:"behind",a:"kkomul",b:"mot"})},
+      miss:{"Can I sit behind you?":"…못난이 뒤에… 숨었어… 맞는 말이야… 그런데 나는… 나란히 앉고 싶어… beside…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 네 옆에… 앉고 싶어…"},
+    {id:"jipge47b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그건 네 뒤에 있어.",answer:["it's","behind","you"],tiles:["you","it's","behind","beside","after"],
+      order:"그건 → 뒤쪽(behind) → 기준",
+      hints:[["^(Behind|Beside|After|You)\\b","맨 앞은 It's예요."]],
+      tutorial:"고양이가 못난이 뒤쪽에 살금살금 와 있어요. 못난이는 못 봐요. behind.",
+      intro:[["jipge","집게! 못난이, 조심해!"],["jipge","고양이가 바로 네 뒤에 왔어!"],["jipge","「그건 네 뒤에 있어」. 말해 줘!"]],
+      again:[["jipge","그건(It's), 뒤쪽(behind), 너(you)! 집게!"]],
+      thanks:[["jipge","돌아보니 고양이가 야옹! 집게!"],["sam","못난이보다 뒤쪽이니까 behind. 시간 뒤는 after, 자리 뒤는 behind."],["jipge","고양이 방울 하나 줄게!"]],
+      chat:["It's behind you. 집게!","Watch out! A car is coming.","Who is behind you?"],
+      reward:["bell47"],why:"고양이가 못난이 뒤쪽에 있어요: It's behind you.",
+      rows:{
+        "It's behind you.":R33("그건 네 뒤에 있어.",{p:"behind",b:"mot",it:"cat"}),
+        "It's beside you.":R33("그건 네 옆에 있어.",{p:"behind",p2:"beside",b:"mot",it:"cat"}),
+        "It's after you.":R33("네 다음 차례야? → 자리가 아니라 줄 순서",{p:"timeOnly",text:"너 다음 차례?"},1)},
+      miss:{"It's beside you.":"고양이가 옆에 있으면 다 보이잖아! 맞는 말이긴 한데, 고양이는 뒤에 있어. behind! 집게!",
+        "It's after you.":"다음 차례라고? 자리의 뒤는 behind! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 고양이는 네 뒤에 있어요."},
+  ],
+});
+Object.assign(FURN,{flag47:furn19(SPR25.flag,"숨바꼭질 깃발"),seat47:furn19(SPR25.stool,"나란한 방석"),bell47:furn19(SPR25.coin,"고양이 방울")});
+
+/* ── 48과: 여섯째 달 복습 (41~47과) ──
+   길(터널 · 가로지르기 · 따라가기 · 빙 돌기) · 자리(사이 · 위아래 · 뒤쪽 · 옆) · 줄(먼저 · 나중). 부탁마다 이번 달 전치사 셋이 섞여 있다. */
+words33(48,{"they":["걔네","누가"],"sat":["앉았다","하는 말",1],"around":["⟲","⟲ around",1],"the table":["식탁","가운데"],"between":["┆┆","┆┆ between",1],"through":["⊂⊃","⊂⊃ through",1],
+  "he":["걔","누가"],"found":["찾았다","하는 말",1],"a ticket":["표","무엇"],"among":["⁘","⁘ among",1],"the books":["책들","여럿"],
+  "swam":["헤엄쳤다","하는 말",1],"across":["⟷","⟷ across",1],"the lake":["호수","길게 뻗은 것"],"along":["⇣","⇣ along",1]});
+lesson33({
+  no:48,title:"여섯째 달 복습 (41과 - 47과)",legend:"They sat through the table.",core:"길·자리·줄",max:5,
+  arrow:"이번 달도 전치사는 그림이에요. 이번에는 길·자리·줄",
+  endLine:"전치사가 붙으면 문장이 그림이 돼요. 이번 달에는 길과 자리 열두 개가 더 생겼어요.",
+  hint:"이번 달 그림은 <b>길 · 자리 · 줄</b>",next:"DURING: 일이 벌어지는 동안",
+  start:[["narr","여섯째 달 마지막 날. 섬에 길과 자리와 줄 그림이 모였어요."],["sam","터널 · 가로지르기 · 따라가기 · 빙 돌기는 길이야."],
+    ["mot","사이 · 위아래 · 뒤쪽 · 옆은 자리고?"],["sam","응. 먼저 · 나중은 줄."],["sam","「이번 달도 전치사는 그림이에요. 이번에는 길·자리·줄」. 오늘 배울 거야."]],
+  allDone:"길과 자리와 줄을 다 써 봤어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul48",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔네는 식탁에 둘러앉았어.",answer:["they","sat","around","the table"],tiles:["the table","they","around","sat","between","through"],
+      order:"누가 → 하는 말 → 빙 둘러(around) → 가운데",
+      hints:[["^(Sat|Around|Between|Through|The table)\\b","맨 앞은 「누가」 they예요."]],
+      tutorial:"식탁이 가운데예요. 친구들이 빙 둘러앉아요. around.",
+      intro:[["kkomul","…저녁 시간이야…"],["kkomul","…다들… 식탁에… 빙 둘러앉았어…"],["kkomul","…「걔네는 식탁에 둘러앉았어」… 말해 줘…"]],
+      again:[["kkomul","…they… sat… 빙 둘러 around… 식탁…"]],
+      thanks:[["kkomul","…식탁 둘레에… 동그랗게…"],["sam","가운데를 빙 둘러싸니까 around야. 길 그림이지."],["kkomul","…식탁보… 너 줄게…"]],
+      chat:["…They sat around the table…","…We drove through the tunnel…","…It's behind the door…"],
+      reward:["cloth48"],why:"식탁 둘레에 빙 둘러앉아요: They sat around the table.",
+      rows:{
+        "They sat around the table.":R33("걔네는 식탁에 둘러앉았어.",{p:"around",mode:"sit",ref:"table",ids:["jipge","sam","mot"]}),
+        "They sat between the table.":R33("식탁 하나 사이에? → 사이가 생기지 않는다",{p:"between",it:"stool",ref:"table",gap:0},1),
+        "They sat through the table.":R33("식탁을 뚫고? → 식탁 속으로 들어간다",{p:"through",a:"sam",ref:"table"},1)},
+      miss:{"They sat between the table.":"…식탁은… 하나야… 사이가… 안 생겨… 둘레는… around…",
+        "They sat through the table.":"…식탁 속으로… 쏙… 식탁은 터널이 아니야… around…"},
+      missDefault:"…말한 대로… 됐어… 그런데 다들… 식탁에… 둘러앉았어…"},
+    {id:"jipge48",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"걔는 책들 속에서 표를 찾았어.",answer:["he","found","a ticket","among","the books"],tiles:["the books","he","among","found","a ticket","between"],
+      order:"누가 → 하는 말 → 무엇 → 여럿 속(among) → 여럿",
+      hints:[["^(Found|A ticket|Among|Between|The books)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"책 여러 권 속에 표가 섞여 있어요. 여럿 속이면 among.",
+      intro:[["jipge","집게! 모래 미끄럼틀 표를 잃어버렸어."],["jipge","그런데 삼돌이가 책 더미 속에서 찾았대!"],["jipge","「걔는 책들 속에서 표를 찾았어」. 말해 줘!"]],
+      again:[["jipge","걔(he), 찾았다(found), 표(a ticket), 여럿 속(among), 책들(the books)! 집게!"]],
+      thanks:[["jipge","책 여럿 속에 섞여 있었어! 집게!"],["sam","여럿 속이면 among, 책 두 권 사이면 between이야."],["jipge","책갈피 하나 줄게!"]],
+      chat:["He found a ticket among the books. 집게!","They swam across the lake.","여럿 속은 among!"],
+      reward:["books48"],why:"표가 책 여럿 속에 섞여 있어요: He found a ticket among the books.",
+      rows:{
+        "He found a ticket among the books.":R33("걔는 책들 속에서 표를 찾았어.",{p:"among",ref:"books",it:"ticket",lab:"책들"}),
+        "He found a ticket between the books.":R33("걔는 책 사이에서 표를 찾았어.",{p:"between",it:"ticket",ref:"books"})},
+      miss:{"He found a ticket between the books.":"책 두 권 사이에 끼어 있었다고? 맞는 말이야. 그런데 책이 잔뜩 있었어. among! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 표는 책들 속에 있었어요."},
+    {id:"kkomul48b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔네는 호수를 헤엄쳐 건넜어.",answer:["they","swam","across","the lake"],tiles:["the lake","they","across","swam","along","through"],
+      order:"누가 → 하는 말 → 가로질러(across) → 길게 뻗은 것",
+      hints:[["^(Swam|Across|Along|Through|The lake)\\b","맨 앞은 「누가」 they예요."]],
+      tutorial:"삼돌이와 집게가 호수 이쪽에서 저쪽으로 건너요. across.",
+      intro:[["kkomul","…삼돌이랑 집게가… 수영 시합을 했어…"],["kkomul","…호수 이쪽에서… 저쪽까지…"],["kkomul","…「걔네는 호수를 헤엄쳐 건넜어」… 말해 줘…"]],
+      again:[["kkomul","…they… swam… 가로질러 across… 호수…"]],
+      thanks:[["kkomul","…둘이… 이쪽에서… 저쪽으로…"],["sam","끝에서 끝으로 건너니까 across. 길 그림이야."],["kkomul","…수영 모자… 너 줄게…"]],
+      chat:["…They swam across the lake…","…I wash my hands before dinner…","…He found a ticket among the books…"],
+      reward:["cap48"],why:"호수 이쪽 끝에서 저쪽 끝으로 건너요: They swam across the lake.",
+      rows:{
+        "They swam across the lake.":R33("걔네는 호수를 헤엄쳐 건넜어.",{p:"river",p2:"across",ids:["sam","jipge"],lab:"호수"}),
+        "They swam along the lake.":R33("걔네는 호수를 따라 헤엄쳤어.",{p:"river",p2:"along",ids:["sam","jipge"],lab:"호수"}),
+        "They swam through the lake.":R33("호수 속을 뚫고? → 물속으로 사라진다",{p:"river",p2:"through",ids:["sam","jipge"],lab:"호수"},1)},
+      miss:{"They swam along the lake.":"…호숫가를 따라… 쭉… 맞는 말이야… 그런데 시합은… 건너편까지야… across…",
+        "They swam through the lake.":"…물속으로… 쏙… 사라졌어… 건너는 건… across…"},
+      missDefault:"…말한 대로… 됐어… 그런데 둘은… 호수를… 건넜어…"},
+  ],
+});
+Object.assign(FURN,{cloth48:furn19(SPR25.table,"식탁"),books48:furn19(SPR25.books,"책 더미"),cap48:furn19(SPR25.hat,"수영 모자")});
+
+/* ── 49과: DURING = 일이 벌어지는 시간의 띠 안 ──
+   during 뒤에는 일 이름(영화 · 수업)이 온다. 그 띠 안에서 무슨 일이 생겼나. 얼마나 길었는지는 for(길이 자). */
+words33(49,{"I":["나","누가"],"fell asleep":["잠들었다","하는 말",1],"during":["▭띠","띠 during",1],"the movie":["영화","일"],"for":["↔","↔ for",1],"on":["▭","▭ on",1],
+  "the phone":["전화","무엇"],"rang":["울렸다","하는 말",1],"the class":["수업","일"],"since":["┃▶","since",1],
+  "slept":["잤다","하는 말",1],"two hours":["두 시간","길이"]});
+lesson33({
+  no:49,title:"DURING: 일이 벌어지는 동안",legend:"I slept during two hours.",core:"시간의 띠",max:4,
+  arrow:"during = 어떤 일이 벌어지는 시간의 띠 안",
+  endLine:"during은 일이 벌어지는 동안이라는 띠예요. 얼마나 길었는지는 for가, 무슨 일이 벌어지는 중이었는지는 during이 말해요.",
+  hint:"during = 일이 벌어지는 <b>띠</b> 안",next:"UNTIL & SINCE: 끝 말뚝과 시작 말뚝",
+  start:[["narr","일곱째 달 첫날 밤. 섬 바닷가에서 영화를 틀었어요."],["sam","during은 일이 벌어지는 시간의 띠야. 그 띠 안에서 무슨 일이 생겼는지 말해."],
+    ["mot","for랑은?"],["sam","for는 얼마나 길었는지 재는 자야. during 뒤에는 영화 · 수업 같은 일 이름이 와."],["sam","「DURING = 어떤 일이 벌어지는 시간의 띠 안」. 오늘 배울 거야."]],
+  allDone:"띠와 자를 다 써 봤어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul49",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"나는 영화 보는 중에 잠들었어.",answer:["I","fell asleep","during","the movie"],tiles:["the movie","I","during","fell asleep","for","on"],
+      order:"누가 → 하는 말 → 띠 안(during) → 일",
+      hints:[["^(Fell|During|For|On|The movie)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"영화라는 띠가 흘러가요. 그 띠 안에서 꼬물이가 쿨쿨 잠들어요. during.",
+      intro:[["kkomul","…어젯밤… 영화를… 봤는데…"],["kkomul","…중간에… 스르르… 잠들었어…"],["kkomul","…「나는 영화 보는 중에 잠들었어」… 말해 줘…"]],
+      again:[["kkomul","…I… fell asleep… 띠 안 during… 영화…"]],
+      thanks:[["kkomul","…영화 띠 안에서… 쿨쿨…"],["sam","영화가 벌어지는 띠 안에서 잠들었으니까 during이야."],["kkomul","…영화 표… 너 줄게…"]],
+      chat:["…I fell asleep during the movie…","…Don't talk during the movie…","…It rained during the night…"],
+      reward:["ticket49"],why:"영화라는 띠 안에서 잠들어요: I fell asleep during the movie.",
+      rows:{
+        "I fell asleep during the movie.":R33("나는 영화 보는 중에 잠들었어.",{p:"during",a:"kkomul",ref:"screen",lab:"영화",ev:"sleep"}),
+        "I fell asleep for the movie.":R33("영화를 위해 잠들었어? → 빛줄기만 간다",{p:"for",a:"kkomul",ref:"screen"},1),
+        "I fell asleep on the movie.":R33("영화 위에서 잠들었어? → 화면에 찰싹",{p:"on",it:"pin",ref:"screen"},1)},
+      miss:{"I fell asleep for the movie.":"…영화를 위해… 잤다고?… 영화가 벌어지는 띠 안은… during…",
+        "I fell asleep on the movie.":"…화면 위에… 찰싹… 띠 안에서 잠든 건… during…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 영화 보다가… 잠들었어…"},
+    {id:"jipge49",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"수업 중에 전화가 울렸어.",answer:["the phone","rang","during","the class"],tiles:["the class","the phone","during","rang","for","since"],
+      order:"무엇 → 하는 말 → 띠 안(during) → 일",
+      hints:[["^(Rang|During|For|Since|The class)\\b","맨 앞은 「무엇」 the phone이에요."]],
+      tutorial:"수업이라는 띠가 흘러가요. 그 띠 안에서 전화가 따르릉. during.",
+      intro:[["jipge","집게! 섬 학교에서 큰일 났어."],["jipge","수업하는데 전화가 따르릉 울렸어!"],["jipge","「수업 중에 전화가 울렸어」. 말해 줘!"]],
+      again:[["jipge","전화(the phone), 울렸다(rang), 띠 안(during), 수업(the class)! 집게!"]],
+      thanks:[["jipge","수업 띠 안에서 따르릉! 집게!"],["sam","수업이 벌어지는 동안이니까 during이야."],["jipge","조용 팻말 하나 줄게!"]],
+      chat:["The phone rang during the class. 집게!","The bell rang during the storm.","What did you do during the storm?"],
+      reward:["sign49"],why:"수업이라는 띠 안에서 전화가 울려요: The phone rang during the class.",
+      rows:{
+        "The phone rang during the class.":R33("수업 중에 전화가 울렸어.",{p:"during",lab:"수업",ev:"ring"}),
+        "The phone rang for the class.":R33("수업을 위해 울렸어? → 빛줄기만 간다",{p:"for",a:"jipge",ref:"phone"},1),
+        "The phone rang since the class.":R33("수업 때부터 쭉? → 시작 말뚝만 박힌다",{p:"stake",p2:"since",lab:"수업"},1)},
+      miss:{"The phone rang for the class.":"수업을 위해 울렸다고? 수업 띠 안에서 울린 건 during! 집게!",
+        "The phone rang since the class.":"수업 때부터 지금까지 쭉 울렸다고? 시끄러워! 띠 안에서 한 번은 during! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 전화는 수업 중에 울렸어요."},
+    {id:"kkomul49b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"나는 두 시간 동안 잤어.",answer:["I","slept","for","two hours"],tiles:["two hours","I","for","slept","during","since"],
+      order:"누가 → 하는 말 → 길이(for) → 얼마나",
+      hints:[["^(Slept|For|During|Since|Two)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"이번엔 일 이름이 아니라 길이예요. 두 시간짜리 자를 대요. for.",
+      intro:[["kkomul","…낮잠을… 잤어…"],["kkomul","…재 보니까… 두 시간…"],["kkomul","…「나는 두 시간 동안 잤어」… 말해 줘…"]],
+      again:[["kkomul","…I… slept… 길이 for… 두 시간…"]],
+      thanks:[["kkomul","…두 시간짜리 자… 딱 맞아…"],["sam","얼마나 길었는지는 for야. during 뒤에는 일 이름이 오고."],["kkomul","…낮잠 이불… 너 줄게…"]],
+      chat:["…I slept for two hours…","…It rained for two days…","…길이는… for…"],
+      reward:["quilt49"],why:"두 시간이라는 길이를 재요: I slept for two hours.",
+      rows:{
+        "I slept for two hours.":R33("나는 두 시간 동안 잤어.",{p:"for_",a:"kkomul",lab:"2시간"}),
+        "I slept during two hours.":R33("두 시간이라는 일 안에서? → 띠에 일 이름이 없다",{p:"during",a:"kkomul",lab:"2시간?",ev:"sleep"},1),
+        "I slept since two hours.":R33("두 시간부터 쭉? → 말뚝 자리에 길이가 왔다",{p:"stake",p2:"since",lab:"2시간?"},1)},
+      miss:{"I slept during two hours.":"…띠에… 일 이름이 없어… 두 시간은… 길이야… for…",
+        "I slept since two hours.":"…말뚝에는… 언제가 와야 해… 두 시간은… 길이… for…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 두 시간 동안… 잤어…"},
+  ],
+});
+Object.assign(FURN,{ticket49:furn19(SPR25.ticket,"영화 표"),sign49:furn19(SPR25.card,"조용 팻말"),quilt49:furn19(SPR25.bed,"낮잠 이불")});
+
+/* ── 50과: UNTIL & SINCE = 끝 말뚝 · 시작 말뚝 ──
+   until은 끝 말뚝까지 줄이 쭉, since는 시작 말뚝에서 지금까지 줄이 쭉. by는 그 전에 한 번 해내면 끝. */
+words33(50,{"we'll":["우리는 ~할 거야","누가"],"wait":["기다리다","하는 말",1],"until":["▶┃","until",1],"six":["6시","끝 말뚝"],"since":["┃▶","since",1],"by":["┆","┆ by",1],
+  "I've":["나는 ~해 왔어","누가"],"waited":["기다린","하는 말",1],"noon":["정오","시작 말뚝"],"from":["◁","◁ from",1],
+  "we":["우리","누가"],"have been":["~해 왔어","하는 말",1],"friends":["친구","무엇"],"2020":["2020년","시작 말뚝"]});
+lesson33({
+  no:50,title:"UNTIL & SINCE: 끝 말뚝과 시작 말뚝",legend:"We'll wait since six.",core:"끝 말뚝 · 시작 말뚝",max:5,
+  arrow:"until = 끝 말뚝까지 쭉 · since = 시작 말뚝에서 지금까지 쭉",
+  endLine:"until은 끝 말뚝, since는 시작 말뚝이에요. 둘 다 줄이 끊기지 않고 이어진다는 점에서 한 번 해내면 끝나는 by와 달라요.",
+  hint:"until = <b>끝 말뚝</b>까지 · since = <b>시작 말뚝</b>부터",next:"WITHOUT: 있던 자리가 비었다",
+  start:[["narr","오늘 섬 모래밭에 말뚝 두 개가 박혔어요."],["sam","until은 끝 말뚝까지 줄이 쭉 이어지는 거야. since는 시작 말뚝에서 지금까지 쭉."],
+    ["mot","by six는?"],["sam","by는 6시 전에 한 번만 해내면 끝이야. until은 6시까지 계속."],["sam","「UNTIL = 끝 말뚝까지 쭉 이어진다 · SINCE = 시작 말뚝에서 지금까지 쭉 이어져요」. 오늘 배울 거야."]],
+  allDone:"말뚝 사이 줄이 다 이어졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul50",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"우리는 6시까지 기다릴 거야.",answer:["we'll","wait","until","six"],tiles:["six","we'll","until","wait","since","by"],
+      order:"누가 → 하는 말 → 끝 말뚝까지(until) → 때",
+      hints:[["^(Wait|Until|Since|By|Six)\\b","맨 앞은 We'll이에요."]],
+      tutorial:"지금부터 6시 말뚝까지 기다림 줄이 쭉 이어져요. until.",
+      intro:[["kkomul","…배가… 6시에… 온대…"],["kkomul","…그때까지… 여기서… 계속 기다릴 거야…"],["kkomul","…「우리는 6시까지 기다릴 거야」… 말해 줘…"]],
+      again:[["kkomul","…We'll… wait… 끝 말뚝 until… 6시…"]],
+      thanks:[["kkomul","…6시 말뚝까지… 줄이… 쭉…"],["sam","끝 말뚝까지 계속 이어지니까 until이야. by는 그 전에 한 번만 하면 끝."],["kkomul","…말뚝… 너 줄게…"]],
+      chat:["…We'll wait until six…","…Wait here until six…","…I'll wait until it stops…"],
+      reward:["post50"],why:"6시 끝 말뚝까지 기다림이 쭉 이어져요: We'll wait until six.",
+      rows:{
+        "We'll wait until six.":R33("우리는 6시까지 기다릴 거야.",{p:"stake",p2:"until",lab:"6시",ids:["kkomul","mot"],wait:1}),
+        "We'll wait since six.":R33("6시부터 기다려 왔어? → 말뚝이 거꾸로",{p:"stake",p2:"since",lab:"6시",ids:["kkomul","mot"]},1),
+        "We'll wait by six.":R33("6시 곁에서? → 한 번에 끝나 버린다",{p:"byTime",a:"kkomul",lab:"6시"},1)},
+      miss:{"We'll wait since six.":"…시작 말뚝이… 6시에 박혔어… 아직 6시가… 안 됐는데… until…",
+        "We'll wait by six.":"…by는… 한 번 해내면 끝이야… 기다림은… 쭉 이어져… until…"},
+      missDefault:"…말한 대로… 됐어… 그런데 우리는… 6시까지… 기다려…"},
+    {id:"jipge50",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"나는 정오부터 기다려 왔어.",answer:["I've","waited","since","noon"],tiles:["noon","I've","since","waited","until","from"],
+      order:"누가(I've) → 하는 말 → 시작 말뚝부터(since) → 때",
+      hints:[["^(Waited|Since|Until|From|Noon)\\b","맨 앞은 I've예요."]],
+      tutorial:"정오에 시작 말뚝이 박히고, 지금까지 기다림 줄이 쭉 이어져요. since.",
+      intro:[["jipge","집게! 꼬물이가 아직 안 왔어."],["jipge","나는 정오부터 지금까지 계속 기다렸어."],["jipge","「나는 정오부터 기다려 왔어」. 말해 줘!"]],
+      again:[["jipge","나는 ~해 왔어(I've), 기다린(waited), 시작 말뚝(since), 정오(noon)! 집게!"]],
+      thanks:[["jipge","정오 말뚝부터 지금까지 쭉! 집게!"],["sam","시작 말뚝에서 지금까지 이어지니까 since야."],["jipge","모래시계 하나 줄게!"]],
+      chat:["I've waited since noon. 집게!","How long have you waited?","She has been here since Monday."],
+      reward:["hour50"],why:"정오 시작 말뚝부터 지금까지 쭉 기다려요: I've waited since noon.",
+      rows:{
+        "I've waited since noon.":R33("나는 정오부터 기다려 왔어.",{p:"stake",p2:"since",lab:"정오",ids:["jipge"],wait:1}),
+        "I've waited until noon.":R33("나는 정오까지 기다렸어.",{p:"stake",p2:"until",lab:"정오",ids:["jipge"]}),
+        "I've waited from noon.":R33("정오에서 출발해 기다려 왔어? → 꼬리만 있고 지금까지 줄이 없다",{p:"from",a:"jipge",ref:"clock",lab:"정오"},1)},
+      miss:{"I've waited until noon.":"정오에서 끝났다고? 맞는 말이긴 한데, 나는 지금도 기다려. since! 집게!",
+        "I've waited from noon.":"꼬리만 있고 지금까지 이어지는 줄이 없어! 지금까지 쭉이면 since! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 나는 정오부터 지금까지 기다렸어요."},
+    {id:"kkomul50b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"우리는 2020년부터 친구야.",answer:["we","have been","friends","since","2020"],tiles:["2020","we","since","have been","friends","until"],
+      order:"누가 → ~해 왔어 → 무엇 → 시작 말뚝부터(since) → 때",
+      hints:[["^(Have|Friends|Since|Until|2020)\\b","맨 앞은 「누가」 we예요."]],
+      tutorial:"2020년에 시작 말뚝이 박히고, 친구 줄이 지금까지 쭉 이어져요. since.",
+      intro:[["kkomul","…집게랑 나… 오래된 친구야…"],["kkomul","…2020년부터… 지금까지…"],["kkomul","…「우리는 2020년부터 친구야」… 말해 줘…"]],
+      again:[["kkomul","…we… have been… friends… 시작 말뚝 since… 2020…"]],
+      thanks:[["kkomul","…2020 말뚝부터… 지금까지… 쭉…"],["sam","시작 말뚝에서 지금까지 줄이 안 끊기니까 since야."],["kkomul","…우정 팔찌… 너 줄게…"]],
+      chat:["…We have been friends since 2020…","…I have lived here since 2020…","…시작부터 지금까지… since…"],
+      reward:["band50"],why:"2020년 시작 말뚝부터 지금까지 친구예요: We have been friends since 2020.",
+      rows:{
+        "We have been friends since 2020.":R33("우리는 2020년부터 친구야.",{p:"stake",p2:"since",lab:"2020",ids:["kkomul","jipge"]}),
+        "We have been friends until 2020.":R33("2020년까지 친구였어? → 끝 말뚝이 뒤에 박힌다",{p:"stake",p2:"until",lab:"2020",ids:["kkomul","jipge"]},1)},
+      miss:{"We have been friends until 2020.":"…2020에서… 줄이 끝났어… 우리는… 지금도 친구야… since…"},
+      missDefault:"…말한 대로… 됐어… 그런데 우리는… 2020년부터… 친구야…"},
+  ],
+});
+Object.assign(FURN,{post50:furn19(SPR25.flag,"말뚝"),hour50:furn19(SPR25.clock,"모래시계"),band50:furn19(SPR19.shell,"우정 팔찌")});
+
+/* ── 51과: WITHOUT = 함께 있던 것이 빠져서 빈자리 ──
+   with는 딱 붙어서 함께, without은 그 자리가 점선으로 비어 있다. 뒤에 하는 일이 오면 -ing(saying). */
+words33(51,{"I":["나","누가"],"can't see":["못 봐","하는 말",1],"without":["⬚","⬚ without",1],"my glasses":["내 안경","빈자리"],"with":["＋","＋ with",1],
+  "don't":["~하지 마","하는 말",1],"go out":["나가","하는 말",1],"an umbrella":["우산","빈자리"],
+  "he":["걔","누가"],"left":["떠났다","하는 말",1],"saying":["말하기","빈자리(-ing)",1],"say":["말하다","하는 말",1],"a word":["한마디","무엇"]});
+lesson33({
+  no:51,title:"WITHOUT: 있던 자리가 비었다",legend:"He left without say a word.",core:"빈자리",max:5,
+  arrow:"without = 함께 있던 것이 빠져서 빈자리가 남았다",
+  endLine:"without은 빈자리예요. 있어야 할 것이 없다는 뜻이니, 같이 있음(with)과 반대편에 서요.",
+  hint:"without = <b>빈자리</b>",next:"AGAINST: 맞서서 밀고 있다",
+  start:[["narr","오늘 꼬물이가 안경을 어디 뒀는지 잊어버렸어요."],["sam","without은 빈자리야. 늘 붙어 있던 게 빠져서 점선으로 비어 있어."],
+    ["mot","with의 반대네."],["sam","응. 그리고 without 뒤에 하는 일이 오면 saying처럼 -ing로 써."],["sam","「WITHOUT = 함께 있던 것이 빠져서 빈자리가 남았어요」. 오늘 배울 거야."]],
+  allDone:"빈자리 셋을 다 찾았어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul51",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"나는 안경 없이는 못 봐.",answer:["I","can't see","without","my glasses"],tiles:["my glasses","I","without","can't see","with"],
+      order:"누가 → 하는 말 → 빈자리(without) → 빠진 것",
+      hints:[["^(Can't|Without|With|My glasses)\\b","맨 앞은 「누가」 I예요."]],
+      tutorial:"꼬물이 눈앞에 안경 자리가 점선으로 비어 있어요. 그래서 흐릿해요. without.",
+      intro:[["kkomul","…안경이… 없어…"],["kkomul","…앞이… 흐릿흐릿…"],["kkomul","…「나는 안경 없이는 못 봐」… 말해 줘…"]],
+      again:[["kkomul","…I… can't see… 빈자리 without… 내 안경…"]],
+      thanks:[["kkomul","…안경 자리가… 비어서… 흐릿했어…"],["sam","늘 붙어 있던 안경이 빠졌으니까 without이야."],["kkomul","…안경 줄… 너 줄게…"]],
+      chat:["…I can't see without my glasses…","…I can't sleep without music…","…빈자리는… without…"],
+      reward:["glasses51"],why:"안경 자리가 비어 흐릿해요: I can't see without my glasses.",
+      rows:{
+        "I can't see without my glasses.":R33("나는 안경 없이는 못 봐.",{p:"without",a:"kkomul",it:"glasses",z:14,mode:"blur"}),
+        "I can't see with my glasses.":R33("나는 안경을 쓰면 못 봐.",{p:"with",a:"kkomul",it:"glasses"})},
+      miss:{"I can't see with my glasses.":"…안경을 썼는데… 못 본다고?… 맞는 말이긴 한데… 나는 안경이 없어서… 못 봐… without…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 안경이 없어서… 못 봐…"},
+    {id:"jipge51",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"우산 없이 나가지 마.",answer:["don't","go out","without","an umbrella"],tiles:["an umbrella","don't","without","go out","with"],
+      order:"하지 마 → 하는 말 → 빈자리(without) → 빠진 것",
+      hints:[["^(Go|Without|With|An umbrella)\\b","하지 말라는 말은 Don't가 맨 앞이에요."]],
+      tutorial:"못난이 곁에 우산 자리가 점선으로 비어 있어요. 그대로 나가면 비에 젖어요. without.",
+      intro:[["jipge","집게! 하늘 봐, 먹구름이야."],["jipge","못난이는 우산도 안 챙겼잖아."],["jipge","「우산 없이 나가지 마」. 말해 줘!"]],
+      again:[["jipge","하지 마(Don't), 나가(go out), 빈자리(without), 우산(an umbrella)! 집게!"]],
+      thanks:[["jipge","우산 자리가 비었으니까 쫄딱 젖지! 챙겨 가! 집게!"],["sam","있어야 할 우산 자리가 비었으니까 without이야."],["jipge","우산 하나 줄게!"]],
+      chat:["Don't go out without an umbrella. 집게!","Do you have an umbrella?","I left home without my umbrella."],
+      reward:["umbrella51"],why:"우산 자리가 비어 있어요: Don't go out without an umbrella.",
+      rows:{
+        "Don't go out without an umbrella.":R33("우산 없이 나가지 마.",{p:"without",a:"mot",it:"umbrella",z:10,mode:"rain"}),
+        "Don't go out with an umbrella.":R33("우산 들고 나가지 마.",{p:"with",a:"mot",it:"umbrella"})},
+      miss:{"Don't go out with an umbrella.":"우산을 들고 나가지 말라고? 비 오는데! 맞는 말이긴 한데, 나는 빈자리가 걱정이야. without! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 우산 없이 나가면 안 돼요."},
+    {id:"kkomul51b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔는 한마디도 없이 떠났어.",answer:["he","left","without","saying","a word"],tiles:["a word","he","without","left","saying","say"],
+      order:"누가 → 하는 말 → 빈자리(without) → -ing 일 → 무엇",
+      hints:[["^(Left|Without|Saying|Say|A word)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."],["without say\\b","without 뒤의 하는 일은 -ing예요. saying."]],
+      tutorial:"삼돌이가 떠나는데, 인사말 자리가 점선으로 비어 있어요. without 뒤의 일은 saying.",
+      intro:[["kkomul","…삼돌이가… 갑자기… 가 버렸어…"],["kkomul","…잘 가라는 말도… 없이…"],["kkomul","…「걔는 한마디도 없이 떠났어」… 말해 줘…"]],
+      again:[["kkomul","…he… left… 빈자리 without… saying… a word…"]],
+      thanks:[["kkomul","…인사말 자리가… 비어 있었어…"],["sam","without 뒤에 하는 일이 오면 -ing야. saying."],["kkomul","…편지지… 너 줄게…"]],
+      chat:["…He left without saying a word…","…She left without saying goodbye…","…without eat은… 틀려…"],
+      reward:["letter51"],why:"인사말 자리가 비어 있어요: He left without saying a word.",
+      rows:{
+        "He left without saying a word.":R33("걔는 한마디도 없이 떠났어.",{p:"without",a:"sam",it:"letter",z:16,mode:"say"}),
+        "He left without say a word.":R33("without say? → 빈자리에 -ing가 없다",{p:"without",a:"sam",it:"letter",z:16},1)},
+      miss:{"He left without say a word.":"…without 뒤에… 하는 일은… -ing… saying…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 한마디도 없이… 떠났어…"},
+  ],
+});
+Object.assign(FURN,{glasses51:furn19(SPR25.glasses,"안경 줄"),umbrella51:furn19(SPR25.umbrella,"파란 우산"),letter51:furn19(SPR19.letter,"편지지")});
+
+/* ── 52과: AGAINST = 맞서서 힘을 싣고 있다 ──
+   벽에 기대고(맞대고 기댐), 바람에 맞서 밀고, 생각에 반대하고. on은 면에 찰싹 붙기만 한다. for는 그쪽 편(마음이 향함). */
+words33(52,{"lean":["기대 놔","하는 말",1],"it":["그거","무엇"],"against":["⇥|","⇥| against",1],"the wall":["벽","맞서는 것"],"on":["▭","▭ on",1],"to":["→","→ to",1],
+  "the wind":["바람","무엇"],"is pushing":["밀고 있어","하는 말",1],"us":["우리","맞서는 것"],"with":["＋","＋ with",1],
+  "I'm":["나는","누가"],"for":["♥","♥ for",1]});
+lesson33({
+  no:52,title:"AGAINST: 맞서서 밀고 있다",legend:"Lean it to the wall.",core:"맞섬",max:4,
+  arrow:"against = 무언가에 맞서서 힘을 싣고 있다",
+  endLine:"against는 맞대고 미는 힘이에요. 벽에 기댈 때도, 계획에 반대할 때도, 상대와 겨룰 때도 같은 그림이에요.",
+  hint:"against = <b>맞대고 미는 힘</b>",next:"LIKE & AS: 거울과 명찰",
+  start:[["narr","오늘 섬에 바람이 세게 불어요."],["sam","against는 맞서서 힘을 싣는 거야. 벽에 기대도, 바람에 맞서 걸어도 against."],
+    ["mot","반대한다는 뜻도 있잖아."],["sam","응. 생각에 맞서 미는 것도 같은 그림이야. 벽에 붙기만 하면 on이고."],["sam","「AGAINST = 무언가에 맞서서 힘을 싣고 있어요」. 오늘 배울 거야."]],
+  allDone:"맞서는 힘을 다 써 봤어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge52",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그거 벽에 기대 놔.",answer:["lean","it","against","the wall"],tiles:["the wall","lean","against","it","on","to"],
+      order:"하는 말 → 무엇 → 맞서서(against) → 맞서는 것",
+      hints:[["^(It|Against|On|To|The wall)\\b","시키는 말은 lean이 맨 앞이에요."]],
+      tutorial:"자전거가 비스듬히 벽에 맞대고 기대요. 힘이 벽 쪽으로 실려요. against.",
+      intro:[["jipge","집게! 못난이 자전거 어디 둬?"],["jipge","바람에 넘어지지 않게 벽에 기대 놔."],["jipge","「그거 벽에 기대 놔」. 말해 줘!"]],
+      again:[["jipge","기대 놔(lean), 그거(it), 맞서서(against), 벽(the wall)! 집게!"]],
+      thanks:[["jipge","자전거가 벽에 기대서 버텨! 집게!"],["sam","벽에 맞대고 힘을 실으니까 against. 찰싹 붙기만 하면 on이야."],["jipge","자전거 받침 하나 줄게!"]],
+      chat:["Lean it against the wall. 집게!","Where do I put my bike?","He leans against the wall."],
+      reward:["bike52"],why:"자전거가 벽에 맞대고 기대요: Lean it against the wall.",
+      rows:{
+        "Lean it against the wall.":R33("그거 벽에 기대 놔.",{p:"against",mode:"lean",it:"bike"}),
+        "Lean it on the wall.":R33("그거 벽에 붙여 놔.",{p:"flat",it:"bike"}),
+        "Lean it to the wall.":R33("벽한테 기대? → 화살표만 가서 툭",{p:"to",a:"mot",it:"bike",ref:"corner"},1)},
+      miss:{"Lean it on the wall.":"벽에 찰싹 붙었네. 맞는 말이긴 한데, 기대서 버티는 힘은 against! 집게!",
+        "Lean it to the wall.":"자전거가 날아가서 툭! 기대는 건 against! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 자전거를 벽에 기대 놔야 해요."},
+    {id:"kkomul52",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"바람이 우리를 맞받아 밀고 있어.",answer:["the wind","is pushing","against","us"],tiles:["us","the wind","against","is pushing","to","with"],
+      order:"무엇 → 하는 말 → 맞서서(against) → 맞서는 것",
+      hints:[["^(Is|Against|To|With|Us)\\b","맨 앞은 「무엇」 the wind예요."]],
+      tutorial:"앞에서 바람이 불어와 꼬물이와 못난이를 맞받아 밀어요. 둘은 몸을 숙여 버텨요. against.",
+      intro:[["kkomul","…집에 가는데… 바람이… 앞에서… 세게…"],["kkomul","…한 걸음도… 힘들어…"],["kkomul","…「바람이 우리를 맞받아 밀고 있어」… 말해 줘…"]],
+      again:[["kkomul","…the wind… is pushing… 맞서서 against… us…"]],
+      thanks:[["kkomul","…바람이… 맞서서… 밀어… 영차…"],["sam","바람과 우리가 서로 맞서서 미니까 against야."],["kkomul","…바람개비… 너 줄게…"]],
+      chat:["…The wind is pushing against us…","…We rode our bikes against the wind…","…The wind blew against the window…"],
+      reward:["wind52"],why:"바람이 우리를 맞받아 밀어요: The wind is pushing against us.",
+      rows:{
+        "The wind is pushing against us.":R33("바람이 우리를 맞받아 밀고 있어.",{p:"against",mode:"wind",ids:["kkomul","mot"]}),
+        "The wind is pushing with us.":R33("바람이 우리랑 같이 밀어.",{p:"with",a:"kkomul",b:["mot"]}),
+        "The wind is pushing to us.":R33("바람이 우리한테 와서 툭? → 화살표만 온다",{p:"to",a:"kkomul",b:"mot"},1)},
+      miss:{"The wind is pushing with us.":"…바람이… 우리 편이 돼서… 등을 밀어 줘… 맞는 말이야… 그런데 지금은… 앞에서 막아… against…",
+        "The wind is pushing to us.":"…화살표만… 왔어… 맞서서 미는 건… against…"},
+      missDefault:"…말한 대로… 됐어… 그런데 바람이… 우리를… 맞받아 밀어…"},
+    {id:"jipge52b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"나는 그것에 반대해.",answer:["I'm","against","it"],tiles:["it","I'm","against","for","to"],
+      order:"나는 → 맞서서(against) → 무엇",
+      hints:[["^(Against|For|To|It)\\b","맨 앞은 I'm이에요."]],
+      tutorial:"「모래성 금지」 팻말이 섰어요. 집게가 그 팻말을 맞서서 밀어요. against.",
+      intro:[["jipge","집게! 바닷가에 모래성 금지래!"],["jipge","나는 싫어. 그 규칙에 맞설 거야."],["jipge","「나는 그것에 반대해」. 말해 줘!"]],
+      again:[["jipge","나는(I'm), 맞서서(against), 그것(it)! 집게!"]],
+      thanks:[["jipge","팻말을 맞서서 밀었어! 집게!"],["sam","생각에 맞서서 미는 것도 against. 그 편을 들면 for야."],["jipge","반대 깃발 하나 줄게!"]],
+      chat:["I'm against it. 집게!","Who is against the new rule?","Everyone is against the idea."],
+      reward:["flag52"],why:"그 규칙에 맞서서 밀어요: I'm against it.",
+      rows:{
+        "I'm against it.":R33("나는 그것에 반대해.",{p:"against",a:"jipge",lab:"모래성 금지"}),
+        "I'm for it.":R33("나는 그것에 찬성해.",{p:"for",a:"jipge",ref:"card",lab:"모래성 금지"}),
+        "I'm to it.":R33("나는 그것한테? → 화살표만 간다",{p:"to",a:"jipge",ref:"card"},1)},
+      miss:{"I'm for it.":"찬성이라고? 맞는 말이긴 한데, 나는 모래성이 좋아! 맞서는 건 against! 집게!",
+        "I'm to it.":"화살표만 휙! 맞서는 건 against! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 나는 그 규칙에 반대해요."},
+  ],
+});
+Object.assign(FURN,{bike52:furn19(SPR25.bike,"자전거"),wind52:furn19(SPR25.pin,"바람개비"),flag52:furn19(SPR25.flag,"반대 깃발")});
+
+/* ── 53과: LIKE & AS = 거울 · 명찰 ──
+   like는 닮은 모습이 비치는 거울(진짜 그건 아니다), as는 그 역할을 맡은 명찰(진짜 그 일을 한다). */
+words33(53,{"she":["걔","누가"],"sings":["노래한다","하는 말",1],"like":["🪞","거울 like",1],"a bird":["새","닮은 것"],"as":["🏷","명찰 as",1],"to":["→","→ to",1],
+  "we":["우리","누가"],"can use":["쓸 수 있다","하는 말",1],"this box":["이 상자","무엇"],"a chair":["의자","역할"],
+  "they":["걔네","누가"],"dance":["춤춘다","하는 말",1],"robots":["로봇","닮은 것"]});
+lesson33({
+  no:53,title:"LIKE & AS: 거울과 명찰",legend:"She sings as a bird.",core:"거울과 명찰",max:5,
+  arrow:"like = 닮은 모습을 비추는 거울 · as = 그 역할을 다는 명찰",
+  endLine:"like는 거울이고 as는 명찰이에요. 닮기만 했으면 like, 그 역할을 하고 있으면 as를 써요.",
+  hint:"like = <b>거울</b>(닮음) · as = <b>명찰</b>(역할)",next:"BECAUSE OF & DESPITE: 이유와 걸림돌",
+  start:[["narr","오늘 섬 바닷가에 큰 거울과 명찰 상자가 생겼어요."],["sam","like는 거울이야. 거울에 비친 모습이 닮았을 뿐, 진짜 그건 아니야."],
+    ["mot","as는?"],["sam","as는 명찰이야. 그 역할을 진짜로 맡아. 의자 명찰을 단 상자는 진짜 의자로 쓰여."],["sam","「LIKE = 닮은 모습을 비추는 거울 · AS = 그 역할을 다는 명찰」. 오늘 배울 거야."]],
+  allDone:"거울과 명찰을 다 써 봤어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge53",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"걔는 새처럼 노래해.",answer:["she","sings","like","a bird"],tiles:["a bird","she","like","sings","as","to"],
+      order:"누가 → 하는 말 → 거울(like) → 닮은 것",
+      hints:[["^(Sings|Like|As|To|A bird)\\b","맨 앞은 「누가」 she예요. 걔는 꼬물이예요."]],
+      tutorial:"꼬물이가 노래하니까 거울에 새가 비쳐요. 진짜 새는 아니고 닮았을 뿐. like.",
+      intro:[["jipge","집게! 꼬물이 노래 들어 봤어?"],["jipge","꼭 새가 지저귀는 것 같아."],["jipge","「걔는 새처럼 노래해」. 말해 줘!"]],
+      again:[["jipge","걔(she), 노래한다(sings), 거울(like), 새(a bird)! 집게!"]],
+      thanks:[["jipge","거울에 새가 비쳤어! 꼬물이는 꼬물이지만! 집게!"],["sam","닮았을 뿐 진짜 새는 아니니까 like야."],["jipge","새 깃털 하나 줄게!"]],
+      chat:["She sings like a bird. 집게!","It feels like summer.","You look like your mother."],
+      reward:["bird53"],why:"거울에 새처럼 비쳐요: She sings like a bird.",
+      rows:{
+        "She sings like a bird.":R33("걔는 새처럼 노래해.",{p:"like",ids:["kkomul"],it:"bird",sing:1}),
+        "She sings as a bird.":R33("걔는 새 역할로 노래해.",{p:"as",ids:["kkomul"],lab:"새",sing:1}),
+        "She sings to a bird.":R33("걔는 새한테 노래해.",{p:"to",a:"kkomul",ref:"bird"})},
+      miss:{"She sings as a bird.":"꼬물이가 새 명찰을 달고 새 역할을 해! 맞는 말이긴 한데, 꼬물이는 닮았을 뿐이야. like! 집게!",
+        "She sings to a bird.":"새한테 노래를 불러 줬네. 맞는 말이야! 그런데 나는 노래가 새 같다고 말하고 싶어. like! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 꼬물이 노래는 새 같아요."},
+    {id:"kkomul53",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"우리는 이 상자를 의자로 쓸 수 있어.",answer:["we","can use","this box","as","a chair"],tiles:["a chair","we","as","can use","this box","like"],
+      order:"누가 → 하는 말 → 무엇 → 명찰(as) → 역할",
+      hints:[["^(Can|This box|As|Like|A chair)\\b","맨 앞은 「누가」 we예요."]],
+      tutorial:"상자에 「의자」 명찰을 달아요. 그리고 진짜로 앉아요. 역할을 맡으면 as.",
+      intro:[["kkomul","…친구가… 한 명 더 왔어…"],["kkomul","…의자가… 모자라…"],["kkomul","…「우리는 이 상자를 의자로 쓸 수 있어」… 말해 줘…"]],
+      again:[["kkomul","…we… can use… 이 상자… 명찰 as… 의자…"]],
+      thanks:[["kkomul","…상자가… 의자 명찰을 달고… 진짜 의자가 됐어…"],["sam","의자 역할을 진짜로 하니까 as야. 닮기만 하면 like."],["kkomul","…상자 의자… 너 줄게…"]],
+      chat:["…We can use this box as a chair…","…We need one more chair…","…Use this box as a chair…"],
+      reward:["box53"],why:"상자가 의자 역할을 맡아요: We can use this box as a chair.",
+      rows:{
+        "We can use this box as a chair.":R33("우리는 이 상자를 의자로 쓸 수 있어.",{p:"as",ids:["mot"],it:"box",lab:"의자",sit:1}),
+        "We can use this box like a chair.":R33("우리는 이 상자를 의자처럼 쓸 수 있어.",{p:"like",ids:["mot"],it:"stool"})},
+      miss:{"We can use this box like a chair.":"…거울에… 의자가 비쳤어… 맞는 말이야… 그런데 진짜로… 앉을 거야… 역할이면… as…"},
+      missDefault:"…말한 대로… 됐어… 그런데 이 상자를… 의자로… 쓸 거야…"},
+    {id:"jipge53b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"걔네는 로봇처럼 춤춰.",answer:["they","dance","like","robots"],tiles:["robots","they","like","dance","as"],
+      order:"누가 → 하는 말 → 거울(like) → 닮은 것",
+      hints:[["^(Dance|Like|As|Robots)\\b","맨 앞은 「누가」 they예요. 꼬물이와 삼돌이예요."]],
+      tutorial:"꼬물이와 삼돌이가 뚝딱뚝딱 춤춰요. 거울에 로봇이 비쳐요. 진짜 로봇은 아니에요. like.",
+      intro:[["jipge","집게! 저기 봐, 꼬물이랑 삼돌이."],["jipge","뚝딱뚝딱, 꼭 로봇 같아!"],["jipge","「걔네는 로봇처럼 춤춰」. 말해 줘!"]],
+      again:[["jipge","걔네(they), 춤춘다(dance), 거울(like), 로봇(robots)! 집게!"]],
+      thanks:[["jipge","거울 속에 로봇이 뚝딱! 집게!"],["sam","로봇을 닮았을 뿐이니까 like야."],["jipge","로봇 인형 하나 줄게!"]],
+      chat:["They dance like robots. 집게!","She looks like a driver.","He works as a teacher."],
+      reward:["robot53"],why:"거울에 로봇처럼 비쳐요: They dance like robots.",
+      rows:{
+        "They dance like robots.":R33("걔네는 로봇처럼 춤춰.",{p:"like",ids:["kkomul","sam"],it:"robot",dance:1}),
+        "They dance as robots.":R33("걔네는 로봇 역할로 춤춰.",{p:"as",ids:["kkomul","sam"],lab:"로봇"})},
+      miss:{"They dance as robots.":"로봇 명찰을 달고 로봇 역할로 춤춰! 맞는 말이긴 한데, 둘은 닮았을 뿐이야. like! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 둘은 로봇처럼 춤춰요."},
+  ],
+});
+Object.assign(FURN,{bird53:furn19(SPR25.bird,"새 깃털"),box53:furn19(SPR19.box,"상자 의자"),robot53:furn19(SPR25.robot,"로봇 인형")});
+
+/* ── 54과: BECAUSE OF & DESPITE = 까닭을 등에 업고 · 걸림돌을 지나쳐 ──
+   because of 뒤에는 명사(the storm). 문장을 붙이려면 of 없이 because만. despite는 걸림돌이 있어도 그대로 간다. */
+words33(54,{"we":["우리","누가"],"played":["놀았다","하는 말",1],"despite":["⤳⬚","despite",1],"the rain":["비","걸림돌"],"because of":["🎒","because of",1],
+  "we're":["우리는 ~야","누가"],"late":["늦은","상태"],"the storm":["폭풍","까닭"],"because":["왜냐하면","because",1],
+  "he":["걔","누가"],"kept walking":["계속 걸었다","하는 말",1],"the heavy rain":["폭우","걸림돌"]});
+lesson33({
+  no:54,title:"BECAUSE OF & DESPITE: 이유와 걸림돌",legend:"We're late because the storm.",core:"이유와 걸림돌",max:4,
+  arrow:"because of = 이유를 등에 업고 간다 · despite = 걸림돌을 지나쳐서 그대로 간다",
+  endLine:"because of는 이유를 앞세우고, despite는 걸림돌을 넘어서요. 같은 사건에서 결과가 예상대로냐 뜻밖이냐로 갈려요.",
+  hint:"because of = <b>까닭을 업고</b> · despite = <b>걸림돌을 지나쳐</b>",next:"TOWARD & BEYOND: 그쪽으로, 저 너머로",
+  start:[["narr","오늘 섬에 비구름이 몰려왔어요."],["sam","because of는 까닭을 등에 업고 가는 거야. 비 때문에 늦었어."],
+    ["mot","despite는?"],["sam","걸림돌이 있어도 지나쳐서 그대로 가. 비가 와도 놀았어. because of 뒤에는 명사가 와."],["sam","「BECAUSE OF = 이유를 등에 업고 간다 · DESPITE = 걸림돌을 지나쳐서 그대로 가요」. 오늘 배울 거야."]],
+  allDone:"까닭과 걸림돌을 다 지나왔어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul54",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"우리는 비가 왔는데도 놀았어.",answer:["we","played","despite","the rain"],tiles:["the rain","we","despite","played","because of"],
+      order:"누가 → 하는 말 → 지나쳐(despite) → 걸림돌",
+      hints:[["^(Played|Despite|Because|The rain)\\b","맨 앞은 「누가」 we예요."]],
+      tutorial:"비가 걸림돌처럼 쏟아져요. 그래도 꼬물이와 집게는 지나쳐서 그대로 놀아요. despite.",
+      intro:[["kkomul","…어제… 하루 종일… 비가 왔어…"],["kkomul","…그래도… 집게랑… 공놀이 했어…"],["kkomul","…「우리는 비가 왔는데도 놀았어」… 말해 줘…"]],
+      again:[["kkomul","…we… played… 지나쳐 despite… 비…"]],
+      thanks:[["kkomul","…비가 와도… 그대로… 놀았어…"],["sam","걸림돌이 있었는데 그대로 갔으니까 despite야."],["kkomul","…비옷… 너 줄게…"]],
+      chat:["…We played despite the rain…","…Despite the rain, we played outside…","…She smiled despite the pain…"],
+      reward:["coat54"],why:"비를 지나쳐 그대로 놀아요: We played despite the rain.",
+      rows:{
+        "We played despite the rain.":R33("우리는 비가 왔는데도 놀았어.",{p:"despite",ids:["kkomul","jipge"],rain:1,play:1,it:"drop"}),
+        "We played because of the rain.":R33("우리는 비 때문에 놀았어.",{p:"because",ids:["kkomul","jipge"],it:"cloud",storm:1})},
+      miss:{"We played because of the rain.":"…비 때문에… 놀았다고?… 맞는 말이긴 한데… 비는 걸림돌이었어… despite…"},
+      missDefault:"…말한 대로… 됐어… 그런데 우리는… 비가 와도… 놀았어…"},
+    {id:"jipge54",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"우리는 폭풍 때문에 늦었어.",answer:["we're","late","because of","the storm"],tiles:["the storm","we're","because of","late","despite","because"],
+      order:"누가 → 상태 → 까닭을 업고(because of) → 까닭",
+      hints:[["^(Late|Because|Despite|The storm)\\b","맨 앞은 We're예요."],["because the","because 뒤에 명사만 오면 of가 있어야 해요. because of."]],
+      tutorial:"집게와 못난이가 폭풍 구름을 등에 업고 느릿느릿 와요. 그래서 늦어요. because of.",
+      intro:[["jipge","집게! 미안, 늦었지?"],["jipge","폭풍이 불어서 길이 너무 힘들었어."],["jipge","「우리는 폭풍 때문에 늦었어」. 말해 줘!"]],
+      again:[["jipge","우리는(We're), 늦은(late), 까닭을 업고(because of), 폭풍(the storm)! 집게!"]],
+      thanks:[["jipge","폭풍을 업고 오느라 늦었어! 집게!"],["sam","까닭을 등에 업고 와서 늦었으니까 because of. 뒤에는 명사가 와."],["jipge","폭풍 구름 인형 하나 줄게!"]],
+      chat:["We're late because of the storm. 집게!","Why are you so late?","The bus was late because of the snow."],
+      reward:["cloud54"],why:"폭풍을 까닭으로 업고 와서 늦어요: We're late because of the storm.",
+      rows:{
+        "We're late because of the storm.":R33("우리는 폭풍 때문에 늦었어.",{p:"because",ids:["jipge","mot"],it:"cloud",storm:1,late:1}),
+        "We're late despite the storm.":R33("폭풍인데도 늦었어?",{p:"despite",ids:["jipge","mot"],rain:1,it:"cloud"}),
+        "We're late because the storm.":R33("because 뒤에 명사만? → 까닭이 등에서 떨어진다",{p:"because",ids:["jipge","mot"],it:"cloud",late:1},1)},
+      miss:{"We're late despite the storm.":"폭풍인데도 늦었다고? 폭풍은 늦은 까닭이야. because of! 집게!",
+        "We're late because the storm.":"because 뒤에 명사만 오면 of가 있어야 해. because of! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 우리는 폭풍 때문에 늦었어요."},
+    {id:"kkomul54b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"폭우가 와도 걔는 계속 걸었어.",answer:["he","kept walking","despite","the heavy rain"],tiles:["the heavy rain","he","despite","kept walking","because of"],
+      order:"누가 → 하는 말 → 지나쳐(despite) → 걸림돌",
+      hints:[["^(Kept|Despite|Because|The heavy)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"폭우가 걸림돌처럼 쏟아져요. 삼돌이는 그래도 지나쳐서 계속 걸어요. despite.",
+      intro:[["kkomul","…삼돌이가… 우리 집에… 왔어…"],["kkomul","…비가… 엄청 왔는데… 계속 걸어서…"],["kkomul","…「폭우가 와도 걔는 계속 걸었어」… 말해 줘…"]],
+      again:[["kkomul","…he… kept walking… 지나쳐 despite… 폭우…"]],
+      thanks:[["kkomul","…폭우를 지나쳐… 그대로… 왔어…"],["sam","걸림돌을 넘어 그대로 갔으니까 despite야."],["kkomul","…장화… 너 줄게…"]],
+      chat:["…He kept walking despite the heavy rain…","…He won despite his injury…","…걸림돌을 지나치면… despite…"],
+      reward:["boots54"],why:"폭우를 지나쳐 계속 걸어요: He kept walking despite the heavy rain.",
+      rows:{
+        "He kept walking despite the heavy rain.":R33("폭우가 와도 걔는 계속 걸었어.",{p:"despite",ids:["sam"],rain:1,it:"drop"}),
+        "He kept walking because of the heavy rain.":R33("폭우 때문에 계속 걸었어.",{p:"because",ids:["sam"],it:"cloud",storm:1})},
+      miss:{"He kept walking because of the heavy rain.":"…비 때문에… 걸었다고?… 맞는 말이긴 한데… 비는 걸림돌이었어… despite…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 폭우가 와도… 걸었어…"},
+  ],
+});
+Object.assign(FURN,{coat54:furn19(SPR25.coat,"비옷"),cloud54:furn19(SPR25.cloud,"폭풍 구름 인형"),boots54:furn19(SPR25.shoes,"장화")});
+
+/* ── 55과: TOWARD & BEYOND = 그쪽을 가리키며 가는 중 · 선 너머 저편 ──
+   toward는 나침반 바늘처럼 그쪽을 가리키며 가는 중(닿았는지는 모른다). 닿으면 to. beyond는 선을 넘어 저편. */
+words33(55,{"I'm":["나는 ~하는 중","누가"],"walking":["걷는","하는 말",1],"toward":["⇢","⇢ toward",1],"the lake":["호수","가리키는 쪽"],"to":["→","→ to",1],"beyond":["|⇢","beyond",1],
+  "it's":["그건","무엇"],"that hill":["저 언덕","넘는 선"],"on":["▭","▭ on",1],
+  "he":["걔","누가"],"runs":["달린다","하는 말",1],"the gate":["문","가리키는 쪽"]});
+lesson33({
+  no:55,title:"TOWARD & BEYOND: 그쪽으로, 저 너머로",legend:"It's on that hill.",core:"그쪽으로 · 저 너머로",max:4,
+  arrow:"toward = 그쪽을 가리키며 가는 중 · beyond = 선을 넘어 저 너머",
+  endLine:"toward는 나침반 바늘처럼 쪽을 가리키고, beyond는 선 너머 저편이에요. 도착했는지는 to가, 어디를 향하는지는 toward가, 넘어선 저편은 beyond가 말해요.",
+  hint:"toward = <b>그쪽으로</b> 가는 중 · beyond = 선 <b>너머</b>",next:"일곱째 달 복습 (49과 - 55과)",
+  start:[["narr","오늘 섬 언덕 위에 나침반 바위가 생겼어요."],["sam","toward는 그쪽을 가리키며 가는 중이야. 아직 닿았는지는 몰라."],
+    ["mot","닿으면?"],["sam","닿으면 to. 그리고 언덕 같은 선을 넘어 저편이면 beyond."],["sam","「TOWARD = 그쪽을 가리키며 가는 중 · BEYOND = 선을 넘어 저 너머」. 오늘 배울 거야."]],
+  allDone:"가리키는 쪽과 너머를 다 가 봤어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"kkomul55",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"나는 호수 쪽으로 걸어가는 중이야.",answer:["I'm","walking","toward","the lake"],tiles:["the lake","I'm","toward","walking","to","beyond"],
+      order:"나는 ~하는 중 → 하는 말 → 그쪽으로(toward) → 가리키는 쪽",
+      hints:[["^(Walking|Toward|To|Beyond|The lake)\\b","맨 앞은 I'm이에요."]],
+      tutorial:"점선 화살표가 호수 쪽을 가리켜요. 꼬물이는 그쪽으로 가는 중이에요. 아직 안 닿았어요. toward.",
+      intro:[["kkomul","…호수에… 가고 있어…"],["kkomul","…나는 느려서… 아직 반도… 못 왔어…"],["kkomul","…「나는 호수 쪽으로 걸어가는 중이야」… 말해 줘…"]],
+      again:[["kkomul","…I'm… walking… 그쪽으로 toward… 호수…"]],
+      thanks:[["kkomul","…호수 쪽을… 가리키며… 가는 중…"],["sam","아직 안 닿았고 그쪽으로 가는 중이니까 toward. 닿으면 to야."],["kkomul","…나침반… 너 줄게…"]],
+      chat:["…I'm walking toward the lake…","…Walk toward the light…","…We are heading toward the light…"],
+      reward:["compass55"],why:"호수 쪽을 가리키며 가는 중이에요: I'm walking toward the lake.",
+      rows:{
+        "I'm walking toward the lake.":R33("나는 호수 쪽으로 걸어가는 중이야.",{p:"toward",a:"kkomul",ref:"pond",lab:"호수"}),
+        "I'm walking to the lake.":R33("나는 호수로 걸어가는 중이야.",{p:"toward",a:"kkomul",ref:"pond",lab:"호수",reach:1}),
+        "I'm walking beyond the lake.":R33("나는 호수 너머로 걸어가는 중이야.",{p:"beyond",a:"kkomul",ref:"pond",lab:"호수",run:1})},
+      miss:{"I'm walking to the lake.":"…호수에… 닿았어… 맞는 말이야… 그런데 나는… 아직 가는 중이야… toward…",
+        "I'm walking beyond the lake.":"…호수를… 넘어… 저편까지?… 맞는 말이야… 그런데 나는… 호수 쪽으로… 가는 중… toward…"},
+      missDefault:"…말한 대로… 됐어… 그런데 나는… 호수 쪽으로… 가는 중이야…"},
+    {id:"jipge55",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그건 저 언덕 너머에 있어.",answer:["it's","beyond","that hill"],tiles:["that hill","it's","beyond","toward","on"],
+      order:"그건 → 너머(beyond) → 넘는 선",
+      hints:[["^(Beyond|Toward|On|That hill)\\b","맨 앞은 It's예요."]],
+      tutorial:"언덕이 선이에요. 집게네 집은 그 선을 넘어 저편에 있어요. beyond.",
+      intro:[["jipge","집게! 우리 집 놀러 올래?"],["jipge","여기서는 안 보여. 저 언덕 너머야."],["jipge","「그건 저 언덕 너머에 있어」. 말해 줘!"]],
+      again:[["jipge","그건(It's), 너머(beyond), 저 언덕(that hill)! 집게!"]],
+      thanks:[["jipge","언덕을 넘어 저편에 우리 집! 집게!"],["sam","언덕이라는 선을 넘어 저편이니까 beyond야."],["jipge","망원경 하나 줄게!"]],
+      chat:["It's beyond that hill. 집게!","Where is your house?","There is a small village beyond that hill."],
+      reward:["scope55"],why:"언덕이라는 선을 넘어 저편이에요: It's beyond that hill.",
+      rows:{
+        "It's beyond that hill.":R33("그건 저 언덕 너머에 있어.",{p:"beyond",ref:"house",lab:"저 언덕"}),
+        "It's toward that hill.":R33("그건 저 언덕 쪽에 있어.",{p:"toward",a:"jipge",ref:"hill",lab:"저 언덕"}),
+        "It's on that hill.":R33("그건 저 언덕 위에 있어.",{p:"on",it:"house",ref:"hill"})},
+      miss:{"It's toward that hill.":"언덕 쪽이긴 한데, 우리 집은 언덕을 넘어가야 있어. beyond! 집게!",
+        "It's on that hill.":"언덕 위에 집이 얹혔어! 맞는 말이야. 그런데 우리 집은 언덕 너머야. beyond! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 우리 집은 저 언덕 너머에 있어요."},
+    {id:"kkomul55b",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔는 문 쪽으로 달려.",answer:["he","runs","toward","the gate"],tiles:["the gate","he","toward","runs","beyond","to"],
+      order:"누가 → 하는 말 → 그쪽으로(toward) → 가리키는 쪽",
+      hints:[["^(Runs|Toward|Beyond|To|The gate)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"삼돌이가 문 쪽을 가리키며 달려가는 중이에요. 아직 안 닿았어요. toward.",
+      intro:[["kkomul","…삼돌이가… 늦었나 봐…"],["kkomul","…문 쪽으로… 막 달려가…"],["kkomul","…「걔는 문 쪽으로 달려」… 말해 줘…"]],
+      again:[["kkomul","…he… runs… 그쪽으로 toward… 문…"]],
+      thanks:[["kkomul","…삼돌이가… 문 쪽으로… 슝…"],["sam","문을 가리키며 가는 중이니까 toward. 문을 지나 저편이면 beyond야."],["kkomul","…달리기 신발… 너 줄게…"]],
+      chat:["…He runs toward the gate…","…A little boy walked toward the door…","…The park is beyond the bridge…"],
+      reward:["shoes55"],why:"문 쪽을 가리키며 달려가요: He runs toward the gate.",
+      rows:{
+        "He runs toward the gate.":R33("걔는 문 쪽으로 달려.",{p:"toward",a:"sam",ref:"gate",lab:"문"}),
+        "He runs beyond the gate.":R33("걔는 문 너머로 달려.",{p:"beyond",a:"sam",ref:"gate",lab:"문",run:1}),
+        "He runs to the gate.":R33("걔는 문까지 달려.",{p:"toward",a:"sam",ref:"gate",lab:"문",reach:1})},
+      miss:{"He runs beyond the gate.":"…문을 지나… 저편까지… 맞는 말이야… 그런데 삼돌이는… 문 쪽으로… 가는 중이야… toward…",
+        "He runs to the gate.":"…문에… 닿았어… 맞는 말이야… 그런데 아직… 가는 중이야… toward…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 문 쪽으로… 달려가…"},
+  ],
+});
+Object.assign(FURN,{compass55:furn19(SPR25.clock,"나침반"),scope55:furn19(SPR25.pencil,"망원경"),shoes55:furn19(SPR25.shoes,"달리기 신발")});
+
+/* ── 56과: 일곱째 달 복습 (49~55과) ──
+   띠 · 말뚝 · 빈자리 · 맞섬 · 거울과 명찰 · 까닭과 걸림돌 · 그쪽과 너머. 전치사는 외울 목록이 아니라 그림이 모인 지도. 마지막 과. */
+words33(56,{"she":["걔","누가"],"slept":["잤다","하는 말",1],"during":["▭띠","띠 during",1],"the movie":["영화","일"],"for":["↔","↔ for",1],"since":["┃▶","since",1],
+  "he":["걔","누가"],"left":["떠났다","하는 말",1],"without":["⬚","⬚ without",1],"his coat":["걔 코트","빈자리"],"with":["＋","＋ with",1],"against":["⇥|","⇥| against",1],
+  "the ladder":["사다리","무엇"],"leans":["기대 있다","하는 말",1],"the wall":["벽","맞서는 것"],"like":["🪞","거울 like",1],"on":["▭","▭ on",1]});
+lesson33({
+  no:56,title:"일곱째 달 복습 (49과 - 55과)",legend:"She slept since the movie.",core:"그림 지도",max:4,
+  arrow:"일곱째 달도 전치사는 그림이에요",
+  endLine:"전치사는 외울 목록이 아니라 그림이 모인 지도예요. 처음 보는 전치사도 지도 위 어디에 놓일지만 찾으면 돼요.",
+  hint:"전치사는 <b>그림이 모인 지도</b>",next:"",
+  start:[["narr","일곱째 달 마지막 날. 섬 한가운데에 큰 그림 지도가 펼쳐졌어요."],["sam","띠 · 말뚝 · 빈자리 · 맞섬 · 거울과 명찰 · 까닭과 걸림돌 · 그쪽과 너머."],
+    ["mot","처음 보는 전치사가 나오면?"],["sam","지도 위 어디에 놓일지만 찾으면 돼."],["sam","「일곱째 달도 전치사는 그림이에요」. 오늘 배울 거야."]],
+  allDone:"그림 지도가 다 채워졌어요. 섬 가운데 표지판으로 가 봐요.",
+  quests:[
+    {id:"jipge56",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"걔는 영화 하는 동안 잤어.",answer:["she","slept","during","the movie"],tiles:["the movie","she","during","slept","for","since"],
+      order:"누가 → 하는 말 → 띠 안(during) → 일",
+      hints:[["^(Slept|During|For|Since|The movie)\\b","맨 앞은 「누가」 she예요. 걔는 꼬물이예요."]],
+      tutorial:"영화라는 띠 안에서 꼬물이가 쿨쿨. during.",
+      intro:[["jipge","집게! 꼬물이는 또 영화 보다 잤대."],["jipge","영화가 하는 동안 쿨쿨."],["jipge","「걔는 영화 하는 동안 잤어」. 말해 줘!"]],
+      again:[["jipge","걔(she), 잤다(slept), 띠 안(during), 영화(the movie)! 집게!"]],
+      thanks:[["jipge","영화 띠 안에서 쿨쿨! 집게!"],["sam","영화라는 일이 벌어지는 띠 안이니까 during이야."],["jipge","팝콘 통 하나 줄게!"]],
+      chat:["She slept during the movie. 집게!","We walked toward the light.","I have lived here since May."],
+      reward:["pop56"],why:"영화라는 띠 안에서 잠들어요: She slept during the movie.",
+      rows:{
+        "She slept during the movie.":R33("걔는 영화 하는 동안 잤어.",{p:"during",a:"kkomul",ref:"screen",lab:"영화",ev:"sleep"}),
+        "She slept for the movie.":R33("영화를 위해 잤어? → 빛줄기만 간다",{p:"for",a:"kkomul",ref:"screen"},1),
+        "She slept since the movie.":R33("영화 때부터 지금까지 쭉 잤어? → 시작 말뚝만 박힌다",{p:"stake",p2:"since",lab:"영화",ids:["kkomul"]},1)},
+      miss:{"She slept for the movie.":"영화를 위해 잤다고? 띠 안에서 잔 건 during! 집게!",
+        "She slept since the movie.":"영화 때부터 지금까지 쭉? 꼬물이 아직 자는 거야? during! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 꼬물이는 영화 하는 동안 잤어요."},
+    {id:"kkomul56",npc:"kkomul",who:"kkomul",ask:"꼬물이의 부탁",ko:"걔는 코트 없이 떠났어.",answer:["he","left","without","his coat"],tiles:["his coat","he","without","left","with","against"],
+      order:"누가 → 하는 말 → 빈자리(without) → 빠진 것",
+      hints:[["^(Left|Without|With|Against|His coat)\\b","맨 앞은 「누가」 he예요. 걔는 삼돌이예요."]],
+      tutorial:"삼돌이가 떠나는데, 코트 자리가 점선으로 비어 있어요. without.",
+      intro:[["kkomul","…삼돌이가… 코트를… 두고 갔어…"],["kkomul","…추울 텐데…"],["kkomul","…「걔는 코트 없이 떠났어」… 말해 줘…"]],
+      again:[["kkomul","…he… left… 빈자리 without… 걔 코트…"]],
+      thanks:[["kkomul","…코트 자리가… 점선으로… 비었어…"],["sam","늘 같이 있던 코트가 빠졌으니까 without이야."],["kkomul","…코트 걸이… 너 줄게…"]],
+      chat:["…He left without his coat…","…The ladder leans against the wall…","…We came despite the snow…"],
+      reward:["coat56"],why:"코트 자리가 비어 있어요: He left without his coat.",
+      rows:{
+        "He left without his coat.":R33("걔는 코트 없이 떠났어.",{p:"without",a:"sam",it:"coat",z:6}),
+        "He left with his coat.":R33("걔는 코트를 챙겨 떠났어.",{p:"with",a:"sam",it:"coat"}),
+        "He left against his coat.":R33("코트에 맞서 떠났어? → 코트를 밀어 버린다",{p:"against",mode:"lean",it:"coat"},1)},
+      miss:{"He left with his coat.":"…코트를… 챙겨 갔으면… 좋았을 텐데… 코트는… 여기 있어… without…",
+        "He left against his coat.":"…코트를… 밀어 버렸어… 빈자리는… without…"},
+      missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 코트 없이… 떠났어…"},
+    {id:"jipge56b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"사다리가 벽에 기대 있어.",answer:["the ladder","leans","against","the wall"],tiles:["the wall","the ladder","against","leans","like","on"],
+      order:"무엇 → 하는 말 → 맞서서(against) → 맞서는 것",
+      hints:[["^(Leans|Against|Like|On|The wall)\\b","맨 앞은 「무엇」 the ladder예요."]],
+      tutorial:"사다리가 비스듬히 벽에 맞대고 기대요. against.",
+      intro:[["jipge","집게! 지붕 고치려고 사다리를 갖다 놨어."],["jipge","벽에 비스듬히 기대 있어."],["jipge","「사다리가 벽에 기대 있어」. 말해 줘!"]],
+      again:[["jipge","사다리(the ladder), 기대 있다(leans), 맞서서(against), 벽(the wall)! 집게!"]],
+      thanks:[["jipge","사다리가 벽에 기대서 버텨! 집게!"],["sam","벽에 맞대고 힘을 실으니까 against. 그림 지도 완성이야."],["jipge","사다리 하나 줄게!"]],
+      chat:["The ladder leans against the wall. 집게!","He lives like a king.","전치사는 그림이 모인 지도!"],
+      reward:["ladder56"],why:"사다리가 벽에 맞대고 기대요: The ladder leans against the wall.",
+      rows:{
+        "The ladder leans against the wall.":R33("사다리가 벽에 기대 있어.",{p:"against",mode:"lean",it:"ladder"}),
+        "The ladder leans on the wall.":R33("사다리가 벽에 붙어 있어.",{p:"flat",it:"ladder"}),
+        "The ladder leans like the wall.":R33("벽처럼 기대 있어? → 거울에 벽이 비친다",{p:"like",ids:["mot"],it:"corner"},1)},
+      miss:{"The ladder leans on the wall.":"벽에 찰싹 붙었네. 맞는 말이긴 한데, 기대서 버티는 건 against! 집게!",
+        "The ladder leans like the wall.":"거울에 벽이 비쳤어! 사다리는 벽이 아니야. against! 집게!"},
+      missDefault:"말한 대로 됐어요. 그런데 사다리는 벽에 기대 있어요."},
+  ],
+});
+Object.assign(FURN,{pop56:furn19(SPR19.box,"팝콘 통"),coat56:furn19(SPR25.coat,"코트 걸이"),ladder56:furn19(SPR25.ladder,"사다리")});
+
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
 const PITCH={mot:560,sam:470,tori:900,dori:760,bami:300,pipi:1250,kkomul:380,jipge:820,red:1010,yel:1130,narr:520};
@@ -7468,7 +9459,7 @@ function showEnd(){
   $("#ed").innerHTML='<div class="lab">'+LESSON.no+'과 끝</div><h1>'+LESSON.core+'</h1><p>'+LESSON.endLine+'</p>'+
     '<div class="stats"><div><b>'+S.diary.filter(d=>(d.no||1)===LESSON.no).length+'</b>도와준 일</div><div><b>'+dexCount(LESSON)+"/"+dexOf(LESSON).length+'</b>엉뚱 도감</div><div><b>'+S.owned.length+'</b>가구</div></div>'+dexEndLine()+
     (nx?'<button class="go" id="bNext">'+nx.no+'과로 가기</button><button class="link" id="bEnd">숲에 조금 더 있기</button>'
-      :'<span class="badge">준비 중 · '+(LESSON.no+1)+'과 '+LESSON.next+'</span><button class="go" id="bEnd">숲으로 돌아가기</button>');
+      :'<span class="badge">'+(LESSON.next?'준비 중 · '+(LESSON.no+1)+'과 '+LESSON.next:LESSON.no+'과까지 다 마쳤어요')+'</span><button class="go" id="bEnd">숲으로 돌아가기</button>');
   $("#end").classList.add("open");$("#bEnd").onclick=()=>{$("#end").classList.remove("open");SFX.tap();setMode("play")};
   if(nx)$("#bNext").onclick=()=>{$("#end").classList.remove("open");SFX.tap();startLesson(nx.no)};
 }
@@ -7666,7 +9657,7 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
-  {const m=DEV.match(/^(l|end)(19|2[0-9]|3[0-2])$/);if(m){const n=+m[2],L=LESSONS.filter(l=>l.no<n);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=n-1;S.lesson=n;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+  {const m=DEV.match(/^(l|end)(19|[2-4][0-9]|5[0-6])$/);if(m){const n=+m[2],L=LESSONS.filter(l=>l.no<n);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=n-1;S.lesson=n;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(m[1]==="end"){LESSONS[n-1].quests.forEach(q=>{S.done[q.id]=1;S.owned.push(...(q.reward||[]))})}
     applySaved();LESSON.begin();setMode("play");if(m[1]==="end"){S.ended=n;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}}
   if(/^(l18|b18a|b18k|b18b|end18)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<18);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=17;S.lesson=18;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
