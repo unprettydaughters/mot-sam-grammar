@@ -9657,7 +9657,7 @@ function devStart(){
       if(DEV==="b8j"||DEV==="b8c")jipge.place(16,8);}
     setMode("play");
     const b={b8j:"jipge8a",b8k:"kkomul8",b8c:"jipge8b"}[DEV];if(b)openBuilder(QUEST(b));if(DEV==="end8"){S.ended=8;showEnd()}refreshMarkers();syncHud();cam.snap=1;return}
-  {const m=DEV.match(/^(l|end)(19|[2-4][0-9]|5[0-6])(?:-(\w+))?$/);if(m){const n=+m[2],L=LESSONS.filter(l=>l.no<n);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=n-1;S.lesson=n;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
+  {const m=DEV.match(/^(l|end)(19|[2-4][0-9]|5[0-6])(?:_(\w+))?$/);if(m){const n=+m[2],L=LESSONS.filter(l=>l.no<n);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=n-1;S.lesson=n;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
     if(m[1]==="end"){LESSONS[n-1].quests.forEach(q=>{S.done[q.id]=1;S.owned.push(...(q.reward||[]))})}
     applySaved();LESSON.begin();setMode("play");if(m[1]==="end"){S.ended=n;showEnd()}refreshMarkers();syncHud();cam.snap=1;if(m[3]&&QUEST(m[3]))openBuilder(QUEST(m[3]));return}}
   if(/^(l18|b18a|b18k|b18b|end18)$/.test(DEV)){const L=LESSONS.filter(l=>l.no<18);S.done=Object.fromEntries(L.flatMap(l=>l.quests).map(q=>[q.id,1]));S.ended=17;S.lesson=18;S.beach=1;S.isle=1;S.owned=[...new Set([...all,...L.flatMap(l=>l.quests).flatMap(q=>q.reward||[])])];
