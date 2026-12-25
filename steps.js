@@ -1,6 +1,6 @@
-// 과 화면 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → 설명 → (D.game이 있으면 게임) → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
+// 과 화면 걸음, 눌러서 열고 접는다. 새 만화 과(D.fresh): 만화 → (D.words가 있으면 낱말) → 설명 → (D.game이 있으면 게임) → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제.
 // 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js·extra.js·quiz.js에서 모아 만든다.
-// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, game|null, next|null, steps[3~4][2], mascot{start,mid,win} }
+// D = { id, title, kicker[], old[], neu[], quiz{core,qs[]}, fresh|null, lap, words|null, game|null, next|null, steps[3~5][2], mascot{start,mid,win} }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
@@ -9,7 +9,7 @@ function renderSteps(root, D) {
   var KEY = 'motsam-steps-' + D.id;
   var CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 
-  var HOW = D.game ? '네' : '세';
+  var HOW = ['세', '네', '다섯'][(D.words ? 1 : 0) + (D.game ? 1 : 0)];
 
   root.classList.add('v4');
   root.innerHTML =
@@ -178,17 +178,20 @@ function renderSteps(root, D) {
   /* 기차 게임(lap/gameN.html). 무거워서 걸음을 열 때 불러온다 */
   function gameBody() { return '<iframe class="gframe" data-src="' + esc(D.game) + '" title="' + D.id + '과 기차 게임"></iframe>'; }
 
+  /* 단어 장면(scene/?l=N). 틀의 키는 안쪽 화면이 맞춘다 */
+  function wordsBody() { return '<iframe class="gframe" data-src="' + esc(D.words) + '" title="' + D.id + '과 단어 장면"></iframe>'; }
+
   /* ── 스텝 ── */
   var NEXT = !D.fresh ? ['다 읽었어요 · 추가 설명으로', '이해했어요 · 연습문제로']
-    : D.game ? ['봤어요 · 설명으로', '이해했어요 · 게임으로', '놀았어요 · 연습문제로'] : ['봤어요 · 설명으로', '이해했어요 · 연습문제로'];
-  var BODY = D.fresh ? [freshBody, function () { return render(D.old); }].concat(D.game ? [gameBody] : [], [quizShell])
+    : (D.words ? ['봤어요 · 낱말로', '알았어요 · 설명으로'] : ['봤어요 · 설명으로']).concat(D.game ? ['이해했어요 · 게임으로', '놀았어요 · 연습문제로'] : ['이해했어요 · 연습문제로']);
+  var BODY = D.fresh ? [freshBody].concat(D.words ? [wordsBody] : [], [function () { return render(D.old); }], D.game ? [gameBody] : [], [quizShell])
     : [function () { return render(D.old); }, function () { return render(D.neu); }, quizShell];
   var STEPS = BODY.map(function (b, i) { return { title: D.steps[i][0], sub: D.steps[i][1], body: b }; });
   var N = STEPS.length, LAST = N - 1;
   var none = function () { return STEPS.map(function () { return false; }); };
   var state = { done: none(), open: 0 };
-  // 게임 걸음이 생기기 전에 저장한 세 칸은 게임 자리만 비워 넣어 살린다
-  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done) { if (D.game && sv.done.length === 3) sv.done.splice(2, 0, false); if (sv.done.length === N) state.done = sv.done; } } catch (e) {}
+  // 게임 · 낱말 걸음이 생기기 전에 저장한 칸은 새 자리만 비워 넣어 살린다
+  try { var sv = JSON.parse(localStorage.getItem(KEY)); if (sv && sv.done) { if (D.game && sv.done.length === 3) sv.done.splice(2, 0, false); if (D.words && sv.done.length === N - 1) sv.done.splice(1, 0, false); if (sv.done.length === N) state.done = sv.done; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ done: state.done })); } catch (e) {} }
 
   var stepsEl = $('#steps');
@@ -262,7 +265,9 @@ function renderSteps(root, D) {
       }
     });
   }
-  var hm = /^step([1-4])$/.exec((location.hash || '').replace('#', ''));
-  if (hm && +hm[1] <= N) state.open = +hm[1] - 1;
+  // #stepN은 낱말이 없던 때의 차례다(만화 쪽지들이 #step2로 설명을 연다). 낱말은 #words로 연다
+  var hs = (location.hash || '').replace('#', ''), hm = /^step([1-4])$/.exec(hs);
+  if (hm) { var hi = +hm[1] - 1; if (D.words && hi > 0) hi++; if (hi < N) state.open = hi; }
+  else if (hs === 'words' && D.words) state.open = 1;
   refresh();
 }
