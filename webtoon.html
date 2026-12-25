@@ -22,6 +22,7 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="station/station.css?v=20261225230000">
+<link rel="stylesheet" href="station/head.css?v=20261226">
 <style>
   /* 토큰 — 너무쉬운AI 이름 그대로, 바탕만 살구 종이 */
   :root{
@@ -47,16 +48,6 @@
   a:focus-visible,button:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
   .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 
-  /* 상단 메뉴 */
-  header{position:sticky;top:0;z-index:20;background:rgba(251,246,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-  .logo{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink-900);white-space:nowrap}
-  .menu{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
-  .menu::-webkit-scrollbar{display:none}
-  .menu a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:500;color:var(--ink-700);white-space:nowrap}
-  .menu a.on{color:var(--lav-600);font-weight:700}
-  .menu a.soon{color:var(--ink-400);cursor:default}
-  .soon-badge{font-size:12px;font-weight:500;color:var(--ink-400);background:var(--cream-2);padding:2px 8px;border-radius:999px}
 
   /* 목록 머리 */
   .top{display:flex;align-items:center;gap:24px;padding:48px 0 32px}
@@ -83,8 +74,6 @@
   .ep.soon .ep-title{color:var(--ink-400)}
   .credit{margin-top:56px;font-size:15px;line-height:1.7;color:var(--ink-700)}
   .credit a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--lav-600)}
-  .credit + footer{margin-top:16px}
-  footer{margin-top:64px;padding:28px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-400)}
 
   @media (max-width:640px){
     .top{padding:32px 0 20px;gap:12px}
@@ -92,32 +81,18 @@
     .grid{grid-template-columns:repeat(2,1fr);gap:12px}
     .ep .felt{padding:12px;border-radius:18px}.ep .felt::after{inset:5px;border-radius:14px}.ep img{border-radius:9px}
   }
-  @media (max-width:460px){.logo{font-size:0}.logo::before{content:"못삼영";font-size:16px}}@media (max-width:350px){header .wrap{padding:0 16px}.nav{gap:12px}header .menu{gap:12px}header .menu a{font-size:14px}}
-  @media (max-width:480px){
-    .menu{gap:16px}
-    .soon-badge{display:none}
-  }
+  .ft{margin-top:64px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="index.html">못난이삼돌이 영문법</a>
-    <nav class="menu" aria-label="메뉴">
-      <a href="grammar.html">영문법</a>
-      <a href="words/">단어</a>
-      <a class="on" href="webtoon.html" aria-current="page">웹툰</a>
-      <a href="forest/">게임</a>
-      <a href="links.html">만든 사람</a>
-    </nav>
-  </div>
-</header>
+<!--머리--><div class="hd"><div class="hd-in"><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a><nav class="hd-tabs" aria-label="방"><a href="https://too-easy-ai.vercel.app/">AI</a><a href="index.html" class="on" aria-current="true">영어</a><a href="https://motsam.vercel.app/blog">블로그</a></nav><nav class="hd-more" aria-label="만나기"><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></nav></div></div><nav class="hd-sub" aria-label="이 방의 메뉴"><a href="grammar.html">영문법</a><a href="words/">단어</a><a href="webtoon.html" class="on" aria-current="page">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></nav><!--머리끝-->
 
 <main class="wrap" id="app"></main>
 
-<div class="wrap"><p class="credit">이 만화들은 영어를 20년 가르친 선생님이 AI와 같이 만들었어요. <a href="links.html?from=webtoon">만든 사람 →</a></p><footer>© 못난이삼돌이 · The Simplest Line</footer></div>
+<div class="wrap"><p class="credit">이 만화들은 영어를 20년 가르친 선생님이 AI와 같이 만들었어요. <a href="links.html?from=webtoon">만든 사람 →</a></p></div>
 
+<!--발--><div class="ft"><div class="ft-in"><div><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a>AI와 영어를 쉬운 말로 풀어요.</div><div><b>AI</b><a href="https://too-easy-ai.vercel.app/learn">배움</a><a href="https://too-easy-ai.vercel.app/learn/try">직접 해 보기</a><a href="https://too-easy-ai.vercel.app/class">수업</a><a href="https://too-easy-ai.vercel.app/made">만든 앱</a><a href="https://too-easy-ai.vercel.app/jos">J-OS</a><a href="https://too-easy-ai.vercel.app/board">게시판</a></div><div><b>영어</b><a href="grammar.html">영문법</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></div><div><b>만나기</b><a href="https://motsam.vercel.app/blog">블로그</a><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></div></div></div><!--발끝-->
 <script src="data.js?v=20261108120000"></script>
 <script src="webtoon-data.js?v=20261204090000"></script>
 <script>
