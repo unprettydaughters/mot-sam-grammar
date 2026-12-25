@@ -95,7 +95,7 @@ canvas{display:block;width:100%;height:100%}
   /* 과 화면 안에 끼워 쓸 때(?l=5) 틀의 키를 내용에 맞춘다 */
   const fit = () => { if (one) try { frameElement.style.height = document.querySelector('main').offsetHeight + 'px'; } catch (e) {} };
   $('#months').replaceChildren(...[1, 2, 3, 4, 5].map((m) => { const b = document.createElement('button'); b.textContent = m + '차월'; b.onclick = () => lesson([1, 9, 17, 25, 33][m - 1]); return b; }));
-  if (one) { $('#pick').hidden = true; document.body.classList.add('in'); }
+  if (one) { $('#pick').hidden = true; document.body.classList.add('in'); document.documentElement.style.overflow = 'hidden'; /* 스크롤 막대가 폭을 줄이면 키를 잘못 잰다 */ }
   const step = (d) => { const L = LESSON[les]; open(L[(L.indexOf(id) + d + L.length) % L.length]); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#again').onclick = () => { t = 0; run = true; if (S) show(); };
   $('#slow').onclick = (e) => { rate = rate === 1 ? .4 : 1; run = true; e.currentTarget.setAttribute('aria-pressed', rate !== 1); };
