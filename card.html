@@ -79,15 +79,18 @@
     nav.pager .next{text-align:left}
   }
   .ft{margin-top:64px}
+  .in body{background:none}.in main{padding:0}
+  .in :is(.hd,.hd-sub,.ft,.plate,.band,.after,.step>.go){display:none!important}
+  .in .step{margin:0!important}
 </style>
-<link rel="stylesheet" href="steps.css?v=20261225230000">
+<link rel="stylesheet" href="steps.css?v=20261226200000">
 </head>
 <body>
 
-<!--머리--><div class="hd"><div class="hd-in"><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a><nav class="hd-tabs" aria-label="방"><a href="https://too-easy-ai.vercel.app/">AI</a><a href="index.html" class="on" aria-current="true">영어</a><a href="https://motsam.vercel.app/blog">블로그</a></nav><nav class="hd-more" aria-label="만나기"><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></nav></div></div><nav class="hd-sub" aria-label="이 방의 메뉴"><a href="grammar.html" class="on" aria-current="page">영문법</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></nav><!--머리끝-->
+<!--머리--><div class="hd"><div class="hd-in"><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a><nav class="hd-tabs" aria-label="방"><a href="https://too-easy-ai.vercel.app/">AI</a><a href="index.html" class="on" aria-current="true">영어</a><a href="https://motsam.vercel.app/blog">블로그</a></nav><nav class="hd-more" aria-label="만나기"><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></nav></div></div><nav class="hd-sub" aria-label="이 방의 메뉴"><a href="grammar.html" class="on" aria-current="page">영문법</a><a href="video.html">영상</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></nav><!--머리끝-->
 
 <main id="app"></main>
-<!--발--><div class="ft"><div class="ft-in"><div><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a>AI와 영어를 쉬운 말로 풀어요.</div><div><b>AI</b><a href="https://too-easy-ai.vercel.app/learn">배움</a><a href="https://too-easy-ai.vercel.app/learn/try">직접 해 보기</a><a href="https://too-easy-ai.vercel.app/class">수업</a><a href="https://too-easy-ai.vercel.app/made">만든 앱</a><a href="https://too-easy-ai.vercel.app/jos">J-OS</a><a href="https://too-easy-ai.vercel.app/board">게시판</a></div><div><b>영어</b><a href="grammar.html">영문법</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></div><div><b>만나기</b><a href="https://motsam.vercel.app/blog">블로그</a><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></div></div></div><!--발끝-->
+<!--발--><div class="ft"><div class="ft-in"><div><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a>AI와 영어를 쉬운 말로 풀어요.</div><div><b>AI</b><a href="https://too-easy-ai.vercel.app/learn">배움</a><a href="https://too-easy-ai.vercel.app/learn/try">직접 해 보기</a><a href="https://too-easy-ai.vercel.app/class">수업</a><a href="https://too-easy-ai.vercel.app/made">만든 앱</a><a href="https://too-easy-ai.vercel.app/jos">J-OS</a><a href="https://too-easy-ai.vercel.app/board">게시판</a></div><div><b>영어</b><a href="grammar.html">영문법</a><a href="video.html">영상</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></div><div><b>만나기</b><a href="https://motsam.vercel.app/blog">블로그</a><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></div></div></div><!--발끝-->
 
 
 
@@ -96,8 +99,9 @@
 <script src="quiz.js?v=20261204030000"></script>
 <script src="lap/lessons.js?v=20261204180000"></script>
 <script src="scene/lessons.js?v=20261226000000"></script>
-<script src="station/station.js?v=20261225230000"></script>
-<script src="steps.js?v=20261225230000"></script>
+<script src="video/list.js?v=20261226"></script>
+<script src="station/station.js?v=20261226200000"></script>
+<script src="steps.js?v=20261226200000"></script>
 <script>
 (function(){
   var esc = Station.esc, title = Station.title, app = document.getElementById('app');
@@ -111,13 +115,15 @@
     return;
   }
 
+  if (location.search.indexOf('&in') > 0) document.documentElement.className = 'in';
   var d = grammarData[idx], prev = grammarData[idx - 1], next = grammarData[idx + 1];
   document.title = title(d) + ' · 못난이삼돌이 영문법';
 
   // 걸음(steps.js). 만화가 있는 과(d.toon): 만화 → 낱말 → 설명 → 게임 → 연습문제. 만화가 없는 과: 설명 → 추가 설명 → 연습문제
+  // 설명 맨 위에는 그 과의 영상이 있다(video/list.js에 있는 과만). 한 바퀴(lap/)의 설명 걸음은 이 화면을 &in으로 불러 설명만 보인다
   // 1~3과의 만화 단추는 한 바퀴(lap/)를 연다. 두 화가 걸리는 과는 ep가 [2, 4]이고, 첫 그림은 앞 화의 1장
   var lap = Station.isLap(id), t = d.toon, eps = t ? [].concat(t.ep) : [];
-  var sub = {'만화': t && '「' + t.name + '」 ' + eps.join('화 · ') + '화예요', '낱말': '삼돌이와 못난이가 몸으로 보여 줘요', '설명': t ? '만화 대사로 이 과의 핵심을 읽어요' : '먼저 이 과의 핵심을 읽어요',
+  var sub = {'만화': t && '「' + t.name + '」 ' + eps.join('화 · ') + '화예요', '낱말': '삼돌이와 못난이가 몸으로 보여 줘요', '설명': lessonVideos[id] ? '영상을 먼저 보고, 글로 한 번 더 읽어요' : '먼저 이 과의 핵심을 읽어요',
     '추가 설명': '같은 그림을 대화로 다시 확인해요', '게임': '낱말을 태운 순서대로 움직여요', '연습문제': '낱말을 순서대로 놓는 문제 일곱 개예요'};
 
   app.innerHTML =
@@ -147,7 +153,7 @@
   paint();
 
   renderSteps(document.getElementById('v4root'), {
-    id: id, old: d.content, neu: extraData[id], quiz: quizData[id], lap: lap,
+    id: id, video: lessonVideos[id], old: d.content, neu: extraData[id], quiz: quizData[id], lap: lap,
     steps: Station.cardSteps(d).map(function(s){ return {name: s.name, sub: sub[s.name], hash: s.at.split('#')[1]}; }),
     done: Station.cardDone(d),
     words: 'scene/?l=' + id, game: 'lap/game' + id + '.html',

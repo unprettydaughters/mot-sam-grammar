@@ -14,7 +14,7 @@ var Station = (function () {
 
   /* 과의 걸음. at은 그 걸음을 바로 여는 주소 */
   function steps(d) {
-    if (isLap(d.id)) return [['만화', 'webtoon'], ['낱말', 'words'], ['게임', 'game'], ['연습문제', 'quiz']].map(function (s) { return { name: s[0], key: s[1], at: 'lap/#l' + d.id + '-' + s[1] }; });
+    if (isLap(d.id)) return [['만화', 'webtoon'], ['낱말', 'words'], ['설명', 'explain'], ['게임', 'game'], ['연습문제', 'quiz']].map(function (s) { return { name: s[0], key: s[1], at: 'lap/#l' + d.id + '-' + s[1] }; });
     return cardSteps(d);
   }
   /* 과 화면(card.html)의 걸음. #stepN은 낱말이 없던 때의 차례라(만화 쪽지들이 #step2로 설명을 연다) 낱말만 #words로 연다 */

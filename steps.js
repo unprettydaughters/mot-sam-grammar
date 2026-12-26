@@ -1,6 +1,6 @@
 // 과 화면의 걸음. 맨 위 역 띠에서 역을 누르면 그 걸음이 열리고, 끝낸 역은 노래진다. 한 번에 한 걸음만 보인다.
 // 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js · extra.js · quiz.js · station.js에서 모아 만든다.
-// D = { id, old[], neu[], quiz{core,qs[]}, lap, steps[{name,sub,hash}], done[], words, game, toon|null, next|null, again(단추), finish() }
+// D = { id, video(「3분 33초」), old[], neu[], quiz{core,qs[]}, lap, steps[{name,sub,hash}], done[], words, game, toon|null, next|null, again(단추), finish() }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
@@ -156,10 +156,16 @@ function renderSteps(root, D) {
       (D.lap ? '<p class="cap2">만화를 보고 나면 낱말, 게임, 문제가 이어져요.</p>' : '');
   }
 
+  // 과 설명 영상(video/N.mp4). 누르면 그때 불러와서 튼다
+  function film() {
+    return '<div class="vid"><video playsinline preload="none" poster="video/' + D.id + '.webp" src="video/' + D.id + '.mp4"></video><button type="button" aria-label="' + D.id + '과 설명 영상 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L19.5 12z"/></svg></button></div>' +
+      '<p class="cap2">' + D.video + ' · 소리 없이 보는 영상이에요</p>';
+  }
+
   // 낱말 장면(scene/?l=N)과 기차 게임(lap/gameN.html)은 무거워서 걸음을 열 때 불러온다. 낱말 틀의 키는 안쪽 화면이 맞춘다
   function frame(src, name) { return '<iframe class="gframe" data-src="' + esc(src) + '" title="' + D.id + '과 ' + name + '"></iframe>'; }
   var BODY = {
-    '만화': toonBody, '낱말': function () { return frame(D.words, '낱말 장면'); }, '설명': function () { return render(D.old); },
+    '만화': toonBody, '낱말': function () { return frame(D.words, '낱말 장면'); }, '설명': function () { return (D.video ? film() : '') + render(D.old); },
     '추가 설명': function () { return render(D.neu); }, '게임': function () { return frame(D.game, '기차 게임'); }, '연습문제': quizShell
   };
   var SAY = { '만화': '봤어요', '낱말': '알았어요', '설명': '이해했어요', '추가 설명': '이해했어요', '게임': '놀았어요' };
@@ -181,6 +187,7 @@ function renderSteps(root, D) {
       if (i === open) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     });
     $$('.step').forEach(function (el, i) { el.hidden = i !== open; });
+    var v = $('.step[hidden] video'); if (v) v.pause();
     var f = $('.step:not([hidden]) iframe[data-src]');
     if (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
   }
@@ -195,6 +202,9 @@ function renderSteps(root, D) {
     else if (nx) { markDone(+nx.getAttribute('data-next')); go(+nx.getAttribute('data-next') + 1); }
     else if (e.target.closest('.seen')) markDone(0);
   });
+  if (D.video) $('.vid button').addEventListener('click', function () {
+    var v = this.previousSibling; v.controls = true; this.hidden = true; v.play();
+  });
   D.again.addEventListener('click', function () {
     done = S.map(function () { return false; });
     try { localStorage.removeItem(KEY); } catch (e) {}
@@ -205,4 +215,5 @@ function renderSteps(root, D) {
   var at = S.findIndex(function (s) { return '#' + s.hash === location.hash; });
   open = at >= 0 ? at : Math.max(done.indexOf(false), 0);
   paint(); drive(60);
+  if (location.search.indexOf('&v') > 0) $('.vid').scrollIntoView({ block: 'center' });   // 「영상」 탭에서 왔으면 영상부터 보인다
 }

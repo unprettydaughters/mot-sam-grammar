@@ -53,11 +53,11 @@ h1,h2,h3,p{margin:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 
 /* 위 띠: 과 화면(card.html)과 같은 역 띠. 윗줄(목록 · 과 이름 · 설명)은 내리면 올라가고 띠만 남는다 */
-.bar{--at:12.5%;position:sticky;top:calc(env(safe-area-inset-top,0px) - 52px);z-index:5;background:var(--bg);margin-bottom:4px}
+.bar{--at:10%;position:sticky;top:calc(env(safe-area-inset-top,0px) - 52px);z-index:5;background:var(--bg);margin-bottom:4px}
 .bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px}
 .bar-top>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--title)}
 .bar .home{flex:none;min-height:44px;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding-top:26px}
+.steps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-top:26px}
 .steps::before,.steps::after{content:"";position:absolute;left:0;top:41px;height:4px}
 .steps::before{right:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='4'%3E%3Cpath d='M3 2h15' stroke='%23C9B79C' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x}
 .steps::after{width:var(--at);height:6px;top:40px;border-radius:9px;background:var(--amber);transition:width 1s cubic-bezier(.3,.1,.2,1)}
@@ -188,7 +188,7 @@ button.cell{cursor:pointer}
   </div>
 </section>
 
-<!-- ③ 과: 웹툰 → 낱말 → 게임 → 문제 -->
+<!-- ③ 과: 웹툰 → 낱말 → 설명 → 게임 → 문제. 설명은 사이트에만 있다(과 화면 card.html의 설명을 그대로 불러온다) -->
 <nav class="bar" id="bar" aria-label="이 과의 걸음" hidden>
   <div class="bar-top">
     <button class="home" data-go="home" id="b-home">홈</button>
@@ -198,6 +198,7 @@ button.cell{cursor:pointer}
   <div class="steps">
     <button class="step" data-step="webtoon">만화</button>
     <button class="step" data-step="words">낱말</button>
+    <button class="step" data-step="explain">설명</button>
     <button class="step" data-step="game">게임</button>
     <button class="step" data-step="quiz">연습문제</button>
     <img src="img/train.webp" width="449" height="150" alt="">
@@ -281,7 +282,12 @@ button.cell{cursor:pointer}
     <p class="t14" id="d-sub"></p>
   </div>
   <iframe class="frame words" id="f-words" title="낱말"></iframe>
-  <button class="go" data-step="game" data-mark="words">기차 게임으로</button>
+  <button class="go" data-step="explain" data-mark="words" id="w-next">설명으로</button>
+</section>
+
+<section class="view" id="v-explain" hidden>
+  <iframe class="frame words" id="f-explain" title="설명" allowfullscreen></iframe>
+  <button class="go" data-step="game" data-mark="explain">기차 게임으로</button>
 </section>
 
 <section class="view" id="v-game" hidden>
@@ -451,9 +457,10 @@ function result(n){
 }
 
 /* ── 화면 바꾸기: #home #map #l1-webtoon #l1-words #l1-game #l1-quiz #l1-report … ── */
-const STEPS=["webtoon","words","game","quiz"];
+const STEPS=SITE?["webtoon","words","explain","game","quiz"]:["webtoon","words","game","quiz"];
+if(SITE)$("b-side").remove();else{document.querySelector('[data-step="explain"]').remove();$("w-next").dataset.step="game";$("w-next").textContent="기차 게임으로"}
 let CUR=1;
-function parse(h){const m=/^l(\d+)-(webtoon|words|game|quiz|report)$/.exec(h);return m?{n:+m[1],v:m[2]}:{n:null,v:h}}
+function parse(h){const m=/^l(\d+)-(webtoon|words|explain|game|quiz|report)$/.exec(h);return m?{n:+m[1],v:m[2]}:{n:null,v:h}}
 function show(h){
   if(SITE){const p=parse(h);if(!p.n||!BY[p.n]){const n=plan().n;
     if(BY[n])go("l"+n+"-"+(LS(n).done?"report":LS(n).step||"webtoon"));else location.replace("../card.html?id="+n);return}}
@@ -462,21 +469,21 @@ function show(h){
   if(!n&&v!=="map")v="home";
   if(n&&v==="report"&&!LS(n).done)v=LS(n).step||"webtoon";
   if(n)CUR=n;
-  ["home","map","webtoon","words","game","quiz","report"].forEach(x=>$("v-"+x).hidden=x!==v);
+  ["home","map","webtoon","words","explain","game","quiz","report"].forEach(x=>$("v-"+x).hidden=x!==v);
   $("bar").hidden=!STEPS.includes(v);
   if(n){
     const L=BY[n],st=LS(n);
     $("b-home").textContent=SITE?"← 전체 노선":"홈";$("b-name").textContent=n+"과 "+L.title;
-    if(STEPS.includes(v))setTimeout(()=>$("bar").style.setProperty("--at",(STEPS.indexOf(v)+.5)*25+"%"),60);
-    if(SITE)$("b-side").innerHTML='<a href="../card.html?id='+n+'#step2">설명 보기</a>';
+    if(STEPS.includes(v))setTimeout(()=>$("bar").style.setProperty("--at",(STEPS.indexOf(v)+.5)/STEPS.length*100+"%"),60);
     document.querySelectorAll(".step").forEach(b=>{const s=b.dataset.step;b.classList.toggle("now",s===v);b.classList.toggle("done",s!==v&&!!(st.did||{})[s])});
     if(STEPS.includes(v)){st.step=v;touch()}
     document.querySelectorAll(".wt[data-l]").forEach(w=>w.hidden=+w.dataset.l!==n);
     $("w-label").textContent="우리들의 리듬 · "+L.hwa+"화";
     $("d-label").textContent=L.words.label;$("d-sub").textContent=L.words.sub;$("g-sub").textContent=L.game.sub;
-    if(v==="words"||v==="game"){const f=$("f-"+v),file=L[v].file;if(f.dataset.cur!==file){f.dataset.cur=file;f.src=file}}
+    if(v==="words"||v==="game"||v==="explain"){const f=$("f-"+v),file=v==="explain"?"../card.html?id="+n+"&in#step2":L[v].file;if(f.dataset.cur!==file){f.dataset.cur=file;f.style.height="";f.src=file}}
   }
-  ping(n,v,v==="report"?result(n).h:null);
+  if(v!=="explain")try{$("f-explain").contentDocument.querySelector("video").pause()}catch(e){}
+  if(v!=="explain")ping(n,v,v==="report"?result(n).h:null);
   ({home:drawHome,quiz:drawQuiz,report:drawReport,map:drawMap}[v]||(()=>{}))();
   window.scrollTo(0,0);
 }
@@ -487,10 +494,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go],[data-
   if(SITE&&(b.dataset.go==="home"||b.dataset.go==="map")){location.href="../grammar.html#month-"+Math.ceil(CUR/8);return}
   go(b.dataset.go||("l"+CUR+"-"+b.dataset.step))});
 
-/* 낱말: 도감 페이지 키만큼 틀을 늘린다(같은 주소라 안을 잴 수 있다) */
-$("f-words").addEventListener("load",()=>{const f=$("f-words");
+/* 낱말 · 설명: 안쪽 페이지 키만큼 틀을 늘린다(같은 주소라 안을 잴 수 있다) */
+["f-words","f-explain"].forEach(id=>$(id).addEventListener("load",()=>{const f=$(id);
   const fit=()=>{try{const h=f.contentDocument.documentElement.scrollHeight;if(h>200)f.style.height=h+"px"}catch(e){}};
-  fit();setTimeout(fit,400);try{f.contentWindow.addEventListener("resize",fit)}catch(e){}});
+  fit();setTimeout(fit,400);try{f.contentWindow.addEventListener("resize",fit)}catch(e){}}));
 
 /* 웹툰: 그림을 누르면 말풍선 끄고 켜기 */
 document.querySelectorAll(".pg").forEach(f=>{const t=()=>{const off=f.classList.toggle("off");f.setAttribute("aria-pressed",String(!off))};
