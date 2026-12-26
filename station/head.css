@@ -4,7 +4,7 @@
 /* 못난이삼돌이 한 집의 맨 위 메뉴와 맨 아래. 원본은 j-work 프로젝트/못난이삼돌이-한집/원본/머리.css. 이 셋(.hd .hd-sub .ft) 밖은 건드리지 않는다 */
 .hd,.hd-sub,.ft{--ink-900:#2C2420;--ink-700:#4A4039;--ink-500:#6E645A;--line:#E8E1D6;--lav-600:#54487A;
   --head:'Motsam Head','Pretendard Variable',Pretendard,system-ui,'Apple SD Gothic Neo',sans-serif;--logo:'Motsam Logo','Noto Serif KR','Apple SD Gothic Neo',serif;
-  --rope:repeating-linear-gradient(118deg,#33265f 0 2px,#5b489b 3px 5px,#8a79c9 6px,#5b489b 7px 8px,#33265f 9px);--gold:linear-gradient(#f6dfa4,#c9973c 45%,#8d6422);
+  --rope:repeating-linear-gradient(118deg,#9780b4 0 2px,#b29dcb 3px 5px,#d6c8e6 6px,#b29dcb 7px 8px,#9780b4 9px);--gold:linear-gradient(#f6dfa4,#c9973c 45%,#8d6422);
   font-family:var(--head);line-height:1.4;letter-spacing:0;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .hd,.hd *,.hd-sub,.hd-sub *,.ft,.ft *{box-sizing:border-box;margin:0;padding:0}
 .hd a,.hd-sub a,.ft a{border:0;text-decoration:none;white-space:nowrap}
