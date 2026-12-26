@@ -40,6 +40,7 @@ canvas{display:block;width:100%;height:100%}
 @media(max-width:360px){.ctl{gap:6px}.ctl button{padding:0 12px;font-size:14px}}
 .words{display:grid;gap:12px;margin-top:18px}.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}.row p{width:100%;text-align:center;color:var(--mute);font-size:14px;line-height:1.4}
 .words button{min-height:44px;padding:0 18px;border-radius:999px;background:var(--block);color:var(--ink);font-weight:700}
+.all{margin-top:14px;text-align:center}.all a{display:inline-flex;align-items:center;min-height:44px;color:var(--lav);font-weight:700;text-underline-offset:4px}
 #err{color:var(--red);font-size:14px;text-align:center;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.en span{transition:none}}
 </style>
@@ -57,15 +58,16 @@ canvas{display:block;width:100%;height:100%}
 <p class="mean" id="mean"></p>
 <div class="ctl"><button id="prev" aria-label="앞 단어">이전</button><button class="main" id="again">처음부터</button><button id="slow" aria-pressed="false">천천히</button><button id="next" aria-label="다음 단어">다음</button></div>
 <div class="words" id="words"></div>
+<p class="all" id="all" hidden><a href="../scenes.html" target="_top">단어 전체 한 번에 보기</a></p>
 <p id="err" role="status"></p>
 </main>
-<script src="meta.js?v=1226"></script>
-<script src="lessons.js?v=1226"></script>
-<script src="uses.js?v=1226"></script>
-<script src="engine.js?v=1226"></script>
-<script src="scenes-a.js?v=1226"></script>
-<script src="scenes-b.js?v=1226"></script>
-<script src="scenes-c.js?v=1226"></script>
+<script src="meta.js?v=1226b"></script>
+<script src="lessons.js?v=1226b"></script>
+<script src="uses.js?v=1226b"></script>
+<script src="engine.js?v=1226b"></script>
+<script src="scenes-a.js?v=1226b"></script>
+<script src="scenes-b.js?v=1226b"></script>
+<script src="scenes-c.js?v=1226b"></script>
 <script>
 {
   const $ = (s) => document.querySelector(s), Q = new URLSearchParams(location.search), one = +Q.get('l'), cv = $('#cv'), g = cv.getContext('2d'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,12 +94,12 @@ canvas{display:block;width:100%;height:100%}
     les = n; const m = Math.ceil(n / 8); [...$('#months').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === m));
     $('#les').replaceChildren(...Array.from({ length: 8 }, (_, i) => { const k = (m - 1) * 8 + i + 1, b = document.createElement('button'); b.textContent = k + '과'; b.disabled = !LESSON[k].length; b.setAttribute('aria-pressed', k === n); b.onclick = () => lesson(k); return b; }));
     const k = AGAIN_N[n], row = (name, L) => { const d = document.createElement('div'), p = document.createElement('p'); d.className = 'row'; p.textContent = name; d.append(p, ...L.map((w) => { const b = document.createElement('button'); b.textContent = WORD[w][0]; b.lang = 'en'; b.dataset.w = w; b.onclick = () => open(w); return b; })); return d; };
-    $('#words').replaceChildren(...[k && row('다시 보기', LESSON[n].slice(0, k)), LESSON[n].length > k && row('새 단어', LESSON[n].slice(k))].filter(Boolean)); open(LESSON[n][0]);
+    $('#words').replaceChildren(...[k && row('다시 보기', LESSON[n].slice(0, k)), LESSON[n].length > k && row('새 단어', LESSON[n].slice(k))].filter(Boolean)); /* 「단어 한 번에 보기」에서 누르고 온 단어가 있으면 그것부터 */ let w; try { w = sessionStorage.getItem('motsam-word'); sessionStorage.removeItem('motsam-word'); } catch (e) {} open(LESSON[n].includes(w) ? w : LESSON[n][0]);
   };
   /* 과 화면 안에 끼워 쓸 때(?l=5) 틀의 키를 내용에 맞춘다 */
   const fit = () => { if (one) try { frameElement.style.height = document.querySelector('main').offsetHeight + 'px'; } catch (e) {} };
   $('#months').replaceChildren(...[1, 2, 3, 4, 5].map((m) => { const b = document.createElement('button'); b.textContent = m + '차월'; b.onclick = () => lesson([1, 9, 17, 25, 33][m - 1]); return b; }));
-  if (one) { $('#pick').hidden = true; document.body.classList.add('in'); document.documentElement.style.overflow = 'hidden'; /* 스크롤 막대가 폭을 줄이면 키를 잘못 잰다 */ }
+  if (one) { $('#pick').hidden = true; $('#all').hidden = false; document.body.classList.add('in'); document.documentElement.style.overflow = 'hidden'; /* 스크롤 막대가 폭을 줄이면 키를 잘못 잰다 */ }
   const step = (d) => { const L = LESSON[les]; open(L[(L.indexOf(id) + d + L.length) % L.length]); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#again').onclick = () => { t = 0; run = true; if (S) show(); };
   $('#slow').onclick = (e) => { rate = rate === 1 ? .4 : 1; run = true; e.currentTarget.setAttribute('aria-pressed', rate !== 1); };

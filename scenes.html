@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단어 한 번에 보기 — 못난이삼돌이 영문법</title>
+<meta name="description" content="1과부터 40과까지 배우는 기초 영어 단어를 움직이는 장면으로 한 번에 봐요. 삼돌이와 못난이가 몸으로 보여 줘요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="못난이삼돌이 영문법">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="단어 한 번에 보기 — 못난이삼돌이 영문법">
+<meta property="og:description" content="1과부터 40과까지 배우는 기초 영어 단어를 움직이는 장면으로 한 번에 봐요. 삼돌이와 못난이가 몸으로 보여 줘요.">
+<meta property="og:url" content="https://unprettydaughters.github.io/mot-sam-grammar/scenes.html">
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" href="icon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta property="og:image" content="https://unprettydaughters.github.io/mot-sam-grammar/og-default.jpg?v=20261108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="station/station.css?v=20261225230000">
+<link rel="stylesheet" href="station/head.css?v=20261226">
+<style>
+  /* 토큰 — index.html과 같다 */
+  :root{
+    --bg:#FBF6F2;
+    --ink-900:#2C2420; --ink-700:#4A4039; --ink-400:#9C9288;
+    --cream-0:#FFFFFF; --cream-2:#F5F3EF; --line:#E8E4DC;
+    --lav-100:#F2EFF9; --lav-200:#E3DCF5; --lav-400:#7C6BAE; --lav-600:#54487A;
+    --peach-100:#FDF8E7; --peach-face:#E8C547; --peach-300:#9A6E1E;
+    --radius:18px; --radius-sm:14px;
+    --shadow:0 1px 3px rgba(100,80,60,0.05);
+    --shadow-up:0 4px 16px rgba(100,80,60,0.09);
+    --sans:'Pretendard Variable', Pretendard, system-ui, sans-serif;
+    --mono:'DM Mono', monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    color:var(--ink-700); font-family:var(--sans);
+    -webkit-font-smoothing:antialiased; word-break:keep-all; -webkit-text-size-adjust:100%;
+  }
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--lav-400);outline-offset:3px;border-radius:8px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  html{scroll-padding-top:136px}
+  .head{padding:56px 0 24px}
+
+  /* 달 고르는 줄. 맨 위 메뉴 바로 아래에 붙어 있는다 */
+  .bar{position:sticky;top:64px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:4px;min-height:60px}
+  .bar a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:16px;font-weight:600;color:var(--ink-700);white-space:nowrap}
+  .bar a:first-child{margin-left:-14px}
+  .bar a:hover{background:var(--lav-100);color:var(--lav-600)}
+  .bar button{margin-left:auto;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--lav-600);color:#fff;font:700 16px/1.3 var(--sans);white-space:nowrap;cursor:pointer}
+  .bar button:hover{background:#43396A}
+
+  .month{padding:44px 0 20px}
+  .month header{all:unset;display:flex;align-items:center;gap:16px;margin-bottom:28px}
+  .month header .felt{flex:none;display:grid;place-items:center;width:84px;height:56px;border-radius:14px;font-weight:700;color:var(--ink-900)}
+  .month header .felt::after{inset:5px;border-radius:10px}
+  .month h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:var(--ink-900)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
+  .cell{display:block;min-width:0}
+  .cell canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:var(--radius);background:#EAF0E4}
+  .cell .top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:14px}
+  .cell h3{font-size:24px;line-height:1.3;letter-spacing:-.02em;color:var(--ink-900)}
+  .cell .no{flex:none;font-size:15px;font-weight:600;color:var(--lav-600)}
+  .cell:hover .no{text-decoration:underline;text-underline-offset:4px}
+  .en{margin-top:4px;min-height:27px;font-size:18px;line-height:1.5;font-weight:700;color:var(--ink-900)}
+  .en span{opacity:.32;transition:opacity .2s}
+  .en .on{opacity:1}.en .now{color:#B53A3A}
+  .cell .mean{margin-top:2px;font-size:16px;line-height:1.6;color:var(--ink-500);text-wrap:pretty}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:760px){
+    html{scroll-padding-top:124px}
+    .wrap{padding:0 20px}
+    .head{padding:36px 0 16px}
+    .bar{top:56px}
+    .bar .wrap{gap:0}
+    .bar a{padding:0 9px}.bar a:first-child{margin-left:-9px}
+    .bar button{padding:0 16px}
+    .month{padding:32px 0 12px}
+    .month header{gap:14px;margin-bottom:22px}.month h2{font-size:20px}
+    .grid{gap:28px 14px}
+    .cell canvas{border-radius:var(--radius-sm)}
+    .cell h3{font-size:20px}.en{font-size:16px;min-height:24px}.cell .mean{font-size:15px}
+  }
+  @media (max-width:350px){.bar a{padding:0 6px}.bar a:first-child{margin-left:-6px}.bar button{padding:0 12px}}
+  @media (prefers-reduced-motion:reduce){.en span{transition:none}}
+  .ft{margin-top:64px}
+</style>
+</head>
+<body>
+<!--머리--><div class="hd"><div class="hd-in"><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a><nav class="hd-tabs" aria-label="방"><a href="https://too-easy-ai.vercel.app/">AI</a><a href="index.html" class="on" aria-current="true">영어</a><a href="https://motsam.vercel.app/blog">블로그</a></nav><nav class="hd-more" aria-label="만나기"><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></nav></div></div><nav class="hd-sub" aria-label="이 방의 메뉴"><a href="grammar.html" class="on" aria-current="page">영문법</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></nav><!--머리끝-->
+
+<main>
+  <section class="head wrap">
+    <h1 class="st-h">단어 한 번에 보기</h1>
+    <p class="st-p" id="lead"></p>
+    <a class="go-sub" href="grammar.html">과 순서대로 배우기</a>
+  </section>
+  <nav class="bar" aria-label="달 고르기"><div class="wrap" id="jump"></div></nav>
+  <div class="wrap" id="all"></div>
+</main>
+<!--발--><div class="ft"><div class="ft-in"><div><a class="hd-logo" href="https://motsam.vercel.app/">못난이삼돌이</a>AI와 영어를 쉬운 말로 풀어요.</div><div><b>AI</b><a href="https://too-easy-ai.vercel.app/learn">배움</a><a href="https://too-easy-ai.vercel.app/learn/try">직접 해 보기</a><a href="https://too-easy-ai.vercel.app/class">수업</a><a href="https://too-easy-ai.vercel.app/made">만든 앱</a><a href="https://too-easy-ai.vercel.app/jos">J-OS</a><a href="https://too-easy-ai.vercel.app/board">게시판</a></div><div><b>영어</b><a href="grammar.html">영문법</a><a href="words/">단어</a><a href="webtoon.html">웹툰</a><a href="forest/">게임</a><a href="links.html">만든 사람</a></div><div><b>만나기</b><a href="https://motsam.vercel.app/blog">블로그</a><a href="https://too-easy-ai.vercel.app/intro">소개</a><a href="https://motsam.vercel.app/#lesson">수업 문의</a></div></div></div><!--발끝-->
+
+<script src="data.js?v=20261225230000"></script>
+<script src="webtoon-data.js?v=20261204090000"></script>
+<script src="lap/lessons.js?v=20261204180000"></script>
+<script src="scene/lessons.js?v=20261226000000"></script>
+<script src="station/station.js?v=20261225230000"></script>
+<script src="scene/meta.js?v=20261226100000"></script>
+<script src="scene/uses.js?v=20261226100000"></script>
+<script src="scene/engine.js?v=20261226100000"></script>
+<script src="scene/scenes-a.js?v=20261226100000"></script>
+<script src="scene/scenes-b.js?v=20261226100000"></script>
+<script src="scene/scenes-c.js?v=20261226100000"></script>
+<script>
+(function(){
+  var esc = Station.esc, color = ['l', 'p', ''], months = [], total = 0;
+  // 단어는 처음 배우는 과에 한 번만 나온다. 앞쪽 AGAIN_N개는 다시 보는 단어라 뺀다
+  grammarData.forEach(function(d){
+    (LESSON[d.id] || []).slice(AGAIN_N[d.id]).forEach(function(w){ (months[d.month] = months[d.month] || []).push([w, d]); total++; });
+  });
+  document.getElementById('lead').textContent = '삼돌이와 못난이가 몸으로 보여 주는 단어 ' + total + '개예요. 장면을 누르면 그 단어를 배우는 과로 가요.';
+  document.getElementById('jump').innerHTML = months.map(function(_, m){ return '<a href="#m' + m + '">' + m + '달</a>'; }).join('') + '<button type="button" id="halt"></button>';
+  document.getElementById('all').innerHTML = months.map(function(L, m){
+    return '<section class="month" id="m' + m + '"><header><span class="felt ' + color[(m - 1) % 3] + '">' + m + '달</span><h2>' + esc(monthMeta[m].theme) + '</h2></header><div class="grid">' + L.map(function(x){
+      var w = x[0], d = x[1], at = Station.isLap(d.id) ? 'lap/#l' + d.id + '-words' : 'card.html?id=' + d.id + '#words';
+      return '<a class="cell" href="' + at + '" data-w="' + w + '"><canvas aria-hidden="true"></canvas><div class="top"><h3 lang="en">' + esc(WORD[w][0]) + '</h3><span class="no">' + d.id + '과</span></div><p class="en" lang="en"></p><p class="mean">' + esc(WORD[w][1]) + '</p></a>';
+    }).join('') + '</div></section>';
+  }).join('');
+})();
+{
+  /* 화면에 보이는 장면만 돌린다. 그림은 줄인 것(scene/small)을 쓰고, 가까이 온 장면 것만 들고 있는다 */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = {}, halt = document.getElementById('halt');
+  let run = !calm, last = 0;
+  const load = (n) => IMG[n] ? Promise.resolve() : wait[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = async () => { try { IMG[n] = await createImageBitmap(i); } catch (e) { IMG[n] = i; } delete wait[n]; ok(); }; i.onerror = () => { delete wait[n]; no(n); }; i.src = 'scene/' + (PROP[n] ? 'prop/' : 'small/') + n + '.webp'; });
+  const cells = [...document.querySelectorAll('[data-w]')].map((el) => ({ el, id: el.dataset.w, cv: el.querySelector('canvas'), en: el.querySelector('.en'), t: 0, near: false, seen: false, ok: false, busy: false, n: -1 }));
+  const at = new Map(cells.map((c) => [c.el, c]));
+  const make = (c) => { if (c.S) return; c.S = SCENES[c.id](); c.en.replaceChildren(...c.S.en.flatMap((e, i) => { const s = document.createElement('span'); s.textContent = e; return i ? [' ', s] : [s]; })); };
+  const show = (c) => {
+    const { cv, S } = c, g = cv.getContext('2d'), a = run ? Math.min(c.t, S.len - .01) : S.still, W = cv.width, H = cv.height;
+    if (S.cam) camera(g, W, H, a, S.cam, S.bg || field); S.draw(g, a, W, H);
+    const f = run ? Math.min(1, c.t / .25, (S.len - c.t) / .3) : 1; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; if (f < 1) { g.globalAlpha = 1 - Math.max(0, f); g.fillStyle = '#F3EFE4'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+    const n = S.on.filter((s) => a >= s).length; if (n !== c.n) { c.n = n; [...c.en.children].forEach((w, i) => { w.classList.toggle('on', i < n); w.classList.toggle('now', i === n - 1); }); }
+  };
+  const size = (c) => { const w = Math.min(760, Math.round(c.cv.clientWidth * Math.min(devicePixelRatio || 1, 2))), h = Math.round(w * .75); if (w && (c.cv.width !== w || c.cv.height !== h)) { c.cv.width = w; c.cv.height = h; return true; } };
+  const ready = async (c) => {
+    if (c.ok || c.busy) return; c.busy = true; make(c); let bad = false;
+    try { await Promise.all(USES[c.id].map(load)); c.ok = USES[c.id].every((n) => IMG[n]); if (c.ok) { size(c); show(c); } } catch (e) { bad = true; }
+    c.busy = false; if (c.near && !c.ok) setTimeout(() => { if (c.near) ready(c); }, bad ? 2000 : 300);
+  };
+  const big = () => Object.keys(IMG).filter((n) => !PROP[n]);
+  const tidy = () => { if (big().length <= 18) return; const keep = new Set(cells.filter((c) => c.near || c.busy).flatMap((c) => USES[c.id])); for (const n of big()) if (!keep.has(n)) { IMG[n].close?.(); delete IMG[n]; } for (const c of cells) if (!USES[c.id].every((n) => IMG[n])) c.ok = false; };
+  const nearO = new IntersectionObserver((E) => { E.forEach((e) => { const c = at.get(e.target); c.near = e.isIntersecting; if (c.near) ready(c); }); tidy(); }, { rootMargin: '500px 0px' });
+  const seenO = new IntersectionObserver((E) => E.forEach((e) => { const c = at.get(e.target); c.seen = e.isIntersecting; if (!c.seen) c.t = 0; }), { threshold: .15 });
+  cells.forEach((c) => { nearO.observe(c.el); seenO.observe(c.el); });
+  /* 문장은 먼저 다 채워 둔다. 내려가는 동안 줄이 밀리지 않게 */
+  let k = 0; const fill = () => { if (k < cells.length) { make(cells[k++]); setTimeout(fill, 0); } }; fill();
+  const loop = (now) => { requestAnimationFrame(loop); const d = now - last; if (d < 26) return; last = now; if (!run) return; for (const c of cells) if (c.seen && c.ok) { c.t += Math.min(d, 80) / 1000; if (c.t >= c.S.len) c.t = 0; show(c); } };
+  const label = () => { halt.textContent = run ? '멈추기' : '움직이기'; };
+  halt.onclick = () => { run = !run; label(); for (const c of cells) if (c.near && c.ok) show(c); };
+  /* 누른 단어를 과 화면이 바로 열게 알려 준다(scene/index.html이 읽고 지운다) */
+  document.getElementById('all').addEventListener('click', (e) => { const a = e.target.closest('[data-w]'); if (a) try { sessionStorage.setItem('motsam-word', a.dataset.w); } catch (x) {} });
+  addEventListener('resize', () => { for (const c of cells) if (c.ok && size(c)) show(c); });
+  label(); requestAnimationFrame(loop);
+  if (/^#m\d$/.test(location.hash)) document.querySelector(location.hash)?.scrollIntoView();
+}
+</script>
+</body>
+</html>

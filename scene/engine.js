@@ -62,7 +62,7 @@ class Kid {
   draw(g, t, o = {}) {
     const f = this.f(t), k = KID[this.k] * (o.s || 1), base = g.globalAlpha, y = (o.y ?? G0) + (this.k === 'm' ? 2 : 0) * (o.s || 1), x = f[2] + (o.dx || 0);
     if (!o.noShadow && !o.only) shade(g, x, (o.y ?? G0) - 1, (this.k === 'm' ? 27 : 21) * (o.s || 1));
-    const one = ([sh, n, px, dir], al) => { const s = o.only ? sh + o.only : sh, M = META[sh]; if (o.only && !M.h_) return; const w = M.w * k, h = M.h * k; g.globalAlpha = base * al; g.save(); g.translate(px + (o.dx || 0), y + (o.up || 0)); if (o.rot) g.rotate(o.rot); g.scale(dir, 1); g.drawImage(IMG[s], n % 12 * M.w, (n / 12 | 0) * M.h, M.w, M.h, -w * M.cx, -h + M.foot * k, w, h); g.restore(); };
+    const one = ([sh, n, px, dir], al) => { const s = o.only ? sh + o.only : sh, M = META[sh]; if (o.only && !M.h_) return; const w = M.w * k, h = M.h * k; g.globalAlpha = base * al; g.save(); g.translate(px + (o.dx || 0), y + (o.up || 0)); if (o.rot) g.rotate(o.rot); g.scale(dir, 1); const I = IMG[s], cw = I.width / 12, ch = I.height / Math.round(I.height / (M.h * cw / M.w)); g.drawImage(I, n % 12 * cw, (n / 12 | 0) * ch, cw, ch, -w * M.cx, -h + M.foot * k, w, h); g.restore(); };
     if (f[4]) one(f[4], Math.min(1, 3 - 3 * f[5])); one(f, f[4] ? f[5] : 1); g.globalAlpha = base;
   }
   /* 품에 든 물건 앞에 손만 한 번 더 그린다 */
