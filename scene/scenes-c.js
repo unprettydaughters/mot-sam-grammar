@@ -127,6 +127,17 @@ scene('off', 'get|off|the bus', '내린다|에서|버스', () => {
   } };
 });
 
+/* ── 32과 ── */
+/* listen: 걸어온 길이 to의 화살표가 되고, 손을 귀에 대면(T) 음표가 귀로 들어간다 */
+scene('listen', 'I came|to|listen', '나는 왔다|쪽으로|듣기', () => {
+  const m = new Kid('m', 24).walk(176), e = m.now; m.still(.25).into('listen', 2.2); const T = m.at.listen0 + 20 / FPS, Z = m.now; m.leave().still(1.5);
+  return { on: [.4, e - .9, T], len: Z + 1.9, still: T + 1.2, cam: [[0, 1.14, 200, 180], [e, 1.2, 208, 180], [T + .4, 1.36, 212, 182]], draw(g, t) {
+    arrow(g, 40, G0 + 21, 176, G0 + 21, clamp((m.X(t) - 44) / 132), { w: 6, a: 1 - span(t, T + .3, T + .8) }); m.draw(g, t);
+    for (let i = 0; i < 16; i++) { const v = (t - .2 - i * .42) / 2.4; if (v <= 0 || v >= 1 || t > Z + .5) continue; const k = smooth(span(t, T - .2, T + .3)), x = lerp(392, lerp(250, 194, k), v), y = lerp(112, lerp(126, G0 - 78, k), v) + Math.sin(v * 10 + i) * 9 * (1 - v); note(g, x, y, 1.35 * (1 - .6 * k * v * v), Math.sin(v * 8 + i) * .25, Math.min(1, v * 6, (1 - v) * 12) * (1 - span(t, Z, Z + .5)), i % 3 ? LAV : RED); }
+    for (let i = 0; i < 2; i++) { const p = ((t - T) * 1.1 + i * .5) % 1; if (t > T + .2 && t < Z) A(g, (1 - p) * .7, () => { g.strokeStyle = LAV; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(190, G0 - 79, 32 - 18 * p, -.8, .5); g.stroke(); }); }
+  } };
+});
+
 /* ── 33과 ── */
 scene('with', 'go|with|my sister', '간다|같이|언니랑', () => {
   const m = new Kid('m', 170).walk(600, { stop: false, rate: .85 }), s = new Kid('s', 0).walk(256, { stop: false, rate: 1.6 }); const T = s.now; s.walk(256 + 330, { stop: false, rate: .85 });

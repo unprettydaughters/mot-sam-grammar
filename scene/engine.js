@@ -8,7 +8,7 @@ const out = (v) => 1 - Math.pow(1 - clamp(v), 3), back = (v) => { v = clamp(v); 
 const key = (t, K, e = smooth) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], e(span(t, K[i - 1][0], K[i][0]))); return K[K.length - 1][1]; };
 
 /* 쉬는 구간: [버티는 처음, 끝] */
-const POSE = { s_look: [20, 26], s_tilt: [24, 32], s_worry: [32, 41], s_clap: [14, 22], s_up: [20, 34], s_sit: [30, 48], s_scratch: [16, 25], s_dunno: [14, 24], m_think: [22, 42], m_aha: [32, 50], m_shock: [32, 48], m_hooray: [48, 56], m_hug: [55, 84], m_push: [48, 76] };
+const POSE = { s_look: [20, 26], s_tilt: [24, 32], s_worry: [32, 41], s_clap: [14, 22], s_up: [20, 34], s_sit: [30, 48], s_scratch: [16, 25], s_dunno: [14, 24], m_think: [22, 42], m_aha: [32, 50], m_shock: [32, 48], m_hooray: [48, 56], m_hug: [55, 84], m_push: [48, 76], m_listen: [40, 72] };
 const REST = { s: [...R(14, 26), ...R(25, 0), ...R(1, 13)], m: [...R(14, 28), ...R(27, 0), ...R(1, 13)] };
 const EXIT = { s: [64, 32], m: [60, 30] }, STOP = { s: 23, m: 26 }, TURN = { s: [9, 56], m: [13, 12] };
 

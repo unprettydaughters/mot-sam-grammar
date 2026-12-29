@@ -52,12 +52,48 @@ scene('run', 'I|run|every day', '나는|달린다|날마다', () => {
   } };
 });
 
+/* dance: 발을 디딜 때(D)마다 음표가 튄다. 가운데 걸음은 앞뒤가 같은 그림이라 한 번 더 돌린다 */
+scene('dance', 'I|am dancing', '나는|춤추고 있다', () => {
+  const q = META.m_dance.seq, r = .8, m = new Kid('m', 200).still(.5), a = m.now, T = (i) => a + i / FPS / r; m.put('m_dance', [...q.slice(0, 93), ...q.slice(27)], { rate: r }); m.last = 'act'; const e = m.now; m.still(1);
+  const D = [16, 26, 36, 46, 59, 72, 82, 92, 102, 112, 125, 138, 148, 158, 168].map(T);
+  return { on: [.25, T(16)], len: e + .7, still: T(59), cam: [[0, 1.24, 200, 182], [T(16), 1.34, 200, 187]], draw(g, t) {
+    const i = D.filter((d) => t >= d).length - 1, f = i < 0 ? 0 : span(t, D[i], D[i + 1] ?? D[i] + .4), on = span(t, D[0] - .2, D[0]) * (1 - span(t, e - .5, e));
+    if (i >= 0) A(g, on * .7 * (1 - f), () => { g.strokeStyle = '#FFFDF0'; g.lineWidth = 2.6; g.beginPath(); g.ellipse(200, G0, 26 + 26 * out(f), 5 + 5 * out(f), 0, 0, 7); g.stroke(); });
+    m.draw(g, t); for (let k = 0; k < 6; k++) { const s = k % 2 ? 1 : -1, x = 200 + s * (64 + (k >> 1) * 25), h = (i + (k >> 1)) % 2 ? 34 : 9; note(g, x, G0 - [34, 44, 62, 26, 40, 68][k] - Math.sin(Math.PI * f) * h, 1.35, s * Math.sin(Math.PI * f) * .3, on, k % 3 ? LAV : RED); }
+  } };
+});
+/* sing: 입을 벌린 동안(P)만 입에서 음표가 나온다 */
+scene('sing', 'She|sings|at night', '그 애는|노래한다|밤에', () => {
+  const r = .68, m = new Kid('m', 176).still(.6), a = m.now, T = (i) => a + i / FPS / r; m.put('m_sing', META.m_sing.seq, { rate: r }); m.last = 'act'; m.still(2);
+  const P = []; for (const [x, y] of [[T(14), T(42)], [T(56), T(90)]]) for (let t = x; t < y; t += .34) P.push(t); const N = T(26);
+  return { on: [.3, T(14), N], len: T(109) + 1.2, still: T(74), cam: [[0, 1.2, 200, 178], [N, 1.26, 208, 178]], draw(g, t) {
+    const n = smooth(span(t, N - .7, N + .5)); tint(g, .5 + .35 * n); for (let i = 0; i < 16; i++) star(g, 48 + (i * 83) % 310, 64 + (i * 29) % 71, 1.8 + i % 3 * .7, i, n * (.55 + .45 * Math.sin(t * 3 + i * 2)), '#FFE7A8'); A(g, .18 * n, () => { g.fillStyle = '#FFE7A8'; g.beginPath(); g.arc(102, 112 - 14 * n, 25, 0, 7); g.fill(); }); prop(g, 'moon', 102, 112 - 14 * n, 34, { mid: 1, a: n });
+    m.draw(g, t); P.forEach((p, i) => { const v = (t - p) / 2; if (v <= 0 || v >= 1) return; note(g, 188 + 142 * v, G0 - 74 - 62 * v + Math.sin(v * 9 + i) * 7, .7 + .8 * out(v * 2), Math.sin(v * 7 + i) * .25, Math.min(1, v * 9, (1 - v) * 4), i % 3 ? '#E9DFFF' : '#FFB3A6'); });
+  } };
+});
+
 /* ── 3과 ── */
 scene('have', 'I|have|a book', '나는|가지고 있다|책을', () => {
   const m = new Kid('m', 236).into('hug', 7.4); m.F = m.F.slice(Math.round(m.at.hug * FPS) + 74); const s = new Kid('s', 20).walk(140).act('look', .9).act('tilt', .5).act('clap', .8).still(2);
   return { on: [.3, 1.3, 2.1], len: 7, still: 3.4, cam: [[0, 1.2, 200, 182], [2.4, 1.36, 206, 190]], draw(g, t) {
     const r = 1 + .03 * Math.sin(t * 3); A(g, .9 * span(t, 1.1, 1.7), () => { g.strokeStyle = LAV; g.lineWidth = 2.6; g.setLineDash([7, 6]); g.lineDashOffset = -t * 8; g.beginPath(); g.ellipse(236, G0 - 53, 46 * r, 64 * r, 0, 0, 7); g.stroke(); g.fillStyle = 'rgba(122,104,174,.10)'; g.fill(); });
     s.draw(g, t); m.draw(g, t); prop(g, 'book', 237, G0 - 34, 33, { rot: -.05 }); m.hands(g, t); sparkle(g, t, 2.1, 237, G0 - 52, 32, 8);
+  } };
+});
+
+/* ── 4과 ── */
+/* write: 손이 움직이는 동안(B~E) 큰 종이에 글줄이 자란다 */
+scene('write', 'She|writes', '그 애는|쓴다', () => {
+  const r = .7, m = new Kid('m', 140).still(.5), a = m.now, T = (i) => a + i / FPS / r; m.put('m_write', META.m_write.seq, { rate: r }); m.last = 'act'; m.still(2); const B = T(27), E = T(88);
+  const ALL = [[17, 23, 12], [23, 12, 17], [12, 23]].flatMap((L, j) => { let x0 = 0; return L.flatMap((w, i) => { const P = []; for (let x = 0; x <= w; x += .5) P.push([x0 + x + 2.7 * Math.sin(x * 1.09), j * 21 - (x > 5.8 * i && x < 5.8 * i + 5.8 ? 6 : 3.4) * (1 - Math.cos(x * 1.09))]); x0 += w + 8; return [...P, null]; }); });
+  return { on: [.3, B], len: T(115) + 1, still: T(72), cam: [[0, 1.2, 200, 180], [B, 1.27, 206, 182]], draw(g, t) {
+    m.draw(g, t); const k = back(span(t, B - .45, B)), n = Math.floor(ALL.length * span(t, B, E)); if (k <= 0) return;
+    A(g, .8 * clamp(k) * (1 - span(t, E, E + .3)), () => { g.strokeStyle = LAV; g.lineWidth = 2; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(158, G0 - 56); g.lineTo(lerp(158, 226, clamp(k)), G0 - 78); g.stroke(); });
+    g.save(); g.translate(272, G0 - 88); g.rotate(.045); g.scale(k, k); g.shadowColor = 'rgba(90,75,60,.28)'; g.shadowBlur = 9; g.fillStyle = '#FFFDF7'; g.beginPath(); g.roundRect(-48, -46, 96, 92, 7); g.fill(); g.shadowColor = 'transparent';
+    g.strokeStyle = '#DCD3EE'; g.lineWidth = 1; for (let j = 0; j < 3; j++) { g.beginPath(); g.moveTo(-38, -14 + j * 21); g.lineTo(38, -14 + j * 21); g.stroke(); }
+    g.translate(-35, -16); g.strokeStyle = '#4A4F8A'; g.lineWidth = 1.5; g.lineCap = g.lineJoin = 'round'; g.beginPath(); let up = true, tip = ALL[0]; for (let i = 0; i < n; i++) { const p = ALL[i]; if (!p) { up = true; continue; } if (up) g.moveTo(...p); else g.lineTo(...p); up = false; tip = p; } g.stroke();
+    A(g, span(t, B - .1, B + .1) * (1 - span(t, E, E + .3)), () => { g.translate(...tip); g.rotate(.62); g.fillStyle = '#F2B84B'; g.fillRect(-3.4, -36, 6.8, 28); g.fillStyle = '#E58A86'; g.fillRect(-3.4, -41, 6.8, 5.5); g.fillStyle = '#F3DFC1'; g.beginPath(); g.moveTo(-3.4, -8.4); g.lineTo(3.4, -8.4); g.lineTo(0, 0); g.fill(); g.fillStyle = DARK; g.beginPath(); g.moveTo(-1.3, -3.2); g.lineTo(1.3, -3.2); g.lineTo(0, 0); g.fill(); }); g.restore();
+    sparkle(g, t, E + .1, 272, G0 - 88, 60, 9);
   } };
 });
 
