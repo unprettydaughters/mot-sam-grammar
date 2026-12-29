@@ -1,4 +1,4 @@
-/* 12/29에 나온 삼돌이 새 동작 여덟 개(먹기 마시기 집기 배문지르기 뛰기 기지개 울기 계단)로 만든 장면 */
+/* 12/29에 나온 새 동작(삼돌이 여덟 개, 못난이 춤 노래 쓰기 귀 기울이기)으로 만든 장면 */
 const PX = .776 * KID.s, px = (x, y) => [(x - 140.5) * PX, (y - 391) * PX];   // 동작 시트 한 칸(292x403) 속 자리 → 장면 자리
 const along = (T, c) => { if (c <= T[0][0]) return T[0].slice(1); for (let i = 1; i < T.length; i++) if (c <= T[i][0]) { const k = (c - T[i - 1][0]) / (T[i][0] - T[i - 1][0]); return T[i].slice(1).map((v, j) => lerp(T[i - 1][j + 1], v, k)); } return T[T.length - 1].slice(1); };
 const HAND = [[0, 122, 164], [4, 126, 165], [8, 128, 160], [10, 124, 161], [12, 119, 166], [13, 112, 170], [14, 108, 177], [15, 104, 184], [16, 101, 191], [17, 97, 199], [18, 91, 207], [19, 84, 216], [20, 80, 226], [21, 73, 234], [25, 55, 260]];   // 먹기: 음식을 쥔 손
@@ -139,5 +139,58 @@ scene('wakeup', 'Wake|up!', '깨어|일어나', () => {
     s.draw(g, t, { noShadow: 1 }); tint(g, .62 * (1 - day)); if (r) for (const v of [-1, 1]) for (let i = 0; i < 2; i++) { g.strokeStyle = RED; g.lineWidth = 3.4; g.beginPath(); g.arc(cx, cy - 27, 32 + i * 8 + 2 * Math.sin(t * 30), v > 0 ? -.55 : Math.PI - .55 + .0, v > 0 ? .25 : Math.PI + .25); g.stroke(); }
     for (let i = 0; i < 3; i++) { const p = (t * .5 + i / 3) % 1; if (t < T) A(g, Math.sin(p * Math.PI) * (1 - span(t, T - .3, T)), () => { g.fillStyle = '#EDE7FF'; g.font = `800 ${9 + p * 9}px sans-serif`; g.fillText('z', 192 + p * 26, G0 - 62 - p * 34); }); }
     sparkle(g, t, U + 1.3, 178, G0 - 62, 54, 11);
+  } };
+});
+
+/* ── 못난이 새 동작 ── */
+Object.assign(POSE, { m_dance: [0, 23], m_sing: [20, 41], m_write: [4, 54], m_listen: [38, 66] });
+const MX = 109 / 311 * 238 / 281, mx = (x, y) => [(x - 138.3) * MX, (y - 408) * MX + 2];   // 못난이 시트 한 칸(281x413) 속 자리 → 장면 자리
+
+/* 2과 dance: 발을 디딜 때마다 음표가 튄다 */
+scene('dance', 'I am|dancing', '나는 있다|춤추고', () => {
+  const m = new Kid('m', 222).still(.7).into('dance', 4.6), a = m.at.dance0, b = m.at.dance; m.leave().still(1.5);
+  const s = new Kid('s', 118).still(b - .3).act('clap', 3.8).still(3), beat = []; for (let i = 1; i < m.F.length; i++) if (m.F[i][0] === 'm_dance' && m.F[i][1] !== m.F[i - 1][1] && (m.F[i][1] === 0 || m.F[i][1] === 12 || m.F[i][1] === 23) && i / FPS > a + .3) beat.push([i / FPS, m.F[i][1]]);
+  return { on: [.35, a + .7], len: b + 6, still: b + 1.3, cam: [[0, 1.2, 188, 176], [b, 1.34, 200, 178]], draw(g, t) {
+    beat.forEach(([q], i) => { const p = (t - q) / .55; if (p > 0 && p < 1) A(g, (1 - p) * .8, () => { g.strokeStyle = i % 2 ? RED : LAV; g.lineWidth = 3; g.beginPath(); g.ellipse(222, G0 + 2, 26 + 30 * out(p), 5 + 5 * out(p), 0, 0, 7); g.stroke(); }); });
+    s.draw(g, t); m.draw(g, t);
+    beat.forEach(([q, c], i) => { const p = (t - q) / 1.25; if (p <= 0 || p >= 1) return; const d = c === 12 ? -1 : 1, n = (i >> 1) % 3, x = 222 + d * (40 + [0, 32, 14][n] + 6 * p), y = G0 - 70 - [26, 40, 60][n] * back(Math.min(1, p * 2.2)) - 8 * p; note(g, x, y, 1.35, Math.sin(p * 9) * .25, Math.min(1, p * 8, (1 - p) * 3), i % 2 ? RED : LAV); });
+  } };
+});
+
+/* 2과 sing: 입에서 나온 가락이 줄을 타고 간다 */
+scene('sing', 'She|sings|at night', '그 애는|노래한다|밤에', () => {
+  const m = new Kid('m', 150).still(.9).into('sing', 4.4), a = m.at.sing0, b = m.at.sing; m.leave().still(1.5); const T0 = a + .42, T1 = b + 4.3;
+  const line = (v, k, t) => [159 + v * 199, G0 - 76 - v * 36 + Math.sin(v * 7 - t * 1.6) * 9 + (k - 1) * 6 * (.35 + v)];
+  return { on: [.3, T0, T0 + 1.9], len: b + 6.1, still: b + 2.6, cam: [[0, 1.24, 190, 176], [b, 1.3, 212, 170]], draw(g, t) {
+    tint(g, .56); for (let i = 0; i < 12; i++) star(g, 70 + (i * 71) % 300, 62 + (i * 37) % 74, 2 + i % 3 * .5, i, .55 + .4 * Math.sin(t * 3 + i * 2), '#FFE7A8'); A(g, .3, () => { g.fillStyle = '#FFE9A8'; g.beginPath(); g.arc(112, 104, 24, 0, 7); g.fill(); }); prop(g, 'moon', 112, 104, 34, { mid: 1 });
+    const k = smooth(span(t, T0, T0 + 1.5)), e = span(t, T1, T1 + .7); m.draw(g, t);
+    A(g, (1 - e) * .75, () => { g.strokeStyle = '#EDE7FF'; g.lineWidth = 1.8; g.lineCap = 'round'; for (let j = 0; j < 3; j++) { g.beginPath(); for (let i = 0; i <= 40 * k; i++) { const [x, y] = line(i / 40, j, t); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); } });
+    for (let i = 0; i < 12; i++) { const v = (t - T0 - i * .42) / 2.4; if (v <= 0 || v >= 1 || T0 + i * .42 > T1) continue; const [x, y] = line(v, 1, t); note(g, x, y + [0, -5, 4, -2][i % 4], .8 + .7 * v, Math.sin(t * 3 + i) * .18, Math.min(1, v * 9, (1 - v) * 5), ['#FFD76A', '#FF9C8C', '#C9BBF5'][i % 3]); }
+  } };
+});
+
+/* 4과 write: 손이 움직이는 만큼 큰 종이에 글줄이 남는다 */
+scene('write', 'She|writes', '그 애는|쓴다', () => {
+  const m = new Kid('m', 134).still(.6).into('write', 1.9), a = m.at.write0; let i0 = m.F.findIndex((f) => f[0] === 'm_write' && f[1] === 0); const W = i0 / FPS, D = 1.65; m.leave().act('aha', .7).still(1.5);
+  const pt = (v) => { const x = 108 * v, q = v * 86; return [x - 3.4 * Math.sin(q), -4.2 * (1 - Math.cos(q)) * (.75 + .4 * Math.sin(v * 21))]; }, gap = (v) => [[.17, .22], [.48, .53], [.74, .79]].some(([p, q]) => v > p && v < q);
+  return { on: [.3, W], len: W + 2 * D + 3.1, still: W + 1.5 * D, two: W + D + .1, cam: [[0, 1.2, 196, 178], [a + .4, 1.28, 208, 172]], draw(g, t) {
+    const k = back(span(t, a + .25, a + .8));
+    A(g, span(t, a + .5, a + .9) * .8, () => { g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(136, G0 - 54); g.lineTo(206, G0 - 116); g.lineTo(206, G0 - 22); g.closePath(); g.fill(); }); m.draw(g, t); if (k <= 0) return;
+    g.save(); g.translate(268, G0 - 68); g.rotate(.025); g.scale(k, k); g.fillStyle = 'rgba(70,60,40,.16)'; g.beginPath(); g.roundRect(-64, -52, 134, 112, 7); g.fill(); g.fillStyle = '#FFFDF7'; g.beginPath(); g.roundRect(-67, -56, 134, 112, 7); g.fill();
+    g.strokeStyle = '#D9E3EE'; g.lineWidth = 1.2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-58, -24 + i * 24); g.lineTo(58, -24 + i * 24); g.stroke(); } g.strokeStyle = '#F0A9A0'; g.beginPath(); g.moveTo(-59, -50); g.lineTo(-59, 50); g.stroke();
+    let tip = [-54, -26]; g.strokeStyle = DARK; g.lineWidth = 2.3; g.lineCap = g.lineJoin = 'round';
+    for (let j = 0; j < 2; j++) { const v = span(t, W + j * D, W + j * D + D * .93); if (v <= 0) continue; g.beginPath(); let up = true; for (let i = 0; i <= 260 * v; i++) { const u = i / 260; if (gap(u)) { up = true; continue; } const [x, y] = pt(u); up ? g.moveTo(x - 54, y - 26 + j * 24) : g.lineTo(x - 54, y - 26 + j * 24); up = false; } g.stroke(); const [x, y] = pt(v); tip = [x - 54, y - 26 + j * 24]; }
+    const e = span(t, W + 2 * D + .1, W + 2 * D + .5); A(g, 1 - e, () => { g.translate(tip[0] + e * 14, tip[1] - e * 14); g.rotate(.62); g.fillStyle = '#D8B25A'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-3.4, -4, -2.8, -9); g.lineTo(2.8, -9); g.quadraticCurveTo(3.4, -4, 0, 0); g.fill(); g.strokeStyle = DARK; g.lineWidth = .9; g.beginPath(); g.moveTo(0, -1); g.lineTo(0, -6); g.stroke(); g.fillStyle = DARK; g.fillRect(-3.2, -13, 6.4, 4.4); g.fillStyle = LAV; g.beginPath(); g.roundRect(-3.9, -43, 7.8, 31, 3); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-1.9, -40, 1.8, 26); g.fillStyle = '#D8B25A'; g.fillRect(2.2, -41, 2.6, 13); }); g.restore();
+    sparkle(g, t, W + 2 * D + .5, 268, G0 - 68, 74, 10);
+  } };
+});
+
+/* 32과 listen: 소리가 귀로 들어간다 */
+scene('listen', 'I came|to|listen', '나는 왔다|쪽으로|듣는', () => {
+  const m = new Kid('m', 20).walk(136).into('listen', 4.2), a = m.at.listen0, b = m.at.listen; m.leave().still(1.4); const E = [149, G0 - 83], X = 292;
+  return { on: [.4, a + .1, a + 1], len: b + 5.6, still: b + 2, cam: [[0, 1.16, 200, 176], [a, 1.2, 206, 176], [b, 1.32, 212, 176]], draw(g, t) {
+    const sing = (t > .3) * (1 - span(t, b + 4, b + 4.4)), j = Math.abs(Math.sin(t * 5)) * 4 * sing; shade(g, X, G0, 22); prop(g, 'dog', X, G0 - j, 50, { flip: -1, rot: Math.sin(t * 5) * .06 * sing }); m.draw(g, t);
+    const k = smooth(span(t, a + .2, a + .9)); for (let i = 0; i < 16; i++) { const t0 = .5 + i * .5, v = (t - t0) / 1.9; if (v <= 0 || v >= 1 || t0 > b + 3.2) continue; const u = smooth(v) * .5 + v * .5, hit = smooth(span(t0 + 1, a, a + .6)), x1 = lerp(200, E[0], hit), y1 = lerp(G0 - 128, E[1], hit), x = lerp(X - 24, x1, u), y = lerp(G0 - 36, y1, u) - 26 * Math.sin(Math.PI * u) + Math.sin(v * 9 + i) * 3; note(g, x, y, lerp(1.25, lerp(1.1, .55, hit), u), Math.sin(v * 7 + i) * .2, Math.min(1, v * 7, (1 - v) * (hit > .5 ? 9 : 3)), i % 2 ? RED : LAV); }
+    if (k > 0) for (let i = 0; i < 2; i++) { const p = ((t * 1.1 + i / 2) % 1); A(g, k * Math.sin(p * Math.PI) * .8 * (1 - span(t, b + 4, b + 4.4)), () => { g.strokeStyle = LAV; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(E[0] + 2, E[1], lerp(30, 14, p), -.75, .6); g.stroke(); }); }
   } };
 });
