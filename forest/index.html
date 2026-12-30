@@ -519,6 +519,8 @@ const _sg={};
 function makeSign(n){
   if(_sg[n])return _sg[n];
   const o=mk(20,26),x=o.x;R(x,"#8a5a2a",9,10,3,15);R(x,"#e2b778",2,1,16,11);R(x,"#c99560",2,10,16,2);R(x,"#8a5a2a",2,1,16,1);
+  /* 마지막 과 끝 표지판: 다음 숫자가 없으니 별 */
+  if(n==="★"){bitmap(x,["...#...","...#...","#######",".#####.","..###..",".##.##.","#.....#"],{"#":"#c8941c"},6,3);return _sg[n]=outline(o,"#3d2616").c}
   const ds=[...String(n)];  /* 한 자리는 8, 두 자리는 6부터 */
   ds.forEach((d,k)=>DIGIT[d].forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="#")R(x,"#5a3a22",(ds.length>1?6:8)+k*4+i,3+j,1,1)})));
   return _sg[n]=outline(o,"#3d2616").c;
@@ -622,6 +624,7 @@ const GLY={
   "h":{rows:[".##.##.","#######","#######",".#####.","..###..","...#..."],col:"#e0506a"},
   "…":{rows:["#.#.#"],col:"#9C9288"},
   "z":{rows:["####","..#.",".#..","####"],col:"#7C6BAE"},
+  "♪":{rows:["..###","..#.#","..#..","###..","###.."],col:"#7C6BAE"},
 };
 const _bub={};
 function bubbleImg(g){
@@ -820,7 +823,7 @@ function buildForest(){
   const LAN=makeLantern();
   for(const lx of[19,25]){w.setSolid(lx,25);w.lights.push({x:lx*TS+8,y:25*TS+2,r:34});w.draws.push({y:25*TS+16,x:lx*TS,draw(g){g.drawImage(LAN,lx*TS+2,25*TS-12)}})}
   /* 표지판 */
-  w.setSolid(17,4);w.draws.push({y:4*TS+16,x:17*TS,draw(g){g.drawImage(makeSign(LESSON.no+1),17*TS-2,4*TS-8)}});
+  w.setSolid(17,4);w.draws.push({y:4*TS+16,x:17*TS,draw(g){g.drawImage(makeSign(LESSON.no<LESSONS.length?LESSON.no+1:"★"),17*TS-2,4*TS-8)}});
   /* 삐삐 나무 (2과 · 북쪽 풀밭) */
   const PT=makeTree("pink",31);w.setSolid(25,5);w.draws.push({y:5*TS+16,x:25*TS,draw(g,t){PT.draw(g,25*TS+8,5*TS+16,Math.round(Math.sin(t*1.2)*1))}});
   /* 오두막 그림 */
@@ -5122,7 +5125,7 @@ LESSONS.push({
   ],
 });
 /* ── 19과 가구 셋(짐 가방 · 망치 · 풍선) ── */
-const furn19=(spr,name)=>({name,foot:[1,1],draw:fw=>{const o=mk(fw,16);o.x.drawImage(spr,(fw-spr.width)>>1,16-spr.height);return o}});
+const furn19=(spr,name)=>({name,foot:[spr.width>18?2:1,1],draw:fw=>{const h=Math.max(16,spr.height),o=mk(Math.max(fw,spr.width),h);o.x.drawImage(spr,(o.c.width-spr.width)>>1,h-spr.height);return o}});
 Object.assign(FURN,{
   sack19:furn19(SPR19.sack,"짐 가방"),
   hammer19:{name:"망치",foot:[1,1],draw:fw=>{const o=mk(fw,16),x=o.x;R(x,"#8a5a2a",7,5,2,11);R(x,"#6b6a7a",3,2,10,4);R(x,"#9a99aa",3,2,10,1);return outline(o,"#3d2616")}},
@@ -5545,7 +5548,7 @@ function cal25(x,y){return draw25((g,o)=>{R(g,"#3d2616",x-1,y-1,44,22);R(g,"#fff
   ["MON","TUE","WED"].forEach((d,i)=>{R(g,"#d8d0c0",x+14*i,y+5,1,15);g.fillText(d,x+2+14*i,y+12)});if(o.hi){g.globalAlpha=.4;R(g,"#f6c34a",x+1,y+6,12,13)}},y+30)}
 
 /* ── 무대에서 쓰는 손 ── */
-const act25=(c,id)=>{const a=ent(id);c.who.add(a);return a};
+const act25=(c,id)=>{const a=ent(id);c.who.add(a);if(c.pri)a.pri=c.pri;return a};
 const walk25=(a,x)=>goTo11(a,x,8);
 async function fly25(o,x1,y1,ms=700,h=14){const x0=o.x,y0=o.y,z0=o.z;await tween(ms,t=>{o.x=lerp(x0,x1,t);o.y=lerp(y0,y1,t);o.z=lerp(z0,0,t)+Math.sin(t*Math.PI)*h})}
 const good25=async(c,as,x,y)=>{if(c.win)return cheer19(as,1,x,y);if(c.bad)return huh19(as);for(const a of as)say1(a,"!",800);await sleep(900)};
@@ -6383,6 +6386,129 @@ Object.assign(SPR25,(()=>{
   return S;
 })());
 
+/* 그림이 판 끝에 닿으면 그쪽 테두리가 안 그려진다. 한 칸 넓혀 빠진 테두리만 채운다 */
+function edge33(c){
+  const w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,at=(i,j)=>{const k=(j*w+i)*4;return d[k+3]>40?d[k]+d[k+1]+d[k+2]:-1};
+  let m=999,mc="";for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=at(i,j);if(v>=0&&v<m){m=v;const k=(j*w+i)*4;mc="rgb("+d[k]+","+d[k+1]+","+d[k+2]+")"}}
+  const o=mk(w+2,h+2);o.x.drawImage(c,1,1);const need=(i,j)=>at(i,j)>m+30;
+  for(let i=0;i<w;i++){if(need(i,0))R(o.x,mc,i+1,0,1,1);if(need(i,h-1))R(o.x,mc,i+1,h+1,1,1)}
+  for(let j=0;j<h;j++){if(need(0,j))R(o.x,mc,0,j+1,1,1);if(need(w-1,j))R(o.x,mc,w+1,j+1,1,1)}
+  return o.c;
+}
+const furn33=(spr,name)=>furn19(edge33(spr),name);
+
+/* ── 그림 더하기(12/30): 글이 말하는 물건을 진짜로 그린다. 선물 · 장면 · 섬에 놓인 것이 같이 쓴다 ── */
+Object.assign(SPR25,(()=>{
+  const S={};let o,x;const D="#3d2616",K3="#3d3a4a";
+  const num=(x,s,a,b,col="#3d3a4a")=>[...String(s)].forEach((d,k)=>DIGIT[d].forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="#")R(x,col,a+k*4+i,b+j,1,1)})));
+  /* 장면 */
+  o=mk(26,20);x=o.x;R(x,"#e8c890",2,10,22,10);R(x,"#d8b070",2,17,22,3);for(const a of[1,10,19]){R(x,"#f0d8a8",a,5,6,8);R(x,"#d8b070",a+4,5,2,8);for(const b of[0,2,4])R(x,"#f0d8a8",a+b,3,1,2)}R(x,"#8a5a2a",11,13,4,7);R(x,"#8a5a2a",13,0,1,4);R(x,"#e04848",14,0,4,3);S.sandcastle=outline(o,"#8a6030").c;
+  o=mk(16,40);x=o.x;for(let y=0;y<40;y+=8){R(x,"#c99560",1,y,14,8);R(x,"#e0b07a",1,y,14,1);R(x,"#a8703f",1,y+7,14,1);R(x,"#a8703f",5+(y/8%2)*4,y+1,1,6)}blob(x,8,30,6.6,8.4,["#20150e","#20150e","#20150e"]);S.holeFence=outline(o,D).c;
+  o=mk(26,8);x=o.x;blob(x,13,4,12.5,3.6,["#6db9de","#a8dcf0","#4f9ccb"]);R(x,"#d9f2fb",7,3,4,1);R(x,"#d9f2fb",15,5,3,1);S.puddle=o.c;
+  o=mk(30,16);x=o.x;for(const[a,b,r,q]of[[9,10,8,5],[20,10,9,5.4],[14,6,8,5.6]])blob(x,a,b,r,q,["#a8aec4","#d4d8e6","#7f86a0"]);R(x,"#7f86a0",3,13,24,2);S.raincloud=outline(o,"#4a4f66").c;
+  o=mk(18,7);x=o.x;blob(x,9,3.6,8.6,3.2,["#e0697a","#f49aa6","#b84a5c"]);R(x,"#f8c0c8",7,2,4,1);S.cushion=outline(o,"#7a2a3a").c;
+  o=mk(18,7);x=o.x;blob(x,9,3.6,8.6,3.2,["#6a9ad8","#a0c4f0","#4a74b0"]);R(x,"#d0e4fa",7,2,4,1);S.cushionB=outline(o,"#2a4470").c;
+  o=mk(22,30);x=o.x;x.drawImage(SPR25.clock,2,0);S.clock6=(()=>{const q=mk(20,20),y=q.x;y.drawImage(SPR25.clock,0,0);R(y,K3,9,4,1,5);R(y,"#e04848",9,9,1,5);return q.c})();
+  /* 선물 */
+  o=mk(18,11);x=o.x;blob(x,9,5.5,8.5,4.6,["#f8d8e0","#ffffff","#e0a8b8"]);R(x,"#f0b8c8",4,5,3,1);R(x,"#f0b8c8",11,6,3,1);S.pillow=outline(o,"#8a4a5a").c;
+  o=mk(18,15);x=o.x;for(let j=0;j<11;j++)for(let i=0;i<18;i+=3)R(x,((i/3+Math.floor(j/3))%2)?"#ffffff":"#e87a86",i,j,3,1);for(let i=0;i<18;i+=3)R(x,"#ffffff",i,11,2,1);R(x,"#8a5a2a",2,12,2,3);R(x,"#8a5a2a",14,12,2,3);S.tablecloth=outline(o,"#7a2a3a").c;
+  o=mk(18,15);x=o.x;blob(x,9,10,8.4,4.4,["#d8d0c0","#f4f0e4","#a8a090"]);for(const[a,b]of[[9,6],[2,10],[16,10],[9,13],[4,7],[14,7]])R(x,"#6a6258",a,b,1,1);for(let i=0;i<7;i++)R(x,"#c8941c",9,3+i,1+Math.max(0,i-1)*.6|0||1,1);for(let i=0;i<5;i++)R(x,"#8a8478",10+i,10+(i>>1),1,1);S.sundial=outline(o,"#5a5248").c;
+  o=mk(10,17);x=o.x;R(x,"#c84a3a",3,0,4,17);R(x,"#e07a6a",3,0,1,17);blob(x,5,8.5,4.6,4.6,["#fffdf8","#fffdf8","#e8e0d0"]);R(x,K3,5,6,1,3);R(x,K3,5,8,3,1);R(x,"#f2c94a",0,8,1,1);S.watch=outline(o,D).c;
+  o=mk(8,17);x=o.x;R(x,"#f2d890",0,0,8,17);for(let y=2;y<17;y+=2)R(x,"#8a5a2a",0,y,y%4?2:4,1);R(x,"#e04848",0,8,8,2);S.ruler=outline(o,D).c;
+  o=mk(17,12);x=o.x;blob(x,8.5,6,8,5.4,["#f06a5a","#ff9a8a","#c04a3a"]);for(const[a,b,w,h]of[[1,3,3,6],[13,3,3,6],[7,0,3,3],[7,9,3,3]]){x.globalCompositeOperation="source-atop";R(x,"#ffffff",a,b,w,h);x.globalCompositeOperation="source-over"}x.globalCompositeOperation="destination-out";blob(x,8.5,6,3.8,2.2,["#000","#000","#000"]);x.globalCompositeOperation="source-over";S.tube=outline(o,"#6a2018").c;
+  o=mk(11,12);x=o.x;R(x,"#e04848",1,0,3,3);R(x,"#e04848",7,0,3,3);R(x,"#c03838",4,1,3,2);blob(x,5.5,7,4.8,4.4,["#f6c544","#ffe27a","#c8941c"]);R(x,"#8a5a10",1,7,9,1);R(x,"#3d2616",5,9,1,2);S.bell=outline(o,"#6a4a10").c;
+  o=mk(15,9);x=o.x;blob(x,7.5,8,7,7.4,["#4a9ae0","#8ec8f8","#2a6ab0"]);x.clearRect(0,8,15,1);R(x,"#ffffff",1,5,13,1);R(x,"#ffffff",7,1,1,7);S.swimcap=outline(o,"#1a3a6a").c;
+  o=mk(18,13);x=o.x;const Q=["#f4acc8","#8ec8e8","#f6d060","#a8d86f"];for(let j=0;j<3;j++)for(let i=0;i<4;i++)R(x,Q[(i+j*3)%4],1+i*4,j*4,4,4);R(x,"#ffffff",0,0,1,12);R(x,"#ffffff",17,0,1,12);R(x,"#ffffff",0,12,18,1);S.quilt=outline(o,"#6a5a7a").c;
+  o=mk(11,16);x=o.x;R(x,"#8a5a2a",0,0,11,2);R(x,"#8a5a2a",0,14,11,2);for(let i=0;i<6;i++){R(x,"#d8f0fa",1+Math.min(i,4),2+i,9-2*Math.min(i,4),1);R(x,"#d8f0fa",1+Math.min(i,4),13-i,9-2*Math.min(i,4),1)}R(x,"#e8c890",3,4,5,1);R(x,"#e8c890",4,5,3,2);R(x,"#e8c890",5,7,1,4);R(x,"#e8c890",3,11,5,1);R(x,"#e8c890",2,12,7,2);S.hourglass=outline(o,D).c;
+  o=mk(15,11);x=o.x;["#e04848","#f2c94a","#6aa84f","#4a9ae0","#f4acc8","#e04848","#f2c94a","#6aa84f","#4a9ae0","#f4acc8"].forEach((c,i)=>{const a=i/10*Math.PI*2;R(x,c,Math.round(6+Math.cos(a)*6),Math.round(4+Math.sin(a)*4),3,3)});S.bracelet=outline(o,D).c;
+  o=mk(17,13);x=o.x;for(const[a,b]of[[1,5],[2,3],[4,1],[7,0],[10,0],[13,2],[15,4],[16,6]])R(x,"#e0697a",a,b,b===0?3:2,1);R(x,"#e0697a",0,6,1,3);R(x,"#e0697a",16,6,1,3);x.drawImage(SPR25.glasses,2,8);S.glasscord=outline(o,"#7a2a3a").c;
+  o=mk(15,19);x=o.x;R(x,"#8a5a2a",7,8,1,11);blob(x,4,3.4,3.2,2.6,["#e04848","#ff8a8a","#b02828"]);blob(x,11,4,2.6,3.2,["#f2c94a","#ffe27a","#c8941c"]);blob(x,10.4,11,3.2,2.6,["#4a9ae0","#8ec8f8","#2a6ab0"]);blob(x,3.6,10.4,2.6,3.2,["#6aa84f","#a8d86f","#3f7a30"]);R(x,"#fffdf8",6,6,3,3);S.pinwheel=outline(o,D).c;
+  S.feather=makeItem("feather");
+  o=mk(15,15);x=o.x;blob(x,7.5,7.5,7,7,["#c8941c","#f6d060","#8a6410"]);blob(x,7.5,7.5,5.4,5.4,["#fffdf8","#ffffff","#e8e0d0"]);for(let i=0;i<5;i++){R(x,"#e04848",7,3+i,i<1?1:i<3?1:1,1);R(x,"#e04848",6,5+(i>2?2:i),1,1);R(x,K3,7,8+Math.min(i,4),1,1)}R(x,"#e04848",8,5,1,2);R(x,K3,6,8,1,2);R(x,K3,8,8,1,2);R(x,"#8a8478",3,7,1,1);R(x,"#8a8478",11,7,1,1);S.compass=outline(o,D).c;
+  o=mk(19,16);x=o.x;for(let i=0;i<16;i++){const t=i/16,y=Math.round(9-t*7),h=i<5?3:i<11?4:6;R(x,i<5?"#8a5a2a":i<11?"#c8941c":"#a8703f",1+i,y-(h>>1),1,h);R(x,"#f6d060",1+i,y-(h>>1),1,1)}R(x,"#bfe3f4",17,0,1,5);R(x,"#8a5a2a",8,9,2,4);R(x,"#8a5a2a",5,12,2,4);R(x,"#8a5a2a",11,12,2,4);R(x,"#8a5a2a",7,11,4,1);S.telescope=outline(o,D).c;
+  o=mk(13,16);x=o.x;for(let i=0;i<5;i++)R(x,i%2?"#ffffff":"#e04848",1+i*2+(i>2?1:0),6,i===2?3:2,10);R(x,"#ffffff",1,6,11,1);for(const[a,b]of[[3,4],[6.5,3],[10,4],[5,5.4],[8.4,5.4]])blob(x,a,b,2.4,2.2,["#fff3c8","#ffffff","#f2d070"]);S.popcorn=outline(o,"#7a2a2a").c;
+  o=mk(16,26);x=o.x;R(x,"#8a5a2a",7,0,2,26);R(x,"#8a5a2a",3,24,10,2);R(x,"#8a5a2a",2,2,12,1);R(x,"#c99560",1,1,2,2);R(x,"#c99560",13,1,2,2);x.drawImage(SPR25.coat,2,5);S.coatstand=outline(o,D).c;
+  o=mk(16,14);x=o.x;R(x,"#fffdf8",0,0,16,14);R(x,"#5a8ad0",0,0,16,3);["#f4acc8","#f6d060","#a8d86f","#8ec8e8","#f6d060","#f4acc8","#8ec8e8","#a8d86f","#f4acc8"].forEach((c,i)=>R(x,c,1+(i%3)*5,4+Math.floor(i/3)*3,4,2));S.timetable=outline(o,"#2a3a5a").c;
+  o=mk(12,15);x=o.x;R(x,"#fffdf8",0,0,12,15);R(x,"#e04848",1,1,2,2);R(x,"#e04848",9,12,2,2);num(x,10,2,5);S.numcard=outline(o,"#5a4a3a").c;
+  o=mk(18,18);x=o.x;for(let i=0;i<18;i++)R(x,(i/3|0)%2?"#ffffff":"#e04848",i,0,1,5+(i%3===1?1:0));R(x,"#f4e2bc",2,6,14,8);R(x,"#c99560",2,13,14,1);R(x,"#e8a317",7,8,4,4);R(x,"#e8a317",6,9,6,1);R(x,"#8a5a2a",8,14,2,4);S.shopsign=outline(o,D).c;
+  o=mk(17,18);x=o.x;R(x,"#8a5a2a",7,8,2,10);R(x,"#e2b778",0,1,13,7);for(let i=0;i<4;i++)R(x,"#e2b778",13+i,1+i,1,7-i*2);R(x,"#5a3a22",3,4,8,1);R(x,"#5a3a22",9,3,1,3);R(x,"#5a3a22",10,4,1,1);S.roadsign=outline(o,D).c;
+  o=mk(15,18);x=o.x;R(x,"#8a5a2a",6,11,2,7);blob(x,7,6,6.6,6,["#fffdf8","#ffffff","#e8e0d0"]);R(x,K3,5,3,5,6);R(x,"#8ec8e8",6,4,3,4);for(let i=0;i<9;i++)R(x,"#e04848",3+i,2+i,2,1);S.quietsign=outline(o,"#7a2a2a").c;
+  o=mk(10,20);x=o.x;R(x,"#a8703f",2,2,6,15);R(x,"#c99560",2,2,2,15);R(x,"#e8c890",2,0,6,3);R(x,"#a8703f",3,17,4,2);R(x,"#a8703f",4,19,2,1);R(x,"#f4e2bc",1,6,8,2);S.stake=outline(o,D).c;
+  o=mk(16,13);x=o.x;for(const a of[0,8]){R(x,"#f2c94a",a+1,0,4,10);R(x,"#ffe27a",a+1,0,1,10);R(x,"#f2c94a",a+1,8,7,3);R(x,"#c8941c",a+1,11,7,2);R(x,"#c8941c",a+1,0,4,1)}S.rainboots=outline(o,"#6a4a10").c;
+  o=mk(18,9);x=o.x;for(const[a,b]of[[0,0],[7,2]]){R(x,"#ffffff",a+1,b+1,5,4);R(x,"#4a9ae0",a+1,b+3,9,2);R(x,"#e04848",a+3,b+1,1,3);R(x,"#ffffff",a,b+5,11,1)}S.runners=outline(o,"#2a3a5a").c;
+  o=mk(18,15);x=o.x;for(const a of[4,9,14])blob(x,a,5,3.2,3.2,["#8a5a2a","#a8703f","#5f3b26"]);for(const a of[3,8,13]){R(x,"#2a180e",a,4,1,1);R(x,"#2a180e",a+2,4,1,1)}for(let j=0;j<7;j++)for(let i=0;i<16;i+=2)R(x,(i/2+j)%2?"#d8a860":"#b07a40",1+i+(j>4?1:0),7+j,2,1);R(x,"#e8c890",0,7,18,1);S.coconuts=outline(o,D).c;
+  o=mk(14,10);x=o.x;blob(x,7,6.5,6.4,3,["#f4acc8","#ffd8e6","#d17aa2"]);R(x,"#ffffff",5,6,4,1);blob(x,3,2,1.6,1.6,["#d8f0fa","#ffffff","#a8d8f0"]);blob(x,10,1.6,1.4,1.4,["#d8f0fa","#ffffff","#a8d8f0"]);S.soap=outline(o,"#8a4a6a").c;
+  o=mk(18,13);x=o.x;R(x,"#b07a40",0,5,18,8);R(x,"#c99560",0,5,18,2);R(x,"#e8c890",2,3,14,3);R(x,"#e04848",12,0,1,5);R(x,"#e04848",11,0,3,1);R(x,"#4a9ae0",3,1,5,3);R(x,"#2a6ab0",3,3,5,1);S.sandbox=outline(o,D).c;
+  o=mk(20,15);x=o.x;R(x,"#c99560",0,3,20,12);R(x,"#e0b07a",0,3,20,2);R(x,"#8a8478",14,0,1,3);R(x,"#8a8478",15,-1,1,2);for(const a of[5,15]){blob(x,a,9.5,3.8,3.8,["#3d3a4a","#3d3a4a","#3d3a4a"]);blob(x,a,9.5,2.6,2.6,["#bfe3f4","#ffffff","#8ab8d0"]);R(x,"#3d3a4a",a-1,9,2,2)}R(x,"#e04848",9,6,2,2);R(x,"#f2c94a",9,9,2,2);R(x,"#6aa84f",9,12,2,2);S.speaker=outline(o,"#3d2616").c;
+  const flagOf=(c1,c2,mark)=>{const q=mk(14,24),y=q.x;R(y,"#8a5a2a",1,0,2,24);R(y,c1,3,1,11,8);R(y,c2,3,1,11,1);mark&&mark(y);return outline(q,"#4a2a1a").c};
+  S.flagHide=flagOf("#f2c94a","#ffe27a",y=>{R(y,"#5a3a10",5,4,2,2);R(y,"#5a3a10",10,4,2,2)});
+  S.flagNo=flagOf("#ffffff","#ffffff",y=>{for(let i=0;i<6;i++){R(y,"#e04848",6+i,2+i,1,1);R(y,"#e04848",11-i,2+i,1,1)}});
+  S.flagGo=flagOf("#4aa85a","#7ac88a",y=>{R(y,"#ffffff",5,5,5,1);for(let i=0;i<3;i++)R(y,"#ffffff",9+i,3+i,1,5-i*2)});
+  o=mk(24,18);x=o.x;blob(x,12,10,11.4,8,["#a9a39a","#d6d1c8","#7e786f"]);blob(x,12,11,4.6,4.2,["#1a1612","#1a1612","#1a1612"]);S.rockhole=outline(o,"#4f4a43").c;
+  return S;
+})());
+{const o=mk(SPR25.therm.width,SPR25.therm.height);o.x.drawImage(SPR25.therm,0,0);const m=o.c.width>>1;R(o.x,"#e04848",m-1,Math.round(o.c.height*.35),2,Math.round(o.c.height*.5));SPR25.therm=o.c}
+for(const k of["ice","therm","phone","ticket","ladder","corner","screen","paper","books","tag","bed","gate","stairs","holeFence","coat","fence"])SPR25[k]=edge33(SPR25[k]);
+
+/* ── 섬에 차려 놓는 것(12/30): 시작 글이 「오늘 섬에 ○○이 생겼어요」라고 하면 그 ○○이 정말 있다 ──
+   표지판 뒤 빈터(가운데 IX, 바닥 IY)에 과마다 하나씩. 부탁 장면이 도는 동안엔 비켜 둔다 */
+const IX=201,IY=98;let STAGE33=0;
+Object.assign(SPR25,(()=>{const S={};let o,x;
+  o=mk(26,20);x=o.x;for(let i=0;i<14;i++)R(x,(i>>1)%2?"#ffffff":"#4a9ae0",2+(i>>1),1+i,9,1);for(let i=0;i<12;i++)R(x,(i>>1)%2?"#4a9ae0":"#ffffff",9+i,13,1,3);R(x,"#8a5a2a",1,0,2,16);R(x,"#8a5a2a",8,16,14,2);R(x,"#8a5a2a",9,17,2,3);R(x,"#8a5a2a",20,17,2,3);S.deckchair=outline(o,"#3d2616").c;
+  o=mk(62,36);x=o.x;R(x,"#e8cf9a",0,0,62,36);R(x,"#f7e8c4",2,2,58,32);for(const[a,b]of[[0,0],[59,0],[0,33],[59,33]])x.clearRect(a,b,3,3);
+    R(x,"#8ec8e8",5,6,14,6);R(x,"#5aa8d8",5,11,14,1);R(x,"#8a5a2a",24,5,2,8);R(x,"#8a5a2a",34,5,2,8);R(x,"#e04848",25,8,10,1);
+    for(let i=0;i<9;i+=2){R(x,"#8a8478",42+i,5,1,1);R(x,"#8a8478",42+i,12,1,1)}for(let i=0;i<8;i+=2){R(x,"#8a8478",42,5+i,1,1);R(x,"#8a8478",50,5+i,1,1)}
+    R(x,"#e86a4a",5,20,6,2);R(x,"#e86a4a",9,18,2,6);R(x,"#5a8ad0",13,20,6,2);R(x,"#5a8ad0",13,18,2,6);
+    blob(x,28,21,3.4,4.6,["#bfe3f4","#ffffff","#8ab8d0"]);blob(x,41,20,5,2.8,["#8a8aa0","#aaaabc","#66667a"]);R(x,"#5aa8d8",39,24,1,2);R(x,"#5aa8d8",42,24,1,2);
+    blob(x,54,21,4,4,["#c8941c","#f6d060","#8a6410"]);R(x,"#e04848",53,18,2,3);for(let i=0;i<50;i+=4)R(x,"#c99560",6+i,30,2,1);S.bigmap=outline(o,"#6a4a20").c;
+  return S})());
+const put33=(g,k,x,y,sc=1)=>{const im=sprK25(k);if(im)g.drawImage(im,Math.round(x-im.width*sc/2),Math.round(y-im.height*sc),im.width*sc,im.height*sc)};
+const oval33=(g,c,x,y,rx,ry)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-(j*j)/(ry*ry+.01)));R(g,c,x-w,y+j,w*2,1)}};
+const crabs33=[];function crab33(g,i,x,y,sc=.7){const a=crabs33[i]||(crabs33[i]=new Actor({id:"crab33",kind:"animal",sp:"crab",tx:0,ty:0,nohop:1}));a.px=0;a.py=0;a.dir="d";g.save();g.translate(Math.round(x),Math.round(y));g.scale(sc,sc);drawActor(g,a);g.restore()}
+const rope33=(g,x0,x1,y)=>{R(g,"#6b4429",x0-1,y-4,3,26);R(g,"#6b4429",x1-1,y-4,3,26);for(let x=x0+2;x<x1;x+=2)R(g,"#f4e2bc",x,y+Math.round(Math.sin((x-x0)/(x1-x0)*Math.PI)*2),2,1)};
+const frame33=(g,x,y,w,h)=>{R(g,"#3d2616",x-1,y-1,w+2,h+2);R(g,"#fffdf8",x,y,w,h)};
+/* 땅에 까는 것(FLOOR) · 세우는 것(STAND: [바닥 y, 그리기, 앞에 그리기]) */
+const FLOOR33={
+  34:g=>oval33(g,"#f3dfa8",IX,IY-3,26,7),35:g=>oval33(g,"#f3dfa8",IX,IY-1,22,6),45:g=>oval33(g,"#f3dfa8",IX,IY-2,26,8),50:g=>oval33(g,"#f3dfa8",IX,IY-1,34,7),
+  36:g=>{for(let j=-15;j<=15;j++){const f=(rx,ry)=>Math.abs(j)>ry?0:Math.round(rx*Math.sqrt(1-(j*j)/(ry*ry+.01))),a=f(34,15),b=f(25,9);if(b){R(g,"#f3dfa8",IX-a,IY-17+j,a-b,1);R(g,"#f3dfa8",IX+b,IY-17+j,a-b,1)}else R(g,"#f3dfa8",IX-a,IY-17+j,a*2,1)}
+    const t=T*.6;for(let i=0;i<6;i++){const a=i/6*Math.PI*2+t;R(g,"#c99560",Math.round(IX+Math.cos(a)*30),Math.round(IY-17+Math.sin(a)*12),2,1)}},
+  46:g=>{for(let y=24;y<214;y++){const x=Math.round(176+Math.sin(y/20)*4);R(g,"#4f9ccb",x-8,y,17,1);R(g,"#7fc8e8",x-7,y,15,1)}for(let i=0;i<26;i++){const y=24+((i*37+T*22)%188),x=Math.round(176+Math.sin(y/20)*4)-6+(i*5)%11;R(g,"#d9f2fb",x,Math.round(y),1,4)}},
+  56:g=>put33(g,"bigmap",IX,IY-2)};
+const tent33=(k,sc=1,dx=0)=>[IY,g=>put33(g,k,IX+dx,IY,sc)];
+const STAND33={
+  34:[tent33("deckchair",1.2)],35:[tent33("flag",1.4)],
+  37:[[IY-8,g=>put33(g,"house",IX,IY-8,1.5)],[IY,g=>{put33(g,"fence",IX-12,IY,.9);put33(g,"fence",IX+12,IY,.9)}]],
+  38:[tent33("rockhole",1.5)],39:[[IY-4,g=>put33(g,"hill",IX-4,IY-4,1.6)],[IY,g=>put33(g,"stairs",IX+8,IY,1.2)]],
+  40:[[IY-2,g=>{rope33(g,IX-34,IX+34,IY-26);const C=["#f4acc8","#f6d060","#5a8ad0","#7C6BAE","#6aa84f","#e86a4a","#8ec8e8"];for(let i=0;i<7;i++){const x=IX-32+i*9,y=IY-22+Math.round(Math.sin((i+.5)/7*Math.PI)*2);frame33(g,x,y,8,10);const c=C[i];
+    if(i===0){R(g,c,x+1,y+3,3,4);R(g,c,x+4,y+3,3,4)}else if(i===1){R(g,c,x+1,y+3,2,4);R(g,c,x+5,y+3,2,4)}else if(i===2){R(g,c,x+1,y+4,6,1);R(g,"#e04848",x+1,y+3,2,3)}else if(i===3){R(g,c,x+3,y+4,2,2);R(g,c,x+1,y+2,1,1);R(g,c,x+6,y+2,1,1);R(g,c,x+1,y+7,1,1);R(g,c,x+6,y+7,1,1)}
+    else if(i===4){R(g,"#8a5a2a",x+1,y+5,6,1);R(g,c,x+3,y+1,2,2);R(g,c,x+3,y+7,2,2)}else if(i===5){R(g,"#8a8478",x+4,y+2,3,6);R(g,"#fffdf8",x+5,y+3,1,4);R(g,c,x+1,y+4,4,1)}else{R(g,c,x+2,y+2,1,6);R(g,c,x+1,y+3,3,1);R(g,c,x+5,y+2,1,6);R(g,c,x+4,y+6,3,1)}}}]],
+  41:[tent33("cave",1.6)],
+  42:[[IY,g=>{for(let i=0;i<5;i++)crab33(g,i,IX-30+i*15,IY-(i%2?10:0)-Math.abs(Math.round(Math.sin(T*3+i*1.7)*2)))}]],
+  43:[[IY,g=>{[7,8,9,10].forEach((n,i)=>{const x=IX-27+i*18,y=IY-Math.abs(Math.round(Math.sin(T*2.4+i)*1));crab33(g,i,x,y);frame33(g,x-6,y-25,12,12);const w=String(n).length*4-1;num33(g,n,x-(w>>1),y-21,1,"#3d3a4a")})}]],
+  44:[[97,g=>{for(let x=126;x<180;x+=4)R(g,"#e04848",x,83,3,2);R(g,"#3d2616",178,78,1,12);R(g,"#e04848",179,79,8,6)}]],
+  45:[tent33("fire",1.6)],
+  47:[[95,g=>crab33(g,0,165,95-Math.max(0,Math.round(Math.sin(T*1.6)*3)),.8)],tent33("flagHide",1.1,10)],
+  48:[[IY-2,g=>{rope33(g,IX-34,IX+34,IY-30);for(let i=0;i<3;i++){const x=IX-30+i*21,y=IY-26+(i===1?2:1);frame33(g,x,y,18,16);
+    if(i===0){oval33(g,"#8a8478",x+9,y+9,7,6);oval33(g,"#2a1a10",x+9,y+10,4,4);R(g,"#8a8478",x+2,y+13,14,2);R(g,"#e86a4a",x+1,y+11,14,1);R(g,"#e86a4a",x+14,y+10,1,3)}
+    else if(i===1){R(g,"#5a8ad0",x+1,y+5,4,8);R(g,"#5a8ad0",x+13,y+5,4,8);R(g,"#e86a4a",x+7,y+7,4,5)}
+    else for(let k=0;k<4;k++)R(g,k===2?"#e86a4a":"#c99560",x+2+k*4,y+6,3,6)}}]],
+  49:[[IY,g=>{put33(g,"screen",IX,IY,1.7);put33(g,"popcorn",IX+34,IY,.9)}]],
+  50:[[IY,g=>{const a=IX-26,b=IX+26;for(let x=a;x<b;x+=2)R(g,(x>>1)%2?"#e8c890":"#c99560",x,IY-12+Math.round(Math.sin((x-a)/(b-a)*Math.PI)*3),2,2);put33(g,"stake",a,IY,1.2);put33(g,"stake",b,IY,1.2)}]],
+  52:[["view",g=>{for(let i=0;i<22;i++){const w=view.w+110,x=Math.round(cam.x+view.w+20-((i*61+T*(90+i%4*22))%w)),y=Math.round(cam.y)+((i*43)%Math.max(60,view.h-10)),l=22+i%3*12;R(g,"rgba(255,255,255,.8)",x,y,l,i%2+1);if(i%2){R(g,"rgba(255,255,255,.8)",x-3,y-2,3,2);R(g,"rgba(255,255,255,.8)",x-5,y-5,2,3);R(g,"rgba(255,255,255,.8)",x-3,y-6,4,1)}if(i%3===0){R(g,"#e8c890",x+6,y+4+Math.round(Math.sin(T*5+i)*3),2,2)}if(i%5===0)R(g,"#7ab85a",x-8,y+8+Math.round(Math.cos(T*6+i)*4),3,2)}}]],
+  53:[tent33("mirror",1.4,-14),[IY,g=>{put33(g,"box",IX+16,IY,1.3);put33(g,"tag",IX+16,IY-5,.9)}]],
+  54:[[IY+30,g=>{const y=IY-34;for(let i=0;i<34;i++){const x=IX-46+(i*29)%92,h=(i*23+T*110)%44;R(g,"#5aa8d8",x,Math.round(y+h),1,4)}for(const[dx,dy]of[[-32,-4],[32,-3],[0,2],[-14,-9],[16,-9]])put33(g,"raincloud",IX+dx+Math.round(Math.sin(T*.7+dx)*2),y+dy+4,1.2)}],[IY-8,g=>put33(g,"puddle",IX-4,IY,1.3)]],
+  55:[[IY-4,g=>put33(g,"hill",IX,IY-2,1.9)],[IY-3,g=>{const h=SPR25.hill.height*1.9;put33(g,"rock",IX,IY-h+4,.9);put33(g,"compass",IX,IY-h-3,.9)}]],
+};
+function isleSet33(w){
+  const on=n=>LESSON.no===+n&&!STAGE33;
+  for(const n in FLOOR33)w.decals.push({draw:g=>{if(on(n))FLOOR33[n](g)}});
+  for(const n in STAND33)for(const[y,fn]of STAND33[n])w.draws.push({pri:y==="view"?2:0,get y(){return y==="view"?cam.y+view.h/2:y},get x(){return y==="view"?cam.x+view.w/2:IX},draw:g=>{if(on(n))fn(g)}});
+  /* 밤 과(45 모닥불 · 49 영화)에는 그 불빛이 둘레를 비춘다 */
+  for(const[n,r,up]of[[45,46,10],[49,54,24]])w.lights.push({get x(){return on(n)?IX:-999},y:IY-up,r,lamp:1});
+  /* 밤에 부탁 장면이 돌 때는 무대를 넓게 비춘다 */
+  w.lights.push({get x(){return LESSON.night&&STAGE33?CX25+6:-999},y:CY25-14,r:120,lamp:1});
+}
+
 /* ── 판 그리기 ── */
 const GY33=CY25+2,X0_33=CX25-28,X1_33=CX25+42;
 /* 가로 띠(강 · 시간 띠): x0~x1, y0~y1 */
@@ -6391,12 +6517,14 @@ const band33=(x0,x1,y0,y1,col,lab)=>draw25((g,o)=>{R(g,"#3d2616",x0-1,y0-1,x1-x0
 /* 세로 강: 위에서 아래로 흐르는 띠 */
 const river33=(cx,w)=>draw25((g,o)=>{const t=performance.now()/200;R(g,"#2a5a8a",cx-w/2-1,CY25-34,w+2,46);R(g,"#5aa8d8",cx-w/2,CY25-34,w,46);for(let i=0;i<4;i++)R(g,"#bfe3f4",cx-w/2+2+(i*5)%(w-4),CY25-30+((i*11+t*6)%40),3,1)},CY25-36);
 /* 가로 선(눈금선 · 수면) */
-const line33=(x0,x1,y,col,lab)=>draw25((g,o)=>{for(let x=x0;x<x1;x+=4)R(g,col,x,y,3,1);if(lab){g.font="bold 7px sans-serif";g.fillStyle=col;g.fillText(lab,x1+2,y+3)}},y+30);
+const line33=(x0,x1,y,col,lab)=>draw25((g,o)=>{for(let x=x0;x<x1;x+=4)R(g,col,x,y,3,1);},y+30);
 /* 숫자 칸(줄 세우기 · 시계 칸) */
-function card33(text,x,y,o0){const o=Object.assign({x,y,z:0,a:1,hi:0,bad:0},o0);o.w={get y(){return o.y},get x(){return o.x},draw:g=>{if(o.a<=0)return;g.save();g.globalAlpha=o.a;g.font="bold 8px sans-serif";const w=Math.max(12,Math.ceil(g.measureText(text).width)+6),X=Math.round(o.x-w/2),Y=Math.round(o.y-o.z-12);
-  R(g,"#3d2616",X-1,Y-1,w+2,13);R(g,o.bad?"#f8c8c8":o.hi?"#fff2b0":"#fffdf8",X,Y,w,11);g.fillStyle="#3d3a4a";g.fillText(text,X+3,Y+9);g.restore()}};W.dyn.push(o.w);return o}
+function card33(text,x,y,o0){const o=Object.assign({x,y,z:0,a:1,hi:0,bad:0},o0);o.w={get y(){return o.y},get x(){return o.x},draw:g=>{if(o.a<=0)return;g.save();g.globalAlpha=o.a;g.font="bold 10px Pretendard,sans-serif";const w=Math.max(12,Math.ceil(g.measureText(text).width)+6),X=Math.round(o.x-w/2),Y=Math.round(o.y-o.z-13);
+  R(g,"#3d2616",X-1,Y-1,w+2,15);R(g,o.bad?"#f8c8c8":o.hi?"#fff2b0":"#fffdf8",X,Y,w,13);g.fillStyle="#1f1d2b";g.fillText(text,X+3,Y+10);g.restore()}};W.dyn.push(o.w);return o}
 /* 말뚝 */
-const post33=(x,lab,col="#8a5a2a")=>draw25(g=>{R(g,"#3d2616",x-2,CY25-24,5,26);R(g,col,x-1,CY25-23,3,24);g.font="bold 7px sans-serif";g.fillStyle="#3d3a4a";g.fillText(lab,x-8,CY25-27)},CY25+3);
+const post33=(x,lab,col="#8a5a2a")=>draw25(g=>{R(g,"#3d2616",x-2,CY25-24,5,26);R(g,col,x-1,CY25-23,3,24);if(lab)tag33(g,lab,x,CY25-26)},CY25+3);
+/* 작은 이름 딱지 */
+const tag33=(g,t,x,y)=>{g.font="bold 10px Pretendard,sans-serif";const w=Math.ceil(g.measureText(t).width)+4,X=Math.round(x-w/2);R(g,"#3d2616",X-1,y-13,w+2,14);R(g,"#fffdf8",X,y-12,w,12);g.fillStyle="#1f1d2b";g.fillText(t,X+2,y-2)};
 /* 점선 동그라미(둘레): 점들이 빙빙 돈다 */
 function circ33(cx,cy,rx,ry,col="#7C6BAE"){return draw25((g,o)=>{if(o.p<=0)return;const t=performance.now()/600,n=16;for(let i=0;i<n*o.p;i++){const a=i/n*Math.PI*2+t;R(g,col,Math.round(cx+Math.cos(a)*rx)-1,Math.round(cy+Math.sin(a)*ry)-1,2,2)}},cy+ry+2)}
 /* 곧은 화살표(점선이면 가는 중) */
@@ -6411,7 +6539,23 @@ const link33=(fa,fb,y)=>draw25(g=>{const a=fa(),b=fb(),t=performance.now()/100;f
 async function at33(c,ids,xs,dir="r"){const as=ids.map(id=>act25(c,id));await Promise.all(as.map((a,i)=>walk25(a,xs[i])));for(const a of as)a.dir=dir;return as}
 const keep33=(c,a)=>{const py=a.py;c.T({drop:()=>{a.py=py}})};
 const T33=(c,k,x,y=GY33,o)=>c.T(obj25(k,x,y,o));
-const L33=(c,t,x,y,bad)=>c.T(label19(t,x,y,bad));
+/* 이름표는 늘 맨 앞(pri 3)에 그린다. 나무 · 친구 · 말풍선에 글자가 가리지 않게 */
+function label33(text,x,y,bad){const o={x,y,z:0,a:1};
+  o.w={pri:3,get y(){return o.y+1},get x(){return o.x},draw:g=>{if(o.a<=0)return;g.save();g.globalAlpha=o.a;g.font="bold 10px Pretendard,sans-serif";const w=Math.ceil(g.measureText(text).width)+6,X=Math.round(o.x-w/2),Y=Math.round(o.y-o.z-13);
+    R(g,"#3d2616",X-1,Y-1,w+2,15);R(g,bad?"#f8c8c8":"#fffdf8",X,Y,w,13);g.fillStyle=bad?"#a02828":"#1f1d2b";g.fillText(text,X+3,Y+10);g.restore()}};W.dyn.push(o.w);return o}
+const L33=(c,t,x,y,bad)=>c.T(label33(t,x,y,bad));
+/* 앉기: 방석을 깔고, 못난이 · 삼돌이는 앉은 그림(도트 띠 셋째 칸)으로 바꾼다 */
+function sit33(c,a,k){c.T(obj25(k||"cushion",a.px-(a.dir==="r"?3:a.dir==="l"?-3:0),a.py+(a.kind==="dot"&&a.dir!=="d"?1:3),{back:1}));if(a.kind==="dot")a.sit=1;else a.z=2;SFX.put()}
+/* 숫자를 점으로 또렷하게 */
+const num33=(g,s,x,y,k,col)=>[...String(s)].forEach((d,n)=>DIGIT[d].forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="#")R(g,col,x+(n*4+i)*k,y+j*k,k,k)})));
+/* 무대에 서 있던 구경꾼은 옆으로 비켜 구경하고, 끝나면 제자리로 온다 */
+const SIDE33=[[4,8],[4,7],[11,6],[10,6]];
+function clear33(spec){
+  const cast=new Set([spec.a,spec.b,spec.ids,spec.pair,spec.to,spec.find].flat().filter(Boolean)),off=[];
+  for(const a of[mot,sam,kkomul,jipge]){a.bub=null;if(!cast.has(a.id)&&a.vis&&a.px>56&&a.px<190&&a.py>84&&a.py<180)off.push(a)}
+  off.forEach((a,i)=>{a.back33={x:a.tx,y:a.ty};const[x,y]=SIDE33[i];goTo11(a,x*TS+8,y).then(()=>{a.dir=x<7?"r":"l"})});
+  return()=>{for(const a of off)if(a===mot||a===sam){const p=pathTo(W,a.tx,a.ty,a.back33.x,a.back33.y,a,false);if(p&&p.length)a.go(p);else a.px=a.tx*TS+8}};
+}
 const won33=(c,as,x=CX25,y=CY25-8)=>good25(c,as,x,y);
 async function slide33(as,dx,ms=900){const x0=as.map(a=>a.px);await tween(ms,t=>{as.forEach((a,i)=>{a.px=x0[i]+dx*t})})}
 async function shiver33(o,n=4){for(let i=0;i<n;i++){o.x+=i%2?-2:2;await sleep(90)}}
@@ -6424,7 +6568,7 @@ const PIC33={
     if(s.mode==="share"){const o=T33(c,s.it||"coconut",a.px+6,GY33,{z:10});const k=c.T(link33(()=>as[0].px,()=>as[1].px,()=>GY33-20));SFX.spark();await sleep(400);
       for(let i=0;i<3;i++){SFX.munch();o.sc=1-.25*(i+1);await sleep(300)}o.a=0;for(const b of as)b.eye="^";await won33(c,as,a.px+6,CY25-10);return}
     if(s.mode==="tool"){const p=T33(c,s.ref||"paper",X1_33-10,GY33),o=T33(c,s.it,a.px+8,GY33,{z:8});const k=c.T(link33(()=>a.px,()=>o.x,()=>GY33-8));SFX.spark();await sleep(300);
-      await walk25(a,X1_33-24);a.dir="r";o.x=a.px+8;for(let i=0;i<4;i++){o.x=a.px+8+(i%2?3:-1);tone(900+i*60,.04,{type:"square",vol:.03});burst(X1_33-10,CY25-6,2,{type:"dot",col:"#3d3a4a",sp:8,g:0,l0:.2,l1:.3});await sleep(180)}
+      let held=1;c.T(draw25(()=>{if(held)o.x=Math.round(a.px)+12},CY25-20));await walk25(a,X1_33-24);a.dir="r";await sleep(60);held=0;o.x=a.px+8;for(let i=0;i<4;i++){o.x=a.px+8+(i%2?3:-1);tone(900+i*60,.04,{type:"square",vol:.03});burst(X1_33-10,CY25-6,2,{type:"dot",col:"#3d3a4a",sp:8,g:0,l0:.2,l1:.3});await sleep(180)}
       await won33(c,[a],X1_33-10,CY25-12);return}
     const o=s.it?T33(c,s.it,a.px+9,GY33,{z:4}):null;const k=c.T(link33(()=>as[0].px,()=>o?o.x:as[as.length-1].px,()=>GY33-14));SFX.spark();await sleep(400);
     if(s.ref)T33(c,s.ref,X1_33+4);
@@ -6460,9 +6604,9 @@ const PIC33={
   /* by: 바로 곁에 선다(앉는다) */
   async by(c,s){
     const rx=X1_33-10;let r=null;if(s.b)r=(await at33(c,[s.b],[rx],"l"))[0];else T33(c,s.ref,rx);if(s.lab)L33(c,s.lab,rx,CY25-32);
-    const [a]=await at33(c,[s.a],[X0_33]);await sleep(200);await walk25(a,rx-14);a.dir="r";if(s.sit){a.z=4;SFX.put()}
+    const [a]=await at33(c,[s.a],[X0_33]);await sleep(200);await walk25(a,rx-14);a.dir="r";if(s.sit){a.dir="d";sit33(c,a);if(r){r.dir="d";sit33(c,r,"cushionB")}}
     const k=c.T(circ33(rx-7,CY25-2,14,5,"#f6c34a"));await tween(400,t=>{k.p=t});L33(c,"곁",rx-7,CY25-34);await sleep(400);
-    if(s.days){for(let i=0;i<3;i++){c.T(card33(["월","화","수"][i],CX25-30+i*16,CY25-44));tone(700+i*80,.06,{type:"triangle",vol:.04});await sleep(220)}}
+    if(s.days){for(let i=0;i<3;i++){c.T(card33(["월","화","수"][i],CX25-30+i*19,CY25-44));tone(700+i*80,.06,{type:"triangle",vol:.04});await sleep(220)}}
     if(c.bad)await huh25([a]);else await won33(c,r?[a,r]:[a],rx-7,CY25-10);
   },
   /* by 혼자: 곁에 아무도 없이 나 혼자 — 곁에는 나 자신만 */
@@ -6486,11 +6630,14 @@ const PIC33={
   /* from: 화살표의 꼬리. 출발한 곳에 깃발, 몸이나 물건이 거기서 떠나온다 */
   async from(c,s){
     const sx=X0_33;T33(c,s.ref||"flag",sx-6);if(s.lab)L33(c,s.lab,sx-6,CY25-30);
-    let a=null,o=null;if(s.a){a=(await at33(c,[s.a],[sx+6]))[0]}else o=T33(c,s.it,sx+4,GY33,{z:6});await sleep(300);
-    const ar=c.T(arrow25(sx,X1_33,CY25+5,"#5a8ad0"));SFX.blip(450);L33(c,"꼬리",sx,CY25+18);
-    if(a)await Promise.all([tween(1000,t=>{ar.p=t}),walk25(a,X1_33-6)]);else await Promise.all([tween(900,t=>{ar.p=t}),fly25(o,X1_33-6,GY33,900,10)]);
+    let a=null,o=null,b=null;if(s.a){a=(await at33(c,[s.a],[sx+6]))[0]}else o=T33(c,s.it,sx+4,GY33,{z:6});
+    /* to = 받는 친구. 선물은 그 친구 앞에서 멈춘다 */
+    if(s.to)b=(await at33(c,[s.to],[X1_33+4],"l"))[0];await sleep(300);const ex=b?X1_33-14:X1_33-6;
+    const ar=c.T(arrow25(sx,b?ex:X1_33,CY25+5,"#5a8ad0"));SFX.blip(450);L33(c,"꼬리",sx,CY25+18);
+    if(a)await Promise.all([tween(1000,t=>{ar.p=t}),walk25(a,X1_33-6)]);else await Promise.all([tween(900,t=>{ar.p=t}),fly25(o,ex,GY33,900,10)]);
+    if(b){b.eye="^";SFX.heart(1);await jump(b,4,260)}
     if(s.end){c.T(post33(X1_33+4,s.end))}
-    if(a)a.dir="r";await sleep(300);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],X1_33-6,CY25-10);
+    if(a)a.dir="r";await sleep(300);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:b?[b]:[],ex,CY25-10);
   },
   /* 거꾸로 to: 화살표가 출발한 곳을 가리켜 되돌아간다 */
   async back(c,s){
@@ -6501,6 +6648,13 @@ const PIC33={
   },
   /* about: 한 점의 둘레를 빙 돈다(이야기 · 생각 · 대략) */
   async about(c,s){
+    /* think = 머리 위 생각 풍선 속에서, 생각이 물건 둘레를 돈다 */
+    if(s.think){const [a]=await at33(c,[s.a],[CX25+4],"d"),hx=a.px+2,hy=CY25-52;
+      const bb=c.T(draw25((g,o)=>{if(o.p<=0)return;const E=(x,y,rx,ry,cl)=>{for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-(j*j)/(ry*ry+.01)));R(g,cl,Math.round(x-w),y+j,w*2,1)}};
+        for(const[d,cl]of[[1,"#5a5768"],[0,"#fffdf8"]]){E(hx+4,CY25-33,2+d,1+d,cl);if(o.p>.3)E(hx+6,CY25-37,3+d,2+d,cl);if(o.p>.6)E(hx,hy,23+d,14+d,cl)}},CY25+2));
+      for(let i=1;i<=3;i++){bb.p=i/3;SFX.pop();await sleep(220)}
+      T33(c,s.ref,hx,CY25+3,{z:51,sc:1.2});const k=c.T(circ33(hx,hy,16,9));k.w.pri=2;await tween(600,t=>{k.p=t});
+      for(let i=0;i<4;i++){tone(600+i*70,.06,{type:"triangle",vol:.04});await sleep(260)}await sleep(300);if(c.bad)await huh25([a]);else await won33(c,[a],hx,hy+20);return}
     const tx=s.b?X1_33-10:CX25+20;let b=null;if(s.b)b=(await at33(c,[s.b],[tx],"l"))[0];else T33(c,s.ref,tx);if(s.lab)L33(c,s.lab,tx,CY25-34);
     const as=s.a?await at33(c,[s.a],[X0_33]):[];const k=c.T(circ33(tx,CY25-10,16,10));await tween(700,t=>{k.p=t});
     for(let i=0;i<4;i++){burst(tx+Math.cos(i*1.6)*16,CY25-10+Math.sin(i*1.6)*10,2,{type:s.glyph||"note",col:"#7C6BAE",sp:10,g:-6,l0:.4,l1:.7});tone(600+i*70,.06,{type:"triangle",vol:.04});await sleep(250)}
@@ -6538,9 +6692,21 @@ const PIC33={
   },
   /* 수 줄: over · under · above · below 숫자(10 넘게/아래, 0 위/아래) */
   async num(c,s){
-    const y=CY25-10;c.T(band33(X0_33,X1_33,y-1,y+1,"#3d3a4a"));c.T(card33(s.mark,CX25,y+16,{hi:1}));const m=c.T(draw25(g=>{R(g,"#e04848",CX25-1,y-30,2,60)},y+40));
-    const up=/over|above/.test(s.p2),o=T33(c,s.it||"pin",CX25+18,y+(up?-6:24),{z:0});L33(c,up?(s.p2==="over"?"선을 넘음":"선보다 위"):(s.p2==="under"?"선 밑":"선보다 아래"),CX25+18,up?y-26:y+40);
-    SFX.blip(up?800:400);await tween(500,u=>{o.y=y+(up?-6-10*u:24+6*u)});await sleep(400);if(c.bad)await huh25([]);else await won33(c,[],CX25+18,y-4);
+    const up=/over|above/.test(s.p2),x=CX25+6,y0=CY25-22;
+    if(s.it==="therm"){/* 온도계: 0에 선을 긋고, 빨간 줄이 그 선 위 · 아래로 움직인다 */
+      const m={v:up?-14:14},top=y0-28,bot=y0+26;
+      c.T(draw25(g=>{R(g,"#5a4a3a",x-5,top-1,10,bot-top+2);R(g,"#fffdf8",x-4,top,8,bot-top);const y=Math.round(y0-m.v);R(g,"#e04848",x-2,y,4,bot-y+2);blob(g,x,bot+5,8,7.5,["#5a4a3a","#5a4a3a","#5a4a3a"]);blob(g,x,bot+5,6.8,6.4,["#ff6a6a","#ff9a9a","#c03030"]);
+        for(let i=-2;i<=2;i++)if(i)R(g,"#8a8478",x+6,y0-i*11,4,1);num33(g,20,x+13,y0-25,1,"#8a8478");num33(g,10,x+13,y0-13,1,"#8a8478");R(g,"#8a8478",x+12,y0+11,2,1);num33(g,10,x+16,y0+9,1,"#8a8478")},CY25));
+      c.T(draw25(g=>{R(g,"#3d2616",x-34,y0-1,64,3);R(g,"#f2c94a",x-34,y0,64,1);R(g,"#3d2616",x-45,y0-8,12,15);R(g,"#fff2b0",x-44,y0-7,10,13);num33(g,s.mark,x-42,y0-5,2,"#3d2616")},CY25+1));
+      await sleep(500);SFX.blip(up?800:400);await tween(1100,u=>{m.v=lerp(up?-14:14,up?17:-17,u)});
+      const ar=c.T(dash33(x+34,y0,x+34,up?y0-16:y0+16,up?"#e86a4a":"#5a8ad0"));await tween(300,u=>{ar.p=u});L33(c,up?"0보다 위":"0보다 아래",x+44,up?y0-18:y0+34);
+      await sleep(700);if(c.bad)await huh25([]);else await won33(c,[],x,y0+6);return}
+    /* 숫자 자: 큰 수가 위. 기준 숫자에 빨간 선을 긋고 카드가 선 위 · 아래에 선다 */
+    const n=+s.mark,H=13;c.T(draw25(g=>{R(g,"#5a4a3a",x-31,y0-2*H-8,24,4*H+18);R(g,"#f8e8c0",x-30,y0-2*H-7,22,4*H+16);for(let i=-2;i<=2;i++){const v=n-i,w=String(v).length*8-2;num33(g,v,x-19-(w>>1),y0+i*H-4,2,i?"#8a8478":"#e04848")}},CY25-1));
+    c.T(draw25(g=>{R(g,"#e04848",x-7,y0,54,2);for(let i=0;i<3;i++)R(g,"#e04848",x-10+i,y0-2+i,1,6-2*i)},CY25));
+    const v=up?n+1:n-1,o={y:y0},kd=c.T(draw25(g=>{const Y=Math.round(o.y);R(g,"#3d2616",x+4,Y-9,22,19);R(g,"#fff2b0",x+5,Y-8,20,17);const w=String(v).length*8-2;num33(g,v,x+15-(w>>1),Y-5,2,"#3d3a4a")},CY25+1));kd.a=0;
+    await sleep(400);kd.a=1;SFX.blip(up?800:400);await tween(600,u=>{o.y=lerp(y0,up?y0-16:y0+16,u)});L33(c,up?"선을 넘음":"선 밑",x+48,up?y0-10:y0+24);
+    await sleep(700);if(c.bad)await huh25([]);else await won33(c,[],x+15,y0+8);
   },
   /* into: 경계 밖에서 안으로 들어간다. turn이면 들어가서 다른 것이 된다 */
   async into(c,s){
@@ -6578,6 +6744,10 @@ const PIC33={
   },
   /* through: 한쪽으로 들어가서 반대쪽으로 나온다. into면 안에서 멈춘다 */
   async through(c,s){
+    if(s.hole){/* 옆에서 본 울타리. 가운데 뚫린 구멍으로 공이 지나간다 */
+      const hx=CX25+8;T33(c,"holeFence",hx,GY33+4);L33(c,s.lab,hx,CY25-40);const o=T33(c,s.it,X0_33-4,GY33+6,{z:10,sc:1.2});await sleep(400);SFX.roll();
+      if(s.mode==="into"){await tween(900,u=>{o.x=lerp(X0_33-4,hx,u);o.rot=u*8});SFX.put();L33(c,"구멍 안에서 멈춤",hx,CY25+22);await sleep(900);if(c.bad)await huh25([]);else{say1(mot,"?",800);await sleep(800)}return}
+      const ar=c.T(arrow25(X0_33-6,X1_33+4,CY25+10));await Promise.all([tween(1700,u=>{o.x=lerp(X0_33-4,X1_33,u);o.rot=u*16}),tween(1700,u=>{ar.p=u})]);L33(c,"반대쪽으로 나옴",X1_33-4,CY25-12);await sleep(300);await won33(c,[],X1_33,CY25-4);return}
     const cx=CX25+8,r=T33(c,s.ref,cx);const w=sprK25(s.ref).width;if(s.lab)L33(c,s.lab,cx,CY25-sprK25(s.ref).height-10);
     let a=null,o=null;if(s.a)a=(await at33(c,[s.a],[X0_33]))[0];else o=T33(c,s.it,X0_33,s.drop?GY33-40:GY33,{z:s.drop?40:4});await sleep(200);
     const stop=s.mode==="into",top=s.mode==="on";
@@ -6594,7 +6764,7 @@ const PIC33={
   async between(c,s){
     const gp=s.gap||16,L=CX25+10-gp,Rr=CX25+10+gp,mid=(L+Rr)/2;let as=[];
     if(s.pair)as=await at33(c,s.pair,[L,Rr],"d");else{T33(c,s.ref,L);T33(c,s.ref,Rr)}if(s.lab)L33(c,s.lab,mid,CY25-34);
-    let m=null,o=null;if(s.a){m=(await at33(c,[s.a],[X0_33]))[0];await walk25(m,mid);m.dir="d";if(s.sit){m.z=4;SFX.put()}}else{o=T33(c,s.it,mid,GY33,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
+    let m=null,o=null;if(s.a){m=(await at33(c,[s.a],[X0_33]))[0];await walk25(m,mid);m.dir="d";if(s.sit)sit33(c,m)}else{o=T33(c,s.it,mid,GY33,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
     const k1=c.T(dash33(L+8,CY25-20,mid-6,CY25-20,"#7C6BAE",1)),k2=c.T(dash33(Rr-8,CY25-20,mid+6,CY25-20,"#7C6BAE",1));await tween(400,u=>{k1.p=u;k2.p=u});L33(c,"둘 사이",mid,CY25-44);
     await sleep(400);if(c.bad)await huh25(as);else await won33(c,as.concat(m||[]),mid,CY25-10);
   },
@@ -6602,32 +6772,44 @@ const PIC33={
   async among(c,s){
     const xs=[-18,-6,6,18,30];let crowd=[];
     if(s.crowd){crowd=crowd11(5);for(const k of crowd)c.T({w:k.w,drop:()=>dropTemp(k)});await Promise.all(crowd.map((k,i)=>crabTo(k,CX25+xs[i],CY25+((i%2)?6:-2),700)))}
-    else for(let i=0;i<5;i++)T33(c,s.ref,CX25+xs[i],GY33+((i%2)?4:-2));if(s.lab)L33(c,s.lab,CX25+6,CY25-34);
-    let m=null,o=null;if(s.a){m=(await at33(c,[s.a],[X0_33-10]))[0];await walk25(m,CX25);m.dir="d"}else{o=T33(c,s.it,CX25,GY33+2,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
+    else for(let i=0;i<5;i++)T33(c,s.ref,CX25+xs[i],GY33+((i%2)?4:-2));if(s.lab)L33(c,s.lab,CX25+6,s.find?CY25+24:CY25-34);
+    let m=null,o=null;
+    if(s.find){o=T33(c,s.it,CX25+8,GY33+3,{z:9});m=(await at33(c,[s.find],[X0_33-14]))[0];const gz=c.T(gaze25(m.px+6,CY25-14,CX25+6,CY25-6));await tween(500,u=>{gz.p=u});await walk25(m,CX25-28);m.dir="r";for(let i=0;i<3;i++){o.x+=i%2?-2:2;SFX.put(i);await sleep(180)}gz.a=0;
+      SFX.find();o.w.pri=2;await tween(500,u=>{o.z=9+22*u;o.x=lerp(CX25+8,CX25-10,u);o.sc=1+.5*u});burst(o.x,CY25-30,8,{type:"star",sp:26,g:0,l0:.3,l1:.6});m.eye="^"}
+    else if(s.a){m=(await at33(c,[s.a],[X0_33-10]))[0];await walk25(m,CX25);m.dir="d"}else{o=T33(c,s.it,CX25,GY33+2,{z:30});await tween(500,u=>{o.z=30*(1-u)})}
     const k=c.T(circ33(CX25+6,CY25,30,10,"#7C6BAE"));await tween(500,u=>{k.p=u});L33(c,"여럿 속",CX25+6,CY25-44);await sleep(400);
     if(c.bad)await huh25(m?[m]:[]);else await won33(c,m?[m]:[],CX25,CY25-12);
   },
   /* before · after: 줄 세우기. 기준 칸 앞(왼쪽)이면 먼저, 뒤(오른쪽)면 나중 */
   async line(c,s){
     const y=CY25-4,base=c.T(card33(s.mark,CX25+6,y));const ar=c.T(arrow25(X0_33,X1_33+8,CY25+8,"#d8d0c0"));ar.p=1;L33(c,"먼저",X0_33,CY25+22);L33(c,"나중",X1_33+6,CY25+22);
-    const pos={before:CX25-18,after:CX25+30}[s.p2],o=c.T(card33(s.text,CX25+6,y,{z:30,hi:1,bad:c.bad}));await sleep(300);
+    const cw=t=>{g.font="bold 10px Pretendard,sans-serif";return Math.max(12,g.measureText(t).width+6)},gap=Math.max(24,(cw(s.mark)+cw(s.text))/2+5),pos=CX25+6+(s.p2==="before"?-gap:gap),o=c.T(card33(s.text,CX25+6,y,{z:30,hi:1,bad:c.bad}));await sleep(300);
     await tween(600,u=>{o.x=lerp(CX25+6,pos,u);o.z=30*(1-u)*(1-u)});SFX.put();if(s.swap){SFX.oops();await shiver33(o,6)}
     await sleep(400);if(c.bad)await huh25([]);else await won33(c,[],pos,y-10);
   },
   /* above · below: 눈금선을 긋고 위 · 아래 */
   async level(c,s){
-    const y=s.y||CY25-14,col=s.col||"#e04848";c.T(line33(X0_33-10,X1_33,y,col,s.lab));let a=null;
-    if(s.ref)T33(c,s.ref,CX25-6,y+2);if(s.a){a=(await at33(c,[s.a],[CX25],"d"))[0]}
-    const up=s.p2==="above",o=s.it?T33(c,s.it,CX25+20,up?y-2:y+16):null;if(o){o.a=0;await tween(400,u=>{o.a=u})}
-    const ar=c.T(dash33(CX25+34,y,CX25+34,up?y-16:y+16,up?"#e86a4a":"#5a8ad0"));await tween(400,u=>{ar.p=u});L33(c,up?"선보다 위":"선보다 아래",CX25+34,up?y-20:y+32);
+    const y=s.y||CY25-14,col=s.col||"#e04848";
+    /* sea = 선 아래가 다 물이다. 배는 물 위에 뜨고 물고기는 물속에 있다 */
+    if(s.sea)c.T(draw25(g=>{const x0=X0_33-14,w=X1_33-X0_33+12,t=performance.now()/260;R(g,"#2a5a8a",x0-1,y+1,w+2,38);R(g,"#7fc8e8",x0,y,w,38);R(g,"#6db9de",x0,y+13,w,25);R(g,"#5aa8d8",x0,y+26,w,12);R(g,"#e6f7ff",x0,y,w,1);
+      for(let i=0;i<8;i++)R(g,"#c8ecf8",x0+Math.floor((i*13+t*3)%(w-4)),y+4+(i*7)%28,4,1)},y-2));
+    c.T(line33(X0_33-14,s.sea?X1_33-2:X1_33,y,s.sea?"#e6f7ff":col,s.sea?"":s.lab));if(s.lab)L33(c,s.lab,X1_33+14,y+5);let a=null;
+    if(s.ref)T33(c,s.ref,CX25-6,y+(s.sea?5:2));if(s.a){a=(await at33(c,[s.a],[CX25],"d"))[0]}
+    const up=s.p2==="above";
+    if(s.sea){const F=[[2,14],[-24,24],[14,30]].map(([dx,dy],i)=>{const o=T33(c,s.it,CX25+dx,y+dy+4,{flip:i%2,sc:1.3});o.a=0;o.x0=o.x;return o});SFX.splash();
+      if(up){for(const o of F){o.a=1;const x0=o.x;SFX.plop();await tween(420,u=>{o.x=x0+16*u;o.z=52*Math.sin(u*Math.PI*.6)})}}
+      else await tween(1500,u=>{F.forEach((o,i)=>{o.a=Math.min(1,u*4);o.x=o.x0+(i%2?-10:10)*u})});
+      L33(c,up?"선보다 위":"선보다 아래",CX25+2,up?y-34:y+54);await sleep(700);if(c.bad)await huh25([]);else await won33(c,[],CX25-6,y+8);return}
+    const o=s.it&&s.it!=="pin"?T33(c,s.it,CX25+20,up?y-2:y+16):null;if(o){o.a=0;await tween(400,u=>{o.a=u})}
+    const ar=c.T(dash33(CX25+26,y,CX25+26,up?y-16:y+16,up?"#e86a4a":"#5a8ad0"));await tween(400,u=>{ar.p=u});L33(c,up?"선보다 위":"선보다 아래",CX25+26,up?y-20:y+32);
     await sleep(500);if(c.bad)await huh25(a?[a]:[]);else await won33(c,a?[a]:[],CX25+20,y-4);
   },
   /* around: 가운데를 빙 둘러 앉는다(sit) · 한 바퀴 돈다(walk) · 모퉁이를 돌면(corner) */
   async around(c,s){
     const cx=CX25+8;T33(c,s.ref,cx,GY33);if(s.lab)L33(c,s.lab,cx,CY25-30);
-    if(s.mode==="sit"){const ids=s.ids,ang=[Math.PI,0,-Math.PI/2,Math.PI/2],as=ids.map(id=>act25(c,id));for(const a of as)keep33(c,a);
-      await Promise.all(as.map((a,i)=>walk25(a,cx+Math.round(Math.cos(ang[i])*22))));as.forEach((a,i)=>{a.py+=Math.round(Math.sin(ang[i])*8);a.dir=Math.cos(ang[i])>.5?"l":Math.cos(ang[i])<-.5?"r":"d";a.z=3});SFX.put();
-      const k=c.T(circ33(cx,CY25-2,24,10,"#f6c34a"));await tween(500,u=>{k.p=u});await sleep(400);if(c.bad)await huh25(as);else await won33(c,as,cx,CY25-10);return}
+    if(s.mode==="sit"){const ids=s.ids,at=ids.length>3?[[-32,2],[32,2],[-15,-15],[15,-15]]:[[-28,2],[28,2],[0,-13]],as=ids.map(id=>act25(c,id));for(const a of as)keep33(c,a);
+      await Promise.all(as.map((a,i)=>walk25(a,cx+at[i][0])));as.forEach((a,i)=>{a.px=cx+at[i][0];a.py+=at[i][1];a.dir=at[i][0]<-20?"r":at[i][0]>20?"l":"d";sit33(c,a,i%2?"cushionB":"cushion")});
+      const k=c.T(circ33(cx,CY25-4,42,17,"#f6c34a"));await tween(500,u=>{k.p=u});await sleep(400);if(c.bad)await huh25(as);else await won33(c,as,cx,CY25-10);return}
     if(s.mode==="corner"){const w=T33(c,"corner",cx,GY33);const [a]=await at33(c,[s.a],[X0_33]);keep33(c,a);await walk25(a,cx-14);a.dir="r";
       const p0=a.py;await tween(700,u=>{a.px=cx-14+u*26;a.py=p0-Math.sin(u*Math.PI)*12});a.py=p0;const o=T33(c,s.it,cx+22,GY33);o.a=0;await tween(300,u=>{o.a=u});SFX.find();L33(c,"돌면 있음",cx+22,CY25-30);
       await won33(c,[a],cx+22,CY25-10);return}
@@ -6650,15 +6832,18 @@ const PIC33={
     await Promise.all(as.map((a,i)=>walk25(a,X0_33+i*8)));as.forEach(a=>a.dir="r");
     if(s.p2==="through"){for(const a of as){a.z=-4;a.vis=false}SFX.splash&&SFX.splash();burst(cx,CY25-4,8,{type:"dot",col:"#5aa8d8",sp:20});await sleep(700);for(const a of as)a.vis=true;await huh25(as);return}
     const ar=c.T(arrow25(X0_33+6,X1_33,CY25+6,"#e86a4a"));await tween(400,u=>{ar.p=u});const x0=as.map(a=>a.px);
-    await tween(1300,u=>{as.forEach((a,i)=>{a.px=x0[i]+(X1_33-6-x0[0])*u;a.z=(a.px>cx-11&&a.px<cx+11)?-3:0})});SFX.splash&&SFX.splash();as.forEach(a=>{a.z=0});L33(c,"이쪽 끝에서 저쪽 끝",cx,CY25+20);
+    await tween(1300,u=>{as.forEach((a,i)=>{a.px=x0[i]+(X1_33-6-x0[0])*u;const inW=a.px>cx-11&&a.px<cx+11;a.swim=inW?1:0;a.moving=true})});as.forEach(a=>{a.swim=0;a.moving=false});SFX.splash&&SFX.splash();as.forEach(a=>{a.z=0});L33(c,"이쪽 끝에서 저쪽 끝",cx,CY25+20);
     await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33-6,CY25-10);
   },
   /* behind: 뒤쪽(가려짐) · beside: 나란히 옆 */
   async behind(c,s){
-    const rx=CX25+10;let r=null;if(s.b)r=(await at33(c,[s.b],[rx],"d"))[0];else T33(c,s.ref,rx,GY33);if(s.lab)L33(c,s.lab,rx,CY25-36);
-    const ids=[s.a],as=s.a?await at33(c,ids,[X0_33]):[];const a=as[0];if(a)keep33(c,a);
+    const rx=CX25+10;let r=null;if(s.b)r=(await at33(c,[s.b],[rx],"d"))[0];else T33(c,s.ref,rx,GY33,{sc:s.ref==="tree"?1.5:1});if(s.lab)L33(c,s.lab,rx,CY25-36);
+    const ids=[s.a],as=s.a?await at33(c,ids,[X0_33-6]):[];const a=as[0];if(a)keep33(c,a);
+    /* 친구 뒤: 친구는 오른쪽을 보고 있고, 등 뒤(왼쪽)로 살금살금 온다 */
+    if(r&&s.p2!=="beside"){r.dir="r";let o=null;const bx=rx-22;if(s.it){o=T33(c,s.it,X0_33-16,GY33,{sc:1.4});await tween(1400,u=>{o.x=lerp(X0_33-16,bx,u);o.z=Math.abs(Math.sin(u*Math.PI*4))*2})}else{await walk25(a,bx);a.dir="r";if(s.sit)sit33(c,a)}
+      const k=c.T(dash33(rx-6,CY25+8,bx,CY25+8,"#f6c34a",1));await tween(300,u=>{k.p=u});L33(c,"뒤쪽",bx,CY25+22);if(o)say1(ent(SPK.id),"!",900);await sleep(900);if(c.bad)await huh25([r]);else await won33(c,o?[]:[a],bx,CY25-8);return}
     if(s.p2==="beside"&&!a){const o=T33(c,s.it,rx-16,GY33);o.a=0;await tween(400,u=>{o.a=u});L33(c,"나란히 옆",rx-8,CY25+22);await sleep(500);if(c.bad)await huh25([]);else{say1(r||mot,"!",800);await sleep(900)}return}
-    if(s.p2==="beside"){await walk25(a,rx-14);a.dir=r?"d":"d";if(s.sit){a.z=3;SFX.put()}const k=c.T(dash33(rx-14,CY25+8,rx,CY25+8,"#f6c34a",1));await tween(300,u=>{k.p=u});L33(c,"나란히 옆",rx-7,CY25+22);
+    if(s.p2==="beside"){await walk25(a,rx-14);a.dir=r?"d":"d";if(r&&s.sit){a.px=rx-20;r.dir="d";sit33(c,r)}if(s.sit)sit33(c,a,"cushionB");const k=c.T(dash33(rx-14,CY25+8,rx,CY25+8,"#f6c34a",1));await tween(300,u=>{k.p=u});L33(c,"나란히 옆",rx-7,CY25+22);
       await sleep(400);if(c.bad)await huh25(as);else await won33(c,r?[a,r]:as,rx-7,CY25-10);return}
     if(s.it){/* 물건이 친구 뒤에 와 있다 */const o=T33(c,s.it,rx,GY33-8);o.a=0;await tween(500,u=>{o.a=u});L33(c,"뒤쪽",rx,CY25-40);if(r)say1(r,"!",800);await sleep(700);if(c.bad)await huh25([r||mot]);else await won33(c,r?[r]:[],rx,CY25-12);return}
     await walk25(a,rx);a.dir="u";const p0=a.py;await tween(500,u=>{a.py=p0-8*u});a.a=.5;L33(c,"뒤쪽(가려짐)",rx,CY25-40);await sleep(600);
@@ -6670,13 +6855,15 @@ const PIC33={
   },
   /* during: 일이 벌어지는 띠 안에서 무슨 일이 생긴다. for: 길이 자 */
   async during(c,s){
-    const y=CY25-30,x0=CX25-20,x1=CX25+40;c.T(band33(x0,x1,y,y+10,"#bfe3f4",s.lab));
-    const as=s.a?await at33(c,[s.a],[CX25+10],"d"):[];if(s.ref)T33(c,s.ref,CX25+10,y-2);
-    const m=c.T(draw25(g=>{R(g,"#e04848",m.x-1,y-4,2,18)},y+30));m.x=x0;await tween(900,u=>{m.x=lerp(x0,x1,u)});
-    m.x=lerp(x0,x1,.55);L33(c,"이 띠 안에서",CX25+10,y-14);
-    if(s.ev==="sleep"){for(const a of as){a.eye="-";for(let i=0;i<2;i++){zzz(a);await sleep(450)}}}
-    else if(s.ev==="ring"){const p=T33(c,"phone",CX25-6,GY33);for(let i=0;i<4;i++){p.x=CX25-6+(i%2?2:-2);tone(1300,.06,{type:"square",vol:.05});await sleep(140)}}
-    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25+10,CY25-14);
+    /* 시간의 띠가 바닥에 길게 깔린다. 띠 안에 선 친구에게 그 일이 생긴다 */
+    const y0=CY25-10,y1=CY25+8,x0=CX25-34,x1=CX25+52,b=c.T(draw25(g=>{R(g,"#3d2616",x0-1,y0-1,x1-x0+2,y1-y0+2);R(g,"#bfe3f4",x0,y0,x1-x0,y1-y0);R(g,"#ffffff",x0,y0,x1-x0,1);for(let x=x0+6;x<x1;x+=12)R(g,"#9ccbe4",x,y1-3,6,1)},CY25-60));
+    if(s.ref)T33(c,s.ref,X1_33-8,CY25-13);L33(c,s.lab,x0+12,y0-1);
+    const as=s.a?await at33(c,[s.a],[CX25+2],"r"):[];const p=s.ev==="ring"?T33(c,"phone",CX25+8,GY33,{z:3}):null;
+    const m={x:x0},mk1=c.T(draw25(g=>{R(g,"#e04848",Math.round(m.x),y0-3,2,y1-y0+6);R(g,"#e04848",Math.round(m.x)-1,y0-5,4,3)},CY25-50));
+    await tween(1100,u=>{m.x=lerp(x0,CX25+(p?8:2),u)});L33(c,"이 띠 안에서",CX25+8,y1+18);
+    if(s.ev==="sleep"){for(const a of as)a.eye="-";for(let i=0;i<3;i++){for(const a of as)zzz(a);m.x+=6;await sleep(450)}}
+    else if(p){for(let i=0;i<8;i++){p.rot=i%2?.18:-.18;if(i%2)burst(p.x,CY25-18,2,{type:"note",col:"#e04848",sp:22,g:-6,l0:.3,l1:.5});tone(1300,.06,{type:"square",vol:.05});m.x+=2;await sleep(130)}p.rot=0}
+    await sleep(300);if(c.bad)await huh25(as);else{if(c.win){SFX.win();burst(CX25+8,CY25-30,12,{type:"star",sp:40,up:20,g:30,l0:.6,l1:1});await sleep(1300)}else await won33(c,as,CX25+10,CY25-14)}
   },
   async for_(c,s){
     const y=CY25-30,x0=CX25-20,x1=CX25+30;c.T(draw25(g=>{R(g,"#3d2616",x0,y,x1-x0,2);R(g,"#3d2616",x0,y-4,2,10);R(g,"#3d2616",x1-2,y-4,2,10);for(let x=x0+10;x<x1;x+=10)R(g,"#3d2616",x,y-2,1,4)},y+30));
@@ -6707,15 +6894,17 @@ const PIC33={
   async flat(c,s){const wx=X1_33-4;c.T(wall25(wx));const o=T33(c,s.it,CX25-10,GY33,{z:8});await fly25(o,wx-3,GY33-6,600,10);SFX.put();L33(c,"찰싹 붙음",wx-6,CY25-40);await sleep(700);if(c.bad)await huh25([]);else{say1(mot,"?",800);await sleep(900)}},
   /* like: 거울에 닮은 모습이 비친다. as: 그 역할 명찰을 단다 */
   async like(c,s){
-    const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-14+i*12),"r");const m=T33(c,"mirror",X1_33-6,GY33);const r=T33(c,s.it,X1_33-6,GY33-6);r.a=0;await tween(400,u=>{r.a=u*.9});
-    L33(c,"거울: 닮았다",X1_33-6,CY25-34);if(s.dance)for(let i=0;i<4;i++){for(const a of as){a.dir=i%2?"l":"r";a.z=i%2?3:0}r.rot=i%2?.15:-.15;tone(500+i*100,.06,{type:"square",vol:.04});await sleep(200)}
-    if(s.sing)for(let i=0;i<4;i++){tone([784,988,1175,1319][i],.15,{type:"triangle",vol:.05});burst(as[0].px,CY25-24,2,{type:"note",col:"#7C6BAE",sp:16,g:-8});await sleep(200)}
-    for(const a of as){a.z=0;a.dir="r"}await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,CX25,CY25-12);
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-14+i*14),"r");const mx=X1_33-6,m=T33(c,"mirror",mx,GY33,{sc:1.3});
+    /* 비친 모습은 거울보다 앞에 그려야 보인다(y가 조금 더 크게) */
+    const r=T33(c,s.it,mx,GY33+1,{z:9,sc:s.it==="corner"?.6:1.3});r.a=0;SFX.spark();await tween(500,u=>{r.a=u*.92});
+    L33(c,"거울: 닮았다",mx,CY25-34);if(s.dance)for(let i=0;i<6;i++){for(const a of as){a.dir=i%2?"l":"r";a.z=i%2?3:0}r.rot=i%2?.15:-.15;tone(500+i*100,.06,{type:"square",vol:.04});await sleep(200)}
+    if(s.sing)for(let i=0;i<5;i++){tone([784,988,1175,1319,1175][i],.15,{type:"triangle",vol:.05});burst(as[0].px,CY25-24,2,{type:"note",col:"#7C6BAE",sp:16,g:-8});r.z=9+(i%2?2:0);burst(mx,CY25-28,1,{type:"note",col:"#7C6BAE",sp:12,g:-8});await sleep(220)}
+    for(const a of as){a.z=0;a.dir="r"}r.rot=0;r.z=9;await sleep(400);if(c.bad)await huh25(as);else await won33(c,as,CX25,CY25-12);
   },
   async as(c,s){
     const as=await at33(c,s.ids,s.ids.map((_,i)=>CX25-22+i*12),"r");const o=s.it?T33(c,s.it,CX25+20,GY33):null;
     const tagX=o?CX25+20:as[0].px,t=T33(c,"tag",tagX,o?GY33-sprK25(s.it).height-2:CY25-24,{z:20});await tween(400,u=>{t.z=20*(1-u)});L33(c,"명찰: "+s.lab,tagX,CY25-40);
-    if(s.sit&&o){const a=as[0];await walk25(a,CX25+20);a.z=sprK25(s.it).height-2;SFX.put();await sleep(400)}
+    if(s.sit&&o){const a=as[0];await walk25(a,CX25+20);a.dir="d";if(a.kind==="dot")a.sit=1;a.z=sprK25(s.it).height-2;SFX.put();await sleep(400)}
     if(s.sing)for(let i=0;i<3;i++){tone(1000,.1,{type:"square",vol:.04});await sleep(200)}
     await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,tagX,CY25-14);
   },
@@ -6727,12 +6916,16 @@ const PIC33={
     await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,as[0].px,CY25-12);
   },
   async despite(c,s){
-    const as=await at33(c,s.ids,s.ids.map((_,i)=>X0_33+i*12));const rx=CX25+6;
-    if(s.rain){c.T(draw25(g=>{const t=performance.now()/60;for(let i=0;i<14;i++){const x=X0_33-10+((i*13)%90),y=CY25-50+((i*17+t*4)%50);R(g,"#5aa8d8",x,y,1,4)}},CY25+20))}
-    const st=T33(c,s.it||"rock",rx,GY33);L33(c,"걸림돌",rx,CY25-30);await sleep(300);
-    const x0=as.map(a=>a.px);await tween(1500,u=>{as.forEach((a,i)=>{a.px=x0[i]+70*u;a.z=Math.abs(a.px-rx)<8?6:0})});as.forEach(a=>{a.z=0});L33(c,"지나쳐 그대로",X1_33,CY25-30);
-    if(s.play){burst(X1_33,CY25-10,6,{type:"star",sp:20,g:0})}
-    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33,CY25-12);
+    const as=await at33(c,s.ids,s.ids.map((_,i)=>X0_33-4+i*14));const rx=CX25+2;
+    if(s.rain){/* 비구름이 길을 막고 쏟아진다. 발밑엔 물웅덩이 */T33(c,"puddle",rx,GY33+4,{back:1});for(const dx of[-16,14])T33(c,"raincloud",rx+dx,GY33,{z:50,back:dx<0?1:0});
+      c.T(draw25(g=>{const t=performance.now()/45;for(let i=0;i<26;i++){const x=rx-30+((i*17)%62),y=CY25-46+((i*19+t*4)%46);R(g,"#5aa8d8",x,y,1,5)}},CY25+20))}
+    else T33(c,s.it||"rock",rx,GY33);
+    L33(c,s.rain?"걸림돌: 비":"걸림돌",rx,CY25-60);await sleep(400);
+    const x0=as.map(a=>a.px),end=as.map((_,i)=>s.play?X1_33-26+i*36:X1_33-6+i*14);await tween(1700,u=>{as.forEach((a,i)=>{const n=lerp(x0[i],end[i],u);a.moving=true;a.dir="r";a.px=n;a.z=Math.abs(n-rx)<9?6:0;if(a.z&&s.rain&&Math.random()<.2)burst(n,CY25,2,{type:"splash",sp:18,up:16,g:120,l0:.2,l1:.4})})});as.forEach(a=>{a.z=0;a.moving=false});
+    L33(c,"지나쳐 그대로",X1_33-4,CY25+(s.play?30:20));
+    if(s.play&&as.length>1){/* 비를 맞으면서도 공을 주고받으며 논다 */const [a,b]=as,o=T33(c,"ball",a.px+8,GY33,{z:6,sc:1.4});a.dir="r";b.dir="l";a.eye=b.eye="^";
+      for(let i=0;i<4;i++){const f=i%2?b:a,t=i%2?a:b,xa=f.px+(i%2?-9:9),xb=t.px+(i%2?9:-9);SFX.pop();jump(f,4,240);await tween(420,u=>{o.x=lerp(xa,xb,u);o.z=6+Math.sin(u*Math.PI)*20;o.rot=u*6});SFX.put()}}
+    await sleep(300);if(c.bad)await huh25(as);else await won33(c,as,X1_33-8,CY25-12);
   },
   /* toward: 그쪽을 가리키며 가는 중(닿지 않음). to: 닿음. beyond: 선 너머 저편 */
   async toward(c,s){
@@ -6753,9 +6946,9 @@ const PREP33=/\b(out of|because of|because|with|without|by|from|about|over|under
 function scene33(spec,win,en,ko,bad){
   return withScene(FOCUS19,async()=>{
     castHtml(en.replace(PREP33,'<span class="have17'+(bad?" bad":"")+'">$1</span>'),ko||"");
-    const tmp=[],who=new Set(),c={win,bad,who,T:o=>{tmp.push(o);return o}};
+    STAGE33=1;const back=clear33(spec),tmp=[],who=new Set(),c={win,bad,who,pri:1,T:o=>{tmp.push(o);if(o.w&&!o.w.pri)o.w.pri=1;return o}};
     try{await pic33(c,spec)}
-    finally{for(const o of tmp){o.a=0;if(o.drop)o.drop();else if(o.w)dropTemp(o)}for(const a of who){a.vis=true;a.z=0;a.rot=0;a.lean=0;a.a=1;if(!a.temp)a.eye="o"}}
+    finally{for(const o of tmp){o.a=0;if(o.drop)o.drop();else if(o.w)dropTemp(o)}for(const a of who){a.vis=true;a.z=0;a.rot=0;a.lean=0;a.a=1;a.pri=0;a.sit=0;a.swim=0;if(!a.temp)a.eye="o"}back();STAGE33=0}
   });
 }
 /* rows 한 줄: R33(한국말, 그림, 틀림) → [한국말, 그림, 틀림] */
@@ -6836,7 +7029,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 셋이 같이 가고 싶어요."},
   ],
 });
-Object.assign(FURN,{cup33:furn19(COCO9,"코코넛 컵"),pencil33:furn19(SPR25.pencil,"노란 연필"),necklace33:furn19(SPR19.shell,"조개 목걸이")});
+Object.assign(FURN,{cup33:furn33(COCO9,"코코넛 컵"),pencil33:furn33(SPR25.pencil,"노란 연필"),necklace33:furn33(SPR19.shell,"조개 목걸이")});
 
 /* ── 34과: BY = 바로 곁에 ──
    그림은 곁. 곁에 앉고(장소), 6시 말뚝 곁까지만 오고(때), 곁에 아무도 없이 나 혼자(by myself). with는 딱 붙어서 함께, at은 딱 그 한 점. */
@@ -6892,13 +7085,13 @@ lesson33({
       chat:["I did it by myself. 집게!","곁에 나밖에 없으면 by myself!","It was decided by the school."],
       reward:["castle34"],why:"곁에 나 자신만 있어요: I did it by myself.",
       rows:{
-        "I did it by myself.":R33("나 혼자 해냈어.",{p:"byself",a:"jipge",it:"box",lab:"곁에 나 자신만"}),
+        "I did it by myself.":R33("나 혼자 해냈어.",{p:"byself",a:"jipge",it:"sandcastle",lab:"곁에 나 자신만"}),
         "I did it with myself.":R33("나 자신과 함께? → 반짝이 줄이 이어질 데가 없다",{p:"with",a:"jipge"},1)},
       miss:{"I did it with myself.":"반짝이 줄이 붙을 친구가 없어! 혼자면 곁에 나 자신만, by myself! 집게!"},
       missDefault:"말한 대로 됐어요. 그런데 나는 혼자 해냈어요."},
   ],
 });
-Object.assign(FURN,{stool34:furn19(SPR25.stool,"바닷가 의자"),clock34:furn19(SPR25.clock,"6시 시계"),castle34:furn19(SPR19.box,"모래성")});
+Object.assign(FURN,{stool34:furn33(SPR25.stool,"바닷가 의자"),clock34:furn33(SPR25.clock6,"6시 시계"),castle34:furn33(SPR25.sandcastle,"모래성")});
 
 /* ── 35과: FROM = 화살표의 꼬리, 출발한 곳 ──
    그림은 화살표의 꼬리. 출발한 곳에 깃발을 꽂고 거기서 떠나온다. to를 놓으면 화살표 머리가 그쪽을 가리켜 거꾸로 간다. */
@@ -6938,7 +7131,7 @@ lesson33({
       chat:["The gift is from my mom. 집게!","출발한 사람 앞에 from!","No more gifts from that machine."],
       reward:["gift35"],why:"선물이 엄마한테서 출발했어요: The gift is from my mom.",
       rows:{
-        "The gift is from my mom.":R33("이 선물은 엄마가 준 거야.",{p:"from",it:"gift",ref:"house",lab:"엄마"}),
+        "The gift is from my mom.":R33("이 선물은 엄마가 준 거야.",{p:"from",it:"gift",ref:"house",lab:"엄마",to:"jipge"}),
         "The gift is for my mom.":R33("이 선물은 엄마 줄 거야.",{p:"for",a:"jipge",ref:"house",lab:"엄마"}),
         "The gift is to my mom.":R33("선물이 엄마한테 도착? → 화살표가 거꾸로",{p:"back",it:"gift",ref:"house",lab:"엄마"},1)},
       miss:{"The gift is for my mom.":"엄마한테 줄 선물이라고? 맞는 말이야. 그런데 이건 엄마가 보낸 거야. from! 집게!",
@@ -6962,7 +7155,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 수업은… 9시부터 10시까지야…"},
   ],
 });
-Object.assign(FURN,{flag35:furn19(SPR25.flag,"출발 깃발"),gift35:furn19(SPR25.gift,"엄마 선물"),card35:furn19(SPR25.card,"시간표")});
+Object.assign(FURN,{flag35:furn33(SPR25.flagGo,"출발 깃발"),gift35:furn33(SPR25.gift,"엄마 선물"),card35:furn33(SPR25.timetable,"시간표")});
 
 /* ── 36과: ABOUT = 한 점의 둘레 ──
    그림은 한 점 둘레를 도는 점선. 이야기 · 생각이 그 둘레를 맴돌고(~에 대해), 시각 둘레에서 핀이 흔들린다(대략). at은 딱 한 점. */
@@ -7005,7 +7198,7 @@ lesson33({
       reward:["sun36"],why:"3시 둘레에서 흔들려요: It's about three o'clock.",
       rows:{
         "It's about three o'clock.":R33("대략 3시쯤이야.",{p:"aboutTime",lab:"3시"}),
-        "It's at three o'clock.":R33("딱 3시야.",{p:"at",time:1,lab:"3시"}),
+        "It's at three o'clock.":R33("그 일은 3시에 해? → 지금 시각에는 at을 안 쓴다",{p:"at",time:1,lab:"3시"},1),
         "It's in three o'clock.":R33("3시 안에? → 한 점에 테두리를 두르려다 엉킨다",{p:"in",lab:"3시",it:"clock"},1)},
       miss:{"It's at three o'clock.":"딱 3시에 핀이 콕! 맞는 말이야. 그런데 나는 대충 짐작했어. about! 집게!",
         "It's in three o'clock.":"3시 한 점에 테두리라니! 쯤이면 about! 집게!"},
@@ -7020,13 +7213,13 @@ lesson33({
       chat:["…What are you thinking about?…","…생각은… 둘레를 돌아…","…I'm worried about you, dear…"],
       reward:["hat36"],why:"생각이 한 점 둘레를 돌아요: What are you thinking about?",
       rows:{
-        "What are you thinking about?":R33("뭘 생각하고 있어?",{p:"about",a:"mot",ref:"coconut",glyph:"dot"}),
+        "What are you thinking about?":R33("뭘 생각하고 있어?",{p:"about",a:"mot",ref:"coconut",think:1}),
         "What are you thinking at?":R33("어디를 콕 생각해? → 핀만 꽂힌다",{p:"at",a:"mot",ref:"coconut"},1)},
       miss:{"What are you thinking at?":"…핀만… 콕… 생각은… 둘레를 돌아… about…"},
       missDefault:"…말한 대로… 됐어… 그런데 나는… 무슨 생각인지… 궁금해…"},
   ],
 });
-Object.assign(FURN,{shell36:furn19(SPR19.shell,"이야기 조개"),sun36:furn19(SPR25.sun,"해시계"),hat36:furn19(SPR25.hat,"생각 모자")});
+Object.assign(FURN,{shell36:furn33(SPR19.shell,"이야기 조개"),sun36:furn33(SPR25.sundial,"해시계"),hat36:furn33(SPR25.hat,"생각 모자")});
 
 /* ── 37과: OVER & UNDER = 떨어져서 위로 넘어간다 · 그 밑 ──
    over는 닿지 않고 떨어진 위쪽을 넘어간다. under는 그 아래쪽. 숫자의 선을 넘느냐 못 넘느냐도 같은 그림. */
@@ -7090,7 +7283,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 열 살 선 밑이어야 해요."},
   ],
 });
-Object.assign(FURN,{fence37:furn19(SPR25.fence,"울타리"),cat37:furn19(SPR25.cat,"고양이 쿠션"),ticket37:furn19(SPR25.ticket,"미끄럼틀 표")});
+Object.assign(FURN,{fence37:furn33(SPR25.fence,"울타리"),cat37:furn33(SPR25.cat,"고양이 쿠션"),ticket37:furn33(SPR25.ticket,"미끄럼틀 표")});
 
 /* ── 38과: INTO & OUT OF = 경계 안으로 · 경계 밖으로 ──
    in은 가만히 안에 있는 것, into는 경계를 넘어 안으로 들어가는 움직임, out of는 안에서 밖으로 나오는 움직임. */
@@ -7156,7 +7349,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 돈이… 다 빠져나갔어…"},
   ],
 });
-Object.assign(FURN,{ice38:furn19(SPR25.ice,"얼음 조각"),rock38:furn19(SPR25.rock,"구멍 뚜껑"),pouch38:furn19(SPR25.pouch,"빈 주머니")});
+Object.assign(FURN,{ice38:furn33(SPR25.ice,"얼음 조각"),rock38:furn33(SPR25.rock,"구멍 뚜껑"),pouch38:furn33(SPR25.pouch,"빈 주머니")});
 
 /* ── 39과: UP & DOWN = 위쪽 화살표 · 아래쪽 화살표 ──
    계단 · 숫자 · 마음, 무엇이든 위로 가면 up, 아래로 가면 down. */
@@ -7224,7 +7417,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 소리가 점점 커져요."},
   ],
 });
-Object.assign(FURN,{stairs39:furn19(SPR25.stairs,"나무 계단"),pillow39:furn19(SPR25.bed,"낮은 침대"),box39:furn19(SPR19.box,"소리 상자")});
+Object.assign(FURN,{stairs39:furn33(SPR25.stairs,"나무 계단"),pillow39:furn33(SPR25.pillow,"베개"),box39:furn33(SPR25.speaker,"소리 상자")});
 
 /* ── 40과: 다섯째 달 복습 (33~39과) ──
    일곱 그림(딱 붙어 함께 · 곁 · 꼬리 · 둘레 · 위아래 · 안팎 · 오르내림)이 한 섬에. 부탁마다 이번 달 전치사 셋이 섞여 있다. */
@@ -7288,7 +7481,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 코코넛이… 아래로… 쏟아져…"},
   ],
 });
-Object.assign(FURN,{shell40:furn19(SPR19.shell,"추억 조개"),bed40:furn19(SPR25.bed,"작은 침대"),basket40:furn19(COCO9,"코코넛 바구니")});
+Object.assign(FURN,{shell40:furn33(SPR19.shell,"추억 조개"),bed40:furn33(SPR25.bed,"작은 침대"),basket40:furn33(SPR25.coconuts,"코코넛 바구니")});
 
 /* ── 41과: THROUGH = 한쪽으로 들어가서 반대쪽으로 나오는 터널 ──
    into는 들어가서 끝, through는 들어가서 반대쪽으로 나온다. */
@@ -7346,15 +7539,15 @@ lesson33({
       chat:["The ball went through the hole. 집게!","We came through!","구멍도 터널이야!"],
       reward:["ball41"],why:"공이 구멍 이쪽에서 저쪽으로 나가요: The ball went through the hole.",
       rows:{
-        "The ball went through the hole.":R33("공이 구멍을 통과했어.",{p:"through",it:"ball",ref:"fence",lab:"울타리 구멍"}),
-        "The ball went into the hole.":R33("공이 구멍 안으로 들어갔어.",{p:"through",it:"ball",ref:"fence",lab:"울타리 구멍",mode:"into"}),
-        "The ball went over the hole.":R33("공이 구멍 위로 넘어갔어.",{p:"over",it:"ball",ref:"fence"})},
+        "The ball went through the hole.":R33("공이 구멍을 통과했어.",{p:"through",it:"ball",hole:1,lab:"울타리 구멍"}),
+        "The ball went into the hole.":R33("공이 구멍 안으로 들어갔어.",{p:"through",it:"ball",hole:1,lab:"울타리 구멍",mode:"into"}),
+        "The ball went over the hole.":R33("공이 구멍 위로 넘어갔어.",{p:"over",it:"ball",ref:"holeFence"})},
       miss:{"The ball went into the hole.":"공이 구멍 안에서 멈췄어! 맞는 말이야. 그런데 공은 저쪽으로 나갔어. through! 집게!",
         "The ball went over the hole.":"공이 울타리 위로 넘어갔어! 맞는 말이야. 그런데 공은 구멍으로 지나갔어. through! 집게!"},
       missDefault:"말한 대로 됐어요. 그런데 공은 구멍을 지나갔어요."},
   ],
 });
-Object.assign(FURN,{rock41:furn19(SPR25.rock,"동굴 돌"),drop41:furn19(SPR25.drop,"물방울"),ball41:furn19(SPR25.ball,"하얀 공")});
+Object.assign(FURN,{rock41:furn33(SPR25.rock,"동굴 돌"),drop41:furn33(SPR25.drop,"물방울"),ball41:furn33(SPR25.ball,"하얀 공")});
 
 /* ── 42과: BETWEEN & AMONG = 둘 사이에 끼기 · 여럿 속에 섞이기 ── */
 words33(42,{"he":["걔","누가"],"is":["=","= (be)",1],"among":["⁘","⁘ among",1],"the kids":["아이들","여럿"],"between":["┆┆","┆┆ between",1],"in":["◯","◯ in",1],
@@ -7395,7 +7588,7 @@ lesson33({
       chat:["Who is sitting between us? 집게!","Come between two and three.","둘이면 between!"],
       reward:["seat42"],why:"집게와 꼬물이 둘 사이에 앉아요: Who is sitting between us?",
       rows:{
-        "Who is sitting between us?":R33("누가 우리 사이에 앉아 있어?",{p:"between",a:"mot",pair:["jipge","kkomul"],sit:1}),
+        "Who is sitting between us?":R33("누가 우리 사이에 앉아 있어?",{p:"between",a:"mot",pair:["jipge","kkomul"],sit:1,gap:27}),
         "Who is sitting among us?":R33("우리 여럿 속에? → 우리는 둘뿐",{p:"among",a:"mot",crowd:1},1)},
       miss:{"Who is sitting among us?":"우리는 여럿이 아니야. 둘이야! 둘 사이는 between! 집게!"},
       missDefault:"말한 대로 됐어요. 그런데 누가 우리 사이에 있는지 궁금해요."},
@@ -7417,7 +7610,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 우리 집은… 두 언덕 사이에 있어…"},
   ],
 });
-Object.assign(FURN,{crab42:furn19(SPR19.box,"모래 놀이 상자"),seat42:furn19(SPR25.stool,"둘 사이 방석"),house42:furn19(SPR25.house,"작은 집")});
+Object.assign(FURN,{crab42:furn33(SPR25.sandbox,"모래 놀이 상자"),seat42:furn33(SPR25.cushion,"둘 사이 방석"),house42:furn33(SPR25.house,"작은 집")});
 
 /* ── 43과: BEFORE & AFTER = 줄의 앞 · 줄의 뒤 ──
    기준 칸을 하나 세우고, 그 앞(먼저)에 서면 before, 뒤(나중)에 서면 after. 시간의 뒤는 after, 자리의 뒤는 behind. */
@@ -7483,7 +7676,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 지금은… 9시 5분이야…"},
   ],
 });
-Object.assign(FURN,{card43:furn19(SPR25.card,"숫자 카드"),soap43:furn19(SPR25.ice,"비누"),clock43:furn19(SPR25.clock,"손목시계")});
+Object.assign(FURN,{card43:furn33(SPR25.numcard,"숫자 카드"),soap43:furn33(SPR25.soap,"비누"),clock43:furn33(SPR25.watch,"손목시계")});
 
 /* ── 44과: ABOVE & BELOW = 선보다 위 · 선보다 아래 ──
    선을 하나 긋고 높은지 낮은지만 본다. over는 떨어져서 넘어가는 모습, above는 높이만. */
@@ -7525,8 +7718,8 @@ lesson33({
       chat:["…The fish swim below the boat…","…The sun is above the sea…","…선보다 아래는… below…"],
       reward:["fish44"],why:"수면 선보다 아래에서 헤엄쳐요: The fish swim below the boat.",
       rows:{
-        "The fish swim below the boat.":R33("물고기들이 배 아래에서 헤엄쳐.",{p:"level",p2:"below",ref:"boat",it:"fish",y:CY25-10,col:"#5aa8d8",lab:"수면"}),
-        "The fish swim above the boat.":R33("물고기가 배 위로? → 물 밖으로 솟는다",{p:"level",p2:"above",ref:"boat",it:"fish",y:CY25-10,col:"#5aa8d8",lab:"수면"},1),
+        "The fish swim below the boat.":R33("물고기들이 배 아래에서 헤엄쳐.",{p:"level",p2:"below",ref:"boat",it:"fish",y:CY25-24,sea:1,lab:"수면"}),
+        "The fish swim above the boat.":R33("물고기가 배 위로? → 물 밖으로 솟는다",{p:"level",p2:"above",ref:"boat",it:"fish",y:CY25-24,sea:1,lab:"수면"},1),
         "The fish swim on the boat.":R33("물고기가 배 위에서 헤엄쳐? → 배 바닥에 찰싹",{p:"on",it:"fish",ref:"boat"},1)},
       miss:{"The fish swim above the boat.":"…물고기가… 물 밖으로… 솟았어… 숨 막혀… 아래야… below…",
         "The fish swim on the boat.":"…물고기가… 배 바닥에서… 파닥파닥… 물속이야… below…"},
@@ -7549,7 +7742,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 오늘은 영하예요."},
   ],
 });
-Object.assign(FURN,{ruler44:furn19(SPR25.ladder,"빨간 줄 자"),fish44:furn19(SPR25.fish,"물고기 인형"),therm44:furn19(SPR25.therm,"온도계")});
+Object.assign(FURN,{ruler44:furn33(SPR25.ruler,"빨간 줄 자"),fish44:furn33(SPR25.fish,"물고기 인형"),therm44:furn33(SPR25.therm,"온도계")});
 
 /* ── 45과: AROUND = 빙 둘러서 · 돌아서 ──
    가운데를 동그랗게 둘러싸거나(앉기), 둘레를 한 바퀴 돌거나(걷기), 모퉁이를 돌아서 간다. about은 이야기 · 대략의 둘레. */
@@ -7557,7 +7750,7 @@ words33(45,{"let's":["~하자","하는 말",1],"sit":["앉다","하는 말",1],"
   "we":["우리","누가"],"walked":["걸었다","하는 말",1],"the pond":["연못","가운데"],"into":["⇥◯","⇥ into",1],
   "it's":["그건","무엇"],"the corner":["모퉁이","가운데"],"at":["📍","📍 at",1]});
 lesson33({
-  no:45,title:"AROUND: 빙 둘러서, 돌아서",legend:"Let's sit in the fire.",core:"빙 둘러서 · 돌아서",max:4,
+  no:45,title:"AROUND: 빙 둘러서, 돌아서",legend:"Let's sit in the fire.",core:"빙 둘러서 · 돌아서",night:1,max:4,
   arrow:"around = 가운데를 빙 둘러 있거나 · 한 바퀴 돌아서 간다",
   endLine:"불 둘레에 앉든 호수를 걷든 모퉁이를 돌든, 둘레를 도는 그림이면 around예요.",
   hint:"around = <b>빙 둘러</b> · <b>돌아서</b>",next:"ACROSS & ALONG: 가로질러, 따라서",
@@ -7571,7 +7764,7 @@ lesson33({
       tutorial:"모닥불이 가운데예요. 친구들이 그 둘레를 동그랗게 둘러앉아요. around.",
       intro:[["jipge","집게! 모닥불 피웠어. 따뜻해."],["jipge","다 같이 빙 둘러앉자."],["jipge","「불 둘레에 앉자」. 말해 줘!"]],
       again:[["jipge","하자(Let's), 앉다(sit), 빙 둘러(around), 모닥불(the fire)! 집게!"]],
-      thanks:[["jipge","다 같이 불 둘레에 동그랗게! 집게!"],["sam","가운데를 빙 둘러싸니까 around야."],["jipge","장작 하나 줄게!"]],
+      thanks:[["jipge","다 같이 불 둘레에 동그랗게! 집게!"],["sam","가운데를 빙 둘러싸니까 around야."],["jipge","모닥불 하나 줄게!"]],
       chat:["Let's sit around the fire. 집게!","Where should we sit?","We sat around the fire."],
       reward:["fire45"],why:"모닥불 둘레를 빙 둘러앉아요: Let's sit around the fire.",
       rows:{
@@ -7615,7 +7808,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 가게는 모퉁이를 돌면 있어요."},
   ],
 });
-Object.assign(FURN,{fire45:furn19(SPR25.fire,"모닥불"),pond45:furn19(SPR25.rock,"연못 돌"),sign45:furn19(SPR25.card,"가게 간판")});
+Object.assign(FURN,{fire45:furn33(SPR25.fire,"모닥불"),pond45:furn33(SPR25.rock,"연못 돌"),sign45:furn33(SPR25.shopsign,"가게 간판")});
 
 /* ── 46과: ACROSS & ALONG = 가로지르기 · 따라가기 ──
    강이 길게 흐른다. 이쪽 끝에서 저쪽 끝으로 건너면 across, 강이 뻗은 쪽을 따라 쭉 가면 along. 속을 뚫고 나오면 through. */
@@ -7681,7 +7874,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 나무는… 길을 따라… 서 있어…"},
   ],
 });
-Object.assign(FURN,{ring46:furn19(SPR25.pond,"튜브"),post46:furn19(SPR25.card,"길 표지"),tree46:furn19(SPR25.tree,"묘목")});
+Object.assign(FURN,{ring46:furn33(SPR25.tube,"튜브"),post46:furn33(SPR25.roadsign,"길 표지"),tree46:furn33(SPR25.tree,"묘목")});
 
 /* ── 47과: BEHIND & BESIDE = 뒤쪽 · 나란한 옆 ──
    기준 뒤쪽이면 behind(가려질 때가 많다), 나란히 서면 beside. 시간의 뒤는 after. */
@@ -7723,7 +7916,7 @@ lesson33({
       reward:["seat47"],why:"못난이 옆에 나란히 앉아요: Can I sit beside you?",
       rows:{
         "Can I sit beside you?":R33("네 옆에 앉아도 돼?",{p:"behind",p2:"beside",a:"kkomul",b:"mot",sit:1}),
-        "Can I sit behind you?":R33("네 뒤에 앉아도 돼?",{p:"behind",a:"kkomul",b:"mot"})},
+        "Can I sit behind you?":R33("네 뒤에 앉아도 돼?",{p:"behind",a:"kkomul",b:"mot",sit:1})},
       miss:{"Can I sit behind you?":"…못난이 뒤에… 숨었어… 맞는 말이야… 그런데 나는… 나란히 앉고 싶어… beside…"},
       missDefault:"…말한 대로… 됐어… 그런데 나는… 네 옆에… 앉고 싶어…"},
     {id:"jipge47b",npc:"jipge",who:"jipge",ask:"집게의 부탁",ko:"그건 네 뒤에 있어.",answer:["it's","behind","you"],tiles:["you","it's","behind","beside","after"],
@@ -7744,7 +7937,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 고양이는 네 뒤에 있어요."},
   ],
 });
-Object.assign(FURN,{flag47:furn19(SPR25.flag,"숨바꼭질 깃발"),seat47:furn19(SPR25.stool,"나란한 방석"),bell47:furn19(SPR25.coin,"고양이 방울")});
+Object.assign(FURN,{flag47:furn33(SPR25.flagHide,"숨바꼭질 깃발"),seat47:furn33(SPR25.cushionB,"나란한 방석"),bell47:furn33(SPR25.bell,"고양이 방울")});
 
 /* ── 48과: 여섯째 달 복습 (41~47과) ──
    길(터널 · 가로지르기 · 따라가기 · 빙 돌기) · 자리(사이 · 위아래 · 뒤쪽 · 옆) · 줄(먼저 · 나중). 부탁마다 이번 달 전치사 셋이 섞여 있다. */
@@ -7782,11 +7975,11 @@ lesson33({
       tutorial:"책 여러 권 속에 표가 섞여 있어요. 여럿 속이면 among.",
       intro:[["jipge","집게! 모래 미끄럼틀 표를 잃어버렸어."],["jipge","그런데 삼돌이가 책 더미 속에서 찾았대!"],["jipge","「걔는 책들 속에서 표를 찾았어」. 말해 줘!"]],
       again:[["jipge","걔(he), 찾았다(found), 표(a ticket), 여럿 속(among), 책들(the books)! 집게!"]],
-      thanks:[["jipge","책 여럿 속에 섞여 있었어! 집게!"],["sam","여럿 속이면 among, 책 두 권 사이면 between이야."],["jipge","책갈피 하나 줄게!"]],
+      thanks:[["jipge","책 여럿 속에 섞여 있었어! 집게!"],["sam","여럿 속이면 among, 책 두 권 사이면 between이야."],["jipge","책 더미 하나 줄게!"]],
       chat:["He found a ticket among the books. 집게!","They swam across the lake.","여럿 속은 among!"],
       reward:["books48"],why:"표가 책 여럿 속에 섞여 있어요: He found a ticket among the books.",
       rows:{
-        "He found a ticket among the books.":R33("걔는 책들 속에서 표를 찾았어.",{p:"among",ref:"books",it:"ticket",lab:"책들"}),
+        "He found a ticket among the books.":R33("걔는 책들 속에서 표를 찾았어.",{p:"among",ref:"books",it:"ticket",find:"sam",lab:"책들"}),
         "He found a ticket between the books.":R33("걔는 책 사이에서 표를 찾았어.",{p:"between",it:"ticket",ref:"books"})},
       miss:{"He found a ticket between the books.":"책 두 권 사이에 끼어 있었다고? 맞는 말이야. 그런데 책이 잔뜩 있었어. among! 집게!"},
       missDefault:"말한 대로 됐어요. 그런데 표는 책들 속에 있었어요."},
@@ -7808,7 +8001,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 둘은… 호수를… 건넜어…"},
   ],
 });
-Object.assign(FURN,{cloth48:furn19(SPR25.table,"식탁"),books48:furn19(SPR25.books,"책 더미"),cap48:furn19(SPR25.hat,"수영 모자")});
+Object.assign(FURN,{cloth48:furn33(SPR25.tablecloth,"식탁보"),books48:furn33(SPR25.books,"책 더미"),cap48:furn33(SPR25.swimcap,"수영 모자")});
 
 /* ── 49과: DURING = 일이 벌어지는 시간의 띠 안 ──
    during 뒤에는 일 이름(영화 · 수업)이 온다. 그 띠 안에서 무슨 일이 생겼나. 얼마나 길었는지는 for(길이 자). */
@@ -7816,7 +8009,7 @@ words33(49,{"I":["나","누가"],"fell asleep":["잠들었다","하는 말",1],"
   "the phone":["전화","무엇"],"rang":["울렸다","하는 말",1],"the class":["수업","일"],"since":["┃▶","since",1],
   "slept":["잤다","하는 말",1],"two hours":["두 시간","길이"]});
 lesson33({
-  no:49,title:"DURING: 일이 벌어지는 동안",legend:"I slept during two hours.",core:"시간의 띠",max:4,
+  no:49,title:"DURING: 일이 벌어지는 동안",legend:"I slept during two hours.",core:"시간의 띠",night:1,max:4,
   arrow:"during = 어떤 일이 벌어지는 시간의 띠 안",
   endLine:"during은 일이 벌어지는 동안이라는 띠예요. 얼마나 길었는지는 for가, 무슨 일이 벌어지는 중이었는지는 during이 말해요.",
   hint:"during = 일이 벌어지는 <b>띠</b> 안",next:"UNTIL & SINCE: 끝 말뚝과 시작 말뚝",
@@ -7874,7 +8067,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 나는… 두 시간 동안… 잤어…"},
   ],
 });
-Object.assign(FURN,{ticket49:furn19(SPR25.ticket,"영화 표"),sign49:furn19(SPR25.card,"조용 팻말"),quilt49:furn19(SPR25.bed,"낮잠 이불")});
+Object.assign(FURN,{ticket49:furn33(SPR25.ticket,"영화 표"),sign49:furn33(SPR25.quietsign,"조용 팻말"),quilt49:furn33(SPR25.quilt,"낮잠 이불")});
 
 /* ── 50과: UNTIL & SINCE = 끝 말뚝 · 시작 말뚝 ──
    until은 끝 말뚝까지 줄이 쭉, since는 시작 말뚝에서 지금까지 줄이 쭉. by는 그 전에 한 번 해내면 끝. */
@@ -7938,7 +8131,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 우리는… 2020년부터… 친구야…"},
   ],
 });
-Object.assign(FURN,{post50:furn19(SPR25.flag,"말뚝"),hour50:furn19(SPR25.clock,"모래시계"),band50:furn19(SPR19.shell,"우정 팔찌")});
+Object.assign(FURN,{post50:furn33(SPR25.stake,"말뚝"),hour50:furn33(SPR25.hourglass,"모래시계"),band50:furn33(SPR25.bracelet,"우정 팔찌")});
 
 /* ── 51과: WITHOUT = 함께 있던 것이 빠져서 빈자리 ──
    with는 딱 붙어서 함께, without은 그 자리가 점선으로 비어 있다. 뒤에 하는 일이 오면 -ing(saying). */
@@ -7998,7 +8191,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 한마디도 없이… 떠났어…"},
   ],
 });
-Object.assign(FURN,{glasses51:furn19(SPR25.glasses,"안경 줄"),umbrella51:furn19(SPR25.umbrella,"파란 우산"),letter51:furn19(SPR19.letter,"편지지")});
+Object.assign(FURN,{glasses51:furn33(SPR25.glasscord,"안경 줄"),umbrella51:furn33(SPR25.umbrella,"파란 우산"),letter51:furn33(SPR19.letter,"편지지")});
 
 /* ── 52과: AGAINST = 맞서서 힘을 싣고 있다 ──
    벽에 기대고(맞대고 기댐), 바람에 맞서 밀고, 생각에 반대하고. on은 면에 찰싹 붙기만 한다. for는 그쪽 편(마음이 향함). */
@@ -8020,7 +8213,7 @@ lesson33({
       tutorial:"자전거가 비스듬히 벽에 맞대고 기대요. 힘이 벽 쪽으로 실려요. against.",
       intro:[["jipge","집게! 못난이 자전거 어디 둬?"],["jipge","바람에 넘어지지 않게 벽에 기대 놔."],["jipge","「그거 벽에 기대 놔」. 말해 줘!"]],
       again:[["jipge","기대 놔(lean), 그거(it), 맞서서(against), 벽(the wall)! 집게!"]],
-      thanks:[["jipge","자전거가 벽에 기대서 버텨! 집게!"],["sam","벽에 맞대고 힘을 실으니까 against. 찰싹 붙기만 하면 on이야."],["jipge","자전거 받침 하나 줄게!"]],
+      thanks:[["jipge","자전거가 벽에 기대서 버텨! 집게!"],["sam","벽에 맞대고 힘을 실으니까 against. 찰싹 붙기만 하면 on이야."],["jipge","자전거 하나 줄게!"]],
       chat:["Lean it against the wall. 집게!","Where do I put my bike?","He leans against the wall."],
       reward:["bike52"],why:"자전거가 벽에 맞대고 기대요: Lean it against the wall.",
       rows:{
@@ -8064,7 +8257,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 나는 그 규칙에 반대해요."},
   ],
 });
-Object.assign(FURN,{bike52:furn19(SPR25.bike,"자전거"),wind52:furn19(SPR25.pin,"바람개비"),flag52:furn19(SPR25.flag,"반대 깃발")});
+Object.assign(FURN,{bike52:furn33(SPR25.bike,"자전거"),wind52:furn33(SPR25.pinwheel,"바람개비"),flag52:furn33(SPR25.flagNo,"반대 깃발")});
 
 /* ── 53과: LIKE & AS = 거울 · 명찰 ──
    like는 닮은 모습이 비치는 거울(진짜 그건 아니다), as는 그 역할을 맡은 명찰(진짜 그 일을 한다). */
@@ -8126,7 +8319,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 둘은 로봇처럼 춤춰요."},
   ],
 });
-Object.assign(FURN,{bird53:furn19(SPR25.bird,"새 깃털"),box53:furn19(SPR19.box,"상자 의자"),robot53:furn19(SPR25.robot,"로봇 인형")});
+Object.assign(FURN,{bird53:furn33(SPR25.feather,"새 깃털"),box53:furn33(SPR19.box,"상자 의자"),robot53:furn33(SPR25.robot,"로봇 인형")});
 
 /* ── 54과: BECAUSE OF & DESPITE = 까닭을 등에 업고 · 걸림돌을 지나쳐 ──
    because of 뒤에는 명사(the storm). 문장을 붙이려면 of 없이 because만. despite는 걸림돌이 있어도 그대로 간다. */
@@ -8188,7 +8381,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 폭우가 와도… 걸었어…"},
   ],
 });
-Object.assign(FURN,{coat54:furn19(SPR25.coat,"비옷"),cloud54:furn19(SPR25.cloud,"폭풍 구름 인형"),boots54:furn19(SPR25.shoes,"장화")});
+Object.assign(FURN,{coat54:furn33(SPR25.coat,"비옷"),cloud54:furn33(SPR25.cloud,"폭풍 구름 인형"),boots54:furn33(SPR25.rainboots,"장화")});
 
 /* ── 55과: TOWARD & BEYOND = 그쪽을 가리키며 가는 중 · 선 너머 저편 ──
    toward는 나침반 바늘처럼 그쪽을 가리키며 가는 중(닿았는지는 모른다). 닿으면 to. beyond는 선을 넘어 저편. */
@@ -8254,7 +8447,7 @@ lesson33({
       missDefault:"…말한 대로… 됐어… 그런데 삼돌이는… 문 쪽으로… 달려가…"},
   ],
 });
-Object.assign(FURN,{compass55:furn19(SPR25.clock,"나침반"),scope55:furn19(SPR25.pencil,"망원경"),shoes55:furn19(SPR25.shoes,"달리기 신발")});
+Object.assign(FURN,{compass55:furn33(SPR25.compass,"나침반"),scope55:furn33(SPR25.telescope,"망원경"),shoes55:furn33(SPR25.runners,"달리기 신발")});
 
 /* ── 56과: 일곱째 달 복습 (49~55과) ──
    띠 · 말뚝 · 빈자리 · 맞섬 · 거울과 명찰 · 까닭과 걸림돌 · 그쪽과 너머. 전치사는 외울 목록이 아니라 그림이 모인 지도. 마지막 과. */
@@ -8320,7 +8513,7 @@ lesson33({
       missDefault:"말한 대로 됐어요. 그런데 사다리는 벽에 기대 있어요."},
   ],
 });
-Object.assign(FURN,{pop56:furn19(SPR19.box,"팝콘 통"),coat56:furn19(SPR25.coat,"코트 걸이"),ladder56:furn19(SPR25.ladder,"사다리")});
+Object.assign(FURN,{pop56:furn33(SPR25.popcorn,"팝콘 통"),coat56:furn33(SPR25.coatstand,"코트 걸이"),ladder56:furn33(SPR25.ladder,"사다리")});
 
 /* ── 문장 풀이 · 장면 · 성공 ── 과마다 다른 것(낱말 · 부탁 · 대사)은 과/*.js 에 있다 */
 const NAME={mot:"못난이",sam:"삼돌이",tori:"토리",dori:"도리",bami:"밤이",pipi:"삐삐",kkomul:"꼬물이",jipge:"집게",red:"빨간 목도리",yel:"노란 목도리",narr:""};
@@ -8629,7 +8822,8 @@ async function giveItems(q){
 }
 function doneCount(){return LESSON.quests.filter(q=>S.done[q.id]).length}
 /* 해가 지는 정도: 부탁을 다 들어주면 밤 */
-const todAt=n=>.14+(LESSON.dusk?.62:.76)*n/LESSON.quests.length;
+/* night = 시작 글이 「오늘 밤」인 과. 처음부터 밤이다 */
+const todAt=n=>LESSON.night?.8:.14+(LESSON.dusk?.62:.76)*n/LESSON.quests.length;
 function setProgress(){TOD_TARGET=todAt(doneCount())}
 let TOD_TARGET=.14;
 
@@ -8702,7 +8896,9 @@ function snail(p){
   const o=mk(24,18),x=o.x,s=p.step||0,B=["#efe0b4","#fff3d2","#d2bc84"];
   blob(x,12+s*.5,14.5,9.5+s*.6,2.6,B);blob(x,18.5+s,11,3.2,3.6,B);
   R(x,"#d2bc84",17+s,4,1,5);R(x,"#d2bc84",20+s,3,1,6);
-  R(x,INK,16+s,3,2,2);R(x,INK,19+s,2,2,2);R(x,"#fff",16+s,3,1,1);R(x,"#fff",19+s,2,1,1);R(x,"#f6a1ad",20+s,12,2,1);
+  /* eye "-" = 감은 눈: 더듬이가 처지고 눈이 줄로 감긴다 */
+  if(p.eye==="-"){x.clearRect(16+s,2,6,4);R(x,INK,16+s,6,3,1);R(x,INK,20+s,6,3,1)}
+  else{R(x,INK,16+s,3,2,2);R(x,INK,19+s,2,2,2);R(x,"#fff",16+s,3,1,1);R(x,"#fff",19+s,2,1,1)}R(x,"#f6a1ad",20+s,12,2,1);
   blob(x,9,8.5,6.6,6.2,["#e8905a","#f8b880","#b8622e"]);
   bitmap(x,[".###.","#...#","#.#.#","#..##",".##.."],{"#":"#9a4e22"},7,6);
   return outline(o,AN_OUT).c;
@@ -8713,7 +8909,7 @@ function crab(p){
   blob(x,14,13,8.5,5.2,C);R(x,D,6,9,2,3);R(x,D,20,9,2,3);
   blob(x,4.5,6.5,3.4,3,C);blob(x,23.5,6.5,3.4,3,C);x.clearRect(4,2,1,4);x.clearRect(23,2,1,4);
   R(x,D,11,5,1,4);R(x,D,16,5,1,4);
-  blob(x,11.5,4,1.8,1.8,["#ffffff","#ffffff","#e6e0dc"]);blob(x,16.5,4,1.8,1.8,["#ffffff","#ffffff","#e6e0dc"]);R(x,INK,11,4,1,1);R(x,INK,16,4,1,1);
+  blob(x,11.5,4,1.8,1.8,["#ffffff","#ffffff","#e6e0dc"]);blob(x,16.5,4,1.8,1.8,["#ffffff","#ffffff","#e6e0dc"]);if(p.eye==="-"){for(const a of[10,15]){R(x,C[0],a,3,3,3);R(x,INK,a,4,3,1)}}else{R(x,INK,11,4,1,1);R(x,INK,16,4,1,1)}
   R(x,"#ffb0a0",8,13,2,1);R(x,"#ffb0a0",18,13,2,1);R(x,"#7a2a22",13,15,2,1);
   return outline(o,AN_OUT).c;
 }
@@ -8987,7 +9183,7 @@ function buildIsland(){
     w.draws.push({y:y*TS+16,x:x*TS,draw(g,t){T0.draw(g,x*TS+8+shk(sp),y*TS+16,Math.round(Math.sin(t*1.1+ph)*.8))}})}
   for(const[x,y]of[[7,3],[16,12],[14,3]]){const sp=addPoke(w,x,y,"sand"),ph=rng()*3;
     w.draws.push({y:y*TS+6,x:x*TS,draw(g,t){if(sp.used||!treasureLeft("island"))return;R(g,"#e2c886",x*TS+4,y*TS+11,8,2);R(g,"#ecd59a",x*TS+5,y*TS+10,6,1);if((t*1.2+ph)%2.4<.4)g.drawImage(PIX.star,x*TS+5,y*TS+4)}})}
-  {const{x,y}=ISLE_SIGN;w.setSolid(x,y);addPoke(w,x,y,"sign");w.draws.push({y:y*TS+16,x:x*TS,draw(g){g.drawImage(makeSign(LESSON.no+1),x*TS-2,y*TS-8)}})}
+  {const{x,y}=ISLE_SIGN;w.setSolid(x,y);addPoke(w,x,y,"sign");w.draws.push({y:y*TS+16,x:x*TS,draw(g){g.drawImage(makeSign(LESSON.no<LESSONS.length?LESSON.no+1:"★"),x*TS-2,y*TS-8)}})}
   ISLE_BOAT=addPoke(w,ISLE_DOCK.x,ISLE_SEA,"boat");w.pokes.set((ISLE_DOCK.x-1)+","+ISLE_SEA,ISLE_BOAT);w.pokes.set((ISLE_DOCK.x+1)+","+ISLE_SEA,ISLE_BOAT);
   /* 물가 거품 */
   const land=(x,y)=>w.k(x,y)===K.SAND||w.k(x,y)===K.GRASS,shore=w.water.filter(t=>DIRS.some(([a,b])=>land(t.x+a,t.y+b)));
@@ -8997,6 +9193,7 @@ function buildIsland(){
     if(land(s.x,s.y+1))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+i+(o&1),Y+TS-1-o,2,1);
     if(land(s.x-1,s.y))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+o,Y+i+(o&1),1,2);
     if(land(s.x+1,s.y))for(let i=0;i<TS;i+=4)R(g,"#f4fbff",X+TS-1-o,Y+i+(o&1),1,2)}}});
+  isleSet33(w);
   w.ground=paintIsland(w,rng);
   return w;
 }
@@ -9025,7 +9222,8 @@ const view={w:200,h:400,S:2};
 const FOG={a:1,target:1};
 const KEYS={};
 const setMode=m=>{mode=m;document.documentElement.dataset.mode=m};
-const wrapA=a=>WR[a.id]||(WR[a.id]={get y(){return a.py},get x(){return a.px},draw:g=>drawActor(g,a)});
+/* pri = 장면 무대에 선 친구는 나무 · 의자보다 앞에 그린다(33과부터 scene33이 켠다) */
+const wrapA=a=>WR[a.id]||(WR[a.id]={get y(){return a.py},get x(){return a.px},get pri(){return a.pri||0},draw:g=>drawActor(g,a)});
 const furnURL=id=>FURL[id]||(FURL[id]=furnImg(id).toDataURL());
 const port=id=>PORT[id]===undefined?(PORT[id]=portrait(id)):PORT[id];
 const VISIT=[["tori","저기… 못난이! 삼돌이! 도와줄 수 있어?"],["tori","내 당근밭에 엄청 큰 당근이 열렸어. 그런데 배가 너무 고파서 먹을 힘이 없어."],["sam","그럼 이 숲 방식으로 도와주자."],["mot","이 숲에선 영어로 말하면, 말한 대로 일이 일어나!"],["tori","정말? 그럼 당근밭에서 기다릴게!"]];
@@ -9094,7 +9292,7 @@ function drawActor(g,a){
   if(a.swim){g.save();g.beginPath();g.rect(x-40,y-120,80,117);g.clip();g.translate(0,sink)}
   let headY;
   if(a.kind==="dot"){
-    const row=a.dir==="u"?1:a.dir==="d"?0:2,flip=a.dir==="l",col=a.moving?[1,0,1,2][Math.floor(a.walkT*8)%4]:1,bag=a===mot&&S.bag;
+    const row=a.dir==="u"?1:a.dir==="d"?0:2,flip=a.dir==="l",col=a.moving?[1,0,1,2][Math.floor(a.walkT*8)%4]:a.sit?3:1,bag=a===mot&&S.bag; /* 셋째 칸 = 앉은 그림 */
     if(bag)drawBag(g,a,x,y,z,0);
     g.save();g.translate(x,Math.round(y-10-z));if(sc!==1){g.translate(0,10);g.scale(sc,sc);g.translate(0,-10)}if(a.rot||a.lean)g.rotate(a.rot+a.lean);if(flip)g.scale(-1,1);
     g.drawImage(Dot[a.sheet],col*16,row*32,16,32,-8,-22,16,32);g.restore();headY=y-32-z;
@@ -9449,6 +9647,7 @@ async function talk(a){
 async function readSign(){
   if(mode!=="play")return;
   setMode("cut");mot.path=[];
+  if(LESSON.no===LESSONS.length&&doneCount()<LESSON.quests.length){await say([["narr","표지판에 별이 하나 새겨져 있어요. 여기가 마지막 표지판이에요."],["narr","친구들의 부탁을 다 들어주면 끝까지 온 거예요."]]);setMode("play");return}
   if(doneCount()<LESSON.quests.length){await say([["narr","표지판에 큼직한 숫자 「"+(LESSON.no+1)+"」가 새겨져 있어요."],["narr","친구들의 부탁을 다 들어주면 다음 길이 열릴 것 같아요."]]);setMode("play");return}
   if(LESSON.island&&W!==ISLAND){await say([["narr","표지판에 큼직한 숫자 「"+(LESSON.no+1)+"」가 새겨져 있어요."],["narr","그런데 화살표가 바다 쪽을 가리켜요. 배를 타고 섬에 가 봐야 할 것 같아요."]]);setMode("play");return}
   S.ended=Math.max(S.ended||0,LESSON.no);save();showEnd();
@@ -9471,7 +9670,10 @@ async function startLesson(no){
   if(LESSON.begin)LESSON.begin();
   else{switchWorld(FOREST);mot.place(18,6);mot.dir="u";sam.place(17,6);sam.dir="u";TRAIL.push({x:18,y:6},{x:18,y:6},{x:18,y:6})}
   await fade(0);
+  /* 시작 글이 말하는 물건(33과 파일의 STAND33 · FLOOR33)을 먼저 비춰 준다 */
+  const see=LESSON.no in STAND33||LESSON.no in FLOOR33;if(see){cam.follow={px:IX,py:IY};cam.fy=.36}
   if(LESSON.start)await say(LESSON.start);
+  if(see){cam.follow=mot;cam.fy=.5}
   toast("「!」가 뜬 친구에게 가 볼까요?",3400);setMode("play");
 }
 /* 집으로: 어디서든 한 번 누르면 오두막 문까지 걸어가 들어간다 */
