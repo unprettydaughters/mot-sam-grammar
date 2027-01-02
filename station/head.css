@@ -28,9 +28,12 @@
 .ft b{display:block;margin-bottom:6px;font-weight:700;color:var(--ink-900)}
 .ft .ft-in a{display:flex;align-items:center;min-height:40px;font-size:16px;color:inherit}.ft .ft-in .hd-logo{margin-bottom:4px;font-size:21px;color:var(--ink-900)}
 @media(max-width:760px){
-  .hd .hd-in{gap:10px;height:56px;padding:0 16px}.hd .hd-logo{font-size:19px}.hd .hd-more{display:none}
+  .hd .hd-in{gap:10px;height:56px;padding:0 16px}.hd .hd-logo{font-size:19px}
   .hd .hd-tabs{gap:0;margin-left:auto}.hd .hd-tabs a{padding:0 11px;font-size:16px}
+  /* 폰에서는 문의만 남긴다. 소개는 맨 아래에 있다 */
+  .hd .hd-more{margin-left:0}.hd .hd-more a:first-child{display:none}.hd .hd-more a{font-weight:700;color:var(--lav-600)}.hd .hd-more a::before{content:"";width:1px;height:20px;margin-right:12px;background:#D8CFC2}
   .hd-sub{padding:0 20px;gap:20px}
   .ft .ft-in{grid-template-columns:1fr 1fr;padding:36px 20px 56px}.ft .ft-in>:first-child{grid-column:1/-1}
 }
+@media(max-width:374px){.hd .hd-in{gap:6px;padding:0 12px}.hd .hd-logo{font-size:17px}.hd .hd-tabs a{padding:0 7px;font-size:15px}.hd .hd-more a{font-size:15px}.hd .hd-more a::before{margin-right:8px}}
 @media print{.hd,.hd-sub,.ft{display:none}}
