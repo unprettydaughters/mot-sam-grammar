@@ -1,12 +1,13 @@
 // 과 화면의 걸음. 맨 위 역 띠에서 역을 누르면 그 걸음이 열리고, 끝낸 역은 노래진다. 한 번에 한 걸음만 보인다.
 // 호출: renderSteps(rootElement, D)  — D는 card.html이 data.js · extra.js · quiz.js · station.js에서 모아 만든다.
-// D = { id, video(「3분 33초」), old[], neu[], quiz{core,qs[]}, lap, steps[{name,sub,hash}], done[], words, game, toon|null, next|null, again(단추), finish() }
+// D = { id, video(「3분 33초」), old[], neu[], quiz{core,qs[]}, lap, steps[{name,sub,hash}], done[], words, game, toon|null, next|null, again(단추), finish(), at(걸음 이름), answer(바른 문장, 놓은 낱말들, 맞았나) }
 function renderSteps(root, D) {
   var $ = function (s, r) { return (r || root).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || root).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var mark = function (t) { return esc(t).replace(/([A-Za-z])?\*\*([^*]+)\*\*/g, function (_, p, x) { return p ? p + '<mark style="padding:1px 0">' + x + '</mark>' : '<mark>' + x + '</mark>'; }); }; // 낱말 속 칠은 옆 여백 없이
   var KEY = 'motsam-steps-' + D.id;
+  var nop = function () {}; D.at = D.at || nop; D.answer = D.answer || nop; if (D.toon) D.toon.leave = D.toon.leave || nop;   // 옛 card.html이 브라우저에 남아 있어도 안 멈추게
   root.classList.add('v4');
 
   /* ── 설명 그리기 (data.js 형식) ── */
@@ -89,6 +90,13 @@ function renderSteps(root, D) {
   /* ── 연습문제: 순서 맞추기 7문제. 칩을 눌러 놓고 확인 ── */
   var norm = function (s) { return String(s).toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim(); };
   var qstate = [];
+  // 푼 답은 기기에 남는다. 새로 열어도 틀린 문제가 그대로 있다. 문제 글이 바뀌었으면(a가 다르면) 그 칸은 버린다
+  function kept() { try { return (JSON.parse(localStorage.getItem(KEY)) || {}).quiz || []; } catch (e) { return []; } }
+  function keep() {
+    var o = {}; try { o = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    o.quiz = qstate.map(function (s, i) { return s.res === null ? null : { a: D.quiz.qs[i].a, pick: s.pick, res: s.res }; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
   function quizShell() {
     var Q = D.quiz;
     return '<div class="core"><b>핵심</b>' + mark(Q.core) + '</div>' +
@@ -100,7 +108,8 @@ function renderSteps(root, D) {
       }).join('') + '</div><div id="fin"></div>';
   }
   function quizInit(box) {
-    var Q = D.quiz.qs; qstate = Q.map(function () { return { pick: [], res: null }; });
+    var Q = D.quiz.qs; var old = kept();
+    qstate = Q.map(function (q, i) { var o = old[i]; return o && o.a === q.a ? { pick: o.pick, res: o.res } : { pick: [], res: null }; });
     function paint(i) {
       var el = $('.qi[data-i="' + i + '"]', box), s = qstate[i], q = Q[i];
       $('.chips', el).innerHTML = q.words.map(function (w, k) {
@@ -122,14 +131,14 @@ function renderSteps(root, D) {
       cl.disabled = s.res === true || (!s.pick.length && s.res === null);
       if (s.res === false) cl.disabled = false;
     }
-    function score() {
+    function score(first) {
       var n = qstate.filter(function (s) { return s.res !== null; }).length, r = qstate.filter(function (s) { return s.res === true; }).length;
       $('#score', box).innerHTML = '<span>푼 문제 ' + n + ' / ' + Q.length + '</span><span><b>' + r + '</b> 맞음</span>';
       var fin = $('#fin', box);
       if (n === Q.length) {
         fin.innerHTML = '<div class="done-card felt y"><img src="images/ch/victory_active.webp" width="640" height="391" alt=""><div><h3>' + D.id + '과를 끝냈어요!</h3><p>' + Q.length + '문제 중 ' + r + '개 맞았어요.' + (r < Q.length ? ' 틀린 건 위에서 「다시 풀기」로 한 번 더 놓아 봐요.' : '') + '</p>' +
           '<a class="go" href="' + (D.next ? D.next.href + '">' + D.next.id + '과로 가기 →' : 'grammar.html">전체 노선 보기') + '</a></div></div>';
-        markDone(LAST); D.finish();
+        if (!first) { markDone(LAST); D.finish(); }   // 새로 열어서 되살린 것이면 끝낸 표시를 다시 건드리지 않는다
       } else fin.innerHTML = '';
     }
     if (box._h) box.removeEventListener('click', box._h);
@@ -140,12 +149,12 @@ function renderSteps(root, D) {
       if (chip && s.res === null) { s.pick.push(+chip.getAttribute('data-k')); paint(i); return; }
       if (pl && s.res === null) { var k = +pl.getAttribute('data-p'); s.pick.splice(s.pick.indexOf(k), 1); paint(i); return; }
       if (btn && btn.getAttribute('data-act') === 'check' && s.pick.length && s.res === null) {
-        s.res = norm(s.pick.map(function (k) { return q.words[k]; }).join(' ')) === norm(q.a); paint(i); score(); return;
+        s.res = norm(s.pick.map(function (k) { return q.words[k]; }).join(' ')) === norm(q.a); keep(); D.answer(q.a, s.pick.map(function (k) { return q.words[k]; }), s.res); paint(i); score(); return;
       }
-      if (btn && btn.getAttribute('data-act') === 'clear') { s.pick = []; s.res = null; paint(i); score(); }
+      if (btn && btn.getAttribute('data-act') === 'clear') { s.pick = []; s.res = null; keep(); paint(i); score(); }
     };
     box.addEventListener('click', box._h);
-    Q.forEach(function (_, i) { paint(i); }); score();
+    Q.forEach(function (_, i) { paint(i); }); score(true);
   }
 
   /* ── 걸음마다 들어가는 것 ── */
@@ -191,16 +200,16 @@ function renderSteps(root, D) {
     var f = $('.step:not([hidden]) iframe[data-src]');
     if (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); }
   }
-  function markDone(i) { if (done[i]) return; done[i] = true; try { localStorage.setItem(KEY, JSON.stringify({ done: done })); } catch (e) {} paint(); }
+  function markDone(i) { if (done[i]) return; done[i] = true; try { var o = JSON.parse(localStorage.getItem(KEY)) || {}; o.done = done; localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} paint(); }
   function drive(ms) { setTimeout(function () { band.style.setProperty('--at', (open + .5) / N * 100 + '%'); }, ms); }
   // 띠가 보이는 자리로 올라간 다음에 기차가 떠난다
-  function go(i) { open = i; paint(); band.scrollIntoView({ behavior: 'smooth', block: 'start' }); drive(350); }
+  function go(i) { open = i; paint(); D.at(S[i].name); band.scrollIntoView({ behavior: 'smooth', block: 'start' }); drive(350); }
 
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]'), nx = e.target.closest('[data-next]');
     if (b) go(+b.getAttribute('data-go'));
     else if (nx) { markDone(+nx.getAttribute('data-next')); go(+nx.getAttribute('data-next') + 1); }
-    else if (e.target.closest('.seen')) markDone(0);
+    else if (e.target.closest('.seen')) { markDone(0); D.toon.leave(); }
   });
   if (D.video) $('.vid button').addEventListener('click', function () {
     var v = this.previousSibling; v.controls = true; this.hidden = true; v.play();
@@ -214,6 +223,6 @@ function renderSteps(root, D) {
   // 주소가 걸음을 가리키면 그 걸음을, 아니면 아직 안 끝낸 걸음을 연다
   var at = S.findIndex(function (s) { return '#' + s.hash === location.hash; });
   open = at >= 0 ? at : Math.max(done.indexOf(false), 0);
-  paint(); drive(60);
+  paint(); drive(60); D.at(S[open].name);
   if (location.search.indexOf('&v') > 0) $('.vid').scrollIntoView({ block: 'center' });   // 「영상」 탭에서 왔으면 영상부터 보인다
 }

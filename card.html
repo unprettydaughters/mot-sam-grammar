@@ -101,7 +101,9 @@
 <script src="scene/lessons.js?v=20261230000000"></script>
 <script src="video/list.js?v=20261230"></script>
 <script src="station/station.js?v=20261226200000"></script>
-<script src="steps.js?v=20261226200000"></script>
+<script src="study.js?v=20270103"></script>
+<script>window.Study || (window.Study = { at: function(){}, answer: function(){}, done: function(){}, from: function(){} });   // 기록 파일을 못 불러와도 과 화면은 그대로 돈다</script>
+<script src="steps.js?v=20270103"></script>
 <script>
 (function(){
   var esc = Station.esc, title = Station.title, app = document.getElementById('app');
@@ -149,7 +151,7 @@
     btn.textContent = on ? '✓ 끝낸 과예요' : '끝낸 과로 표시하기';
     document.getElementById('no').classList.toggle('done', on);
   }
-  btn.addEventListener('click', function(){ Station.mark(id, !Station.isDone(id)); paint(); });
+  btn.addEventListener('click', function(){ Station.mark(id, !Station.isDone(id)); Study.done(id, Station.isDone(id)); paint(); });
   paint();
 
   renderSteps(document.getElementById('v4root'), {
@@ -157,11 +159,13 @@
     steps: Station.cardSteps(d).map(function(s){ return {name: s.name, sub: sub[s.name], hash: s.at.split('#')[1]}; }),
     done: Station.cardDone(d),
     words: 'scene/?l=' + id, game: 'lap/game' + id + '.html',
-    toon: t && {name: t.name, eps: eps.map(function(e){ return {ep: e, href: lap ? Station.href(id) : 'toon/' + t.slug + '/#ep' + e}; }),
+    toon: t && {name: t.name, leave: function(){ Study.from(id, t.slug); }, eps: eps.map(function(e){ return {ep: e, href: lap ? Station.href(id) : 'toon/' + t.slug + '/#ep' + e}; }),
       cover: 'toon/' + t.slug + '/img/' + ('0' + eps[0]).slice(-2) + '-1.' + (t.slug === 'rhythm' ? 'webp' : 'jpg')},
     next: next && {id: next.id, href: Station.href(next.id)},
     again: document.getElementById('again'),
-    finish: function(){ Station.mark(id, true); paint(); }
+    finish: function(){ Station.mark(id, true); Study.done(id, true); paint(); },
+    at: function(step){ Study.at(id, step); },
+    answer: function(a, put, ok){ Study.answer(id, a, put, ok); }
   });
 
   var MAIL = ['jongeek1', 'gmail.com'].join('@');
